@@ -1,0 +1,258 @@
+{
+  "fe-a:0": {
+    "originalName": "Machine Overhead Press",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-a|Machine Overhead Press": {
+    "originalName": "Machine Overhead Press",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-a:1": {
+    "originalName": "Wide Grip Pulldowns",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-a|Wide Grip Pulldowns": {
+    "originalName": "Wide Grip Pulldowns",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-a:2": {
+    "originalName": "Rear Delt Pec Deck (Unilateral)",
+    "note": "1× 10 + 2× 6 + 1× 8"
+  },
+  "fe-a|Rear Delt Pec Deck (Unilateral)": {
+    "originalName": "Rear Delt Pec Deck (Unilateral)",
+    "note": "1× 10 + 2× 6 + 1× 8"
+  },
+  "fe-a:3": {
+    "originalName": "Dip Machine",
+    "note": "1× 10 + 2× 6 + 1× 8"
+  },
+  "fe-a|Dip Machine": {
+    "originalName": "Dip Machine",
+    "note": "1× 10 + 2× 6 + 1× 8"
+  },
+  "fe-a:4": {
+    "originalName": "One Arm Machine Preacher Curls",
+    "note": "1× 10 + 1× 6 + 2× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-a|One Arm Machine Preacher Curls": {
+    "originalName": "One Arm Machine Preacher Curls",
+    "note": "1× 10 + 1× 6 + 2× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b:0": {
+    "originalName": "Calf Press",
+    "note": "1× 10 + 1× 6 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-b|Calf Press": {
+    "originalName": "Calf Press",
+    "note": "1× 10 + 1× 6 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-b:1": {
+    "originalName": "glute kick back cable or machine",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-b|glute kick back cable or machine": {
+    "originalName": "glute kick back cable or machine",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-b:2": {
+    "originalName": "Abductor machine",
+    "note": "1× 10 + 3× 6\nOpakování 10, 6, 6, 6,"
+  },
+  "fe-b|Abductor machine": {
+    "originalName": "Abductor machine",
+    "note": "1× 10 + 3× 6\nOpakování 10, 6, 6, 6,"
+  },
+  "fe-b:3": {
+    "originalName": "One Legged Leg Curl",
+    "note": "1× 10 + 2× 6 + 1× 7\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b|One Legged Leg Curl": {
+    "originalName": "One Legged Leg Curl",
+    "note": "1× 10 + 2× 6 + 1× 7\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b:4": {
+    "originalName": "one leg Leg Press",
+    "note": "1× 10 + 3× 6\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b|one leg Leg Press": {
+    "originalName": "one leg Leg Press",
+    "note": "1× 10 + 3× 6\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b:5": {
+    "originalName": "Adductor Machine",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-b|Adductor Machine": {
+    "originalName": "Adductor Machine",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-c:0": {
+    "originalName": "Converging Chest Press (Sternal)",
+    "note": "1× 10 + 1× 6 + 1× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-c|Converging Chest Press (Sternal)": {
+    "originalName": "Converging Chest Press (Sternal)",
+    "note": "1× 10 + 1× 6 + 1× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-c:1": {
+    "originalName": "wide pronated grip machine row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-c|wide pronated grip machine row": {
+    "originalName": "wide pronated grip machine row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-c:2": {
+    "originalName": "Machine lateral raise",
+    "note": "1× 10 + 1× 6 + 2× 8\nOpakování 10, 6, 8, 8,"
+  },
+  "fe-c|Machine lateral raise": {
+    "originalName": "Machine lateral raise",
+    "note": "1× 10 + 1× 6 + 2× 8\nOpakování 10, 6, 8, 8,"
+  },
+  "fe-c:3": {
+    "originalName": "One Arm Dumbbell Preacher Curls",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-c|One Arm Dumbbell Preacher Curls": {
+    "originalName": "One Arm Dumbbell Preacher Curls",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 8\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-c:4": {
+    "originalName": "One Arm Triceps Pushdowns",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 8"
+  },
+  "fe-c|One Arm Triceps Pushdowns": {
+    "originalName": "One Arm Triceps Pushdowns",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 8"
+  },
+  "fe-d:0": {
+    "originalName": "Single Legged Calf Press (on Leg Press)",
+    "note": "1× 10 + 1× 8 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-d|Single Legged Calf Press (on Leg Press)": {
+    "originalName": "Single Legged Calf Press (on Leg Press)",
+    "note": "1× 10 + 1× 8 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-d:1": {
+    "originalName": "Hip Thrusts",
+    "note": "1× 10 + 1× 6 + 1× 7 + 1× 6 + 1× 5"
+  },
+  "fe-d|Hip Thrusts": {
+    "originalName": "Hip Thrusts",
+    "note": "1× 10 + 1× 6 + 1× 7 + 1× 6 + 1× 5"
+  },
+  "fe-d:2": {
+    "originalName": "45 banded hip extensions",
+    "note": "1× 10 + 3× 6"
+  },
+  "fe-d|45 banded hip extensions": {
+    "originalName": "45 banded hip extensions",
+    "note": "1× 10 + 3× 6"
+  },
+  "fe-d:3": {
+    "originalName": "Leg Extension",
+    "note": "1× 10 + 1× 6 + 1× 5\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-d|Leg Extension": {
+    "originalName": "Leg Extension",
+    "note": "1× 10 + 1× 6 + 1× 5\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-d:4": {
+    "originalName": "Seated Leg Curls",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 7\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-d|Seated Leg Curls": {
+    "originalName": "Seated Leg Curls",
+    "note": "1× 10 + 1× 6 + 1× 5 + 1× 7\nZdroj nerozlišuje zahřívací a pracovní série"
+  },
+  "fe-e:0": {
+    "originalName": "Chest Supported T-Bar Row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 5"
+  },
+  "fe-e|Chest Supported T-Bar Row": {
+    "originalName": "Chest Supported T-Bar Row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 5"
+  },
+  "fe-e:1": {
+    "originalName": "Chest Supported one arm row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-e|Chest Supported one arm row": {
+    "originalName": "Chest Supported one arm row",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1× 6"
+  },
+  "fe-e:2": {
+    "originalName": "Lying Cable Laterals",
+    "note": "1× 10 + 2× 6"
+  },
+  "fe-e|Lying Cable Laterals": {
+    "originalName": "Lying Cable Laterals",
+    "note": "1× 10 + 2× 6"
+  },
+  "fe-e:3": {
+    "originalName": "Cable Upright Rows",
+    "note": "1× 10 + 2× 6"
+  },
+  "fe-e|Cable Upright Rows": {
+    "originalName": "Cable Upright Rows",
+    "note": "1× 10 + 2× 6"
+  },
+  "fe-e:4": {
+    "originalName": "Seated one arm tricep pushdown on lat pull down",
+    "note": "1× 10 + 1× 6 + 1× 7"
+  },
+  "fe-e|Seated one arm tricep pushdown on lat pull down": {
+    "originalName": "Seated one arm tricep pushdown on lat pull down",
+    "note": "1× 10 + 1× 6 + 1× 7"
+  },
+  "fe-e:5": {
+    "originalName": "Hammer dumbbell preacher curl",
+    "note": "1× 10 + 1× 6 + 1× 8\nOpakování 10, 6, 8"
+  },
+  "fe-e|Hammer dumbbell preacher curl": {
+    "originalName": "Hammer dumbbell preacher curl",
+    "note": "1× 10 + 1× 6 + 1× 8\nOpakování 10, 6, 8"
+  },
+  "fe-f:0": {
+    "originalName": "Single Legged Calf Press (on Leg Press)",
+    "note": "1× 10 + 1× 6 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-f|Single Legged Calf Press (on Leg Press)": {
+    "originalName": "Single Legged Calf Press (on Leg Press)",
+    "note": "1× 10 + 1× 6 + 2× 5\nPři každém opakování vydržte 5 s v protažení a zvedněte se pouze do poloviny rozsahu!"
+  },
+  "fe-f:1": {
+    "originalName": "One leg machine hip thrust",
+    "note": "1× 10 + 1× 6 + 3× 5\nZvedání pánve na stroji jednonož - Opakování 10, 6, 5,5,5"
+  },
+  "fe-f|One leg machine hip thrust": {
+    "originalName": "One leg machine hip thrust",
+    "note": "1× 10 + 1× 6 + 3× 5\nZvedání pánve na stroji jednonož - Opakování 10, 6, 5,5,5"
+  },
+  "fe-f:2": {
+    "originalName": "Lying Leg Curl",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1×\npoté proveďte své maximum opakování"
+  },
+  "fe-f|Lying Leg Curl": {
+    "originalName": "Lying Leg Curl",
+    "note": "1× 10 + 1× 6 + 2× 8 + 1×\npoté proveďte své maximum opakování"
+  },
+  "fe-f:3": {
+    "originalName": "Leg Extension (Unilateral)",
+    "note": "1× 10 + 1× 6 + 1× 5"
+  },
+  "fe-f|Leg Extension (Unilateral)": {
+    "originalName": "Leg Extension (Unilateral)",
+    "note": "1× 10 + 1× 6 + 1× 5"
+  },
+  "fe-f:4": {
+    "originalName": "Barbell RDL (Romanian Deadlift)",
+    "note": "1× 10 + 1× 6 + 2× 8"
+  },
+  "fe-f|Barbell RDL (Romanian Deadlift)": {
+    "originalName": "Barbell RDL (Romanian Deadlift)",
+    "note": "1× 10 + 1× 6 + 2× 8"
+  }
+}

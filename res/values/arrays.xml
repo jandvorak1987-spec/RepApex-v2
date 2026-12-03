@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="android_wear_capabilities">
+        <item>opengym_phone</item>
+    </string-array>
+    <string-array name="voice_log_weight_queries">
+        <item>log my weight</item>
+        <item>log my weight as $weight</item>
+        <item>log $weight as my weight</item>
+        <item>my weight is $weight</item>
+        <item>I weigh $weight</item>
+        <item>add a weigh-in of $weight</item>
+    </string-array>
+</resources>

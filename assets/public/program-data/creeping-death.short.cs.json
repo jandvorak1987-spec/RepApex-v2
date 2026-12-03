@@ -1,0 +1,3834 @@
+{
+  "creeping-death-w1-monday:0": {
+    "originalName": "One-arm barbell row",
+    "note": "4× 8 · RPE 8\nNechte 1–2 opakování v rezervě."
+  },
+  "creeping-death-w1-monday|One-arm barbell row": {
+    "originalName": "One-arm barbell row",
+    "note": "4× 8 · RPE 8\nNechte 1–2 opakování v rezervě."
+  },
+  "creeping-death-w1-monday:1": {
+    "originalName": "Chins",
+    "note": "3× 8 · RPE 9\nStředně široký úchop nadhmatem; hrudník vyklenutý, tah veďte lokty."
+  },
+  "creeping-death-w1-monday|Chins": {
+    "originalName": "Chins",
+    "note": "3× 8 · RPE 9\nStředně široký úchop nadhmatem; hrudník vyklenutý, tah veďte lokty."
+  },
+  "creeping-death-w1-monday:2": {
+    "originalName": "Dumbell pullover",
+    "note": "3× 10 · RPE 9 · protažení\nHrudník vysoko, bedra nevyrovnávejte naplocho na lavičce."
+  },
+  "creeping-death-w1-monday|Dumbell pullover": {
+    "originalName": "Dumbell pullover",
+    "note": "3× 10 · RPE 9 · protažení\nHrudník vysoko, bedra nevyrovnávejte naplocho na lavičce."
+  },
+  "creeping-death-w1-monday:3": {
+    "originalName": "Banded shrugs",
+    "note": "3× 12 · RPE 9\nNahoře výdrž 2 s; paže o 30° víc do stran pro horní trapézy."
+  },
+  "creeping-death-w1-monday|Banded shrugs": {
+    "originalName": "Banded shrugs",
+    "note": "3× 12 · RPE 9\nNahoře výdrž 2 s; paže o 30° víc do stran pro horní trapézy."
+  },
+  "creeping-death-w1-monday:4": {
+    "originalName": "Barbell hypers",
+    "note": "3× 10 · RPE 8 · protažení\nPomalá opakování, začněte lehce; zdaleka ne do selhání. Poté vis na hrazdě cca 60 s."
+  },
+  "creeping-death-w1-monday|Barbell hypers": {
+    "originalName": "Barbell hypers",
+    "note": "3× 10 · RPE 8 · protažení\nPomalá opakování, začněte lehce; zdaleka ne do selhání. Poté vis na hrazdě cca 60 s."
+  },
+  "creeping-death-w1-monday:5": {
+    "originalName": "Decline bench leg raises",
+    "note": "4× blízko selhání · RPE 9"
+  },
+  "creeping-death-w1-monday|Decline bench leg raises": {
+    "originalName": "Decline bench leg raises",
+    "note": "4× blízko selhání · RPE 9"
+  },
+  "creeping-death-w1-monday:6": {
+    "originalName": "Dumbell preacher curl",
+    "note": "4× 10 · RPE 9\nPo celé opakování držte předloktí vytočená dlaněmi vzhůru."
+  },
+  "creeping-death-w1-monday|Dumbell preacher curl": {
+    "originalName": "Dumbell preacher curl",
+    "note": "4× 10 · RPE 9\nPo celé opakování držte předloktí vytočená dlaněmi vzhůru."
+  },
+  "creeping-death-w1-monday:7": {
+    "originalName": "Dumbell hammer curl",
+    "note": "4× 8 · RPE 9 · částečná\nPo 8 opakováních přidejte 5 částečných ze spodní polohy."
+  },
+  "creeping-death-w1-monday|Dumbell hammer curl": {
+    "originalName": "Dumbell hammer curl",
+    "note": "4× 8 · RPE 9 · částečná\nPo 8 opakováních přidejte 5 částečných ze spodní polohy."
+  },
+  "creeping-death-w1-tuesday:0": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× 8 · RPE 8\nNěkolik opakování si nechte v rezervě"
+  },
+  "creeping-death-w1-tuesday|Slight incline dumbell press": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× 8 · RPE 8\nNěkolik opakování si nechte v rezervě"
+  },
+  "creeping-death-w1-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nProvádějte série po 6 a postupně přidávejte váhu"
+  },
+  "creeping-death-w1-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nProvádějte série po 6 a postupně přidávejte váhu"
+  },
+  "creeping-death-w1-tuesday:2": {
+    "originalName": "Machine press",
+    "note": "1× minisérie · RPE 11\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w1-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "1× minisérie · RPE 11\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w1-tuesday:3": {
+    "originalName": "Machine or cable flye",
+    "note": "3× 8 · RPE 10 · protažení\nopakování každé série se zastavte v protažené poloze a vydržte 10 s"
+  },
+  "creeping-death-w1-tuesday|Machine or cable flye": {
+    "originalName": "Machine or cable flye",
+    "note": "3× 8 · RPE 10 · protažení\nopakování každé série se zastavte v protažené poloze a vydržte 10 s"
+  },
+  "creeping-death-w1-tuesday:4": {
+    "originalName": "Machine rear delts/reverse pec deck",
+    "note": "4× 15 · RPE 8-11\nDnes odpočívejte 90 s"
+  },
+  "creeping-death-w1-tuesday|Machine rear delts/reverse pec deck": {
+    "originalName": "Machine rear delts/reverse pec deck",
+    "note": "4× 15 · RPE 8-11\nDnes odpočívejte 90 s"
+  },
+  "creeping-death-w1-tuesday:5": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nProvádějte je výbušně"
+  },
+  "creeping-death-w1-tuesday|Cage press": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nProvádějte je výbušně"
+  },
+  "creeping-death-w1-tuesday:6": {
+    "originalName": "Assisted dip/chin pushdown",
+    "note": "4× 10 · RPE 9\nOdpočívejte 90 s; Rejstřík cviků – Tricepsové stlačování na stroji s dopomocí"
+  },
+  "creeping-death-w1-tuesday|Assisted dip/chin pushdown": {
+    "originalName": "Assisted dip/chin pushdown",
+    "note": "4× 10 · RPE 9\nOdpočívejte 90 s; Rejstřík cviků – Tricepsové stlačování na stroji s dopomocí"
+  },
+  "creeping-death-w1-tuesday:7": {
+    "originalName": "Lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9 · protažení\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w1-tuesday|Lying extensions/skullcrushers": {
+    "originalName": "Lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9 · protažení\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w1-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 10 · RPE 9-12 · shazovaná\nsérii opět udělejte 10, potom snižte zátěž o několik destiček a snažte se o dalších 10; znovu uberte a pokuste se o dalších 10"
+  },
+  "creeping-death-w1-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 10 · RPE 9-12 · shazovaná\nsérii opět udělejte 10, potom snižte zátěž o několik destiček a snažte se o dalších 10; znovu uberte a pokuste se o dalších 10"
+  },
+  "creeping-death-w1-wednesday:1": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 s, na 1 s zastavte a výbušně se zvedněte"
+  },
+  "creeping-death-w1-wednesday|Barbell pause squats": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 s, na 1 s zastavte a výbušně se zvedněte"
+  },
+  "creeping-death-w1-wednesday:2": {
+    "originalName": "Bulgarian drop set of death",
+    "note": "4× 8 · RPE 9-10 · shazovaná\nUdělejte 8 opakování, potom 8 s izometricky držte polohu (viz následující video) a teprve pak přejděte na lehčí jednoručku"
+  },
+  "creeping-death-w1-wednesday|Bulgarian drop set of death": {
+    "originalName": "Bulgarian drop set of death",
+    "note": "4× 8 · RPE 9-10 · shazovaná\nUdělejte 8 opakování, potom 8 s izometricky držte polohu (viz následující video) a teprve pak přejděte na lehčí jednoručku"
+  },
+  "creeping-death-w1-wednesday:3": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "2× 10 · RPE 8-9 · protažení\nSpouštějte zátěž pomalu na 5 s, dole vydržte v protažení 1 s a pak se vraťte jen do 4/5 dráhy nahoru"
+  },
+  "creeping-death-w1-wednesday|Barbell stiff legged deadlift": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "2× 10 · RPE 8-9 · protažení\nSpouštějte zátěž pomalu na 5 s, dole vydržte v protažení 1 s a pak se vraťte jen do 4/5 dráhy nahoru"
+  },
+  "creeping-death-w1-wednesday:4": {
+    "originalName": "Standing calve raises",
+    "note": "6× 10 · RPE 9-10 · protažení\nV posledních 3 sériích u každého opakování vydržte 2 s v protažení; Dělejte série po 20"
+  },
+  "creeping-death-w1-wednesday|Standing calve raises": {
+    "originalName": "Standing calve raises",
+    "note": "6× 10 · RPE 9-10 · protažení\nV posledních 3 sériích u každého opakování vydržte 2 s v protažení; Dělejte série po 20"
+  },
+  "creeping-death-w1-thursday:0": {
+    "originalName": "Cable row",
+    "note": "4× · RPE 9\nDopracujte se k váze na náročných 10 opakování a s ní zůstaňte u 4 sérií"
+  },
+  "creeping-death-w1-thursday|Cable row": {
+    "originalName": "Cable row",
+    "note": "4× · RPE 9\nDopracujte se k váze na náročných 10 opakování a s ní zůstaňte u 4 sérií"
+  },
+  "creeping-death-w1-thursday:1": {
+    "originalName": "Supinated pulldowns",
+    "note": "4× 10 · RPE 9 · protažení\nVarianta stahování kladky podhmatem"
+  },
+  "creeping-death-w1-thursday|Supinated pulldowns": {
+    "originalName": "Supinated pulldowns",
+    "note": "4× 10 · RPE 9 · protažení\nVarianta stahování kladky podhmatem"
+  },
+  "creeping-death-w1-thursday:2": {
+    "originalName": "Face pulls",
+    "note": "4× 10 · RPE 9\nJak vidíte, táhněte spíše k hrudníku než k obličeji; Snažte se vést lokty dozadu a stlačit zadní ramena, rombické svaly a dolní trapézy!"
+  },
+  "creeping-death-w1-thursday|Face pulls": {
+    "originalName": "Face pulls",
+    "note": "4× 10 · RPE 9\nJak vidíte, táhněte spíše k hrudníku než k obličeji; Snažte se vést lokty dozadu a stlačit zadní ramena, rombické svaly a dolní trapézy!"
+  },
+  "creeping-death-w1-thursday:3": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé série po 8; Na závěr dnes pěkně protáhneme široký sval zádový"
+  },
+  "creeping-death-w1-thursday|Dumbell pullovers": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé série po 8; Na závěr dnes pěkně protáhneme široký sval zádový"
+  },
+  "creeping-death-w1-thursday:4": {
+    "originalName": "Cross body hammer curls (pinwheel curls)",
+    "note": "4× 10 · RPE 8-9\nPauzy držte na 60 sách"
+  },
+  "creeping-death-w1-thursday|Cross body hammer curls (pinwheel curls)": {
+    "originalName": "Cross body hammer curls (pinwheel curls)",
+    "note": "4× 10 · RPE 8-9\nPauzy držte na 60 sách"
+  },
+  "creeping-death-w1-thursday:5": {
+    "originalName": "21’s",
+    "note": "3× · RPE 9-10\nProveďte 3 kola"
+  },
+  "creeping-death-w1-thursday|21’s": {
+    "originalName": "21’s",
+    "note": "3× · RPE 9-10\nProveďte 3 kola"
+  },
+  "creeping-death-w1-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 9\ndo selhání"
+  },
+  "creeping-death-w1-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 9\ndo selhání"
+  },
+  "creeping-death-w1-friday:0": {
+    "originalName": "Slight decline dumbell press",
+    "note": "4× 12 · RPE 8\nPaže úplně nepropínejte"
+  },
+  "creeping-death-w1-friday|Slight decline dumbell press": {
+    "originalName": "Slight decline dumbell press",
+    "note": "4× 12 · RPE 8\nPaže úplně nepropínejte"
+  },
+  "creeping-death-w1-friday:1": {
+    "originalName": "Floor dumbell press",
+    "note": "4× 10 · supersérie\nSpouštějte jednoručky na 3 s"
+  },
+  "creeping-death-w1-friday|Floor dumbell press": {
+    "originalName": "Floor dumbell press",
+    "note": "4× 10 · supersérie\nSpouštějte jednoručky na 3 s"
+  },
+  "creeping-death-w1-friday:2": {
+    "originalName": "Flat dumbell flies",
+    "note": "4× · RPE 9\nSpouštějte jednoručky na 3 s"
+  },
+  "creeping-death-w1-friday|Flat dumbell flies": {
+    "originalName": "Flat dumbell flies",
+    "note": "4× · RPE 9\nSpouštějte jednoručky na 3 s"
+  },
+  "creeping-death-w1-friday:3": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 15 · supersérie\nProveďte 10 opakování"
+  },
+  "creeping-death-w1-friday|Dumbell side laterals": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 15 · supersérie\nProveďte 10 opakování"
+  },
+  "creeping-death-w1-friday:4": {
+    "originalName": "Seated dumbell press",
+    "note": "4× 10 · RPE 9\nProveďte 10 opakování"
+  },
+  "creeping-death-w1-friday|Seated dumbell press": {
+    "originalName": "Seated dumbell press",
+    "note": "4× 10 · RPE 9\nProveďte 10 opakování"
+  },
+  "creeping-death-w1-friday:5": {
+    "originalName": "Dual handle rope pushdown",
+    "note": "4× 10 · RPE 9\nTricepsové extenze se dvěma lany"
+  },
+  "creeping-death-w1-friday|Dual handle rope pushdown": {
+    "originalName": "Dual handle rope pushdown",
+    "note": "4× 10 · RPE 9\nTricepsové extenze se dvěma lany"
+  },
+  "creeping-death-w1-friday:6": {
+    "originalName": "Seated overhead rope extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNyní a vše pořádně protáhněte!"
+  },
+  "creeping-death-w1-friday|Seated overhead rope extensions": {
+    "originalName": "Seated overhead rope extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNyní a vše pořádně protáhněte!"
+  },
+  "creeping-death-w1-saturday:0": {
+    "originalName": "Leg extensions",
+    "note": "3× 20 · RPE 10 · protažení\nOdpočiňte jen 45 s a zvládněte dalších 12; Po 2-3 zahřívacích sériích použijte váhu na těžkých 20 opakování"
+  },
+  "creeping-death-w1-saturday|Leg extensions": {
+    "originalName": "Leg extensions",
+    "note": "3× 20 · RPE 10 · protažení\nOdpočiňte jen 45 s a zvládněte dalších 12; Po 2-3 zahřívacích sériích použijte váhu na těžkých 20 opakování"
+  },
+  "creeping-death-w1-saturday:1": {
+    "originalName": "Leg press",
+    "note": "3× 10 · RPE 9\nOdpočiňte 90 s a opakujte"
+  },
+  "creeping-death-w1-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 10 · RPE 9\nOdpočiňte 90 s a opakujte"
+  },
+  "creeping-death-w1-saturday:2": {
+    "originalName": "Walking lunges",
+    "note": "3× · RPE 9 · protažení\nOdpočiňte 90 s a opakujte; Po dalších 90 sách odpočinku proveďte ještě 1 sérii"
+  },
+  "creeping-death-w1-saturday|Walking lunges": {
+    "originalName": "Walking lunges",
+    "note": "3× · RPE 9 · protažení\nOdpočiňte 90 s a opakujte; Po dalších 90 sách odpočinku proveďte ještě 1 sérii"
+  },
+  "creeping-death-w1-saturday:3": {
+    "originalName": "Seated leg curl",
+    "note": "3× 15 · RPE 9\ns pauzami 60 s"
+  },
+  "creeping-death-w1-saturday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "3× 15 · RPE 9\ns pauzami 60 s"
+  },
+  "creeping-death-w1-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w1-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w2-monday:0": {
+    "originalName": "One-arm barbell row",
+    "note": "4× · RPE 9\nMinulý týden jste tu provedli 4 série po 8; Tento týden použijte stejnou váhu a vybojujte 4 série po 10"
+  },
+  "creeping-death-w2-monday|One-arm barbell row": {
+    "originalName": "One-arm barbell row",
+    "note": "4× · RPE 9\nMinulý týden jste tu provedli 4 série po 8; Tento týden použijte stejnou váhu a vybojujte 4 série po 10"
+  },
+  "creeping-death-w2-monday:1": {
+    "originalName": "Close grip pulldown",
+    "note": "3× 8 · RPE 9\nPři tahu se také snažím držet lokty blízko u boků; Držte hrudník vyklenutý a široký sval zádový silně zatínejte"
+  },
+  "creeping-death-w2-monday|Close grip pulldown": {
+    "originalName": "Close grip pulldown",
+    "note": "3× 8 · RPE 9\nPři tahu se také snažím držet lokty blízko u boků; Držte hrudník vyklenutý a široký sval zádový silně zatínejte"
+  },
+  "creeping-death-w2-monday:2": {
+    "originalName": "Dumbell pullover",
+    "note": "3× · RPE 9 · protažení\nI tento týden jej znovu ponecháme jako 3"
+  },
+  "creeping-death-w2-monday|Dumbell pullover": {
+    "originalName": "Dumbell pullover",
+    "note": "3× · RPE 9 · protažení\nI tento týden jej znovu ponecháme jako 3"
+  },
+  "creeping-death-w2-monday:3": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9\nJste připraveni na drobnou obměnu?"
+  },
+  "creeping-death-w2-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9\nJste připraveni na drobnou obměnu?"
+  },
+  "creeping-death-w2-monday:4": {
+    "originalName": "Hyperextensions",
+    "note": "2× 20 · RPE 8 · protažení\nVydržte co nejdéle, cílem je 60 s; Připněte si opasek s přídavnou zátěží, zavěste se a protáhněte široký sval zádový"
+  },
+  "creeping-death-w2-monday|Hyperextensions": {
+    "originalName": "Hyperextensions",
+    "note": "2× 20 · RPE 8 · protažení\nVydržte co nejdéle, cílem je 60 s; Připněte si opasek s přídavnou zátěží, zavěste se a protáhněte široký sval zádový"
+  },
+  "creeping-death-w2-monday:5": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 9\nblízko selhání"
+  },
+  "creeping-death-w2-monday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 9\nblízko selhání"
+  },
+  "creeping-death-w2-monday:6": {
+    "originalName": "Barbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování spouštějte zátěž na 3 s!; I během pomalého spouštění na 3 s se snažte biceps silně zatínat"
+  },
+  "creeping-death-w2-monday|Barbell curl": {
+    "originalName": "Barbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování spouštějte zátěž na 3 s!; I během pomalého spouštění na 3 s se snažte biceps silně zatínat"
+  },
+  "creeping-death-w2-monday:7": {
+    "originalName": "Incline hammer curl",
+    "note": "4× 10 · RPE 9 · protažení\nNyní biceps pořádně protáhneme"
+  },
+  "creeping-death-w2-monday|Incline hammer curl": {
+    "originalName": "Incline hammer curl",
+    "note": "4× 10 · RPE 9 · protažení\nNyní biceps pořádně protáhneme"
+  },
+  "creeping-death-w2-tuesday:0": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× · RPE 9\nPřekonejme minulý týden o 2 opakování"
+  },
+  "creeping-death-w2-tuesday|Slight incline dumbell press": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× · RPE 9\nPřekonejme minulý týden o 2 opakování"
+  },
+  "creeping-death-w2-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 8 · RPE 8-10\nProvádějte série po 8 a postupně přidávejte váhu"
+  },
+  "creeping-death-w2-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 8 · RPE 8-10\nProvádějte série po 8 a postupně přidávejte váhu"
+  },
+  "creeping-death-w2-tuesday:2": {
+    "originalName": "Dips",
+    "note": "1× minisérie · RPE 11\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w2-tuesday|Dips": {
+    "originalName": "Dips",
+    "note": "1× minisérie · RPE 11\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w2-tuesday:3": {
+    "originalName": "Machine or cable flye 1.5s",
+    "note": "3× 8 · RPE 10 · protažení\nTechniku 1.5 opakování často používáme na nohy, dnes ji však zařadíme zde"
+  },
+  "creeping-death-w2-tuesday|Machine or cable flye 1.5s": {
+    "originalName": "Machine or cable flye 1.5s",
+    "note": "3× 8 · RPE 10 · protažení\nTechniku 1.5 opakování často používáme na nohy, dnes ji však zařadíme zde"
+  },
+  "creeping-death-w2-tuesday:4": {
+    "originalName": "Machine rear delts/reverse pec deck",
+    "note": "4× 20 · RPE 8-11\nDnes odpočívejte 90 s"
+  },
+  "creeping-death-w2-tuesday|Machine rear delts/reverse pec deck": {
+    "originalName": "Machine rear delts/reverse pec deck",
+    "note": "4× 20 · RPE 8-11\nDnes odpočívejte 90 s"
+  },
+  "creeping-death-w2-tuesday:5": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nU 4 sérií po 6 se snažte překonat váhu z minulého týdne"
+  },
+  "creeping-death-w2-tuesday|Cage press": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nU 4 sérií po 6 se snažte překonat váhu z minulého týdne"
+  },
+  "creeping-death-w2-tuesday:6": {
+    "originalName": "Single handle pushdown",
+    "note": "4× 10 · RPE 9\nTricepsové stlačování kladky se samostatnými madly"
+  },
+  "creeping-death-w2-tuesday|Single handle pushdown": {
+    "originalName": "Single handle pushdown",
+    "note": "4× 10 · RPE 9\nTricepsové stlačování kladky se samostatnými madly"
+  },
+  "creeping-death-w2-tuesday:7": {
+    "originalName": "Incline lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w2-tuesday|Incline lying extensions/skullcrushers": {
+    "originalName": "Incline lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w2-wednesday:0": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 9-12 · částečná · protažení\nNa konci posledních 2 sérií přidejte 5 pomalých částečných opakování, aby se hamstringy více napumpovaly"
+  },
+  "creeping-death-w2-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 9-12 · částečná · protažení\nNa konci posledních 2 sérií přidejte 5 pomalých částečných opakování, aby se hamstringy více napumpovaly"
+  },
+  "creeping-death-w2-wednesday:1": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 s, na 1 s zastavte a výbušně se zvedněte"
+  },
+  "creeping-death-w2-wednesday|Barbell pause squats": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 s, na 1 s zastavte a výbušně se zvedněte"
+  },
+  "creeping-death-w2-wednesday:2": {
+    "originalName": "Leg press drop set of death",
+    "note": "3× 5 · RPE 9-10 · shazovaná · protažení\nPřes přípravné série po 5 opakováních se dopracujte k váze na náročných 10"
+  },
+  "creeping-death-w2-wednesday|Leg press drop set of death": {
+    "originalName": "Leg press drop set of death",
+    "note": "3× 5 · RPE 9-10 · shazovaná · protažení\nPřes přípravné série po 5 opakováních se dopracujte k váze na náročných 10"
+  },
+  "creeping-death-w2-wednesday:3": {
+    "originalName": "Dumbell stiff legged deadlift",
+    "note": "3× · RPE 8-9 · protažení\nZnovu spouštějte zátěž pomalu a zvedejte se přibližně do 3/4 dráhy, aby napětí zůstávalo v hamstringách"
+  },
+  "creeping-death-w2-wednesday|Dumbell stiff legged deadlift": {
+    "originalName": "Dumbell stiff legged deadlift",
+    "note": "3× · RPE 8-9 · protažení\nZnovu spouštějte zátěž pomalu a zvedejte se přibližně do 3/4 dráhy, aby napětí zůstávalo v hamstringách"
+  },
+  "creeping-death-w2-wednesday:4": {
+    "originalName": "Standing calve raises",
+    "note": "6× 10 · RPE 9-10 · protažení\nV posledních 3 sériích u každého opakování vydržte 2 s v protažení; Dělejte série po 20"
+  },
+  "creeping-death-w2-wednesday|Standing calve raises": {
+    "originalName": "Standing calve raises",
+    "note": "6× 10 · RPE 9-10 · protažení\nV posledních 3 sériích u každého opakování vydržte 2 s v protažení; Dělejte série po 20"
+  },
+  "creeping-death-w2-thursday:0": {
+    "originalName": "Cable row",
+    "note": "4× · RPE 9\nPřítahy kladky podhmatem na vyvýšeném sedu; Pro podhmat mám mnohem raději samostatná madla než rovnou tyč"
+  },
+  "creeping-death-w2-thursday|Cable row": {
+    "originalName": "Cable row",
+    "note": "4× · RPE 9\nPřítahy kladky podhmatem na vyvýšeném sedu; Pro podhmat mám mnohem raději samostatná madla než rovnou tyč"
+  },
+  "creeping-death-w2-thursday:1": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nLehce se do cviku předkloňte; Použijte středně široký úchop s dlaněmi proti sobě"
+  },
+  "creeping-death-w2-thursday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nLehce se do cviku předkloňte; Použijte středně široký úchop s dlaněmi proti sobě"
+  },
+  "creeping-death-w2-thursday:2": {
+    "originalName": "Parallel grip pulldowns",
+    "note": "4× 8 · RPE 9 · supersérie\nPoužijte středně široký úchop s dlaněmi proti sobě; Veďte lokty důrazně dolů a zatínejte široký sval zádový"
+  },
+  "creeping-death-w2-thursday|Parallel grip pulldowns": {
+    "originalName": "Parallel grip pulldowns",
+    "note": "4× 8 · RPE 9 · supersérie\nPoužijte středně široký úchop s dlaněmi proti sobě; Veďte lokty důrazně dolů a zatínejte široký sval zádový"
+  },
+  "creeping-death-w2-thursday:3": {
+    "originalName": "Chest supported rows",
+    "note": "4× 10 · RPE 9\nVeďte lokty co nejdále dozadu"
+  },
+  "creeping-death-w2-thursday|Chest supported rows": {
+    "originalName": "Chest supported rows",
+    "note": "4× 10 · RPE 9\nVeďte lokty co nejdále dozadu"
+  },
+  "creeping-death-w2-thursday:4": {
+    "originalName": "EZ bar preacher curls",
+    "note": "4× 8 · RPE 9 · protažení\nPauzy držte na 60 sách"
+  },
+  "creeping-death-w2-thursday|EZ bar preacher curls": {
+    "originalName": "EZ bar preacher curls",
+    "note": "4× 8 · RPE 9 · protažení\nPauzy držte na 60 sách"
+  },
+  "creeping-death-w2-thursday:5": {
+    "originalName": "Zottman curl",
+    "note": "3× 12 · RPE 9-10\nZde jde o zdvih jednou paží na Scottově lavici s kladivovým úchopem"
+  },
+  "creeping-death-w2-thursday|Zottman curl": {
+    "originalName": "Zottman curl",
+    "note": "3× 12 · RPE 9-10\nZde jde o zdvih jednou paží na Scottově lavici s kladivovým úchopem"
+  },
+  "creeping-death-w2-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w2-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "4× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w2-friday:0": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 8-10\nKaždé opakování propněte a na 1 s zatněte; Provádějte série po 8 a pokračujte v přidávání, dokud 8 sotva nezvládnete"
+  },
+  "creeping-death-w2-friday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 8-10\nKaždé opakování propněte a na 1 s zatněte; Provádějte série po 8 a pokračujte v přidávání, dokud 8 sotva nezvládnete"
+  },
+  "creeping-death-w2-friday:1": {
+    "originalName": "Slight incline smith press",
+    "note": "4× 10 · supersérie\nProvádějte série po 10; Provádějte série po 8 a nezvedejte paže až úplně do horního propnutí"
+  },
+  "creeping-death-w2-friday|Slight incline smith press": {
+    "originalName": "Slight incline smith press",
+    "note": "4× 10 · supersérie\nProvádějte série po 10; Provádějte série po 8 a nezvedejte paže až úplně do horního propnutí"
+  },
+  "creeping-death-w2-friday:2": {
+    "originalName": "Slight incline dumbell flies",
+    "note": "4× 8 · RPE 9\nProvádějte série po 8 a nezvedejte paže až úplně do horního propnutí"
+  },
+  "creeping-death-w2-friday|Slight incline dumbell flies": {
+    "originalName": "Slight incline dumbell flies",
+    "note": "4× 8 · RPE 9\nProvádějte série po 8 a nezvedejte paže až úplně do horního propnutí"
+  },
+  "creeping-death-w2-friday:3": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování"
+  },
+  "creeping-death-w2-friday|Dumbell side laterals": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování"
+  },
+  "creeping-death-w2-friday:4": {
+    "originalName": "Bent over rear dumbell raises",
+    "note": "4× 15 · RPE 9\nProveďte 15 opakování"
+  },
+  "creeping-death-w2-friday|Bent over rear dumbell raises": {
+    "originalName": "Bent over rear dumbell raises",
+    "note": "4× 15 · RPE 9\nProveďte 15 opakování"
+  },
+  "creeping-death-w2-friday:5": {
+    "originalName": "Dual handle rope pushdown",
+    "note": "4× 10 · RPE 9\nPo jedné nebo dvou zahřívacích sériích"
+  },
+  "creeping-death-w2-friday|Dual handle rope pushdown": {
+    "originalName": "Dual handle rope pushdown",
+    "note": "4× 10 · RPE 9\nPo jedné nebo dvou zahřívacích sériích"
+  },
+  "creeping-death-w2-friday:6": {
+    "originalName": "Bent over tricep extension",
+    "note": "4× · RPE 9 · protažení\nRád k tomu používám lano nebo samostatná madla"
+  },
+  "creeping-death-w2-friday|Bent over tricep extension": {
+    "originalName": "Bent over tricep extension",
+    "note": "4× · RPE 9 · protažení\nRád k tomu používám lano nebo samostatná madla"
+  },
+  "creeping-death-w2-saturday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 10\nOdpočiňte 60 s a znovu jděte do selhání; Po 2-3 zahřívacích sériích proveďte sérii do selhání při 12 opakováních"
+  },
+  "creeping-death-w2-saturday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 10\nOdpočiňte 60 s a znovu jděte do selhání; Po 2-3 zahřívacích sériích proveďte sérii do selhání při 12 opakováních"
+  },
+  "creeping-death-w2-saturday:1": {
+    "originalName": "Leg press",
+    "note": "3× 30 · RPE 9\nProveďte několik zahřívacích sérií, abyste rozproudili krev do přední strany stehen, a potom 3 série po 30 opakováních s pauzami 3 minuty"
+  },
+  "creeping-death-w2-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 30 · RPE 9\nProveďte několik zahřívacích sérií, abyste rozproudili krev do přední strany stehen, a potom 3 série po 30 opakováních s pauzami 3 minuty"
+  },
+  "creeping-death-w2-saturday:2": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nProveďte 3 velmi pomalé série po 8 s dokonalou kontrolou a dostatečnou hloubkou"
+  },
+  "creeping-death-w2-saturday|Hack squat": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nProveďte 3 velmi pomalé série po 8 s dokonalou kontrolou a dostatečnou hloubkou"
+  },
+  "creeping-death-w2-saturday:3": {
+    "originalName": "Glute kickback",
+    "note": "3× 12 · RPE 9\nZakončíme prací na hýždě"
+  },
+  "creeping-death-w2-saturday|Glute kickback": {
+    "originalName": "Glute kickback",
+    "note": "3× 12 · RPE 9\nZakončíme prací na hýždě"
+  },
+  "creeping-death-w2-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w2-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w3-monday:0": {
+    "originalName": "One-arm barbell row",
+    "note": "4× · RPE 9-10\nTento týden to budou 4 série po 12; Minulý týden jste zde dělali 4 série po 10"
+  },
+  "creeping-death-w3-monday|One-arm barbell row": {
+    "originalName": "One-arm barbell row",
+    "note": "4× · RPE 9-10\nTento týden to budou 4 série po 12; Minulý týden jste zde dělali 4 série po 10"
+  },
+  "creeping-death-w3-monday:1": {
+    "originalName": "Single arm supinated pulldown",
+    "note": "3× 10 · RPE 9\nMírně se zakloňte, táhněte loket přímo dolů a při každém opakování silně zatněte spodní část širokého svalu zádového!"
+  },
+  "creeping-death-w3-monday|Single arm supinated pulldown": {
+    "originalName": "Single arm supinated pulldown",
+    "note": "3× 10 · RPE 9\nMírně se zakloňte, táhněte loket přímo dolů a při každém opakování silně zatněte spodní část širokého svalu zádového!"
+  },
+  "creeping-death-w3-monday:2": {
+    "originalName": "Dumbell pullover",
+    "note": "4× 10 · supersérie\nVyskočte do horní polohy a pomalu se spouštějte"
+  },
+  "creeping-death-w3-monday|Dumbell pullover": {
+    "originalName": "Dumbell pullover",
+    "note": "4× 10 · supersérie\nVyskočte do horní polohy a pomalu se spouštějte"
+  },
+  "creeping-death-w3-monday:3": {
+    "originalName": "Chins (negative only)",
+    "note": "4× · RPE 9-10 · protažení\nVyskočte do horní polohy a pomalu se spouštějte"
+  },
+  "creeping-death-w3-monday|Chins (negative only)": {
+    "originalName": "Chins (negative only)",
+    "note": "4× · RPE 9-10 · protažení\nVyskočte do horní polohy a pomalu se spouštějte"
+  },
+  "creeping-death-w3-monday:4": {
+    "originalName": "Hyperextensions",
+    "note": "3× 15–20 · RPE 8-9\n20 pomalých opakováních"
+  },
+  "creeping-death-w3-monday|Hyperextensions": {
+    "originalName": "Hyperextensions",
+    "note": "3× 15–20 · RPE 8-9\n20 pomalých opakováních"
+  },
+  "creeping-death-w3-monday:5": {
+    "originalName": "Rope crunches",
+    "note": "5× · RPE 9"
+  },
+  "creeping-death-w3-monday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "5× · RPE 9"
+  },
+  "creeping-death-w3-monday:6": {
+    "originalName": "Dumbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování použijte 3 sovou excentrickou fázi!; Po celou dobu držte ruce v supinaci (dlaněmi vzhůru)"
+  },
+  "creeping-death-w3-monday|Dumbell curl": {
+    "originalName": "Dumbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování použijte 3 sovou excentrickou fázi!; Po celou dobu držte ruce v supinaci (dlaněmi vzhůru)"
+  },
+  "creeping-death-w3-monday:7": {
+    "originalName": "EZ bar reverse curl",
+    "note": "4× 12 · RPE 9\nPevně sevřete osu a napumpujte předloktí společně s bicepsy!"
+  },
+  "creeping-death-w3-monday|EZ bar reverse curl": {
+    "originalName": "EZ bar reverse curl",
+    "note": "4× 12 · RPE 9\nPevně sevřete osu a napumpujte předloktí společně s bicepsy!"
+  },
+  "creeping-death-w3-tuesday:0": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× · RPE 9\nPřekonejme minulý týden o 2 opakování"
+  },
+  "creeping-death-w3-tuesday|Slight incline dumbell press": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× · RPE 9\nPřekonejme minulý týden o 2 opakování"
+  },
+  "creeping-death-w3-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 10 · RPE 8-10\nDělejte série po 10 a postupně přidávejte zátěž"
+  },
+  "creeping-death-w3-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 10 · RPE 8-10\nDělejte série po 10 a postupně přidávejte zátěž"
+  },
+  "creeping-death-w3-tuesday:2": {
+    "originalName": "Machine press",
+    "note": "1× 8 · RPE 11 · minisérie\nSe zátěží dojděte do selhání přibližně při 8 opakováních, potom odpočívejte 45 s a znovu pokračujte do selhání"
+  },
+  "creeping-death-w3-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "1× 8 · RPE 11 · minisérie\nSe zátěží dojděte do selhání přibližně při 8 opakováních, potom odpočívejte 45 s a znovu pokračujte do selhání"
+  },
+  "creeping-death-w3-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 8 · RPE 10 · protažení\nJeště lepší je, pokud vám někdo při výdrži v protažení přidá mírný tlak"
+  },
+  "creeping-death-w3-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 8 · RPE 10 · protažení\nJeště lepší je, pokud vám někdo při výdrži v protažení přidá mírný tlak"
+  },
+  "creeping-death-w3-tuesday:4": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 25 · RPE 8-11\nDnes odpočívejte 2 minuty"
+  },
+  "creeping-death-w3-tuesday|Bent over dumbell swings": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 25 · RPE 8-11\nDnes odpočívejte 2 minuty"
+  },
+  "creeping-death-w3-tuesday:5": {
+    "originalName": "Banded seated dumbell press",
+    "note": "4× 8 · RPE 9\nPokud můžete použít gumy, použijte je!"
+  },
+  "creeping-death-w3-tuesday|Banded seated dumbell press": {
+    "originalName": "Banded seated dumbell press",
+    "note": "4× 8 · RPE 9\nPokud můžete použít gumy, použijte je!"
+  },
+  "creeping-death-w3-tuesday:6": {
+    "originalName": "Single handle pushdown",
+    "note": "4× 20 · RPE 9 · protažení\nTricepsy budou díky tréninku hrudníku dostatečně zahřáté, takže 1-2 rozcvičovací série by měly bohatě stačit"
+  },
+  "creeping-death-w3-tuesday|Single handle pushdown": {
+    "originalName": "Single handle pushdown",
+    "note": "4× 20 · RPE 9 · protažení\nTricepsy budou díky tréninku hrudníku dostatečně zahřáté, takže 1-2 rozcvičovací série by měly bohatě stačit"
+  },
+  "creeping-death-w3-tuesday:7": {
+    "originalName": "Decline lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9 · protažení\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w3-tuesday|Decline lying extensions/skullcrushers": {
+    "originalName": "Decline lying extensions/skullcrushers",
+    "note": "4× 12 · RPE 9 · protažení\nI zde odpočívejte 90 s"
+  },
+  "creeping-death-w3-wednesday:0": {
+    "originalName": "Lying leg curl",
+    "note": "4× 8 · RPE 11 · protažení\nPo úplném zahřátí v plném rozsahu a na konci každé série přidejte 30 s izometrické výdrže, abyste hamstringy ještě více napumpovali"
+  },
+  "creeping-death-w3-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 8 · RPE 11 · protažení\nPo úplném zahřátí v plném rozsahu a na konci každé série přidejte 30 s izometrické výdrže, abyste hamstringy ještě více napumpovali"
+  },
+  "creeping-death-w3-wednesday:1": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 doby, na 1 s se zastavte a pak se explozivně zvedněte"
+  },
+  "creeping-death-w3-wednesday|Barbell pause squats": {
+    "originalName": "Barbell pause squats",
+    "note": "5× 6 · RPE 8\nSpouštějte se na 3 doby, na 1 s se zastavte a pak se explozivně zvedněte"
+  },
+  "creeping-death-w3-wednesday:2": {
+    "originalName": "Leg press",
+    "note": "3× 10 · RPE 7-10 · protažení\nPřidávejte zátěž v sériích po 10, až 10 zvládnete jen stěží; tím končíte!"
+  },
+  "creeping-death-w3-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 10 · RPE 7-10 · protažení\nPřidávejte zátěž v sériích po 10, až 10 zvládnete jen stěží; tím končíte!"
+  },
+  "creeping-death-w3-wednesday:3": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, poté se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w3-wednesday|Barbell stiff legged deadlift": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, poté se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w3-wednesday:4": {
+    "originalName": "Standing calve raises",
+    "note": "6× 8 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w3-wednesday|Standing calve raises": {
+    "originalName": "Standing calve raises",
+    "note": "6× 8 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w3-thursday:0": {
+    "originalName": "Front pulldown",
+    "note": "4× 10 · RPE 9\nDržte hrudní kost vysoko, táhněte lokty důrazně dolů a zatínejte široké svaly zádové"
+  },
+  "creeping-death-w3-thursday|Front pulldown": {
+    "originalName": "Front pulldown",
+    "note": "4× 10 · RPE 9\nDržte hrudní kost vysoko, táhněte lokty důrazně dolů a zatínejte široké svaly zádové"
+  },
+  "creeping-death-w3-thursday:1": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nDělejte série po 8"
+  },
+  "creeping-death-w3-thursday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nDělejte série po 8"
+  },
+  "creeping-death-w3-thursday:2": {
+    "originalName": "Low cable row",
+    "note": "4× 8 · RPE 9\nDělejte série po 8"
+  },
+  "creeping-death-w3-thursday|Low cable row": {
+    "originalName": "Low cable row",
+    "note": "4× 8 · RPE 9\nDělejte série po 8"
+  },
+  "creeping-death-w3-thursday:3": {
+    "originalName": "T-Bar rows",
+    "note": "4× 15 · RPE 9\nZakončíme to trochou brutality"
+  },
+  "creeping-death-w3-thursday|T-Bar rows": {
+    "originalName": "T-Bar rows",
+    "note": "4× 15 · RPE 9\nZakončíme to trochou brutality"
+  },
+  "creeping-death-w3-thursday:4": {
+    "originalName": "Incline concentration curls",
+    "note": "4× 8 · RPE 9\nOdpočívejte 60 s"
+  },
+  "creeping-death-w3-thursday|Incline concentration curls": {
+    "originalName": "Incline concentration curls",
+    "note": "4× 8 · RPE 9\nOdpočívejte 60 s"
+  },
+  "creeping-death-w3-thursday:5": {
+    "originalName": "Incline dumbell curls",
+    "note": "4× 12 · RPE 9-10 · protažení\nTip profesionála: Když při lehu na šikmé lavici zůstávají lokty za tělem, dlouhá hlava bicepsu musí pracovat více"
+  },
+  "creeping-death-w3-thursday|Incline dumbell curls": {
+    "originalName": "Incline dumbell curls",
+    "note": "4× 12 · RPE 9-10 · protažení\nTip profesionála: Když při lehu na šikmé lavici zůstávají lokty za tělem, dlouhá hlava bicepsu musí pracovat více"
+  },
+  "creeping-death-w3-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "5× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w3-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "5× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w3-friday:0": {
+    "originalName": "Decline dumbell press",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení odcvičte 4 série po 10"
+  },
+  "creeping-death-w3-friday|Decline dumbell press": {
+    "originalName": "Decline dumbell press",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení odcvičte 4 série po 10"
+  },
+  "creeping-death-w3-friday:1": {
+    "originalName": "Pec minor dip",
+    "note": "4× · supersérie\nDělejte série po 8 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w3-friday|Pec minor dip": {
+    "originalName": "Pec minor dip",
+    "note": "4× · supersérie\nDělejte série po 8 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w3-friday:2": {
+    "originalName": "Slight incline dumbell flies",
+    "note": "4× 8 · RPE 9-10 · protažení\nDělejte série po 8 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w3-friday|Slight incline dumbell flies": {
+    "originalName": "Slight incline dumbell flies",
+    "note": "4× 8 · RPE 9-10 · protažení\nDělejte série po 8 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w3-friday:3": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 12 · supersérie\nProveďte 25 opakování"
+  },
+  "creeping-death-w3-friday|Dumbell side laterals": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 12 · supersérie\nProveďte 25 opakování"
+  },
+  "creeping-death-w3-friday:4": {
+    "originalName": "Face pulls with a band",
+    "note": "4× 25 · RPE 9\nProveďte 25 opakování"
+  },
+  "creeping-death-w3-friday|Face pulls with a band": {
+    "originalName": "Face pulls with a band",
+    "note": "4× 25 · RPE 9\nProveďte 25 opakování"
+  },
+  "creeping-death-w3-friday:5": {
+    "originalName": "Assisted tricep pushdown",
+    "note": "4× 8 · RPE 9\nOdcvičte 4 série po 8; Přehled cviků – Tricepsové stlačování s dopomocí"
+  },
+  "creeping-death-w3-friday|Assisted tricep pushdown": {
+    "originalName": "Assisted tricep pushdown",
+    "note": "4× 8 · RPE 9\nOdcvičte 4 série po 8; Přehled cviků – Tricepsové stlačování s dopomocí"
+  },
+  "creeping-death-w3-friday:6": {
+    "originalName": "Bent over tricep extension",
+    "note": "4× · RPE 9 · protažení\nNyní tricepsy znovu protáhneme"
+  },
+  "creeping-death-w3-friday|Bent over tricep extension": {
+    "originalName": "Bent over tricep extension",
+    "note": "4× · RPE 9 · protažení\nNyní tricepsy znovu protáhneme"
+  },
+  "creeping-death-w3-saturday:0": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 10\nOdpočívejte 60 s a znovu pokračujte do selhání; Po 2-3 rozcvičovacích sériích udělejte sérii, ve které selžete při 12 opakováních"
+  },
+  "creeping-death-w3-saturday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 10\nOdpočívejte 60 s a znovu pokračujte do selhání; Po 2-3 rozcvičovacích sériích udělejte sérii, ve které selžete při 12 opakováních"
+  },
+  "creeping-death-w3-saturday:1": {
+    "originalName": "Leg press",
+    "note": "3× · RPE 9\nSpouštějte zátěž velmi pomalu na 4 doby a potom vytlačte do propnutí"
+  },
+  "creeping-death-w3-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× · RPE 9\nSpouštějte zátěž velmi pomalu na 4 doby a potom vytlačte do propnutí"
+  },
+  "creeping-death-w3-saturday:2": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nProveďte 3 velmi pomalé série po 8 s dokonalou kontrolou a dostatečnou hloubkou"
+  },
+  "creeping-death-w3-saturday|Hack squat": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nProveďte 3 velmi pomalé série po 8 s dokonalou kontrolou a dostatečnou hloubkou"
+  },
+  "creeping-death-w3-saturday:3": {
+    "originalName": "Smith lunge",
+    "note": "3× 12 · RPE 9 · protažení\nDole tak výrazně protáhnete hýždě a kvadricepsy"
+  },
+  "creeping-death-w3-saturday|Smith lunge": {
+    "originalName": "Smith lunge",
+    "note": "3× 12 · RPE 9 · protažení\nDole tak výrazně protáhnete hýždě a kvadricepsy"
+  },
+  "creeping-death-w3-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 8 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w3-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 8 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w4-monday:0": {
+    "originalName": "One-arm barbell row",
+    "note": "4× 8 · RPE 9-10\nTakže 4 série po 8 s novou zátěží"
+  },
+  "creeping-death-w4-monday|One-arm barbell row": {
+    "originalName": "One-arm barbell row",
+    "note": "4× 8 · RPE 9-10\nTakže 4 série po 8 s novou zátěží"
+  },
+  "creeping-death-w4-monday:1": {
+    "originalName": "Chest supported row",
+    "note": "3× 10 · RPE 9\nJak už jsem zmiňoval, opravdu táhněte lokty dozadu"
+  },
+  "creeping-death-w4-monday|Chest supported row": {
+    "originalName": "Chest supported row",
+    "note": "3× 10 · RPE 9\nJak už jsem zmiňoval, opravdu táhněte lokty dozadu"
+  },
+  "creeping-death-w4-monday:2": {
+    "originalName": "Chins",
+    "note": "4× · supersérie\nU shybů chceme nejméně 7 opakování v sérii"
+  },
+  "creeping-death-w4-monday|Chins": {
+    "originalName": "Chins",
+    "note": "4× · supersérie\nU shybů chceme nejméně 7 opakování v sérii"
+  },
+  "creeping-death-w4-monday:3": {
+    "originalName": "Pullovers",
+    "note": "4× · RPE 9-10 · protažení\nU shybů chceme nejméně 7 opakování v sérii"
+  },
+  "creeping-death-w4-monday|Pullovers": {
+    "originalName": "Pullovers",
+    "note": "4× · RPE 9-10 · protažení\nU shybů chceme nejméně 7 opakování v sérii"
+  },
+  "creeping-death-w4-monday:4": {
+    "originalName": "Hyperextensions",
+    "note": "3× 15–20 · RPE 8-9\n20 pomalých opakováních"
+  },
+  "creeping-death-w4-monday|Hyperextensions": {
+    "originalName": "Hyperextensions",
+    "note": "3× 15–20 · RPE 8-9\n20 pomalých opakováních"
+  },
+  "creeping-death-w4-monday:5": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w4-monday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w4-monday:6": {
+    "originalName": "Dumbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování použijte 3 sovou excentrickou fázi!; Po celou dobu držte ruce v supinaci (dlaněmi vzhůru)"
+  },
+  "creeping-death-w4-monday|Dumbell curl": {
+    "originalName": "Dumbell curl",
+    "note": "4× 8 · RPE 9\nU všech opakování použijte 3 sovou excentrickou fázi!; Po celou dobu držte ruce v supinaci (dlaněmi vzhůru)"
+  },
+  "creeping-death-w4-monday:7": {
+    "originalName": "Barbell curl",
+    "note": "4× 8 · RPE 10\ns pauzami 10 SEKUND"
+  },
+  "creeping-death-w4-monday|Barbell curl": {
+    "originalName": "Barbell curl",
+    "note": "4× 8 · RPE 10\ns pauzami 10 SEKUND"
+  },
+  "creeping-death-w4-tuesday:0": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× 8 · RPE 9-10\nStejně jako u prvního cviku na záda se vracíme k sériím po 8, ale měli byste použít výrazně vyšší zátěž než v týdnu 1 při 8 opakováních"
+  },
+  "creeping-death-w4-tuesday|Slight incline dumbell press": {
+    "originalName": "Slight incline dumbell press",
+    "note": "4× 8 · RPE 9-10\nStejně jako u prvního cviku na záda se vracíme k sériím po 8, ale měli byste použít výrazně vyšší zátěž než v týdnu 1 při 8 opakováních"
+  },
+  "creeping-death-w4-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× · RPE 8-10\nDělejte série po 6 a postupně přidávejte zátěž; Minulý týden jsme dělali série po 10; vsadím se, že tento týden budete velmi silní!"
+  },
+  "creeping-death-w4-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× · RPE 8-10\nDělejte série po 6 a postupně přidávejte zátěž; Minulý týden jsme dělali série po 10; vsadím se, že tento týden budete velmi silní!"
+  },
+  "creeping-death-w4-tuesday:2": {
+    "originalName": "Hex press",
+    "note": "1× 8 · RPE 11 · minisérie\nDojděte do selhání přibližně při 8 opakováních, odpočívejte 45 s a znovu pokračujte do selhání"
+  },
+  "creeping-death-w4-tuesday|Hex press": {
+    "originalName": "Hex press",
+    "note": "1× 8 · RPE 11 · minisérie\nDojděte do selhání přibližně při 8 opakováních, odpočívejte 45 s a znovu pokračujte do selhání"
+  },
+  "creeping-death-w4-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 10 · protažení\nopakování v každé ze 3 sérií držte zátěž v protažené poloze po dobu 30 s izometricky"
+  },
+  "creeping-death-w4-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 10 · protažení\nopakování v každé ze 3 sérií držte zátěž v protažené poloze po dobu 30 s izometricky"
+  },
+  "creeping-death-w4-tuesday:4": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 30 · RPE 8-11\nDnes odpočívejte 2 minuty"
+  },
+  "creeping-death-w4-tuesday|Bent over dumbell swings": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 30 · RPE 8-11\nDnes odpočívejte 2 minuty"
+  },
+  "creeping-death-w4-tuesday:5": {
+    "originalName": "Banded seated dumbell press",
+    "note": "4× 8 · RPE 9\nOpět dělejte série po 8"
+  },
+  "creeping-death-w4-tuesday|Banded seated dumbell press": {
+    "originalName": "Banded seated dumbell press",
+    "note": "4× 8 · RPE 9\nOpět dělejte série po 8"
+  },
+  "creeping-death-w4-tuesday:6": {
+    "originalName": "Lying extensions",
+    "note": "4× 10 · RPE 9\ns kettlebelly, pokud je máte; jinak tento týden použijte jednoručky"
+  },
+  "creeping-death-w4-tuesday|Lying extensions": {
+    "originalName": "Lying extensions",
+    "note": "4× 10 · RPE 9\ns kettlebelly, pokud je máte; jinak tento týden použijte jednoručky"
+  },
+  "creeping-death-w4-tuesday:7": {
+    "originalName": "Dumbell overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nJe to asi nejzákladnější cvik na triceps, ale pravidelně jej nezařazuji, protože při týdenním opakování může zatěžovat lokty"
+  },
+  "creeping-death-w4-tuesday|Dumbell overhead extensions": {
+    "originalName": "Dumbell overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nJe to asi nejzákladnější cvik na triceps, ale pravidelně jej nezařazuji, protože při týdenním opakování může zatěžovat lokty"
+  },
+  "creeping-death-w4-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 10 · RPE 10\nZahřejte se sériemi po 10 a poté přidávejte zátěž v tradiční pyramidě; Všechny tyto e mají být do selhání"
+  },
+  "creeping-death-w4-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 10 · RPE 10\nZahřejte se sériemi po 10 a poté přidávejte zátěž v tradiční pyramidě; Všechny tyto e mají být do selhání"
+  },
+  "creeping-death-w4-wednesday:1": {
+    "originalName": "Barbell squats",
+    "note": "3× 8 · RPE 8\nDělejte série po 8 a zkuste dosáhnout na 75% nebo 80%, případně více"
+  },
+  "creeping-death-w4-wednesday|Barbell squats": {
+    "originalName": "Barbell squats",
+    "note": "3× 8 · RPE 8\nDělejte série po 8 a zkuste dosáhnout na 75% nebo 80%, případně více"
+  },
+  "creeping-death-w4-wednesday:2": {
+    "originalName": "Hack squat drop set of death",
+    "note": "3× 5 · RPE 9-11 · shazovaná · protažení\nsérii se snažte o 10, pak snižte zátěž a zkuste dalších přibližně 8, potom zátěž snižte ještě jednou a zkuste dalších 8 až 10"
+  },
+  "creeping-death-w4-wednesday|Hack squat drop set of death": {
+    "originalName": "Hack squat drop set of death",
+    "note": "3× 5 · RPE 9-11 · shazovaná · protažení\nsérii se snažte o 10, pak snižte zátěž a zkuste dalších přibližně 8, potom zátěž snižte ještě jednou a zkuste dalších 8 až 10"
+  },
+  "creeping-death-w4-wednesday:3": {
+    "originalName": "Leg extension",
+    "note": "1× minisérie · RPE 11 · protažení\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w4-wednesday|Leg extension": {
+    "originalName": "Leg extension",
+    "note": "1× minisérie · RPE 11 · protažení\nPodle původního předpisu v poznámce"
+  },
+  "creeping-death-w4-wednesday:4": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, potom se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w4-wednesday|Barbell stiff legged deadlift": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, potom se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w4-wednesday:5": {
+    "originalName": "Standing calve raise",
+    "note": "6× 10 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w4-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "6× 10 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w4-thursday:0": {
+    "originalName": "Dumbell row",
+    "note": "4× 10 · RPE 9 · protažení\nNic složitého, postupně se dostaňte na zátěž pro náročných 10 a udělejte s ní 4 série!"
+  },
+  "creeping-death-w4-thursday|Dumbell row": {
+    "originalName": "Dumbell row",
+    "note": "4× 10 · RPE 9 · protažení\nNic složitého, postupně se dostaňte na zátěž pro náročných 10 a udělejte s ní 4 série!"
+  },
+  "creeping-death-w4-thursday:1": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování a ihned přejděte na:"
+  },
+  "creeping-death-w4-thursday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování a ihned přejděte na:"
+  },
+  "creeping-death-w4-thursday:2": {
+    "originalName": "Chins",
+    "note": "4× · RPE 9 · supersérie\nPokud nezvládnete alespoň 6, dělejte tento cvik jako první a pullovery jako 2"
+  },
+  "creeping-death-w4-thursday|Chins": {
+    "originalName": "Chins",
+    "note": "4× · RPE 9 · supersérie\nPokud nezvládnete alespoň 6, dělejte tento cvik jako první a pullovery jako 2"
+  },
+  "creeping-death-w4-thursday:3": {
+    "originalName": "Prone shrugs",
+    "note": "4× 12 · RPE 9\nPokud nemáte přítahy s oporou hrudníku, můžete pohyb napodobit jinak; IFBB profesionál Andrew Hudson předvádí krčení ramen s oporou hrudníku"
+  },
+  "creeping-death-w4-thursday|Prone shrugs": {
+    "originalName": "Prone shrugs",
+    "note": "4× 12 · RPE 9\nPokud nemáte přítahy s oporou hrudníku, můžete pohyb napodobit jinak; IFBB profesionál Andrew Hudson předvádí krčení ramen s oporou hrudníku"
+  },
+  "creeping-death-w4-thursday:4": {
+    "originalName": "Preacher curls",
+    "note": "4× 8 · RPE 9\na zatínejte co nejsilněji"
+  },
+  "creeping-death-w4-thursday|Preacher curls": {
+    "originalName": "Preacher curls",
+    "note": "4× 8 · RPE 9\na zatínejte co nejsilněji"
+  },
+  "creeping-death-w4-thursday:5": {
+    "originalName": "Hammer curls",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w4-thursday|Hammer curls": {
+    "originalName": "Hammer curls",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w4-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w4-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w4-friday:0": {
+    "originalName": "Flat dumbell press",
+    "note": "4× 12 · RPE 9\nPo důkladném rozcvičení"
+  },
+  "creeping-death-w4-friday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "4× 12 · RPE 9\nPo důkladném rozcvičení"
+  },
+  "creeping-death-w4-friday:1": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Dělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w4-friday|Pec minor dip": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Dělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w4-friday:2": {
+    "originalName": "Dips",
+    "note": "4× 8–10 · RPE 9 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Dělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w4-friday|Dips": {
+    "originalName": "Dips",
+    "note": "4× 8–10 · RPE 9 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Dělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w4-friday:3": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 8 · supersérie\nDělejte série po 8; Cvičte pěkně pomalu a zkuste vyvolat co nejpalčivější pálení"
+  },
+  "creeping-death-w4-friday|Dumbell side laterals": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 8 · supersérie\nDělejte série po 8; Cvičte pěkně pomalu a zkuste vyvolat co nejpalčivější pálení"
+  },
+  "creeping-death-w4-friday:4": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 12 · RPE 9\nCvičte pěkně pomalu a zkuste vyvolat co nejpalčivější pálení"
+  },
+  "creeping-death-w4-friday|Bent over dumbell swings": {
+    "originalName": "Bent over dumbell swings",
+    "note": "4× 12 · RPE 9\nCvičte pěkně pomalu a zkuste vyvolat co nejpalčivější pálení"
+  },
+  "creeping-death-w4-friday:5": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 10 · RPE 9\n3 tipy, jak rychle získat obrovské tricepsy"
+  },
+  "creeping-death-w4-friday|Pronated kickbacks": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 10 · RPE 9\n3 tipy, jak rychle získat obrovské tricepsy"
+  },
+  "creeping-death-w4-friday:6": {
+    "originalName": "Lying extensions",
+    "note": "4× 12 · RPE 9 · protažení\nPoužijte EZ osu a rovnou lavici"
+  },
+  "creeping-death-w4-friday|Lying extensions": {
+    "originalName": "Lying extensions",
+    "note": "4× 12 · RPE 9 · protažení\nPoužijte EZ osu a rovnou lavici"
+  },
+  "creeping-death-w4-saturday:0": {
+    "originalName": "Lying leg curl",
+    "note": "3× 8 · RPE 8-10\nTento týden zpomalíme, protože minulý týden jsme dělali tu drsnou sestavu 4 rychlých sérií!"
+  },
+  "creeping-death-w4-saturday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "3× 8 · RPE 8-10\nTento týden zpomalíme, protože minulý týden jsme dělali tu drsnou sestavu 4 rychlých sérií!"
+  },
+  "creeping-death-w4-saturday:1": {
+    "originalName": "Leg press",
+    "note": "4× · RPE 8 · supersérie\nProveďte 10 (mělo by vám zbývat několik opakování v rezervě) a potom ihned přejděte na:; Chci 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w4-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "4× · RPE 8 · supersérie\nProveďte 10 (mělo by vám zbývat několik opakování v rezervě) a potom ihned přejděte na:; Chci 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w4-saturday:2": {
+    "originalName": "Dumbell walking lunge",
+    "note": "4× · RPE 9\nChci 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w4-saturday|Dumbell walking lunge": {
+    "originalName": "Dumbell walking lunge",
+    "note": "4× · RPE 9\nChci 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w4-saturday:3": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w4-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w5-monday:0": {
+    "originalName": "Meadows row",
+    "note": "4× 8 · RPE 9\nMoje 3 oblíbené přítahy na objem zad"
+  },
+  "creeping-death-w5-monday|Meadows row": {
+    "originalName": "Meadows row",
+    "note": "4× 8 · RPE 9\nMoje 3 oblíbené přítahy na objem zad"
+  },
+  "creeping-death-w5-monday:1": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9 · rest-pause\nV každé sérii si nechte několik opakování v rezervě; Držte tělo pevné, zatínejte celá záda a snažte se ze spodní polohy vyrazit explozivně"
+  },
+  "creeping-death-w5-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9 · rest-pause\nV každé sérii si nechte několik opakování v rezervě; Držte tělo pevné, zatínejte celá záda a snažte se ze spodní polohy vyrazit explozivně"
+  },
+  "creeping-death-w5-monday:2": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w5-monday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w5-monday:3": {
+    "originalName": "Pullovers",
+    "note": "4× 8 · RPE 9-10 · protažení\nOpět běžné pullovery s jednoručkou, 8 opakování"
+  },
+  "creeping-death-w5-monday|Pullovers": {
+    "originalName": "Pullovers",
+    "note": "4× 8 · RPE 9-10 · protažení\nOpět běžné pullovery s jednoručkou, 8 opakování"
+  },
+  "creeping-death-w5-monday:4": {
+    "originalName": "Face pulls",
+    "note": "2× 12 · RPE 9\nAsi bychom jim měli říkat přítahy k hrudníku"
+  },
+  "creeping-death-w5-monday|Face pulls": {
+    "originalName": "Face pulls",
+    "note": "2× 12 · RPE 9\nAsi bychom jim měli říkat přítahy k hrudníku"
+  },
+  "creeping-death-w5-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w5-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w5-monday:6": {
+    "originalName": "EZ bar curl",
+    "note": "4× 8 · RPE 9\ns 5 sovou excentrickou fází; Spouštějte zátěž pomalu!"
+  },
+  "creeping-death-w5-monday|EZ bar curl": {
+    "originalName": "EZ bar curl",
+    "note": "4× 8 · RPE 9\ns 5 sovou excentrickou fází; Spouštějte zátěž pomalu!"
+  },
+  "creeping-death-w5-monday:7": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 8 · RPE 9-10\nse 4 sovou excentrickou fází u všech opakování!"
+  },
+  "creeping-death-w5-monday|EZ bar preacher curl": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 8 · RPE 9-10\nse 4 sovou excentrickou fází u všech opakování!"
+  },
+  "creeping-death-w5-tuesday:0": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 9-10 · částečná\nTlaky na stroji se shozením zátěže a částečnými opakováními; Začínáme sériemi po 8 a přetěžování budeme zvyšovat přidáváním opakování!"
+  },
+  "creeping-death-w5-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 9-10 · částečná\nTlaky na stroji se shozením zátěže a částečnými opakováními; Začínáme sériemi po 8 a přetěžování budeme zvyšovat přidáváním opakování!"
+  },
+  "creeping-death-w5-tuesday:1": {
+    "originalName": "Flat bench barbell press",
+    "note": "5× 5 · RPE 8-10\nPoužijte zátěž pro série po 5 s jedním opakováním v rezervě; Na šikmé lavici se hrudníku nedotýkám, ale na rovné chci, abyste se jej dotkli!"
+  },
+  "creeping-death-w5-tuesday|Flat bench barbell press": {
+    "originalName": "Flat bench barbell press",
+    "note": "5× 5 · RPE 8-10\nPoužijte zátěž pro série po 5 s jedním opakováním v rezervě; Na šikmé lavici se hrudníku nedotýkám, ale na rovné chci, abyste se jej dotkli!"
+  },
+  "creeping-death-w5-tuesday:2": {
+    "originalName": "Dips",
+    "note": "3× 8 · supersérie\nPokračujte do selhání"
+  },
+  "creeping-death-w5-tuesday|Dips": {
+    "originalName": "Dips",
+    "note": "3× 8 · supersérie\nPokračujte do selhání"
+  },
+  "creeping-death-w5-tuesday:3": {
+    "originalName": "Stretch pushups",
+    "note": "3× · RPE 10 · supersérie · protažení\nPokračujte do selhání"
+  },
+  "creeping-death-w5-tuesday|Stretch pushups": {
+    "originalName": "Stretch pushups",
+    "note": "3× · RPE 10 · supersérie · protažení\nPokračujte do selhání"
+  },
+  "creeping-death-w5-tuesday:4": {
+    "originalName": "Cage press",
+    "note": "4× 8 · RPE 9\nPřehled cviků – Tlaky v kleci na ramena"
+  },
+  "creeping-death-w5-tuesday|Cage press": {
+    "originalName": "Cage press",
+    "note": "4× 8 · RPE 9\nPřehled cviků – Tlaky v kleci na ramena"
+  },
+  "creeping-death-w5-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 15 · RPE 9\ns 1 sovou kontrakcí u všech opakování"
+  },
+  "creeping-death-w5-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 15 · RPE 9\ns 1 sovou kontrakcí u všech opakování"
+  },
+  "creeping-death-w5-tuesday:6": {
+    "originalName": "Pushdowns",
+    "note": "4× 12 · RPE 9\ns oblíbeným nástavcem"
+  },
+  "creeping-death-w5-tuesday|Pushdowns": {
+    "originalName": "Pushdowns",
+    "note": "4× 12 · RPE 9\ns oblíbeným nástavcem"
+  },
+  "creeping-death-w5-tuesday:7": {
+    "originalName": "Dumbell overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nZařadíme je ještě jeden týden"
+  },
+  "creeping-death-w5-tuesday|Dumbell overhead extensions": {
+    "originalName": "Dumbell overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nZařadíme je ještě jeden týden"
+  },
+  "creeping-death-w5-wednesday:0": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 10\nZahřejte se sériemi po 10 a poté přidávejte zátěž v tradiční pyramidě; Všechny tyto e mají být do selhání"
+  },
+  "creeping-death-w5-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 10\nZahřejte se sériemi po 10 a poté přidávejte zátěž v tradiční pyramidě; Všechny tyto e mají být do selhání"
+  },
+  "creeping-death-w5-wednesday:1": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nPostupně se dostaňte na náročnou sérii po 8"
+  },
+  "creeping-death-w5-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nPostupně se dostaňte na náročnou sérii po 8"
+  },
+  "creeping-death-w5-wednesday:2": {
+    "originalName": "Smith lunges",
+    "note": "3× 10 · RPE 9 · protažení\nPoznámka: Ihned po poslední sérii silně protáhněte každý kvadriceps po dobu 30 s"
+  },
+  "creeping-death-w5-wednesday|Smith lunges": {
+    "originalName": "Smith lunges",
+    "note": "3× 10 · RPE 9 · protažení\nPoznámka: Ihned po poslední sérii silně protáhněte každý kvadriceps po dobu 30 s"
+  },
+  "creeping-death-w5-wednesday:3": {
+    "originalName": "Leg extension",
+    "note": "1× 8 · RPE 9-11 · částečná\nK poslední sérii přidejte částečná opakování do selhání; s výraznou kontrakcí nahoře při každém opakování"
+  },
+  "creeping-death-w5-wednesday|Leg extension": {
+    "originalName": "Leg extension",
+    "note": "1× 8 · RPE 9-11 · částečná\nK poslední sérii přidejte částečná opakování do selhání; s výraznou kontrakcí nahoře při každém opakování"
+  },
+  "creeping-death-w5-wednesday:4": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, potom se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w5-wednesday|Barbell stiff legged deadlift": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "3× 8 · RPE 9 · protažení\nOpět pomalu spouštějte zátěž, potom se zcela narovnejte a silně zatněte hýždě"
+  },
+  "creeping-death-w5-wednesday:5": {
+    "originalName": "Standing calve raise",
+    "note": "6× 8 · RPE 9-10 · protažení\nVe všech sériích po 8 vydržte v protažení 1 s; Dělejte série po 25"
+  },
+  "creeping-death-w5-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "6× 8 · RPE 9-10 · protažení\nVe všech sériích po 8 vydržte v protažení 1 s; Dělejte série po 25"
+  },
+  "creeping-death-w5-thursday:0": {
+    "originalName": "Seated cable row",
+    "note": "4× 12 · RPE 9\nNažeňte do svalů krev"
+  },
+  "creeping-death-w5-thursday|Seated cable row": {
+    "originalName": "Seated cable row",
+    "note": "4× 12 · RPE 9\nNažeňte do svalů krev"
+  },
+  "creeping-death-w5-thursday:1": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nVarianta stahování horní kladky podhmatem; Můžete táhnout lokty přímo dolů a vytvořit velké napětí"
+  },
+  "creeping-death-w5-thursday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nVarianta stahování horní kladky podhmatem; Můžete táhnout lokty přímo dolů a vytvořit velké napětí"
+  },
+  "creeping-death-w5-thursday:2": {
+    "originalName": "Supinated pull down variation",
+    "note": "4× 8 · RPE 9 · protažení\nVarianta stahování horní kladky podhmatem; Můžete táhnout lokty přímo dolů a vytvořit velké napětí"
+  },
+  "creeping-death-w5-thursday|Supinated pull down variation": {
+    "originalName": "Supinated pull down variation",
+    "note": "4× 8 · RPE 9 · protažení\nVarianta stahování horní kladky podhmatem; Můžete táhnout lokty přímo dolů a vytvořit velké napětí"
+  },
+  "creeping-death-w5-thursday:3": {
+    "originalName": "Prone shrugs",
+    "note": "4× 10 · RPE 9\nSnažte se o 4 série po 10; Zopakujeme krčení ramen s oporou hrudníku"
+  },
+  "creeping-death-w5-thursday|Prone shrugs": {
+    "originalName": "Prone shrugs",
+    "note": "4× 10 · RPE 9\nSnažte se o 4 série po 10; Zopakujeme krčení ramen s oporou hrudníku"
+  },
+  "creeping-death-w5-thursday:4": {
+    "originalName": "Dumbell curls",
+    "note": "4× 8 · RPE 9\nZůstaňte v supinaci od začátku do konce"
+  },
+  "creeping-death-w5-thursday|Dumbell curls": {
+    "originalName": "Dumbell curls",
+    "note": "4× 8 · RPE 9\nZůstaňte v supinaci od začátku do konce"
+  },
+  "creeping-death-w5-thursday:5": {
+    "originalName": "Hammer curls",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w5-thursday|Hammer curls": {
+    "originalName": "Hammer curls",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w5-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w5-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w5-friday:0": {
+    "originalName": "Machine press",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení a odpočívejte jen 90 s"
+  },
+  "creeping-death-w5-friday|Machine press": {
+    "originalName": "Machine press",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení a odpočívejte jen 90 s"
+  },
+  "creeping-death-w5-friday:1": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nDělejte série po 8-10 a nahoře ruce úplně nedopínejte; Proveďte 8 opakování s důrazným zatnutím nahoře a potom ihned přejděte na:"
+  },
+  "creeping-death-w5-friday|Pec minor dip": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nDělejte série po 8-10 a nahoře ruce úplně nedopínejte; Proveďte 8 opakování s důrazným zatnutím nahoře a potom ihned přejděte na:"
+  },
+  "creeping-death-w5-friday:2": {
+    "originalName": "Dips",
+    "note": "4× 8–10 · RPE 9\nDělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w5-friday|Dips": {
+    "originalName": "Dips",
+    "note": "4× 8–10 · RPE 9\nDělejte série po 8-10 a nahoře ruce úplně nedopínejte"
+  },
+  "creeping-death-w5-friday:3": {
+    "originalName": "Smith or cage press",
+    "note": "4× 8 · supersérie\nChci však výdrž nahoře; I zde dělejte série po 8"
+  },
+  "creeping-death-w5-friday|Smith or cage press": {
+    "originalName": "Smith or cage press",
+    "note": "4× 8 · supersérie\nChci však výdrž nahoře; I zde dělejte série po 8"
+  },
+  "creeping-death-w5-friday:4": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 8 · RPE 9 · supersérie\nI zde dělejte série po 8"
+  },
+  "creeping-death-w5-friday|Dumbell side laterals": {
+    "originalName": "Dumbell side laterals",
+    "note": "4× 8 · RPE 9 · supersérie\nI zde dělejte série po 8"
+  },
+  "creeping-death-w5-friday:5": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 10 · RPE 9\n3 tipy, jak rychle získat obrovské tricepsy"
+  },
+  "creeping-death-w5-friday|Pronated kickbacks": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 10 · RPE 9\n3 tipy, jak rychle získat obrovské tricepsy"
+  },
+  "creeping-death-w5-friday:6": {
+    "originalName": "Floor press",
+    "note": "4× 8 · RPE 9\nPřehled cviků – Tlaky vleže na podlaze na tricepsy"
+  },
+  "creeping-death-w5-friday|Floor press": {
+    "originalName": "Floor press",
+    "note": "4× 8 · RPE 9\nPřehled cviků – Tlaky vleže na podlaze na tricepsy"
+  },
+  "creeping-death-w5-saturday:0": {
+    "originalName": "Leg press",
+    "note": "5× 50 · RPE 9"
+  },
+  "creeping-death-w5-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "5× 50 · RPE 9"
+  },
+  "creeping-death-w5-saturday:1": {
+    "originalName": "Barbell squat",
+    "note": "3× 20 · RPE 9\nVyberte zátěž, se kterou zvládnete 20, a"
+  },
+  "creeping-death-w5-saturday|Barbell squat": {
+    "originalName": "Barbell squat",
+    "note": "3× 20 · RPE 9\nVyberte zátěž, se kterou zvládnete 20, a"
+  },
+  "creeping-death-w5-saturday:2": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 9-10\nObvykle zde dělám 2 rozcvičovací série po 10 a pak e po 10"
+  },
+  "creeping-death-w5-saturday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 10 · RPE 9-10\nObvykle zde dělám 2 rozcvičovací série po 10 a pak e po 10"
+  },
+  "creeping-death-w5-saturday:3": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w5-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w6-monday:0": {
+    "originalName": "Meadows row",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení použijte zátěž z minulého týdne pro série po 8 a tento týden s ní dělejte série po 10"
+  },
+  "creeping-death-w6-monday|Meadows row": {
+    "originalName": "Meadows row",
+    "note": "4× 10 · RPE 9\nPo důkladném rozcvičení použijte zátěž z minulého týdne pro série po 8 a tento týden s ní dělejte série po 10"
+  },
+  "creeping-death-w6-monday:1": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9 · rest-pause\nTento týden to bude samozřejmě těžší, protože taháte blíže od země, ale pokud můžete, vybojujte 5 sérií po 5 se zátěží z minulého týdne"
+  },
+  "creeping-death-w6-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 8-9 · rest-pause\nTento týden to bude samozřejmě těžší, protože taháte blíže od země, ale pokud můžete, vybojujte 5 sérií po 5 se zátěží z minulého týdne"
+  },
+  "creeping-death-w6-monday:2": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování na každou stranu"
+  },
+  "creeping-death-w6-monday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProveďte 8 opakování na každou stranu"
+  },
+  "creeping-death-w6-monday:3": {
+    "originalName": "Single arm supinated pulldowns",
+    "note": "4× 8 · RPE 9-10 · protažení\nProveďte 8 opakování na každou stranu"
+  },
+  "creeping-death-w6-monday|Single arm supinated pulldowns": {
+    "originalName": "Single arm supinated pulldowns",
+    "note": "4× 8 · RPE 9-10 · protažení\nProveďte 8 opakování na každou stranu"
+  },
+  "creeping-death-w6-monday:4": {
+    "originalName": "Face pulls",
+    "note": "3× 12 · RPE 9\nAsi bychom jim měli říkat přítahy k hrudníku"
+  },
+  "creeping-death-w6-monday|Face pulls": {
+    "originalName": "Face pulls",
+    "note": "3× 12 · RPE 9\nAsi bychom jim měli říkat přítahy k hrudníku"
+  },
+  "creeping-death-w6-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w6-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w6-monday:6": {
+    "originalName": "EZ bar curl",
+    "note": "4× 12 · RPE 9-10\nSpouštějte zátěž kontrolovaně, ale ne 5 s jako minulý týden!"
+  },
+  "creeping-death-w6-monday|EZ bar curl": {
+    "originalName": "EZ bar curl",
+    "note": "4× 12 · RPE 9-10\nSpouštějte zátěž kontrolovaně, ale ne 5 s jako minulý týden!"
+  },
+  "creeping-death-w6-monday:7": {
+    "originalName": "Hammer curl",
+    "note": "4× 10 · RPE 9-10"
+  },
+  "creeping-death-w6-monday|Hammer curl": {
+    "originalName": "Hammer curl",
+    "note": "4× 10 · RPE 9-10"
+  },
+  "creeping-death-w6-tuesday:0": {
+    "originalName": "Machine press",
+    "note": "3× 10 · RPE 9-10\nMinulý týden jsme začali sériemi po 8, tento týden zvýšíme počet na 10 se stejnou zátěží!"
+  },
+  "creeping-death-w6-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× 10 · RPE 9-10\nMinulý týden jsme začali sériemi po 8, tento týden zvýšíme počet na 10 se stejnou zátěží!"
+  },
+  "creeping-death-w6-tuesday:1": {
+    "originalName": "Flat bench barbell press",
+    "note": "5× · RPE 8-10\nPoužijte zátěž, se kterou jste minulý týden dělali 5 sérií po 5, a tento týden nebo dokonce 7, pokud to zvládnete"
+  },
+  "creeping-death-w6-tuesday|Flat bench barbell press": {
+    "originalName": "Flat bench barbell press",
+    "note": "5× · RPE 8-10\nPoužijte zátěž, se kterou jste minulý týden dělali 5 sérií po 5, a tento týden nebo dokonce 7, pokud to zvládnete"
+  },
+  "creeping-death-w6-tuesday:2": {
+    "originalName": "Dips",
+    "note": "3× 10 · RPE 9-10 · protažení\nCvičte však pomalu a prociťte každé opakování"
+  },
+  "creeping-death-w6-tuesday|Dips": {
+    "originalName": "Dips",
+    "note": "3× 10 · RPE 9-10 · protažení\nCvičte však pomalu a prociťte každé opakování"
+  },
+  "creeping-death-w6-tuesday:3": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nNic složitého, zakončete 3 sériemi po 8"
+  },
+  "creeping-death-w6-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nNic složitého, zakončete 3 sériemi po 8"
+  },
+  "creeping-death-w6-tuesday:4": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nTento týden trochu snižte počet opakování, abyste mohli použít vyšší zátěž"
+  },
+  "creeping-death-w6-tuesday|Cage press": {
+    "originalName": "Cage press",
+    "note": "4× 6 · RPE 9\nTento týden trochu snižte počet opakování, abyste mohli použít vyšší zátěž"
+  },
+  "creeping-death-w6-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9"
+  },
+  "creeping-death-w6-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9"
+  },
+  "creeping-death-w6-tuesday:6": {
+    "originalName": "Pushdowns",
+    "note": "4× 8 · RPE 9\nNakloňte se do pohybu, abyste si trochu pomohli hrudníkem"
+  },
+  "creeping-death-w6-tuesday|Pushdowns": {
+    "originalName": "Pushdowns",
+    "note": "4× 8 · RPE 9\nNakloňte se do pohybu, abyste si trochu pomohli hrudníkem"
+  },
+  "creeping-death-w6-tuesday:7": {
+    "originalName": "Lying kettlebell extensions",
+    "note": "4× 12 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-tuesday|Lying kettlebell extensions": {
+    "originalName": "Lying kettlebell extensions",
+    "note": "4× 12 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-wednesday:0": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nDnes opět postupně zvyšujte váhu v sériích po 8 opakováních, ale očekávám, že překonáte nejvyšší váhu z minulého týdne pro 8 opakování"
+  },
+  "creeping-death-w6-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nDnes opět postupně zvyšujte váhu v sériích po 8 opakováních, ale očekávám, že překonáte nejvyšší váhu z minulého týdne pro 8 opakování"
+  },
+  "creeping-death-w6-wednesday:1": {
+    "originalName": "Squat",
+    "note": "3× 10 · RPE 9\nNajděte váhu na poctivých 10 opakování a proveďte s ní 3 série po 10 v dokonalé technice"
+  },
+  "creeping-death-w6-wednesday|Squat": {
+    "originalName": "Squat",
+    "note": "3× 10 · RPE 9\nNajděte váhu na poctivých 10 opakování a proveďte s ní 3 série po 10 v dokonalé technice"
+  },
+  "creeping-death-w6-wednesday:2": {
+    "originalName": "Leg extension",
+    "note": "3× 8 · RPE 9 · protažení\nPo každé sérii protahujte každý kvadriceps 15 s; Při každém opakování držte nahoře kontrakci 3 s"
+  },
+  "creeping-death-w6-wednesday|Leg extension": {
+    "originalName": "Leg extension",
+    "note": "3× 8 · RPE 9 · protažení\nPo každé sérii protahujte každý kvadriceps 15 s; Při každém opakování držte nahoře kontrakci 3 s"
+  },
+  "creeping-death-w6-wednesday:3": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 10\nopakováních s pauzami pouhých 45 s"
+  },
+  "creeping-death-w6-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 10\nopakováních s pauzami pouhých 45 s"
+  },
+  "creeping-death-w6-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "8× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w6-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "8× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w6-thursday:0": {
+    "originalName": "Seated cable row",
+    "note": "4× 10 · RPE 9\nZačněte 4 sériemi po 10 opakováních; Při přítahu tak můžete otáčet dlaně vzhůru do supinace"
+  },
+  "creeping-death-w6-thursday|Seated cable row": {
+    "originalName": "Seated cable row",
+    "note": "4× 10 · RPE 9\nZačněte 4 sériemi po 10 opakováních; Při přítahu tak můžete otáčet dlaně vzhůru do supinace"
+  },
+  "creeping-death-w6-thursday:1": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProvádějte série po 12 opakováních a při každém silně stahujte horní záda!"
+  },
+  "creeping-death-w6-thursday|Straight arm pushdowns": {
+    "originalName": "Straight arm pushdowns",
+    "note": "4× 8 · supersérie\nProvádějte série po 12 opakováních a při každém silně stahujte horní záda!"
+  },
+  "creeping-death-w6-thursday:2": {
+    "originalName": "Supinated pull down variation",
+    "note": "4× 12 · RPE 9\nProvádějte série po 12 opakováních a při každém silně stahujte horní záda!"
+  },
+  "creeping-death-w6-thursday|Supinated pull down variation": {
+    "originalName": "Supinated pull down variation",
+    "note": "4× 12 · RPE 9\nProvádějte série po 12 opakováních a při každém silně stahujte horní záda!"
+  },
+  "creeping-death-w6-thursday:3": {
+    "originalName": "Dumbell shrugs",
+    "note": "4× 10 · RPE 9\nopakováních a nahoře při každém opakování vydržte 2 s"
+  },
+  "creeping-death-w6-thursday|Dumbell shrugs": {
+    "originalName": "Dumbell shrugs",
+    "note": "4× 10 · RPE 9\nopakováních a nahoře při každém opakování vydržte 2 s"
+  },
+  "creeping-death-w6-thursday:4": {
+    "originalName": "Barbell curls",
+    "note": "4× 8 · RPE 9 · částečná\nNa konec každé série přidejte 3 pomalá částečná opakování ze spodní polohy, při nichž se zvednete jen o 4 nebo 5 palců"
+  },
+  "creeping-death-w6-thursday|Barbell curls": {
+    "originalName": "Barbell curls",
+    "note": "4× 8 · RPE 9 · částečná\nNa konec každé série přidejte 3 pomalá částečná opakování ze spodní polohy, při nichž se zvednete jen o 4 nebo 5 palců"
+  },
+  "creeping-death-w6-thursday:5": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nČinku spouštějte excentricky 3 s"
+  },
+  "creeping-death-w6-thursday|Reverse curls": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nČinku spouštějte excentricky 3 s"
+  },
+  "creeping-death-w6-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w6-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w6-friday:0": {
+    "originalName": "Banded machine press",
+    "note": "4× 6 · RPE 9\nPo důkladném zahřátí opakováních a odpočívejte jen 90 s"
+  },
+  "creeping-death-w6-friday|Banded machine press": {
+    "originalName": "Banded machine press",
+    "note": "4× 6 · RPE 9\nPo důkladném zahřátí opakováních a odpočívejte jen 90 s"
+  },
+  "creeping-death-w6-friday:1": {
+    "originalName": "Dumbell or cable flat flye",
+    "note": "4× · supersérie\nProveďte 8 pomalých opakování a pak ihned přejděte na:"
+  },
+  "creeping-death-w6-friday|Dumbell or cable flat flye": {
+    "originalName": "Dumbell or cable flat flye",
+    "note": "4× · supersérie\nProveďte 8 pomalých opakování a pak ihned přejděte na:"
+  },
+  "creeping-death-w6-friday:2": {
+    "originalName": "Dumbell bench press",
+    "note": "4× · RPE 9\nOdložte váhu pro rozpažování, vezměte těžší jednoručky a proveďte 8 poctivých opakování do úplného propnutí"
+  },
+  "creeping-death-w6-friday|Dumbell bench press": {
+    "originalName": "Dumbell bench press",
+    "note": "4× · RPE 9\nOdložte váhu pro rozpažování, vezměte těžší jednoručky a proveďte 8 poctivých opakování do úplného propnutí"
+  },
+  "creeping-death-w6-friday:3": {
+    "originalName": "Seated dumbell press",
+    "note": "4× 15 · supersérie\nI zde proveďte 15 opakování"
+  },
+  "creeping-death-w6-friday|Seated dumbell press": {
+    "originalName": "Seated dumbell press",
+    "note": "4× 15 · supersérie\nI zde proveďte 15 opakování"
+  },
+  "creeping-death-w6-friday:4": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× · RPE 9\nI zde proveďte 15 opakování"
+  },
+  "creeping-death-w6-friday|Dumbell bent over side laterals": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× · RPE 9\nI zde proveďte 15 opakování"
+  },
+  "creeping-death-w6-friday:5": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-friday|Rope pushdowns": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-friday:6": {
+    "originalName": "Floor press",
+    "note": "4× 6 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-friday|Floor press": {
+    "originalName": "Floor press",
+    "note": "4× 6 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w6-saturday:0": {
+    "originalName": "Leg press",
+    "note": "3× 5 · RPE 9\nProveďte 15, poté snižte váhu o 20% a mířte na 10, pak ji snižte o dalších 20% a pokračujte téměř do selhání"
+  },
+  "creeping-death-w6-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 5 · RPE 9\nProveďte 15, poté snižte váhu o 20% a mířte na 10, pak ji snižte o dalších 20% a pokračujte téměř do selhání"
+  },
+  "creeping-death-w6-saturday:1": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "4× 10 · supersérie\nProveďte 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w6-saturday|Barbell stiff legged deadlift": {
+    "originalName": "Barbell stiff legged deadlift",
+    "note": "4× 10 · supersérie\nProveďte 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w6-saturday:2": {
+    "originalName": "Walking lunges",
+    "note": "4× · RPE 9\nProveďte 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w6-saturday|Walking lunges": {
+    "originalName": "Walking lunges",
+    "note": "4× · RPE 9\nProveďte 8 pomalých kroků každou nohou"
+  },
+  "creeping-death-w6-saturday:3": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9-10\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w6-saturday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9-10\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w6-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w6-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w7-monday:0": {
+    "originalName": "Meadows row",
+    "note": "4× 12 · RPE 9\nPro mě je to nejtěžší týden na odhodlání, série po 12 jsou náročné"
+  },
+  "creeping-death-w7-monday|Meadows row": {
+    "originalName": "Meadows row",
+    "note": "4× 12 · RPE 9\nPro mě je to nejtěžší týden na odhodlání, série po 12 jsou náročné"
+  },
+  "creeping-death-w7-monday:1": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 9 · rest-pause\nDnes posuňte dorazy do úrovně kolen; Zůstaňte pevně zpevnění, stahujte celá záda a snažte se ze spodní polohy vyrazit výbušně"
+  },
+  "creeping-death-w7-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 9 · rest-pause\nDnes posuňte dorazy do úrovně kolen; Zůstaňte pevně zpevnění, stahujte celá záda a snažte se ze spodní polohy vyrazit výbušně"
+  },
+  "creeping-death-w7-monday:2": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-monday|Dumbell pullovers": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-monday:3": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9-10\nTáhněte lokty hodně dozadu!"
+  },
+  "creeping-death-w7-monday|Supported chest rows": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9-10\nTáhněte lokty hodně dozadu!"
+  },
+  "creeping-death-w7-monday:4": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9\ntéměř do selhání"
+  },
+  "creeping-death-w7-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9\ntéměř do selhání"
+  },
+  "creeping-death-w7-monday:5": {
+    "originalName": "Dumbell preacher curl",
+    "note": "4× 8 · RPE 9-10\nVáhu spouštějte pomalu a kontrolovaně"
+  },
+  "creeping-death-w7-monday|Dumbell preacher curl": {
+    "originalName": "Dumbell preacher curl",
+    "note": "4× 8 · RPE 9-10\nVáhu spouštějte pomalu a kontrolovaně"
+  },
+  "creeping-death-w7-monday:6": {
+    "originalName": "EZ bar curl",
+    "note": "4× 12 · RPE 9-10\nopakováních s pauzami 30 s"
+  },
+  "creeping-death-w7-monday|EZ bar curl": {
+    "originalName": "EZ bar curl",
+    "note": "4× 12 · RPE 9-10\nopakováních s pauzami 30 s"
+  },
+  "creeping-death-w7-tuesday:0": {
+    "originalName": "Machine press",
+    "note": "3× 12 · RPE 9-10\nMinulý týden jsme začínali sériemi po 10; tento týden zvedněte počet na 12 se stejnou váhou!"
+  },
+  "creeping-death-w7-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× 12 · RPE 9-10\nMinulý týden jsme začínali sériemi po 10; tento týden zvedněte počet na 12 se stejnou váhou!"
+  },
+  "creeping-death-w7-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nProvádějte série po 6 a postupně zvyšujte váhu, až 6 opakování zvládnete jen stěží"
+  },
+  "creeping-death-w7-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nProvádějte série po 6 a postupně zvyšujte váhu, až 6 opakování zvládnete jen stěží"
+  },
+  "creeping-death-w7-tuesday:2": {
+    "originalName": "Dips",
+    "note": "3× 10 · RPE 9-10 · protažení\nPostupujte ale pomalu a vnímejte každé opakování"
+  },
+  "creeping-death-w7-tuesday|Dips": {
+    "originalName": "Dips",
+    "note": "3× 10 · RPE 9-10 · protažení\nPostupujte ale pomalu a vnímejte každé opakování"
+  },
+  "creeping-death-w7-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w7-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w7-tuesday:4": {
+    "originalName": "Dumbell side lateral partials",
+    "note": "4× 20 · RPE 9-10 · částečná\nNezapomeňte držet paže natažené a zvedat je jen o 4 nebo 5 palců"
+  },
+  "creeping-death-w7-tuesday|Dumbell side lateral partials": {
+    "originalName": "Dumbell side lateral partials",
+    "note": "4× 20 · RPE 9-10 · částečná\nNezapomeňte držet paže natažené a zvedat je jen o 4 nebo 5 palců"
+  },
+  "creeping-death-w7-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-tuesday:6": {
+    "originalName": "Pushdowns",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-tuesday|Pushdowns": {
+    "originalName": "Pushdowns",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-tuesday:7": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-tuesday|Seated rope overhead extensions": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-wednesday:0": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 9\nJakmile se dobře zahřejete, proveďte dnes 4 série po 12 opakováních"
+  },
+  "creeping-death-w7-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "4× 12 · RPE 9\nJakmile se dobře zahřejete, proveďte dnes 4 série po 12 opakováních"
+  },
+  "creeping-death-w7-wednesday:1": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nProvádějte série po 8 až k této váze a poté vybojujte 10 opakování"
+  },
+  "creeping-death-w7-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 8 · RPE 9\nProvádějte série po 8 až k této váze a poté vybojujte 10 opakování"
+  },
+  "creeping-death-w7-wednesday:2": {
+    "originalName": "Squat",
+    "note": "3× 12 · RPE 9\nCvičte spíš pro napumpování: plynule nahoru a dolů a bez propínání nahoře"
+  },
+  "creeping-death-w7-wednesday|Squat": {
+    "originalName": "Squat",
+    "note": "3× 12 · RPE 9\nCvičte spíš pro napumpování: plynule nahoru a dolů a bez propínání nahoře"
+  },
+  "creeping-death-w7-wednesday:3": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nSpouštějte se pomalu a udržujte bedra přitisknutá k opěrce"
+  },
+  "creeping-death-w7-wednesday|Hack squat": {
+    "originalName": "Hack squat",
+    "note": "3× 8 · RPE 9\nSpouštějte se pomalu a udržujte bedra přitisknutá k opěrce"
+  },
+  "creeping-death-w7-wednesday:4": {
+    "originalName": "Dumbell stiff legged deadlift",
+    "note": "3× 10 · RPE 9-10 · protažení\nopakováních a zvedejte se jen do ¾ dráhy"
+  },
+  "creeping-death-w7-wednesday|Dumbell stiff legged deadlift": {
+    "originalName": "Dumbell stiff legged deadlift",
+    "note": "3× 10 · RPE 9-10 · protažení\nopakováních a zvedejte se jen do ¾ dráhy"
+  },
+  "creeping-death-w7-wednesday:5": {
+    "originalName": "Standing calve raise",
+    "note": "8× 8 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w7-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "8× 8 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w7-thursday:0": {
+    "originalName": "Pronated low cable rows",
+    "note": "4× 12 · RPE 9\nPo několika zahřívacích sériích začněte 4 sériemi po 12 opakováních; Přítahy kladky nadhmatem"
+  },
+  "creeping-death-w7-thursday|Pronated low cable rows": {
+    "originalName": "Pronated low cable rows",
+    "note": "4× 12 · RPE 9\nPo několika zahřívacích sériích začněte 4 sériemi po 12 opakováních; Přítahy kladky nadhmatem"
+  },
+  "creeping-death-w7-thursday:1": {
+    "originalName": "Neutral grip pulldown",
+    "note": "4× 10 · RPE 9 · protažení\nStahujte s dlaněmi obrácenými proti sobě; Táhněte lokty dolů a silně stáhněte široké zádové svaly"
+  },
+  "creeping-death-w7-thursday|Neutral grip pulldown": {
+    "originalName": "Neutral grip pulldown",
+    "note": "4× 10 · RPE 9 · protažení\nStahujte s dlaněmi obrácenými proti sobě; Táhněte lokty dolů a silně stáhněte široké zádové svaly"
+  },
+  "creeping-death-w7-thursday:2": {
+    "originalName": "Face pulls",
+    "note": "4× 8 · RPE 9\nVracíme se k přítahům lana, které táhneme opravdu až do hrudníku kvůli spodním trapézům a rombickým svalům"
+  },
+  "creeping-death-w7-thursday|Face pulls": {
+    "originalName": "Face pulls",
+    "note": "4× 8 · RPE 9\nVracíme se k přítahům lana, které táhneme opravdu až do hrudníku kvůli spodním trapézům a rombickým svalům"
+  },
+  "creeping-death-w7-thursday:3": {
+    "originalName": "Banded pullover",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-thursday|Banded pullover": {
+    "originalName": "Banded pullover",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-thursday:4": {
+    "originalName": "Pinwheel curls",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-thursday|Pinwheel curls": {
+    "originalName": "Pinwheel curls",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-thursday:5": {
+    "originalName": "Preacher curls",
+    "note": "4× 8 · RPE 9\nVáhu spouštějte excentricky 3 s"
+  },
+  "creeping-death-w7-thursday|Preacher curls": {
+    "originalName": "Preacher curls",
+    "note": "4× 8 · RPE 9\nVáhu spouštějte excentricky 3 s"
+  },
+  "creeping-death-w7-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 9\ndo selhání"
+  },
+  "creeping-death-w7-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 9\ndo selhání"
+  },
+  "creeping-death-w7-friday:0": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-friday|Dumbell twist press": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-friday:1": {
+    "originalName": "Cable decline flye",
+    "note": "4× · supersérie\nProvádějte série po 8 opakováních bez propínání; Proveďte 8 pomalých opakování a ihned přejděte na:"
+  },
+  "creeping-death-w7-friday|Cable decline flye": {
+    "originalName": "Cable decline flye",
+    "note": "4× · supersérie\nProvádějte série po 8 opakováních bez propínání; Proveďte 8 pomalých opakování a ihned přejděte na:"
+  },
+  "creeping-death-w7-friday:2": {
+    "originalName": "Decline dumbell bench press",
+    "note": "4× 8 · RPE 9\nProvádějte série po 8 opakováních bez propínání"
+  },
+  "creeping-death-w7-friday|Decline dumbell bench press": {
+    "originalName": "Decline dumbell bench press",
+    "note": "4× 8 · RPE 9\nProvádějte série po 8 opakováních bez propínání"
+  },
+  "creeping-death-w7-friday:3": {
+    "originalName": "Machine rear laterals",
+    "note": "4× 15 · supersérie\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w7-friday|Machine rear laterals": {
+    "originalName": "Machine rear laterals",
+    "note": "4× 15 · supersérie\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w7-friday:4": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 20 · RPE 9\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w7-friday|Dumbell bent over swings": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 20 · RPE 9\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w7-friday:5": {
+    "originalName": "Vbar pushdowns",
+    "note": "4× 15 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-friday|Vbar pushdowns": {
+    "originalName": "Vbar pushdowns",
+    "note": "4× 15 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w7-friday:6": {
+    "originalName": "Narrow grip pushups",
+    "note": "4× · RPE 10\nRuce dejte na šířku ramen a snažte se držet lokty trochu blíže k bokům, abyste triceps přinutili pracovat více"
+  },
+  "creeping-death-w7-friday|Narrow grip pushups": {
+    "originalName": "Narrow grip pushups",
+    "note": "4× · RPE 10\nRuce dejte na šířku ramen a snažte se držet lokty trochu blíže k bokům, abyste triceps přinutili pracovat více"
+  },
+  "creeping-death-w7-saturday:0": {
+    "originalName": "Leg extensions",
+    "note": "4× 10 · supersérie\nProveďte 10 opakování a v každém nahoře vydržte 1 s"
+  },
+  "creeping-death-w7-saturday|Leg extensions": {
+    "originalName": "Leg extensions",
+    "note": "4× 10 · supersérie\nProveďte 10 opakování a v každém nahoře vydržte 1 s"
+  },
+  "creeping-death-w7-saturday:1": {
+    "originalName": "Goblet squats",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday|Goblet squats": {
+    "originalName": "Goblet squats",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday:2": {
+    "originalName": "Walking lunges",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday|Walking lunges": {
+    "originalName": "Walking lunges",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday:3": {
+    "originalName": "Iso hold on leg extension",
+    "note": "4× 1 · RPE 9\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday|Iso hold on leg extension": {
+    "originalName": "Iso hold on leg extension",
+    "note": "4× 1 · RPE 9\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w7-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w7-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w8-monday:0": {
+    "originalName": "Meadows row",
+    "note": "4× 8 · RPE 9\nUkažte, co teď zvládnete ve 4 sériích po 8"
+  },
+  "creeping-death-w8-monday|Meadows row": {
+    "originalName": "Meadows row",
+    "note": "4× 8 · RPE 9\nUkažte, co teď zvládnete ve 4 sériích po 8"
+  },
+  "creeping-death-w8-monday:1": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 9\nVraťte se tedy na úroveň poloviny holeně a překonejte to, co jste před několika týdny zvládli v 5 sériích po 5!"
+  },
+  "creeping-death-w8-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "5× 5 · RPE 9\nVraťte se tedy na úroveň poloviny holeně a překonejte to, co jste před několika týdny zvládli v 5 sériích po 5!"
+  },
+  "creeping-death-w8-monday:2": {
+    "originalName": "Stretchers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-monday|Stretchers": {
+    "originalName": "Stretchers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-monday:3": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9-10\nTáhněte lokty hodně dozadu!"
+  },
+  "creeping-death-w8-monday|Supported chest rows": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9-10\nTáhněte lokty hodně dozadu!"
+  },
+  "creeping-death-w8-monday:4": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9\ntéměř do selhání"
+  },
+  "creeping-death-w8-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9\ntéměř do selhání"
+  },
+  "creeping-death-w8-monday:5": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 8 · RPE 9-10\nVáhu spouštějte pomalu a kontrolovaně"
+  },
+  "creeping-death-w8-monday|EZ bar preacher curl": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 8 · RPE 9-10\nVáhu spouštějte pomalu a kontrolovaně"
+  },
+  "creeping-death-w8-monday:6": {
+    "originalName": "Standing alternate dumbell curls",
+    "note": "4× 10 · RPE 9-10\nVšechny tyto série mají RPE 9-10"
+  },
+  "creeping-death-w8-monday|Standing alternate dumbell curls": {
+    "originalName": "Standing alternate dumbell curls",
+    "note": "4× 10 · RPE 9-10\nVšechny tyto série mají RPE 9-10"
+  },
+  "creeping-death-w8-tuesday:0": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 9-10\nPo zvýšení počtu opakování na 12 se dnes vrátíme k sériím po 8, ale s těžší váhou, než s jakou jste před několika týdny dělali 8!"
+  },
+  "creeping-death-w8-tuesday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× 8 · RPE 9-10\nPo zvýšení počtu opakování na 12 se dnes vrátíme k sériím po 8, ale s těžší váhou, než s jakou jste před několika týdny dělali 8!"
+  },
+  "creeping-death-w8-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 8 · RPE 8-10\nProvádějte série po 8, dokud 8 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w8-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 8 · RPE 8-10\nProvádějte série po 8, dokud 8 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w8-tuesday:2": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 10 · RPE 9-11 · shazovaná\nsérii proveďte shazovanou sérii: 8 opakování, snižte váhu a přidejte dalších 6 až 8, poté ji znovu snižte a mířte na závěrečných 6 až 8"
+  },
+  "creeping-death-w8-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 10 · RPE 9-11 · shazovaná\nsérii proveďte shazovanou sérii: 8 opakování, snižte váhu a přidejte dalších 6 až 8, poté ji znovu snižte a mířte na závěrečných 6 až 8"
+  },
+  "creeping-death-w8-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w8-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w8-tuesday:4": {
+    "originalName": "Dumbell side lateral",
+    "note": "4× 8 · RPE 9-10\nMůžete využít TROCHU švihu"
+  },
+  "creeping-death-w8-tuesday|Dumbell side lateral": {
+    "originalName": "Dumbell side lateral",
+    "note": "4× 8 · RPE 9-10\nMůžete využít TROCHU švihu"
+  },
+  "creeping-death-w8-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 15 · RPE 9\nopakováních a v kontrahované poloze každého opakování svaly zatněte na 2 s"
+  },
+  "creeping-death-w8-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 15 · RPE 9\nopakováních a v kontrahované poloze každého opakování svaly zatněte na 2 s"
+  },
+  "creeping-death-w8-tuesday:6": {
+    "originalName": "Dual rope pushdowns",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-tuesday|Dual rope pushdowns": {
+    "originalName": "Dual rope pushdowns",
+    "note": "4× 12 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-tuesday:7": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série vydržte v protažení 15 s, než sérii ukončíte"
+  },
+  "creeping-death-w8-tuesday|Seated rope overhead extensions": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série vydržte v protažení 15 s, než sérii ukončíte"
+  },
+  "creeping-death-w8-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9 · shazovaná\nV poslední chci shazovanou sérii: proveďte 12, snižte váhu a mířte na dalších 8 až 10, pak ji znovu snižte a přidejte ještě 8 až 10"
+  },
+  "creeping-death-w8-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9 · shazovaná\nV poslední chci shazovanou sérii: proveďte 12, snižte váhu a mířte na dalších 8 až 10, pak ji znovu snižte a přidejte ještě 8 až 10"
+  },
+  "creeping-death-w8-wednesday:1": {
+    "originalName": "Leg press",
+    "note": "4× · RPE 9-11\nPak sundejte další kotouč a přidejte další 3 pomalá opakování; Provádějte série po 8, dokud 8 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w8-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "4× · RPE 9-11\nPak sundejte další kotouč a přidejte další 3 pomalá opakování; Provádějte série po 8, dokud 8 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w8-wednesday:2": {
+    "originalName": "Machine squat",
+    "note": "5× 8 · RPE 9"
+  },
+  "creeping-death-w8-wednesday|Machine squat": {
+    "originalName": "Machine squat",
+    "note": "5× 8 · RPE 9"
+  },
+  "creeping-death-w8-wednesday:3": {
+    "originalName": "Banded good morning",
+    "note": "3× 25 · RPE 9 · protažení"
+  },
+  "creeping-death-w8-wednesday|Banded good morning": {
+    "originalName": "Banded good morning",
+    "note": "3× 25 · RPE 9 · protažení"
+  },
+  "creeping-death-w8-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "4× 25 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w8-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "4× 25 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w8-thursday:0": {
+    "originalName": "Banded chin ups",
+    "note": "4× · RPE 9\nPo 2 zahřívacích sériích stahování horní kladky zde do selhání"
+  },
+  "creeping-death-w8-thursday|Banded chin ups": {
+    "originalName": "Banded chin ups",
+    "note": "4× · RPE 9\nPo 2 zahřívacích sériích stahování horní kladky zde do selhání"
+  },
+  "creeping-death-w8-thursday:1": {
+    "originalName": "Straight arm pulldown",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-thursday|Straight arm pulldown": {
+    "originalName": "Straight arm pulldown",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-thursday:2": {
+    "originalName": "Hammer pulldowns",
+    "note": "4× 8 · RPE 9 · vynucená · protažení\nVšimněte si vynuceného protažení"
+  },
+  "creeping-death-w8-thursday|Hammer pulldowns": {
+    "originalName": "Hammer pulldowns",
+    "note": "4× 8 · RPE 9 · vynucená · protažení\nVšimněte si vynuceného protažení"
+  },
+  "creeping-death-w8-thursday:3": {
+    "originalName": "Stretchers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-thursday|Stretchers": {
+    "originalName": "Stretchers",
+    "note": "4× 10 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w8-thursday:4": {
+    "originalName": "Machine curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w8-thursday|Machine curls": {
+    "originalName": "Machine curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w8-thursday:5": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w8-thursday|Reverse curls": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w8-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w8-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w8-friday:0": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9\nZařadíme je ještě 1 týden"
+  },
+  "creeping-death-w8-friday|Dumbell twist press": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9\nZařadíme je ještě 1 týden"
+  },
+  "creeping-death-w8-friday:1": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w8-friday|Pec minor dip": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w8-friday:2": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w8-friday|Wide grip dip": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w8-friday:3": {
+    "originalName": "Machine rear laterals",
+    "note": "4× 15 · supersérie\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w8-friday|Machine rear laterals": {
+    "originalName": "Machine rear laterals",
+    "note": "4× 15 · supersérie\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w8-friday:4": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 20 · RPE 9\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w8-friday|Dumbell bent over swings": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 20 · RPE 9\nV každé sérii proveďte 20 opakování"
+  },
+  "creeping-death-w8-friday:5": {
+    "originalName": "Vbar pushdowns",
+    "note": "4× 8 · RPE 9\nPoužijte pěkně těžkou váhu a velice pomalou negativní fázi"
+  },
+  "creeping-death-w8-friday|Vbar pushdowns": {
+    "originalName": "Vbar pushdowns",
+    "note": "4× 8 · RPE 9\nPoužijte pěkně těžkou váhu a velice pomalou negativní fázi"
+  },
+  "creeping-death-w8-friday:6": {
+    "originalName": "Kettlebell lying extensions",
+    "note": "4× 12 · RPE 10\nVšechny tyto série mají RPE 10"
+  },
+  "creeping-death-w8-friday|Kettlebell lying extensions": {
+    "originalName": "Kettlebell lying extensions",
+    "note": "4× 12 · RPE 10\nVšechny tyto série mají RPE 10"
+  },
+  "creeping-death-w8-saturday:0": {
+    "originalName": "Leg extensions",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a v každém nahoře vydržte 1 s"
+  },
+  "creeping-death-w8-saturday|Leg extensions": {
+    "originalName": "Leg extensions",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a v každém nahoře vydržte 1 s"
+  },
+  "creeping-death-w8-saturday:1": {
+    "originalName": "Goblet squats",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday|Goblet squats": {
+    "originalName": "Goblet squats",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday:2": {
+    "originalName": "Walking lunges",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday|Walking lunges": {
+    "originalName": "Walking lunges",
+    "note": "4× · supersérie\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday:3": {
+    "originalName": "Iso hold on leg extension",
+    "note": "4× 1 · RPE 9\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday|Iso hold on leg extension": {
+    "originalName": "Iso hold on leg extension",
+    "note": "4× 1 · RPE 9\nStejnou váhu jako při předkopávání držte v kontrahované horní poloze co nejdéle a poté spouštějte co nejpomaleji"
+  },
+  "creeping-death-w8-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w8-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w9-monday:0": {
+    "originalName": "Dumbell row",
+    "note": "4× 8 · RPE 9\nPostup znáte: tento týden začínáme 4 těžkými sériemi po 8 opakováních v dokonalé technice"
+  },
+  "creeping-death-w9-monday|Dumbell row": {
+    "originalName": "Dumbell row",
+    "note": "4× 8 · RPE 9\nPostup znáte: tento týden začínáme 4 těžkými sériemi po 8 opakováních v dokonalé technice"
+  },
+  "creeping-death-w9-monday:1": {
+    "originalName": "Banded chins",
+    "note": "4× 50 · RPE 9\nDržte hrudní kost nahoře s mírným prohnutím!"
+  },
+  "creeping-death-w9-monday|Banded chins": {
+    "originalName": "Banded chins",
+    "note": "4× 50 · RPE 9\nDržte hrudní kost nahoře s mírným prohnutím!"
+  },
+  "creeping-death-w9-monday:2": {
+    "originalName": "Low cable rows",
+    "note": "4× 10 · RPE 9\nV maximální kontrakci silně zatínejte široké zádové svaly a snažte se váhu pomalu spouštět pomocí zad, nikoli paží"
+  },
+  "creeping-death-w9-monday|Low cable rows": {
+    "originalName": "Low cable rows",
+    "note": "4× 10 · RPE 9\nV maximální kontrakci silně zatínejte široké zádové svaly a snažte se váhu pomalu spouštět pomocí zad, nikoli paží"
+  },
+  "creeping-death-w9-monday:3": {
+    "originalName": "Banded pullovers",
+    "note": "4× 10 · RPE 9-10 · protažení\nZáda zakončíme 4 sériemi po 10 opakováních"
+  },
+  "creeping-death-w9-monday|Banded pullovers": {
+    "originalName": "Banded pullovers",
+    "note": "4× 10 · RPE 9-10 · protažení\nZáda zakončíme 4 sériemi po 10 opakováních"
+  },
+  "creeping-death-w9-monday:4": {
+    "originalName": "Barbell hyperextensions",
+    "note": "2× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-monday|Barbell hyperextensions": {
+    "originalName": "Barbell hyperextensions",
+    "note": "2× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w9-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w9-monday:6": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 12 · RPE 9-10\nSpouštějte váhu pomalu a kontrolovaně"
+  },
+  "creeping-death-w9-monday|EZ bar preacher curl": {
+    "originalName": "EZ bar preacher curl",
+    "note": "4× 12 · RPE 9-10\nSpouštějte váhu pomalu a kontrolovaně"
+  },
+  "creeping-death-w9-monday:7": {
+    "originalName": "Hammer curls",
+    "note": "4× 10 · RPE 9-10\nVšechny tyto série mají RPE 9-10"
+  },
+  "creeping-death-w9-monday|Hammer curls": {
+    "originalName": "Hammer curls",
+    "note": "4× 10 · RPE 9-10\nVšechny tyto série mají RPE 9-10"
+  },
+  "creeping-death-w9-tuesday:0": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nDopracujte se k těžké sérii po 8 a pořádně ji odcvičte"
+  },
+  "creeping-death-w9-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nDopracujte se k těžké sérii po 8 a pořádně ji odcvičte"
+  },
+  "creeping-death-w9-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 10 · RPE 8-10\nProvádějte série po 10, dokud 10 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w9-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 10 · RPE 8-10\nProvádějte série po 10, dokud 10 opakování nezvládnete jen stěží"
+  },
+  "creeping-death-w9-tuesday:2": {
+    "originalName": "Hex press",
+    "note": "3× 10 · RPE 9-11\nopakováních a v celém rozsahu pohybu silně stahujte prsa"
+  },
+  "creeping-death-w9-tuesday|Hex press": {
+    "originalName": "Hex press",
+    "note": "3× 10 · RPE 9-11\nopakováních a v celém rozsahu pohybu silně stahujte prsa"
+  },
+  "creeping-death-w9-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w9-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9-10 · částečná · protažení\nV poslední sérii přidejte 10 částečných opakování z protažené polohy; Důkladně se protáhněte a silně stahujte svaly"
+  },
+  "creeping-death-w9-tuesday:4": {
+    "originalName": "Dumbell bent over side lateral swings",
+    "note": "4× 20 · RPE 9\nProvádějte série po 20 opakováních"
+  },
+  "creeping-death-w9-tuesday|Dumbell bent over side lateral swings": {
+    "originalName": "Dumbell bent over side lateral swings",
+    "note": "4× 20 · RPE 9\nProvádějte série po 20 opakováních"
+  },
+  "creeping-death-w9-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 8 · RPE 9\nopakováních, ale s excentrickou fází 5 s; Jinými slovy: při každém opakování spouštějte váhu celých 5 s"
+  },
+  "creeping-death-w9-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 8 · RPE 9\nopakováních, ale s excentrickou fází 5 s; Jinými slovy: při každém opakování spouštějte váhu celých 5 s"
+  },
+  "creeping-death-w9-tuesday:6": {
+    "originalName": "Bent over extension w/ single handles",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-tuesday|Bent over extension w/ single handles": {
+    "originalName": "Bent over extension w/ single handles",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-tuesday:7": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série vydržte v protažení 15 s, než sérii ukončíte"
+  },
+  "creeping-death-w9-tuesday|Seated rope overhead extensions": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série vydržte v protažení 15 s, než sérii ukončíte"
+  },
+  "creeping-death-w9-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 8 · RPE 9\nPostupně se dopracujte k těžkým 8 opakováním a na této váze zůstaňte pro celkem 4 série po 8"
+  },
+  "creeping-death-w9-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 8 · RPE 9\nPostupně se dopracujte k těžkým 8 opakováním a na této váze zůstaňte pro celkem 4 série po 8"
+  },
+  "creeping-death-w9-wednesday:1": {
+    "originalName": "Squat",
+    "note": "4× 8 · RPE 9-11 · shazovaná\nProvádějte série po 8, dokud 8 opakování nezvládnete jen stěží; Tato shazovaná série má být vyčerpávající"
+  },
+  "creeping-death-w9-wednesday|Squat": {
+    "originalName": "Squat",
+    "note": "4× 8 · RPE 9-11 · shazovaná\nProvádějte série po 8, dokud 8 opakování nezvládnete jen stěží; Tato shazovaná série má být vyčerpávající"
+  },
+  "creeping-death-w9-wednesday:2": {
+    "originalName": "Leg press",
+    "note": "4× 8 · RPE 9\nI zde provádějte série po 8 a stejně jako právě u dřepů v poslední sérii po 8 snižte váhu na polovinu a pokračujte do vyčerpání opakování!"
+  },
+  "creeping-death-w9-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "4× 8 · RPE 9\nI zde provádějte série po 8 a stejně jako právě u dřepů v poslední sérii po 8 snižte váhu na polovinu a pokračujte do vyčerpání opakování!"
+  },
+  "creeping-death-w9-wednesday:3": {
+    "originalName": "Hack squats",
+    "note": "3× · RPE 9\nopakováních, ve všech s excentrickou fází 3 s"
+  },
+  "creeping-death-w9-wednesday|Hack squats": {
+    "originalName": "Hack squats",
+    "note": "3× · RPE 9\nopakováních, ve všech s excentrickou fází 3 s"
+  },
+  "creeping-death-w9-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "4× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w9-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "4× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w9-thursday:0": {
+    "originalName": "Banded chin ups",
+    "note": "4× · RPE 9\nPo 2 zahřívacích sériích stahování horní kladky zde do selhání"
+  },
+  "creeping-death-w9-thursday|Banded chin ups": {
+    "originalName": "Banded chin ups",
+    "note": "4× · RPE 9\nPo 2 zahřívacích sériích stahování horní kladky zde do selhání"
+  },
+  "creeping-death-w9-thursday:1": {
+    "originalName": "Chest supported rows",
+    "note": "4× 8 · RPE 9 · protažení\nPořádně se protáhněte a odcvičte 4 těžké série po 8 opakováních"
+  },
+  "creeping-death-w9-thursday|Chest supported rows": {
+    "originalName": "Chest supported rows",
+    "note": "4× 8 · RPE 9 · protažení\nPořádně se protáhněte a odcvičte 4 těžké série po 8 opakováních"
+  },
+  "creeping-death-w9-thursday:2": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday|Dumbell pullovers": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday:3": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday|Farmer’s walks": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday:4": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday|Reverse curls": {
+    "originalName": "Reverse curls",
+    "note": "4× 15 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-thursday:5": {
+    "originalName": "Hammer curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w9-thursday|Hammer curls": {
+    "originalName": "Hammer curls",
+    "note": "4× 15 · RPE 9\nopakováních s pauzami 90 s"
+  },
+  "creeping-death-w9-thursday:6": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w9-thursday|Rope crunches": {
+    "originalName": "Rope crunches",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w9-friday:0": {
+    "originalName": "Smith machine incline press",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-friday|Smith machine incline press": {
+    "originalName": "Smith machine incline press",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-friday:1": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w9-friday|Pec minor dip": {
+    "originalName": "Pec minor dip",
+    "note": "4× 8 · supersérie\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w9-friday:2": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w9-friday|Wide grip dip": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9\nZvedejte se jen do 3/4 dráhy"
+  },
+  "creeping-death-w9-friday:3": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 30 · supersérie\nProveďte 30 opakování a ihned přejděte na:"
+  },
+  "creeping-death-w9-friday|Dumbell bent over swings": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 30 · supersérie\nProveďte 30 opakování a ihned přejděte na:"
+  },
+  "creeping-death-w9-friday:4": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9 · supersérie\nV každé sérii přejděte po zdi 3krát nahoru a dolů"
+  },
+  "creeping-death-w9-friday|Spidercrawls": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9 · supersérie\nV každé sérii přejděte po zdi 3krát nahoru a dolů"
+  },
+  "creeping-death-w9-friday:5": {
+    "originalName": "Single arm pushdowns",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-friday|Single arm pushdowns": {
+    "originalName": "Single arm pushdowns",
+    "note": "4× 8 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w9-friday:6": {
+    "originalName": "Kettlebell lying extensions",
+    "note": "4× 12 · RPE 10\nVšechny tyto série mají RPE 10"
+  },
+  "creeping-death-w9-friday|Kettlebell lying extensions": {
+    "originalName": "Kettlebell lying extensions",
+    "note": "4× 12 · RPE 10\nVšechny tyto série mají RPE 10"
+  },
+  "creeping-death-w9-saturday:0": {
+    "originalName": "Stiff legged deadlifts with barbell",
+    "note": "4× 10 · supersérie\nProveďte 10 opakování a při každém nahoře na 1 s silně zatněte hýždě"
+  },
+  "creeping-death-w9-saturday|Stiff legged deadlifts with barbell": {
+    "originalName": "Stiff legged deadlifts with barbell",
+    "note": "4× 10 · supersérie\nProveďte 10 opakování a při každém nahoře na 1 s silně zatněte hýždě"
+  },
+  "creeping-death-w9-saturday:1": {
+    "originalName": "Lying leg curls",
+    "note": "4× 10\nProveďte 10 opakování"
+  },
+  "creeping-death-w9-saturday|Lying leg curls": {
+    "originalName": "Lying leg curls",
+    "note": "4× 10\nProveďte 10 opakování"
+  },
+  "creeping-death-w9-saturday:2": {
+    "originalName": "Machine press",
+    "note": "4× 20 · RPE 9-10 · rest-pause\nDopracujte se k poměrně těžké sérii po 20 opakováních; Ve spodní poloze se doslova na zlomek s uvolněte a poté váhu vystřelte nahoru"
+  },
+  "creeping-death-w9-saturday|Machine press": {
+    "originalName": "Machine press",
+    "note": "4× 20 · RPE 9-10 · rest-pause\nDopracujte se k poměrně těžké sérii po 20 opakováních; Ve spodní poloze se doslova na zlomek s uvolněte a poté váhu vystřelte nahoru"
+  },
+  "creeping-death-w9-saturday:3": {
+    "originalName": "Smith lunge",
+    "note": "4× 10 · RPE 9\nSpouštějte se pomalu a opravdu se soustřeďte na tlak přes patu a na zatnutí hýždí, kterým zahájíte pohyb ze spodní polohy"
+  },
+  "creeping-death-w9-saturday|Smith lunge": {
+    "originalName": "Smith lunge",
+    "note": "4× 10 · RPE 9\nSpouštějte se pomalu a opravdu se soustřeďte na tlak přes patu a na zatnutí hýždí, kterým zahájíte pohyb ze spodní polohy"
+  },
+  "creeping-death-w9-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w9-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w10-monday:0": {
+    "originalName": "Dumbell row",
+    "note": "4× · RPE 9\nZahřejte se a poté s váhou, kterou jste minulý týden používali na 4 série po 8, tento týden"
+  },
+  "creeping-death-w10-monday|Dumbell row": {
+    "originalName": "Dumbell row",
+    "note": "4× · RPE 9\nZahřejte se a poté s váhou, kterou jste minulý týden používali na 4 série po 8, tento týden"
+  },
+  "creeping-death-w10-monday:1": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday|Banded chins": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday:2": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday|Supported chest rows": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9 · protažení\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday:3": {
+    "originalName": "Single arm supinated rows",
+    "note": "3× 10 · RPE 9-10 · protažení\nV kontrahované poloze vydržte půl s a silně zatněte svaly; Horní záda zakončíme 3 sériemi po 10 opakováních"
+  },
+  "creeping-death-w10-monday|Single arm supinated rows": {
+    "originalName": "Single arm supinated rows",
+    "note": "3× 10 · RPE 9-10 · protažení\nV kontrahované poloze vydržte půl s a silně zatněte svaly; Horní záda zakončíme 3 sériemi po 10 opakováních"
+  },
+  "creeping-death-w10-monday:4": {
+    "originalName": "Barbell hyperextensions",
+    "note": "3× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday|Barbell hyperextensions": {
+    "originalName": "Barbell hyperextensions",
+    "note": "3× 10 · RPE 9\nVšechny tyto série mají RPE 9"
+  },
+  "creeping-death-w10-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w10-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w10-monday:6": {
+    "originalName": "Barbell or ez bar curls",
+    "note": "4× 8 · RPE 9-10 · částečná\nopakování přidejte 2 pomalá částečná opakování ze spodní polohy"
+  },
+  "creeping-death-w10-monday|Barbell or ez bar curls": {
+    "originalName": "Barbell or ez bar curls",
+    "note": "4× 8 · RPE 9-10 · částečná\nopakování přidejte 2 pomalá částečná opakování ze spodní polohy"
+  },
+  "creeping-death-w10-monday:7": {
+    "originalName": "Reverse curls",
+    "note": "4× 10 · RPE 9-10\nDál se zaměříme na předloktí"
+  },
+  "creeping-death-w10-monday|Reverse curls": {
+    "originalName": "Reverse curls",
+    "note": "4× 10 · RPE 9-10\nDál se zaměříme na předloktí"
+  },
+  "creeping-death-w10-tuesday:0": {
+    "originalName": "Flat dumbell press",
+    "note": "3× · RPE 9-10\nTento týden použijeme zátěž, se kterou jste minulý týden v poslední sérii dělali 8 opakování, a uděláme s ní 10"
+  },
+  "creeping-death-w10-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× · RPE 9-10\nTento týden použijeme zátěž, se kterou jste minulý týden v poslední sérii dělali 8 opakování, a uděláme s ní 10"
+  },
+  "creeping-death-w10-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nTento týden se vrátíme k sériím po 6 a pořádně naložíme!"
+  },
+  "creeping-death-w10-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nTento týden se vrátíme k sériím po 6 a pořádně naložíme!"
+  },
+  "creeping-death-w10-tuesday:2": {
+    "originalName": "Wide grip dips",
+    "note": "3× · RPE 10 · protažení\ndo selhání"
+  },
+  "creeping-death-w10-tuesday|Wide grip dips": {
+    "originalName": "Wide grip dips",
+    "note": "3× · RPE 10 · protažení\ndo selhání"
+  },
+  "creeping-death-w10-tuesday:3": {
+    "originalName": "Incline dumbell flyes",
+    "note": "3× 10 · RPE 9-11 · částečná · protažení\nV poslední sérii přidejte 6 velmi pomalých částečných opakování ze spodní protažené polohy"
+  },
+  "creeping-death-w10-tuesday|Incline dumbell flyes": {
+    "originalName": "Incline dumbell flyes",
+    "note": "3× 10 · RPE 9-11 · částečná · protažení\nV poslední sérii přidejte 6 velmi pomalých částečných opakování ze spodní protažené polohy"
+  },
+  "creeping-death-w10-tuesday:4": {
+    "originalName": "Over and back press",
+    "note": "4× 8 · RPE 9\nPamatujte, že přesun tam a zpět je 1 opakování"
+  },
+  "creeping-death-w10-tuesday|Over and back press": {
+    "originalName": "Over and back press",
+    "note": "4× 8 · RPE 9\nPamatujte, že přesun tam a zpět je 1 opakování"
+  },
+  "creeping-death-w10-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9\nDelty zakončete spoustou opakování na zadní část ramen"
+  },
+  "creeping-death-w10-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9\nDelty zakončete spoustou opakování na zadní část ramen"
+  },
+  "creeping-death-w10-tuesday:6": {
+    "originalName": "Pushdowns w/ single handles",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w10-tuesday|Pushdowns w/ single handles": {
+    "originalName": "Pushdowns w/ single handles",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w10-tuesday:7": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série před jejím ukončením vydržte v protažení 15 s"
+  },
+  "creeping-death-w10-tuesday|Seated rope overhead extensions": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× 10 · RPE 9 · protažení\nNa konci každé série před jejím ukončením vydržte v protažení 15 s"
+  },
+  "creeping-death-w10-wednesday:0": {
+    "originalName": "Lying leg curl",
+    "note": "3× 15 · RPE 9\nProveďte několik rozcvičovacích sérií a pak 3 série po 15 s náročnou zátěží; Spouštějte ji pomalu a kontrolovaně"
+  },
+  "creeping-death-w10-wednesday|Lying leg curl": {
+    "originalName": "Lying leg curl",
+    "note": "3× 15 · RPE 9\nProveďte několik rozcvičovacích sérií a pak 3 série po 15 s náročnou zátěží; Spouštějte ji pomalu a kontrolovaně"
+  },
+  "creeping-death-w10-wednesday:1": {
+    "originalName": "Squat",
+    "note": "4× 8 · RPE 9-11\nTento týden je to jednoduché: dělejte série po 8 a zkuste překonat zátěž z nejtěžší série po 8 z minulého týdne!"
+  },
+  "creeping-death-w10-wednesday|Squat": {
+    "originalName": "Squat",
+    "note": "4× 8 · RPE 9-11\nTento týden je to jednoduché: dělejte série po 8 a zkuste překonat zátěž z nejtěžší série po 8 z minulého týdne!"
+  },
+  "creeping-death-w10-wednesday:2": {
+    "originalName": "Leg press",
+    "note": "3× · RPE 9\nVšechny e mají být náročných 10 s pomalým spouštěním"
+  },
+  "creeping-death-w10-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× · RPE 9\nVšechny e mají být náročných 10 s pomalým spouštěním"
+  },
+  "creeping-death-w10-wednesday:3": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 8 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w10-wednesday|Hack squats 1.5s": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 8 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w10-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "4× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w10-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "4× 10 · RPE 9-10 · protažení\nProvádějte série po 25 opakováních"
+  },
+  "creeping-death-w10-thursday:0": {
+    "originalName": "Low row",
+    "note": "4× 12 · RPE 9\nPokud můžete, použijte samostatná madla a supinujte ruce"
+  },
+  "creeping-death-w10-thursday|Low row": {
+    "originalName": "Low row",
+    "note": "4× 12 · RPE 9\nPokud můžete, použijte samostatná madla a supinujte ruce"
+  },
+  "creeping-death-w10-thursday:1": {
+    "originalName": "Smith machine rows",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé náročné série po 8"
+  },
+  "creeping-death-w10-thursday|Smith machine rows": {
+    "originalName": "Smith machine rows",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé náročné série po 8"
+  },
+  "creeping-death-w10-thursday:2": {
+    "originalName": "Banded shrugs",
+    "note": "4× 10 · RPE 9\ns pauzou nahoře"
+  },
+  "creeping-death-w10-thursday|Banded shrugs": {
+    "originalName": "Banded shrugs",
+    "note": "4× 10 · RPE 9\ns pauzou nahoře"
+  },
+  "creeping-death-w10-thursday:3": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nV každé sérii ujděte přibližně 30 yards"
+  },
+  "creeping-death-w10-thursday|Farmer’s walks": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nV každé sérii ujděte přibližně 30 yards"
+  },
+  "creeping-death-w10-thursday:4": {
+    "originalName": "Barbell curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9\nPoužijte na ose Fatgripz nebo Grip4orce, abychom předloktí zapojili více"
+  },
+  "creeping-death-w10-thursday|Barbell curls w/ Fatgripz": {
+    "originalName": "Barbell curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9\nPoužijte na ose Fatgripz nebo Grip4orce, abychom předloktí zapojili více"
+  },
+  "creeping-death-w10-thursday:5": {
+    "originalName": "Hammer curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w10-thursday|Hammer curls w/ Fatgripz": {
+    "originalName": "Hammer curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w10-thursday:6": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w10-thursday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w10-friday:0": {
+    "originalName": "Smith machine incline press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 8"
+  },
+  "creeping-death-w10-friday|Smith machine incline press": {
+    "originalName": "Smith machine incline press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 8"
+  },
+  "creeping-death-w10-friday:1": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× 8 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Pokračujte do selhání"
+  },
+  "creeping-death-w10-friday|Dumbell flat fly": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× 8 · supersérie\nTrénink hrudníku pro objem se 4 cviky; Pokračujte do selhání"
+  },
+  "creeping-death-w10-friday:2": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9 · protažení\nTrénink hrudníku pro objem se 4 cviky; Pokračujte do selhání"
+  },
+  "creeping-death-w10-friday|Wide grip dip": {
+    "originalName": "Wide grip dip",
+    "note": "4× · RPE 9 · protažení\nTrénink hrudníku pro objem se 4 cviky; Pokračujte do selhání"
+  },
+  "creeping-death-w10-friday:3": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 12 · supersérie\nProveďte 12 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w10-friday|Dumbell bent over swings": {
+    "originalName": "Dumbell bent over swings",
+    "note": "4× 12 · supersérie\nProveďte 12 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w10-friday:4": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w10-friday|Spidercrawls": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w10-friday:5": {
+    "originalName": "Single arm pushdowns",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w10-friday|Single arm pushdowns": {
+    "originalName": "Single arm pushdowns",
+    "note": "4× 12 · RPE 9"
+  },
+  "creeping-death-w10-friday:6": {
+    "originalName": "Close grip bench",
+    "note": "4× 8 · RPE 10"
+  },
+  "creeping-death-w10-friday|Close grip bench": {
+    "originalName": "Close grip bench",
+    "note": "4× 8 · RPE 10"
+  },
+  "creeping-death-w10-saturday:0": {
+    "originalName": "Lying leg curls",
+    "note": "3× 15 · RPE 9\nPo zahřátí proveďte 4 poctivé série po 15"
+  },
+  "creeping-death-w10-saturday|Lying leg curls": {
+    "originalName": "Lying leg curls",
+    "note": "3× 15 · RPE 9\nPo zahřátí proveďte 4 poctivé série po 15"
+  },
+  "creeping-death-w10-saturday:1": {
+    "originalName": "Frog squats",
+    "note": "3× 8 · RPE 9\nNepotřebujete přesně tento stroj, ale všimněte si postavení chodidel a úhlu"
+  },
+  "creeping-death-w10-saturday|Frog squats": {
+    "originalName": "Frog squats",
+    "note": "3× 8 · RPE 9\nNepotřebujete přesně tento stroj, ale všimněte si postavení chodidel a úhlu"
+  },
+  "creeping-death-w10-saturday:2": {
+    "originalName": "Bulgarian split squat drop set of death",
+    "note": "4× 8 · RPE 9-13 · shazovaná\nKlíčem je po každých 8 opakováních ještě 8 s izometricky vydržet a teprve potom snížit zátěž"
+  },
+  "creeping-death-w10-saturday|Bulgarian split squat drop set of death": {
+    "originalName": "Bulgarian split squat drop set of death",
+    "note": "4× 8 · RPE 9-13 · shazovaná\nKlíčem je po každých 8 opakováních ještě 8 s izometricky vydržet a teprve potom snížit zátěž"
+  },
+  "creeping-death-w10-saturday:3": {
+    "originalName": "Dumbell stiff legged deadlifts",
+    "note": "2× 8 · RPE 9\ns dokonalou technikou"
+  },
+  "creeping-death-w10-saturday|Dumbell stiff legged deadlifts": {
+    "originalName": "Dumbell stiff legged deadlifts",
+    "note": "2× 8 · RPE 9\ns dokonalou technikou"
+  },
+  "creeping-death-w10-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w10-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w11-monday:0": {
+    "originalName": "Dumbell row",
+    "note": "4× · RPE 9\nZahřejte se a zátěž, se kterou jste minulý týden dělali 4 série po 10, nyní použijte na 4 série po 12"
+  },
+  "creeping-death-w11-monday|Dumbell row": {
+    "originalName": "Dumbell row",
+    "note": "4× · RPE 9\nZahřejte se a zátěž, se kterou jste minulý týden dělali 4 série po 10, nyní použijte na 4 série po 12"
+  },
+  "creeping-death-w11-monday:1": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nMinulý týden jsme dělali celkem 55 opakování, tento týden jich bude celkem 60"
+  },
+  "creeping-death-w11-monday|Banded chins": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nMinulý týden jsme dělali celkem 55 opakování, tento týden jich bude celkem 60"
+  },
+  "creeping-death-w11-monday:2": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9\nS novým úchopem opět; I u tohoto cviku zůstaneme, ale změňte úchop"
+  },
+  "creeping-death-w11-monday|Supported chest rows": {
+    "originalName": "Supported chest rows",
+    "note": "4× 8 · RPE 9\nS novým úchopem opět; I u tohoto cviku zůstaneme, ale změňte úchop"
+  },
+  "creeping-death-w11-monday:3": {
+    "originalName": "Dumbell pullovers",
+    "note": "3× 12 · RPE 9-10 · protažení\nProveď 3 série po 12 opakováních a důkladně protáhni horní část širokých svalů zádových"
+  },
+  "creeping-death-w11-monday|Dumbell pullovers": {
+    "originalName": "Dumbell pullovers",
+    "note": "3× 12 · RPE 9-10 · protažení\nProveď 3 série po 12 opakováních a důkladně protáhni horní část širokých svalů zádových"
+  },
+  "creeping-death-w11-monday:4": {
+    "originalName": "Barbell hyperextensions",
+    "note": "4× 10 · RPE 9\nTento týden naposledy zvýšíme objem"
+  },
+  "creeping-death-w11-monday|Barbell hyperextensions": {
+    "originalName": "Barbell hyperextensions",
+    "note": "4× 10 · RPE 9\nTento týden naposledy zvýšíme objem"
+  },
+  "creeping-death-w11-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w11-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w11-monday:6": {
+    "originalName": "Dumbell supinated curls",
+    "note": "4× 8 · RPE 9-10\ns dlaněmi po celou dobu vzhůru"
+  },
+  "creeping-death-w11-monday|Dumbell supinated curls": {
+    "originalName": "Dumbell supinated curls",
+    "note": "4× 8 · RPE 9-10\ns dlaněmi po celou dobu vzhůru"
+  },
+  "creeping-death-w11-monday:7": {
+    "originalName": "Zottman curls",
+    "note": "4× 10 · RPE 9-10\nDolů spouštějte kladivovým úchopem a při zdvihu přecházejte do supinace"
+  },
+  "creeping-death-w11-monday|Zottman curls": {
+    "originalName": "Zottman curls",
+    "note": "4× 10 · RPE 9-10\nDolů spouštějte kladivovým úchopem a při zdvihu přecházejte do supinace"
+  },
+  "creeping-death-w11-tuesday:0": {
+    "originalName": "Flat dumbell press",
+    "note": "3× · RPE 9-10\nTento týden použijeme zátěž, se kterou jste minulý týden v poslední sérii dělali 10 opakování, a uděláme s ní 12"
+  },
+  "creeping-death-w11-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× · RPE 9-10\nTento týden použijeme zátěž, se kterou jste minulý týden v poslední sérii dělali 10 opakování, a uděláme s ní 12"
+  },
+  "creeping-death-w11-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× · RPE 8-10\nTento týden ponecháme pauzy: 1 s dole, ale zvýšíme počet opakování na 8"
+  },
+  "creeping-death-w11-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× · RPE 8-10\nTento týden ponecháme pauzy: 1 s dole, ale zvýšíme počet opakování na 8"
+  },
+  "creeping-death-w11-tuesday:2": {
+    "originalName": "Banded hammer press",
+    "note": "3× 8 · RPE 10\nNyní zařadíme tlaky s gumami"
+  },
+  "creeping-death-w11-tuesday|Banded hammer press": {
+    "originalName": "Banded hammer press",
+    "note": "3× 8 · RPE 10\nNyní zařadíme tlaky s gumami"
+  },
+  "creeping-death-w11-tuesday:3": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9 · protažení\nProveď 3 série po 10 opakováních, výrazně vypni hrudník a důkladně se protahuj"
+  },
+  "creeping-death-w11-tuesday|Machine flyes": {
+    "originalName": "Machine flyes",
+    "note": "3× 10 · RPE 9 · protažení\nProveď 3 série po 10 opakováních, výrazně vypni hrudník a důkladně se protahuj"
+  },
+  "creeping-death-w11-tuesday:4": {
+    "originalName": "Over and back press",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-tuesday|Over and back press": {
+    "originalName": "Over and back press",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-tuesday:5": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9"
+  },
+  "creeping-death-w11-tuesday|Machine rear delt flyes": {
+    "originalName": "Machine rear delt flyes",
+    "note": "4× 25 · RPE 9"
+  },
+  "creeping-death-w11-tuesday:6": {
+    "originalName": "Incline lying extensions",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-tuesday|Incline lying extensions": {
+    "originalName": "Incline lying extensions",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-tuesday:7": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× · RPE 9-11 · protažení\nTento týden ještě jednou tento cvik, ale výdrž v protažení držte pouze po poslední sérii, a to 60 s"
+  },
+  "creeping-death-w11-tuesday|Seated rope overhead extensions": {
+    "originalName": "Seated rope overhead extensions",
+    "note": "4× · RPE 9-11 · protažení\nTento týden ještě jednou tento cvik, ale výdrž v protažení držte pouze po poslední sérii, a to 60 s"
+  },
+  "creeping-death-w11-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9\nProveďte několik rozcvičovacích sérií a pak 4 série po 12 s náročnou zátěží; Spouštějte ji pomalu a kontrolovaně"
+  },
+  "creeping-death-w11-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 12 · RPE 9\nProveďte několik rozcvičovacích sérií a pak 4 série po 12 s náročnou zátěží; Spouštějte ji pomalu a kontrolovaně"
+  },
+  "creeping-death-w11-wednesday:1": {
+    "originalName": "Squat",
+    "note": "3× · RPE 9\nDělám to málokdy, ale tento týden chci u dřepů skutečně série po 6"
+  },
+  "creeping-death-w11-wednesday|Squat": {
+    "originalName": "Squat",
+    "note": "3× · RPE 9\nDělám to málokdy, ale tento týden chci u dřepů skutečně série po 6"
+  },
+  "creeping-death-w11-wednesday:2": {
+    "originalName": "Leg press",
+    "note": "3× 30 · RPE 9\ns pauzami 3 minuty"
+  },
+  "creeping-death-w11-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 30 · RPE 9\ns pauzami 3 minuty"
+  },
+  "creeping-death-w11-wednesday:3": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 15 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w11-wednesday|Hack squats 1.5s": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 15 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w11-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "4× 25 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w11-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "4× 25 · RPE 9-10 · protažení\nDělejte série po 25"
+  },
+  "creeping-death-w11-thursday:0": {
+    "originalName": "Low row",
+    "note": "4× 10 · RPE 9\nTáhněte lokty dozadu; Dnes běžným úzkým úchopem"
+  },
+  "creeping-death-w11-thursday|Low row": {
+    "originalName": "Low row",
+    "note": "4× 10 · RPE 9\nTáhněte lokty dozadu; Dnes běžným úzkým úchopem"
+  },
+  "creeping-death-w11-thursday:1": {
+    "originalName": "Front pulldowns",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé náročné série po 8; Jde o běžné stahování horní kladky s rukama mírně šířeji než ramena a nadhmatem"
+  },
+  "creeping-death-w11-thursday|Front pulldowns": {
+    "originalName": "Front pulldowns",
+    "note": "4× 8 · RPE 9 · protažení\nProveďte 4 poctivé náročné série po 8; Jde o běžné stahování horní kladky s rukama mírně šířeji než ramena a nadhmatem"
+  },
+  "creeping-death-w11-thursday:2": {
+    "originalName": "Banded shrugs",
+    "note": "4× 10 · RPE 9\ns pauzou nahoře"
+  },
+  "creeping-death-w11-thursday|Banded shrugs": {
+    "originalName": "Banded shrugs",
+    "note": "4× 10 · RPE 9\ns pauzou nahoře"
+  },
+  "creeping-death-w11-thursday:3": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nV každé sérii ujděte přibližně 30 yards"
+  },
+  "creeping-death-w11-thursday|Farmer’s walks": {
+    "originalName": "Farmer’s walks",
+    "note": "4× · RPE 9\nV každé sérii ujděte přibližně 30 yards"
+  },
+  "creeping-death-w11-thursday:4": {
+    "originalName": "Barbell curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9\nPoužijte na ose Fatgripz nebo Grip4orce, abychom předloktí zapojili více"
+  },
+  "creeping-death-w11-thursday|Barbell curls w/ Fatgripz": {
+    "originalName": "Barbell curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9\nPoužijte na ose Fatgripz nebo Grip4orce, abychom předloktí zapojili více"
+  },
+  "creeping-death-w11-thursday:5": {
+    "originalName": "Hammer curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-thursday|Hammer curls w/ Fatgripz": {
+    "originalName": "Hammer curls w/ Fatgripz",
+    "note": "4× 10 · RPE 9"
+  },
+  "creeping-death-w11-thursday:6": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w11-thursday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w11-friday:0": {
+    "originalName": "Machine press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 12"
+  },
+  "creeping-death-w11-friday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 12"
+  },
+  "creeping-death-w11-friday:1": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× 8 · supersérie\nSnažte se o 8 opakování s důrazným zatnutím nahoře při každém opakování!"
+  },
+  "creeping-death-w11-friday|Dumbell flat fly": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× 8 · supersérie\nSnažte se o 8 opakování s důrazným zatnutím nahoře při každém opakování!"
+  },
+  "creeping-death-w11-friday:2": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9 · protažení\nSnažte se o 8 opakování s důrazným zatnutím nahoře při každém opakování!"
+  },
+  "creeping-death-w11-friday|Dumbell twist press": {
+    "originalName": "Dumbell twist press",
+    "note": "4× 8 · RPE 9 · protažení\nSnažte se o 8 opakování s důrazným zatnutím nahoře při každém opakování!"
+  },
+  "creeping-death-w11-friday:3": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w11-friday|Dumbell bent over side laterals": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w11-friday:4": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w11-friday|Spidercrawls": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w11-friday:5": {
+    "originalName": "Close grip pushups",
+    "note": "4× · RPE 10\ndo selhání s rukama na šířku ramen (případně mírně šířeji)"
+  },
+  "creeping-death-w11-friday|Close grip pushups": {
+    "originalName": "Close grip pushups",
+    "note": "4× · RPE 10\ndo selhání s rukama na šířku ramen (případně mírně šířeji)"
+  },
+  "creeping-death-w11-friday:6": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 25 · RPE 10\nNa závěr 100 opakování bolesti!"
+  },
+  "creeping-death-w11-friday|Rope pushdowns": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 25 · RPE 10\nNa závěr 100 opakování bolesti!"
+  },
+  "creeping-death-w11-saturday:0": {
+    "originalName": "Seated leg curls",
+    "note": "3× 12 · RPE 9\nPo zahřátí proveďte 3 poctivé série po 12"
+  },
+  "creeping-death-w11-saturday|Seated leg curls": {
+    "originalName": "Seated leg curls",
+    "note": "3× 12 · RPE 9\nPo zahřátí proveďte 3 poctivé série po 12"
+  },
+  "creeping-death-w11-saturday:1": {
+    "originalName": "Frog squats",
+    "note": "3× 12 · RPE 9\nSpouštějte se pěkně pomalu"
+  },
+  "creeping-death-w11-saturday|Frog squats": {
+    "originalName": "Frog squats",
+    "note": "3× 12 · RPE 9\nSpouštějte se pěkně pomalu"
+  },
+  "creeping-death-w11-saturday:2": {
+    "originalName": "One legged squat in Smith",
+    "note": "4× 8 · RPE 9-13\nI tento cvik provádějte pěkně pomalu"
+  },
+  "creeping-death-w11-saturday|One legged squat in Smith": {
+    "originalName": "One legged squat in Smith",
+    "note": "4× 8 · RPE 9-13\nI tento cvik provádějte pěkně pomalu"
+  },
+  "creeping-death-w11-saturday:3": {
+    "originalName": "Barbell stiff legged deadlifts",
+    "note": "3× 8 · RPE 9\ns dokonalou technikou"
+  },
+  "creeping-death-w11-saturday|Barbell stiff legged deadlifts": {
+    "originalName": "Barbell stiff legged deadlifts",
+    "note": "3× 8 · RPE 9\ns dokonalou technikou"
+  },
+  "creeping-death-w11-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w11-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 15 · RPE 9 · protažení\nPo posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w12-monday:0": {
+    "originalName": "Dumbell row",
+    "note": "4× 8 · RPE 9\nNa rozjezd chci 4 opravdu vysilující série po 8 opakováních"
+  },
+  "creeping-death-w12-monday|Dumbell row": {
+    "originalName": "Dumbell row",
+    "note": "4× 8 · RPE 9\nNa rozjezd chci 4 opravdu vysilující série po 8 opakováních"
+  },
+  "creeping-death-w12-monday:1": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nMinulý týden jsme udělali celkem 60 opakování, tento týden uděláme celkem 70 opakování"
+  },
+  "creeping-death-w12-monday|Banded chins": {
+    "originalName": "Banded chins",
+    "note": "4× · RPE 9\nMinulý týden jsme udělali celkem 60 opakování, tento týden uděláme celkem 70 opakování"
+  },
+  "creeping-death-w12-monday:2": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9-10 · protažení\nMusíme dát pažím pauzu, takže tady odcvičíme 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-monday|Dumbell pullovers": {
+    "originalName": "Dumbell pullovers",
+    "note": "4× 10 · RPE 9-10 · protažení\nMusíme dát pažím pauzu, takže tady odcvičíme 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-monday:3": {
+    "originalName": "Rack pulls",
+    "note": "3× 3 · RPE 7-10 · shazovaná\nDělej série po 3 opakováních a přidávej zátěž, dokud sotva nezvládneš 3"
+  },
+  "creeping-death-w12-monday|Rack pulls": {
+    "originalName": "Rack pulls",
+    "note": "3× 3 · RPE 7-10 · shazovaná\nDělej série po 3 opakováních a přidávej zátěž, dokud sotva nezvládneš 3"
+  },
+  "creeping-death-w12-monday:4": {
+    "originalName": "Farmer’s walk",
+    "note": "3× · RPE 8\nV každé sérii udělej celkem 20 kroků, 10 každou nohou"
+  },
+  "creeping-death-w12-monday|Farmer’s walk": {
+    "originalName": "Farmer’s walk",
+    "note": "3× · RPE 8\nV každé sérii udělej celkem 20 kroků, 10 každou nohou"
+  },
+  "creeping-death-w12-monday:5": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w12-monday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 9"
+  },
+  "creeping-death-w12-monday:6": {
+    "originalName": "Machine curls",
+    "note": "4× 8 · RPE 9-10\nProveď 4 série po 8 opakováních s velmi silnou kontrakcí a výdrží 2 s v horní pozici každého opakování"
+  },
+  "creeping-death-w12-monday|Machine curls": {
+    "originalName": "Machine curls",
+    "note": "4× 8 · RPE 9-10\nProveď 4 série po 8 opakováních s velmi silnou kontrakcí a výdrží 2 s v horní pozici každého opakování"
+  },
+  "creeping-death-w12-monday:7": {
+    "originalName": "Ezbar curls",
+    "note": "4× 20 · RPE 9-10\nNa závěr dne proveď 4 série po 20 opakováních"
+  },
+  "creeping-death-w12-monday|Ezbar curls": {
+    "originalName": "Ezbar curls",
+    "note": "4× 20 · RPE 9-10\nNa závěr dne proveď 4 série po 20 opakováních"
+  },
+  "creeping-death-w12-tuesday:0": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nTeď se vrátíme k postupnému přidávání zátěže až k náročné sérii po 8 opakováních"
+  },
+  "creeping-death-w12-tuesday|Flat dumbell press": {
+    "originalName": "Flat dumbell press",
+    "note": "3× 8 · RPE 9-10\nTeď se vrátíme k postupnému přidávání zátěže až k náročné sérii po 8 opakováních"
+  },
+  "creeping-death-w12-tuesday:1": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nTento týden se dopracuj k nejtěžší sérii po 6 opakováních, bez pauzy"
+  },
+  "creeping-death-w12-tuesday|Incline barbell press": {
+    "originalName": "Incline barbell press",
+    "note": "3× 6 · RPE 8-10\nTento týden se dopracuj k nejtěžší sérii po 6 opakováních, bez pauzy"
+  },
+  "creeping-death-w12-tuesday:2": {
+    "originalName": "Cable crossover",
+    "note": "4× 10 · RPE 10 · shazovaná\nProveď 3 série po 10 opakováních a v poslední sérii chci trojitou shazovanou sérii; Chci maximálně napumpovaný hrudník!"
+  },
+  "creeping-death-w12-tuesday|Cable crossover": {
+    "originalName": "Cable crossover",
+    "note": "4× 10 · RPE 10 · shazovaná\nProveď 3 série po 10 opakováních a v poslední sérii chci trojitou shazovanou sérii; Chci maximálně napumpovaný hrudník!"
+  },
+  "creeping-death-w12-tuesday:3": {
+    "originalName": "Flat dumbell flyes",
+    "note": "3× 10 · RPE 9 · protažení\nProveď 3 série po 10 opakováních, výrazně vypni hrudník a důkladně se protahuj"
+  },
+  "creeping-death-w12-tuesday|Flat dumbell flyes": {
+    "originalName": "Flat dumbell flyes",
+    "note": "3× 10 · RPE 9 · protažení\nProveď 3 série po 10 opakováních, výrazně vypni hrudník a důkladně se protahuj"
+  },
+  "creeping-death-w12-tuesday:4": {
+    "originalName": "Dumbell leaning side lateral",
+    "note": "4× 12 · RPE 9\nProveď 4 série po 12 opakováních"
+  },
+  "creeping-death-w12-tuesday|Dumbell leaning side lateral": {
+    "originalName": "Dumbell leaning side lateral",
+    "note": "4× 12 · RPE 9\nProveď 4 série po 12 opakováních"
+  },
+  "creeping-death-w12-tuesday:5": {
+    "originalName": "Spider crawls",
+    "note": "4× · RPE 9\nV každé sérii vystoupej rukama po stěně nahoru a dolů 3krát"
+  },
+  "creeping-death-w12-tuesday|Spider crawls": {
+    "originalName": "Spider crawls",
+    "note": "4× · RPE 9\nV každé sérii vystoupej rukama po stěně nahoru a dolů 3krát"
+  },
+  "creeping-death-w12-tuesday:6": {
+    "originalName": "Tate press",
+    "note": "4× 10 · RPE 9\nProveď 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-tuesday|Tate press": {
+    "originalName": "Tate press",
+    "note": "4× 10 · RPE 9\nProveď 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-tuesday:7": {
+    "originalName": "Lying extensions",
+    "note": "4× 15 · RPE 9 · protažení\nProveď 4 série po 15 opakováních"
+  },
+  "creeping-death-w12-tuesday|Lying extensions": {
+    "originalName": "Lying extensions",
+    "note": "4× 15 · RPE 9 · protažení\nProveď 4 série po 15 opakováních"
+  },
+  "creeping-death-w12-wednesday:0": {
+    "originalName": "Seated leg curl",
+    "note": "4× 8 · RPE 9 · částečná · protažení\nV poslední sérii sniž zátěž, zkus přidat dalších 10 opakování a potom proveď 15 pomalých částečných opakování z protažené pozice"
+  },
+  "creeping-death-w12-wednesday|Seated leg curl": {
+    "originalName": "Seated leg curl",
+    "note": "4× 8 · RPE 9 · částečná · protažení\nV poslední sérii sniž zátěž, zkus přidat dalších 10 opakování a potom proveď 15 pomalých částečných opakování z protažené pozice"
+  },
+  "creeping-death-w12-wednesday:1": {
+    "originalName": "Leg extension",
+    "note": "4× 10 · RPE 9 · částečná\nV poslední sérii sniž zátěž, zkus přidat dalších 10 opakování a potom proveď 15 pomalých částečných opakování ze spodní pozice"
+  },
+  "creeping-death-w12-wednesday|Leg extension": {
+    "originalName": "Leg extension",
+    "note": "4× 10 · RPE 9 · částečná\nV poslední sérii sniž zátěž, zkus přidat dalších 10 opakování a potom proveď 15 pomalých částečných opakování ze spodní pozice"
+  },
+  "creeping-death-w12-wednesday:2": {
+    "originalName": "Leg press",
+    "note": "4× 15 · RPE 9\nTeď s ní proveď 4 série po 15 opakováních s přestávkami pouze 2 minuty"
+  },
+  "creeping-death-w12-wednesday|Leg press": {
+    "originalName": "Leg press",
+    "note": "4× 15 · RPE 9\nTeď s ní proveď 4 série po 15 opakováních s přestávkami pouze 2 minuty"
+  },
+  "creeping-death-w12-wednesday:3": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 8 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w12-wednesday|Hack squats 1.5s": {
+    "originalName": "Hack squats 1.5s",
+    "note": "3× 8 · RPE 9\nve stylu 1.5 opakování"
+  },
+  "creeping-death-w12-wednesday:4": {
+    "originalName": "Standing calve raise",
+    "note": "4× 8 · RPE 9-10 · protažení\nProváděj série po 25 opakováních"
+  },
+  "creeping-death-w12-wednesday|Standing calve raise": {
+    "originalName": "Standing calve raise",
+    "note": "4× 8 · RPE 9-10 · protažení\nProváděj série po 25 opakováních"
+  },
+  "creeping-death-w12-thursday:0": {
+    "originalName": "Front pulldowns",
+    "note": "4× 8 · RPE 9\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday|Front pulldowns": {
+    "originalName": "Front pulldowns",
+    "note": "4× 8 · RPE 9\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday:1": {
+    "originalName": "Chest supported rows",
+    "note": "4× 8 · RPE 9\nProveď 4 náročné série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday|Chest supported rows": {
+    "originalName": "Chest supported rows",
+    "note": "4× 8 · RPE 9\nProveď 4 náročné série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday:2": {
+    "originalName": "Banded shrugs",
+    "note": "4× 12 · RPE 9\nProveď 4 série po 12 opakováních s pauzou v horní pozici"
+  },
+  "creeping-death-w12-thursday|Banded shrugs": {
+    "originalName": "Banded shrugs",
+    "note": "4× 12 · RPE 9\nProveď 4 série po 12 opakováních s pauzou v horní pozici"
+  },
+  "creeping-death-w12-thursday:3": {
+    "originalName": "Hyperextensions",
+    "note": "4× 12 · RPE 9\nSnaž se o 4 série po 12 opakováních"
+  },
+  "creeping-death-w12-thursday|Hyperextensions": {
+    "originalName": "Hyperextensions",
+    "note": "4× 12 · RPE 9\nSnaž se o 4 série po 12 opakováních"
+  },
+  "creeping-death-w12-thursday:4": {
+    "originalName": "Barbell curls",
+    "note": "4× 8 · RPE 9\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday|Barbell curls": {
+    "originalName": "Barbell curls",
+    "note": "4× 8 · RPE 9\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-thursday:5": {
+    "originalName": "Hammer curls",
+    "note": "4× 10 · RPE 9\nProveď 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-thursday|Hammer curls": {
+    "originalName": "Hammer curls",
+    "note": "4× 10 · RPE 9\nProveď 4 série po 10 opakováních"
+  },
+  "creeping-death-w12-thursday:6": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w12-thursday|Hanging leg raises": {
+    "originalName": "Hanging leg raises",
+    "note": "6× · RPE 10\ndo selhání"
+  },
+  "creeping-death-w12-friday:0": {
+    "originalName": "Machine press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 8"
+  },
+  "creeping-death-w12-friday|Machine press": {
+    "originalName": "Machine press",
+    "note": "3× · RPE 8-10\nPostupně se dostaňte na náročných 8"
+  },
+  "creeping-death-w12-friday:1": {
+    "originalName": "Dumbell press",
+    "note": "4× 8 · supersérie\nSpouštění musí trvat 4 s"
+  },
+  "creeping-death-w12-friday|Dumbell press": {
+    "originalName": "Dumbell press",
+    "note": "4× 8 · supersérie\nSpouštění musí trvat 4 s"
+  },
+  "creeping-death-w12-friday:2": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× · RPE 9 · protažení\nSpouštění musí trvat 4 s"
+  },
+  "creeping-death-w12-friday|Dumbell flat fly": {
+    "originalName": "Dumbell flat fly",
+    "note": "4× · RPE 9 · protažení\nSpouštění musí trvat 4 s"
+  },
+  "creeping-death-w12-friday:3": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w12-friday|Dumbell bent over side laterals": {
+    "originalName": "Dumbell bent over side laterals",
+    "note": "4× 15 · supersérie\nProveďte 15 opakování a potom ihned přejděte na:"
+  },
+  "creeping-death-w12-friday:4": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w12-friday|Spidercrawls": {
+    "originalName": "Spidercrawls",
+    "note": "4× · RPE 9\nV každé sérii přejděte po zdi nahoru a dolů 3 krát"
+  },
+  "creeping-death-w12-friday:5": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 15 · RPE 9\nProveď 4 série po 15 opakováních"
+  },
+  "creeping-death-w12-friday|Rope pushdowns": {
+    "originalName": "Rope pushdowns",
+    "note": "4× 15 · RPE 9\nProveď 4 série po 15 opakováních"
+  },
+  "creeping-death-w12-friday:6": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 8 · RPE 10 · protažení\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-friday|Pronated kickbacks": {
+    "originalName": "Pronated kickbacks",
+    "note": "4× 8 · RPE 10 · protažení\nProveď 4 série po 8 opakováních"
+  },
+  "creeping-death-w12-saturday:0": {
+    "originalName": "Lying leg curls",
+    "note": "3× 15 · RPE 9\nPo zahřátí proveď 3 série po 15 opakováních"
+  },
+  "creeping-death-w12-saturday|Lying leg curls": {
+    "originalName": "Lying leg curls",
+    "note": "3× 15 · RPE 9\nPo zahřátí proveď 3 série po 15 opakováních"
+  },
+  "creeping-death-w12-saturday:1": {
+    "originalName": "Leg press",
+    "note": "3× 15 · RPE 9-11\nsérii se snaž cvičit nepřetržitě 60 s; Chci 2 poctivé a náročné série po 15 opakováních a potom sniž zátěž na polovinu a ve 3"
+  },
+  "creeping-death-w12-saturday|Leg press": {
+    "originalName": "Leg press",
+    "note": "3× 15 · RPE 9-11\nsérii se snaž cvičit nepřetržitě 60 s; Chci 2 poctivé a náročné série po 15 opakováních a potom sniž zátěž na polovinu a ve 3"
+  },
+  "creeping-death-w12-saturday:2": {
+    "originalName": "One legged squat in Smith",
+    "note": "4× 8 · RPE 9-13\nAž najdeš vhodnou zátěž, proveď 4 série po 8 opakováních; I tento cvik chci provádět pěkně pomalu"
+  },
+  "creeping-death-w12-saturday|One legged squat in Smith": {
+    "originalName": "One legged squat in Smith",
+    "note": "4× 8 · RPE 9-13\nAž najdeš vhodnou zátěž, proveď 4 série po 8 opakováních; I tento cvik chci provádět pěkně pomalu"
+  },
+  "creeping-death-w12-saturday:3": {
+    "originalName": "Banded barbell stiff legged deadlifts",
+    "note": "3× 8 · RPE 9\nProveď 3 série po 8 opakováních s dokonalou technikou"
+  },
+  "creeping-death-w12-saturday|Banded barbell stiff legged deadlifts": {
+    "originalName": "Banded barbell stiff legged deadlifts",
+    "note": "3× 8 · RPE 9\nProveď 3 série po 8 opakováních s dokonalou technikou"
+  },
+  "creeping-death-w12-saturday:4": {
+    "originalName": "Seated calve raises",
+    "note": "6× 8 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  },
+  "creeping-death-w12-saturday|Seated calve raises": {
+    "originalName": "Seated calve raises",
+    "note": "6× 8 · RPE 9 · protažení\nPři posledním opakování každé série vydržte v protažení 10 s"
+  }
+}

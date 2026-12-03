@@ -1,0 +1,4205 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "filename": "training.xlsx",
+    "sha256": "8ac1b86c250617d5ea6e2c4576de077e3eac54a990b2f12e9530802c1f8515b3"
+  },
+  "rules": {
+    "incrementKg": 2.5,
+    "lvhiTopTarget": 8,
+    "lvhiBackoffTarget": 12,
+    "nubretSets": 4,
+    "nubretCriterion": "total",
+    "nubretTarget": 15,
+    "nubretReduceBelow": 10
+  },
+  "workouts": [
+    {
+      "id": "A",
+      "name": "Trénink A",
+      "title": "Trénink A - Horní A",
+      "exercises": [
+        {
+          "id": "A-8e96a43078cc",
+          "name": "Tlaky na šikmé lavici (JČ/VČ)",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-12",
+          "restSeconds": 180.0,
+          "topWeight": 90.0,
+          "backoffWeight": 80.0,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:2",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                11,
+                12,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 90.0,
+              "backoffWeight": 80.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 180.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 2,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Tlaky na šikmé lavici (JČ/VČ)",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  180.0,
+                  90.0,
+                  80.0,
+                  11.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I2:M2)",
+                  "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N2": "=SUM(I2:M2)",
+                  "O2": "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "P2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Tlaky na šikmé lavici (JČ/VČ)",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  180.0,
+                  90.0,
+                  80.0,
+                  11.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  23,
+                  "-",
+                  "Zvýšit obě váhy",
+                  "92,5 / 82,5",
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "A-c9b8d7aec40d",
+          "name": "Shyby se zátěží / Těžké stahování kladky",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-12",
+          "restSeconds": 150.0,
+          "topWeight": 82.5,
+          "backoffWeight": 82.5,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:3",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                9,
+                10,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 80.0,
+              "backoffWeight": 80.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 150.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 3,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Shyby se zátěží / Těžké stahování kladky",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  80.0,
+                  80.0,
+                  9.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I3:M3)",
+                  "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N3": "=SUM(I3:M3)",
+                  "O3": "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "P3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Shyby se zátěží / Těžké stahování kladky",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  80.0,
+                  80.0,
+                  9.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  19,
+                  "-",
+                  "Zvýšit Top set",
+                  "82,5 / 80",
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "A:11",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 82.5,
+              "backoffWeight": 82.5,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 150.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 11,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Shyby se zátěží / Těžké stahování kladky",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  82.5,
+                  82.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I11:M11)",
+                  "=IF(D11=\"Nubret\", IF(ISNUMBER(M11), M11/I11, L11/I11), \"-\")",
+                  "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), \"Zvýšit obě váhy\", IF(I11>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D11=\"Nubret\", IF(N11>=60, \"Zvýšit váhu\", IF(L11<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), (G11+2.5)&\" / \"&(H11+2.5), IF(I11>=8, (G11+2.5)&\" / \"&H11, G11&\" / \"&H11)), IF(D11=\"Nubret\", IF(N11>=60, G11+2.5, IF(L11<10, G11-2.5, G11)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N11": "=SUM(I11:M11)",
+                  "O11": "=IF(D11=\"Nubret\", IF(ISNUMBER(M11), M11/I11, L11/I11), \"-\")",
+                  "P11": "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), \"Zvýšit obě váhy\", IF(I11>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D11=\"Nubret\", IF(N11>=60, \"Zvýšit váhu\", IF(L11<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q11": "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), (G11+2.5)&\" / \"&(H11+2.5), IF(I11>=8, (G11+2.5)&\" / \"&H11, G11&\" / \"&H11)), IF(D11=\"Nubret\", IF(N11>=60, G11+2.5, IF(L11<10, G11-2.5, G11)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Shyby se zátěží / Těžké stahování kladky",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  82.5,
+                  82.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "-",
+                  "Přidat opakování",
+                  "82,5 / 82,5",
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "A-7d7c1b918f93",
+          "name": "Střihy na kladkách",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 30.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:4",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                10,
+                null
+              ],
+              "topWeight": 30.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 4,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Střihy na kladkách",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  30.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  10.0,
+                  null,
+                  "=SUM(I4:M4)",
+                  "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N4": "=SUM(I4:M4)",
+                  "O4": "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "P4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Střihy na kladkách",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  30.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  10.0,
+                  null,
+                  55,
+                  0.6666666667,
+                  "Přidat opakování",
+                  30,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "A:12",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 30.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 12,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Střihy na kladkách",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  30.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I12:M12)",
+                  "=IF(D12=\"Nubret\", IF(ISNUMBER(M12), M12/I12, L12/I12), \"-\")",
+                  "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), \"Zvýšit obě váhy\", IF(I12>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D12=\"Nubret\", IF(N12>=60, \"Zvýšit váhu\", IF(L12<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), (G12+2.5)&\" / \"&(H12+2.5), IF(I12>=8, (G12+2.5)&\" / \"&H12, G12&\" / \"&H12)), IF(D12=\"Nubret\", IF(N12>=60, G12+2.5, IF(L12<10, G12-2.5, G12)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N12": "=SUM(I12:M12)",
+                  "O12": "=IF(D12=\"Nubret\", IF(ISNUMBER(M12), M12/I12, L12/I12), \"-\")",
+                  "P12": "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), \"Zvýšit obě váhy\", IF(I12>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D12=\"Nubret\", IF(N12>=60, \"Zvýšit váhu\", IF(L12<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q12": "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), (G12+2.5)&\" / \"&(H12+2.5), IF(I12>=8, (G12+2.5)&\" / \"&H12, G12&\" / \"&H12)), IF(D12=\"Nubret\", IF(N12>=60, G12+2.5, IF(L12<10, G12-2.5, G12)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Střihy na kladkách",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  30.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  27.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "A-38a2560b1d7b",
+          "name": "lat pulldown jedna ruka",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 27.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:5",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                15,
+                14,
+                12,
+                11,
+                null
+              ],
+              "topWeight": 27.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 5,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "lat pulldown jedna ruka",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  27.0,
+                  null,
+                  15.0,
+                  14.0,
+                  12.0,
+                  11.0,
+                  null,
+                  "=SUM(I5:M5)",
+                  "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N5": "=SUM(I5:M5)",
+                  "O5": "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "P5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "lat pulldown jedna ruka",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  27.0,
+                  null,
+                  15.0,
+                  14.0,
+                  12.0,
+                  11.0,
+                  null,
+                  52,
+                  0.7333333333,
+                  "Přidat opakování",
+                  27,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "A:13",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 27.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 13,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "lat pulldown jedna ruka",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  27.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I13:M13)",
+                  "=IF(D13=\"Nubret\", IF(ISNUMBER(M13), M13/I13, L13/I13), \"-\")",
+                  "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), \"Zvýšit obě váhy\", IF(I13>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D13=\"Nubret\", IF(N13>=60, \"Zvýšit váhu\", IF(L13<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), (G13+2.5)&\" / \"&(H13+2.5), IF(I13>=8, (G13+2.5)&\" / \"&H13, G13&\" / \"&H13)), IF(D13=\"Nubret\", IF(N13>=60, G13+2.5, IF(L13<10, G13-2.5, G13)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N13": "=SUM(I13:M13)",
+                  "O13": "=IF(D13=\"Nubret\", IF(ISNUMBER(M13), M13/I13, L13/I13), \"-\")",
+                  "P13": "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), \"Zvýšit obě váhy\", IF(I13>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D13=\"Nubret\", IF(N13>=60, \"Zvýšit váhu\", IF(L13<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q13": "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), (G13+2.5)&\" / \"&(H13+2.5), IF(I13>=8, (G13+2.5)&\" / \"&H13, G13&\" / \"&H13)), IF(D13=\"Nubret\", IF(N13>=60, G13+2.5, IF(L13<10, G13-2.5, G13)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "lat pulldown jedna ruka",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  27.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  24.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "A-4cbb284dbee2",
+          "name": "Upažování s JČ nebo na kladce",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": null,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:6",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                15,
+                12,
+                10,
+                10,
+                null
+              ],
+              "topWeight": null,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 6,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Upažování s JČ nebo na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  "2026-05-11T00:00:00",
+                  null,
+                  15.0,
+                  12.0,
+                  10.0,
+                  10.0,
+                  null,
+                  "=SUM(I6:M6)",
+                  "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N6": "=SUM(I6:M6)",
+                  "O6": "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "P6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "Upažování s JČ nebo na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  "2026-05-11T00:00:00",
+                  null,
+                  15.0,
+                  12.0,
+                  10.0,
+                  10.0,
+                  null,
+                  47,
+                  0.6666666667,
+                  "Přidat opakování",
+                  "2026-05-11T00:00:00",
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "INVALID_WEIGHT",
+                  "column": 7,
+                  "value": "2026-05-11T00:00:00",
+                  "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu."
+                }
+              ]
+            },
+            {
+              "id": "A:14",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": null,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 14,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Upažování s JČ nebo na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  "2026-05-11T00:00:00",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I14:M14)",
+                  "=IF(D14=\"Nubret\", IF(ISNUMBER(M14), M14/I14, L14/I14), \"-\")",
+                  "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), \"Zvýšit obě váhy\", IF(I14>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D14=\"Nubret\", IF(N14>=60, \"Zvýšit váhu\", IF(L14<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), (G14+2.5)&\" / \"&(H14+2.5), IF(I14>=8, (G14+2.5)&\" / \"&H14, G14&\" / \"&H14)), IF(D14=\"Nubret\", IF(N14>=60, G14+2.5, IF(L14<10, G14-2.5, G14)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N14": "=SUM(I14:M14)",
+                  "O14": "=IF(D14=\"Nubret\", IF(ISNUMBER(M14), M14/I14, L14/I14), \"-\")",
+                  "P14": "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), \"Zvýšit obě váhy\", IF(I14>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D14=\"Nubret\", IF(N14>=60, \"Zvýšit váhu\", IF(L14<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q14": "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), (G14+2.5)&\" / \"&(H14+2.5), IF(I14>=8, (G14+2.5)&\" / \"&H14, G14&\" / \"&H14)), IF(D14=\"Nubret\", IF(N14>=60, G14+2.5, IF(L14<10, G14-2.5, G14)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "Upažování s JČ nebo na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  "2026-05-11T00:00:00",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  "2026-05-08T12:00:00",
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "INVALID_WEIGHT",
+                  "column": 7,
+                  "value": "2026-05-11T00:00:00",
+                  "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu."
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "code": "INVALID_WEIGHT",
+              "column": 7,
+              "value": "2026-05-11T00:00:00",
+              "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+              "workoutId": "A",
+              "exerciseId": "A-4cbb284dbee2",
+              "sourceRow": 6
+            },
+            {
+              "code": "INVALID_WEIGHT",
+              "column": 7,
+              "value": "2026-05-11T00:00:00",
+              "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+              "workoutId": "A",
+              "exerciseId": "A-4cbb284dbee2",
+              "sourceRow": 14
+            }
+          ]
+        },
+        {
+          "id": "A-e4929463122c",
+          "name": "SS1-A: Bicepsový zdvih s EZ činkou",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 0.0,
+          "topWeight": 22.5,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:7",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                13,
+                null
+              ],
+              "topWeight": 22.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 0.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 7,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "SS1-A: Bicepsový zdvih s EZ činkou",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  22.5,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  "=SUM(I7:M7)",
+                  "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N7": "=SUM(I7:M7)",
+                  "O7": "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "P7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "SS1-A: Bicepsový zdvih s EZ činkou",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  22.5,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  58,
+                  0.8666666667,
+                  "Přidat opakování",
+                  22.5,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "A:15",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 22.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 0.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 15,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "SS1-A: Bicepsový zdvih s EZ činkou",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  22.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I15:M15)",
+                  "=IF(D15=\"Nubret\", IF(ISNUMBER(M15), M15/I15, L15/I15), \"-\")",
+                  "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), \"Zvýšit obě váhy\", IF(I15>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D15=\"Nubret\", IF(N15>=60, \"Zvýšit váhu\", IF(L15<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), (G15+2.5)&\" / \"&(H15+2.5), IF(I15>=8, (G15+2.5)&\" / \"&H15, G15&\" / \"&H15)), IF(D15=\"Nubret\", IF(N15>=60, G15+2.5, IF(L15<10, G15-2.5, G15)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N15": "=SUM(I15:M15)",
+                  "O15": "=IF(D15=\"Nubret\", IF(ISNUMBER(M15), M15/I15, L15/I15), \"-\")",
+                  "P15": "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), \"Zvýšit obě váhy\", IF(I15>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D15=\"Nubret\", IF(N15>=60, \"Zvýšit váhu\", IF(L15<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q15": "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), (G15+2.5)&\" / \"&(H15+2.5), IF(I15>=8, (G15+2.5)&\" / \"&H15, G15&\" / \"&H15)), IF(D15=\"Nubret\", IF(N15>=60, G15+2.5, IF(L15<10, G15-2.5, G15)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "SS1-A: Bicepsový zdvih s EZ činkou",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  22.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  20,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "A-f89f2224c0d3",
+          "name": "SS1-B: Triceps tlaky stroj před hlavou",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 36.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "A:8",
+              "date": "2026-10-26",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                13,
+                null
+              ],
+              "topWeight": 36.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 8,
+                "raw": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "SS1-B: Triceps tlaky stroj před hlavou ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  36.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  "=SUM(I8:M8)",
+                  "=IF(D8=\"Nubret\", IF(ISNUMBER(M8), M8/I8, L8/I8), \"-\")",
+                  "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), \"Zvýšit obě váhy\", IF(I8>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D8=\"Nubret\", IF(N8>=60, \"Zvýšit váhu\", IF(L8<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), (G8+2.5)&\" / \"&(H8+2.5), IF(I8>=8, (G8+2.5)&\" / \"&H8, G8&\" / \"&H8)), IF(D8=\"Nubret\", IF(N8>=60, G8+2.5, IF(L8<10, G8-2.5, G8)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N8": "=SUM(I8:M8)",
+                  "O8": "=IF(D8=\"Nubret\", IF(ISNUMBER(M8), M8/I8, L8/I8), \"-\")",
+                  "P8": "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), \"Zvýšit obě váhy\", IF(I8>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D8=\"Nubret\", IF(N8>=60, \"Zvýšit váhu\", IF(L8<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q8": "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), (G8+2.5)&\" / \"&(H8+2.5), IF(I8>=8, (G8+2.5)&\" / \"&H8, G8&\" / \"&H8)), IF(D8=\"Nubret\", IF(N8>=60, G8+2.5, IF(L8<10, G8-2.5, G8)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-26T00:00:00",
+                  "Trénink A",
+                  "SS1-B: Triceps tlaky stroj před hlavou ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  36.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  58,
+                  0.8666666667,
+                  "Přidat opakování",
+                  36,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "A:16",
+              "date": "2026-11-02",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 36.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink A - Horní A",
+                "row": 16,
+                "raw": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "SS1-B: Triceps tlaky stroj před hlavou ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  36.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I16:M16)",
+                  "=IF(D16=\"Nubret\", IF(ISNUMBER(M16), M16/I16, L16/I16), \"-\")",
+                  "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), \"Zvýšit obě váhy\", IF(I16>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D16=\"Nubret\", IF(N16>=60, \"Zvýšit váhu\", IF(L16<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), (G16+2.5)&\" / \"&(H16+2.5), IF(I16>=8, (G16+2.5)&\" / \"&H16, G16&\" / \"&H16)), IF(D16=\"Nubret\", IF(N16>=60, G16+2.5, IF(L16<10, G16-2.5, G16)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N16": "=SUM(I16:M16)",
+                  "O16": "=IF(D16=\"Nubret\", IF(ISNUMBER(M16), M16/I16, L16/I16), \"-\")",
+                  "P16": "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), \"Zvýšit obě váhy\", IF(I16>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D16=\"Nubret\", IF(N16>=60, \"Zvýšit váhu\", IF(L16<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q16": "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), (G16+2.5)&\" / \"&(H16+2.5), IF(I16>=8, (G16+2.5)&\" / \"&H16, G16&\" / \"&H16)), IF(D16=\"Nubret\", IF(N16>=60, G16+2.5, IF(L16<10, G16-2.5, G16)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-02T00:00:00",
+                  "Trénink A",
+                  "SS1-B: Triceps tlaky stroj před hlavou ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  36.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  33.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "sourceRows": [
+        {
+          "sheet": "Trénink A - Horní A",
+          "row": 9,
+          "raw": [
+            "📌 TÝDEN 1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "formulas": {},
+          "cached": [
+            "📌 TÝDEN 1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "sheet": "Trénink A - Horní A",
+          "row": 10,
+          "raw": [
+            "📌 TÝDEN 2",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "formulas": {},
+          "cached": [
+            "📌 TÝDEN 2",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "sheet": "Trénink A - Horní A",
+          "row": 17,
+          "raw": [
+            "2001-01-08T00:00:00",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "formulas": {},
+          "cached": [
+            "2001-01-08T00:00:00",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Trénink B",
+      "title": "Trénink B - Dolní A",
+      "exercises": [
+        {
+          "id": "B-3410f5a06b58",
+          "name": "Hacken dřep / Legpress",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 10-12",
+          "restSeconds": 180.0,
+          "topWeight": 154.0,
+          "backoffWeight": 131.0,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "B:2",
+              "date": "2026-10-27",
+              "status": "completed",
+              "reps": [
+                8,
+                12,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 154.0,
+              "backoffWeight": 131.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 10-12",
+              "restSeconds": 180.0,
+              "source": {
+                "sheet": "Trénink B - Dolní A",
+                "row": 2,
+                "raw": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Hacken dřep / Legpress",
+                  "LVHI",
+                  "1x 6-8 + 1x 10-12",
+                  180.0,
+                  154.0,
+                  131.0,
+                  8.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I2:M2)",
+                  "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N2": "=SUM(I2:M2)",
+                  "O2": "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "P2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Hacken dřep / Legpress",
+                  "LVHI",
+                  "1x 6-8 + 1x 10-12",
+                  180.0,
+                  154.0,
+                  131.0,
+                  8.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  20,
+                  "-",
+                  "Zvýšit obě váhy",
+                  "156,5 / 133,5",
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "B-d927c5119893",
+          "name": "Zakopávání vleže",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-12",
+          "restSeconds": 120.0,
+          "topWeight": 57.0,
+          "backoffWeight": 43.0,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "B:3",
+              "date": "2026-10-27",
+              "status": "completed",
+              "reps": [
+                9,
+                12,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 57.0,
+              "backoffWeight": 43.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 120.0,
+              "source": {
+                "sheet": "Trénink B - Dolní A",
+                "row": 3,
+                "raw": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Zakopávání vleže",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  120.0,
+                  57.0,
+                  43.0,
+                  9.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I3:M3)",
+                  "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N3": "=SUM(I3:M3)",
+                  "O3": "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "P3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Zakopávání vleže",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  120.0,
+                  57.0,
+                  43.0,
+                  9.0,
+                  12.0,
+                  null,
+                  null,
+                  null,
+                  21,
+                  "-",
+                  "Zvýšit obě váhy",
+                  "59,5 / 45,5",
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "B-2d12ebc85697",
+          "name": "Předkopávání na stroji",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 23.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "B:4",
+              "date": "2026-10-27",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                12,
+                null
+              ],
+              "topWeight": 23.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink B - Dolní A",
+                "row": 4,
+                "raw": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Předkopávání na stroji",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  23.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  12.0,
+                  null,
+                  "=SUM(I4:M4)",
+                  "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N4": "=SUM(I4:M4)",
+                  "O4": "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "P4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Předkopávání na stroji",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  23.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  12.0,
+                  null,
+                  57,
+                  0.8,
+                  "Přidat opakování",
+                  23,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "B-27694f503b94",
+          "name": "Výpony na lýtka vsedě",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 40.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "B:5",
+              "date": "2026-10-27",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                8,
+                null
+              ],
+              "topWeight": 40.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink B - Dolní A",
+                "row": 5,
+                "raw": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Výpony na lýtka vsedě",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  40.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  8.0,
+                  null,
+                  "=SUM(I5:M5)",
+                  "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N5": "=SUM(I5:M5)",
+                  "O5": "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "P5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Výpony na lýtka vsedě",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  40.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  8.0,
+                  null,
+                  53,
+                  0.5333333333,
+                  "Snížit váhu",
+                  37.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "B-6c4d7e654ad3",
+          "name": "Zvedání nohou ve visu",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 36.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "B:6",
+              "date": "2026-10-27",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                13,
+                0,
+                null
+              ],
+              "topWeight": 36.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink B - Dolní A",
+                "row": 6,
+                "raw": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Zvedání nohou ve visu",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  36.0,
+                  null,
+                  15.0,
+                  15.0,
+                  13.0,
+                  0.0,
+                  null,
+                  "=SUM(I6:M6)",
+                  "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N6": "=SUM(I6:M6)",
+                  "O6": "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "P6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-27T00:00:00",
+                  "Trénink B",
+                  "Zvedání nohou ve visu",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  36.0,
+                  null,
+                  15.0,
+                  15.0,
+                  13.0,
+                  0.0,
+                  null,
+                  43,
+                  0,
+                  "Snížit váhu",
+                  33.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "sourceRows": []
+    },
+    {
+      "id": "C",
+      "name": "Trénink C",
+      "title": "Trénink C - Horní B",
+      "exercises": [
+        {
+          "id": "C-400a6558e0d5",
+          "name": "Přítahy s oporou hrudníku prime",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-12",
+          "restSeconds": 180.0,
+          "topWeight": 90.0,
+          "backoffWeight": 90.0,
+          "note": "střední pozice, 2. 25kg spodní pozice ",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:2",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                9,
+                11,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 90.0,
+              "backoffWeight": 90.0,
+              "note": "střední pozice, 2. 25kg spodní pozice ",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 180.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 2,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Přítahy s oporou hrudníku prime",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  180.0,
+                  90.0,
+                  90.0,
+                  9.0,
+                  11.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I2:M2)",
+                  "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))",
+                  "střední pozice, 2. 25kg spodní pozice "
+                ],
+                "formulas": {
+                  "N2": "=SUM(I2:M2)",
+                  "O2": "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "P2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Přítahy s oporou hrudníku prime",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  180.0,
+                  90.0,
+                  90.0,
+                  9.0,
+                  11.0,
+                  null,
+                  null,
+                  null,
+                  20,
+                  "-",
+                  "Zvýšit Top set",
+                  "92,5 / 90",
+                  "střední pozice, 2. 25kg spodní pozice "
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-0c4831a74cb9",
+          "name": "Viking press",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-12",
+          "restSeconds": 150.0,
+          "topWeight": 112.5,
+          "backoffWeight": 96.5,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:3",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                9,
+                9,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 110.0,
+              "backoffWeight": 94.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 150.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 3,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Viking press",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  110.0,
+                  94.0,
+                  9.0,
+                  9.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I3:M3)",
+                  "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N3": "=SUM(I3:M3)",
+                  "O3": "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "P3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Viking press",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  110.0,
+                  94.0,
+                  9.0,
+                  9.0,
+                  null,
+                  null,
+                  null,
+                  18,
+                  "-",
+                  "Zvýšit Top set",
+                  "112,5 / 94",
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:11",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 112.5,
+              "backoffWeight": 96.5,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-12",
+              "restSeconds": 150.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 11,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Viking press",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  112.5,
+                  96.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I11:M11)",
+                  "=IF(D11=\"Nubret\", IF(ISNUMBER(M11), M11/I11, L11/I11), \"-\")",
+                  "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), \"Zvýšit obě váhy\", IF(I11>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D11=\"Nubret\", IF(N11>=60, \"Zvýšit váhu\", IF(L11<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), (G11+2.5)&\" / \"&(H11+2.5), IF(I11>=8, (G11+2.5)&\" / \"&H11, G11&\" / \"&H11)), IF(D11=\"Nubret\", IF(N11>=60, G11+2.5, IF(L11<10, G11-2.5, G11)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N11": "=SUM(I11:M11)",
+                  "O11": "=IF(D11=\"Nubret\", IF(ISNUMBER(M11), M11/I11, L11/I11), \"-\")",
+                  "P11": "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), \"Zvýšit obě váhy\", IF(I11>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D11=\"Nubret\", IF(N11>=60, \"Zvýšit váhu\", IF(L11<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q11": "=IF(D11=\"LVHI\", IF(AND(I11>=8, J11>=12), (G11+2.5)&\" / \"&(H11+2.5), IF(I11>=8, (G11+2.5)&\" / \"&H11, G11&\" / \"&H11)), IF(D11=\"Nubret\", IF(N11>=60, G11+2.5, IF(L11<10, G11-2.5, G11)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Viking press",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-12",
+                  150.0,
+                  112.5,
+                  96.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "-",
+                  "Přidat opakování",
+                  "112,5 / 96,5",
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-1352a5b26434",
+          "name": "Tlaky na stroji na hrudník  vleze",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 77.5,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:4",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                13,
+                6,
+                6,
+                5,
+                null
+              ],
+              "topWeight": 80.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 4,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Tlaky na stroji na hrudník  vleze ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  80.0,
+                  null,
+                  13.0,
+                  6.0,
+                  6.0,
+                  5.0,
+                  null,
+                  "=SUM(I4:M4)",
+                  "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N4": "=SUM(I4:M4)",
+                  "O4": "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "P4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Tlaky na stroji na hrudník  vleze ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  80.0,
+                  null,
+                  13.0,
+                  6.0,
+                  6.0,
+                  5.0,
+                  null,
+                  30,
+                  0.3846153846,
+                  "Snížit váhu",
+                  77.5,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:12",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 77.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 12,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Tlaky na stroji na hrudník  vleze ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  77.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I12:M12)",
+                  "=IF(D12=\"Nubret\", IF(ISNUMBER(M12), M12/I12, L12/I12), \"-\")",
+                  "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), \"Zvýšit obě váhy\", IF(I12>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D12=\"Nubret\", IF(N12>=60, \"Zvýšit váhu\", IF(L12<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), (G12+2.5)&\" / \"&(H12+2.5), IF(I12>=8, (G12+2.5)&\" / \"&H12, G12&\" / \"&H12)), IF(D12=\"Nubret\", IF(N12>=60, G12+2.5, IF(L12<10, G12-2.5, G12)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N12": "=SUM(I12:M12)",
+                  "O12": "=IF(D12=\"Nubret\", IF(ISNUMBER(M12), M12/I12, L12/I12), \"-\")",
+                  "P12": "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), \"Zvýšit obě váhy\", IF(I12>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D12=\"Nubret\", IF(N12>=60, \"Zvýšit váhu\", IF(L12<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q12": "=IF(D12=\"LVHI\", IF(AND(I12>=8, J12>=12), (G12+2.5)&\" / \"&(H12+2.5), IF(I12>=8, (G12+2.5)&\" / \"&H12, G12&\" / \"&H12)), IF(D12=\"Nubret\", IF(N12>=60, G12+2.5, IF(L12<10, G12-2.5, G12)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Tlaky na stroji na hrudník  vleze ",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  77.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  75,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-bd11754b1626",
+          "name": "Přítahy spodní kladky vsedě prime",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 42.5,
+          "backoffWeight": null,
+          "note": "2x 15 spodní, 1x spodní a střed, 1x střední ",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:5",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                15,
+                null
+              ],
+              "topWeight": 40.0,
+              "backoffWeight": null,
+              "note": "2x 15 spodní, 1x spodní a střed, 1x střední ",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 5,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Přítahy spodní kladky vsedě prime",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  40.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  "=SUM(I5:M5)",
+                  "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))",
+                  "2x 15 spodní, 1x spodní a střed, 1x střední "
+                ],
+                "formulas": {
+                  "N5": "=SUM(I5:M5)",
+                  "O5": "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "P5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "Přítahy spodní kladky vsedě prime",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  40.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  60,
+                  1,
+                  "Zvýšit váhu",
+                  42.5,
+                  "2x 15 spodní, 1x spodní a střed, 1x střední "
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:13",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 42.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 13,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Přítahy spodní kladky vsedě prime",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  42.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I13:M13)",
+                  "=IF(D13=\"Nubret\", IF(ISNUMBER(M13), M13/I13, L13/I13), \"-\")",
+                  "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), \"Zvýšit obě váhy\", IF(I13>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D13=\"Nubret\", IF(N13>=60, \"Zvýšit váhu\", IF(L13<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), (G13+2.5)&\" / \"&(H13+2.5), IF(I13>=8, (G13+2.5)&\" / \"&H13, G13&\" / \"&H13)), IF(D13=\"Nubret\", IF(N13>=60, G13+2.5, IF(L13<10, G13-2.5, G13)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N13": "=SUM(I13:M13)",
+                  "O13": "=IF(D13=\"Nubret\", IF(ISNUMBER(M13), M13/I13, L13/I13), \"-\")",
+                  "P13": "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), \"Zvýšit obě váhy\", IF(I13>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D13=\"Nubret\", IF(N13>=60, \"Zvýšit váhu\", IF(L13<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q13": "=IF(D13=\"LVHI\", IF(AND(I13>=8, J13>=12), (G13+2.5)&\" / \"&(H13+2.5), IF(I13>=8, (G13+2.5)&\" / \"&H13, G13&\" / \"&H13)), IF(D13=\"Nubret\", IF(N13>=60, G13+2.5, IF(L13<10, G13-2.5, G13)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "Přítahy spodní kladky vsedě prime",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  42.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  40,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-a1d6916e10d0",
+          "name": "zadní ramena vrchní kladka 1 ruka",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 12.5,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:6",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                15,
+                null
+              ],
+              "topWeight": 10.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 6,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "zadní ramena vrchní kladka 1 ruka",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  10.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  "=SUM(I6:M6)",
+                  "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N6": "=SUM(I6:M6)",
+                  "O6": "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "P6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "zadní ramena vrchní kladka 1 ruka",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  10.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  60,
+                  1,
+                  "Zvýšit váhu",
+                  12.5,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:14",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 12.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 14,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "zadní ramena vrchní kladka 1 ruka",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  12.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I14:M14)",
+                  "=IF(D14=\"Nubret\", IF(ISNUMBER(M14), M14/I14, L14/I14), \"-\")",
+                  "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), \"Zvýšit obě váhy\", IF(I14>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D14=\"Nubret\", IF(N14>=60, \"Zvýšit váhu\", IF(L14<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), (G14+2.5)&\" / \"&(H14+2.5), IF(I14>=8, (G14+2.5)&\" / \"&H14, G14&\" / \"&H14)), IF(D14=\"Nubret\", IF(N14>=60, G14+2.5, IF(L14<10, G14-2.5, G14)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N14": "=SUM(I14:M14)",
+                  "O14": "=IF(D14=\"Nubret\", IF(ISNUMBER(M14), M14/I14, L14/I14), \"-\")",
+                  "P14": "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), \"Zvýšit obě váhy\", IF(I14>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D14=\"Nubret\", IF(N14>=60, \"Zvýšit váhu\", IF(L14<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q14": "=IF(D14=\"LVHI\", IF(AND(I14>=8, J14>=12), (G14+2.5)&\" / \"&(H14+2.5), IF(I14>=8, (G14+2.5)&\" / \"&H14, G14&\" / \"&H14)), IF(D14=\"Nubret\", IF(N14>=60, G14+2.5, IF(L14<10, G14-2.5, G14)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "zadní ramena vrchní kladka 1 ruka",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  12.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  10,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-e87e4ab1a77e",
+          "name": "Lateral Raises",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 7.5,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:7",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                12,
+                10,
+                null
+              ],
+              "topWeight": 7.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 7,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink C",
+                  "Lateral Raises",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  7.5,
+                  null,
+                  15.0,
+                  15.0,
+                  12.0,
+                  10.0,
+                  null,
+                  "=SUM(I7:M7)",
+                  "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N7": "=SUM(I7:M7)",
+                  "O7": "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "P7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink C",
+                  "Lateral Raises",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  7.5,
+                  null,
+                  15.0,
+                  15.0,
+                  12.0,
+                  10.0,
+                  null,
+                  52,
+                  0.6666666667,
+                  "Přidat opakování",
+                  7.5,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:15",
+              "date": "2026-11-06",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 7.5,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 15,
+                "raw": [
+                  "2026-11-06T00:00:00",
+                  "Trénink C",
+                  "Lateral Raises",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  7.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I15:M15)",
+                  "=IF(D15=\"Nubret\", IF(ISNUMBER(M15), M15/I15, L15/I15), \"-\")",
+                  "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), \"Zvýšit obě váhy\", IF(I15>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D15=\"Nubret\", IF(N15>=60, \"Zvýšit váhu\", IF(L15<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), (G15+2.5)&\" / \"&(H15+2.5), IF(I15>=8, (G15+2.5)&\" / \"&H15, G15&\" / \"&H15)), IF(D15=\"Nubret\", IF(N15>=60, G15+2.5, IF(L15<10, G15-2.5, G15)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N15": "=SUM(I15:M15)",
+                  "O15": "=IF(D15=\"Nubret\", IF(ISNUMBER(M15), M15/I15, L15/I15), \"-\")",
+                  "P15": "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), \"Zvýšit obě váhy\", IF(I15>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D15=\"Nubret\", IF(N15>=60, \"Zvýšit váhu\", IF(L15<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q15": "=IF(D15=\"LVHI\", IF(AND(I15>=8, J15>=12), (G15+2.5)&\" / \"&(H15+2.5), IF(I15>=8, (G15+2.5)&\" / \"&H15, G15&\" / \"&H15)), IF(D15=\"Nubret\", IF(N15>=60, G15+2.5, IF(L15<10, G15-2.5, G15)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-06T00:00:00",
+                  "Trénink C",
+                  "Lateral Raises",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  7.5,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "C-78b50f94a265",
+          "name": "SS2-A: Kladivové zdvihy s JČ",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 0.0,
+          "topWeight": null,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:8",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                12,
+                null
+              ],
+              "topWeight": null,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 0.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 8,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "SS2-A: Kladivové zdvihy s JČ",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  "2026-05-22T00:00:00",
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  12.0,
+                  null,
+                  "=SUM(I8:M8)",
+                  "=IF(D8=\"Nubret\", IF(ISNUMBER(M8), M8/I8, L8/I8), \"-\")",
+                  "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), \"Zvýšit obě váhy\", IF(I8>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D8=\"Nubret\", IF(N8>=60, \"Zvýšit váhu\", IF(L8<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), (G8+2.5)&\" / \"&(H8+2.5), IF(I8>=8, (G8+2.5)&\" / \"&H8, G8&\" / \"&H8)), IF(D8=\"Nubret\", IF(N8>=60, G8+2.5, IF(L8<10, G8-2.5, G8)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N8": "=SUM(I8:M8)",
+                  "O8": "=IF(D8=\"Nubret\", IF(ISNUMBER(M8), M8/I8, L8/I8), \"-\")",
+                  "P8": "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), \"Zvýšit obě váhy\", IF(I8>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D8=\"Nubret\", IF(N8>=60, \"Zvýšit váhu\", IF(L8<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q8": "=IF(D8=\"LVHI\", IF(AND(I8>=8, J8>=12), (G8+2.5)&\" / \"&(H8+2.5), IF(I8>=8, (G8+2.5)&\" / \"&H8, G8&\" / \"&H8)), IF(D8=\"Nubret\", IF(N8>=60, G8+2.5, IF(L8<10, G8-2.5, G8)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "SS2-A: Kladivové zdvihy s JČ",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  "2026-05-22T00:00:00",
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  12.0,
+                  null,
+                  57,
+                  0.8,
+                  "Přidat opakování",
+                  "2026-05-22T00:00:00",
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "INVALID_WEIGHT",
+                  "column": 7,
+                  "value": "2026-05-22T00:00:00",
+                  "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu."
+                }
+              ]
+            },
+            {
+              "id": "C:16",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": null,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 0.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 16,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "SS2-A: Kladivové zdvihy s JČ",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  "2026-05-22T00:00:00",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I16:M16)",
+                  "=IF(D16=\"Nubret\", IF(ISNUMBER(M16), M16/I16, L16/I16), \"-\")",
+                  "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), \"Zvýšit obě váhy\", IF(I16>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D16=\"Nubret\", IF(N16>=60, \"Zvýšit váhu\", IF(L16<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), (G16+2.5)&\" / \"&(H16+2.5), IF(I16>=8, (G16+2.5)&\" / \"&H16, G16&\" / \"&H16)), IF(D16=\"Nubret\", IF(N16>=60, G16+2.5, IF(L16<10, G16-2.5, G16)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N16": "=SUM(I16:M16)",
+                  "O16": "=IF(D16=\"Nubret\", IF(ISNUMBER(M16), M16/I16, L16/I16), \"-\")",
+                  "P16": "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), \"Zvýšit obě váhy\", IF(I16>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D16=\"Nubret\", IF(N16>=60, \"Zvýšit váhu\", IF(L16<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q16": "=IF(D16=\"LVHI\", IF(AND(I16>=8, J16>=12), (G16+2.5)&\" / \"&(H16+2.5), IF(I16>=8, (G16+2.5)&\" / \"&H16, G16&\" / \"&H16)), IF(D16=\"Nubret\", IF(N16>=60, G16+2.5, IF(L16<10, G16-2.5, G16)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "SS2-A: Kladivové zdvihy s JČ",
+                  "Nubret",
+                  "4x 15",
+                  0.0,
+                  "2026-05-22T00:00:00",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  "2026-05-19T12:00:00",
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "INVALID_WEIGHT",
+                  "column": 7,
+                  "value": "2026-05-22T00:00:00",
+                  "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu."
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "code": "INVALID_WEIGHT",
+              "column": 7,
+              "value": "2026-05-22T00:00:00",
+              "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+              "workoutId": "C",
+              "exerciseId": "C-78b50f94a265",
+              "sourceRow": 8
+            },
+            {
+              "code": "INVALID_WEIGHT",
+              "column": 7,
+              "value": "2026-05-22T00:00:00",
+              "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+              "workoutId": "C",
+              "exerciseId": "C-78b50f94a265",
+              "sourceRow": 16
+            }
+          ]
+        },
+        {
+          "id": "C-e10465cec122",
+          "name": "SS2-B: Overhead Cable Extension",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 32.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "C:9",
+              "date": "2026-10-29",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                13,
+                null
+              ],
+              "topWeight": 32.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 9,
+                "raw": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "SS2-B: Overhead Cable Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  32.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  "=SUM(I9:M9)",
+                  "=IF(D9=\"Nubret\", IF(ISNUMBER(M9), M9/I9, L9/I9), \"-\")",
+                  "=IF(D9=\"LVHI\", IF(AND(I9>=8, J9>=12), \"Zvýšit obě váhy\", IF(I9>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D9=\"Nubret\", IF(N9>=60, \"Zvýšit váhu\", IF(L9<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D9=\"LVHI\", IF(AND(I9>=8, J9>=12), (G9+2.5)&\" / \"&(H9+2.5), IF(I9>=8, (G9+2.5)&\" / \"&H9, G9&\" / \"&H9)), IF(D9=\"Nubret\", IF(N9>=60, G9+2.5, IF(L9<10, G9-2.5, G9)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N9": "=SUM(I9:M9)",
+                  "O9": "=IF(D9=\"Nubret\", IF(ISNUMBER(M9), M9/I9, L9/I9), \"-\")",
+                  "P9": "=IF(D9=\"LVHI\", IF(AND(I9>=8, J9>=12), \"Zvýšit obě váhy\", IF(I9>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D9=\"Nubret\", IF(N9>=60, \"Zvýšit váhu\", IF(L9<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q9": "=IF(D9=\"LVHI\", IF(AND(I9>=8, J9>=12), (G9+2.5)&\" / \"&(H9+2.5), IF(I9>=8, (G9+2.5)&\" / \"&H9, G9&\" / \"&H9)), IF(D9=\"Nubret\", IF(N9>=60, G9+2.5, IF(L9<10, G9-2.5, G9)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-29T00:00:00",
+                  "Trénink C",
+                  "SS2-B: Overhead Cable Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  32.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  13.0,
+                  null,
+                  58,
+                  0.8666666667,
+                  "Přidat opakování",
+                  32,
+                  null
+                ]
+              },
+              "warnings": []
+            },
+            {
+              "id": "C:17",
+              "date": "2026-11-05",
+              "status": "planned",
+              "reps": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 32.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink C - Horní B",
+                "row": 17,
+                "raw": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "SS2-B: Overhead Cable Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  32.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I17:M17)",
+                  "=IF(D17=\"Nubret\", IF(ISNUMBER(M17), M17/I17, L17/I17), \"-\")",
+                  "=IF(D17=\"LVHI\", IF(AND(I17>=8, J17>=12), \"Zvýšit obě váhy\", IF(I17>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D17=\"Nubret\", IF(N17>=60, \"Zvýšit váhu\", IF(L17<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D17=\"LVHI\", IF(AND(I17>=8, J17>=12), (G17+2.5)&\" / \"&(H17+2.5), IF(I17>=8, (G17+2.5)&\" / \"&H17, G17&\" / \"&H17)), IF(D17=\"Nubret\", IF(N17>=60, G17+2.5, IF(L17<10, G17-2.5, G17)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N17": "=SUM(I17:M17)",
+                  "O17": "=IF(D17=\"Nubret\", IF(ISNUMBER(M17), M17/I17, L17/I17), \"-\")",
+                  "P17": "=IF(D17=\"LVHI\", IF(AND(I17>=8, J17>=12), \"Zvýšit obě váhy\", IF(I17>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D17=\"Nubret\", IF(N17>=60, \"Zvýšit váhu\", IF(L17<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q17": "=IF(D17=\"LVHI\", IF(AND(I17>=8, J17>=12), (G17+2.5)&\" / \"&(H17+2.5), IF(I17>=8, (G17+2.5)&\" / \"&H17, G17&\" / \"&H17)), IF(D17=\"Nubret\", IF(N17>=60, G17+2.5, IF(L17<10, G17-2.5, G17)), \"\"))"
+                },
+                "cached": [
+                  "2026-11-05T00:00:00",
+                  "Trénink C",
+                  "SS2-B: Overhead Cable Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  32.0,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  "#DIV/0!",
+                  "Snížit váhu",
+                  29.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "sourceRows": [
+        {
+          "sheet": "Trénink C - Horní B",
+          "row": 10,
+          "raw": [
+            "📌 TÝDEN 1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "formulas": {},
+          "cached": [
+            "📌 TÝDEN 1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Trénink D",
+      "title": "Trénink D - Dolní B",
+      "exercises": [
+        {
+          "id": "D-5c65c13da635",
+          "name": "Rumunský mrtvý tah (VČ / JČ)",
+          "mode": "LVHI",
+          "scheme": "1x 6-8 + 1x 9-10",
+          "restSeconds": 180.0,
+          "topWeight": 35.0,
+          "backoffWeight": 35.0,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:2",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                9,
+                10,
+                null,
+                null,
+                null
+              ],
+              "topWeight": 35.0,
+              "backoffWeight": 35.0,
+              "note": "",
+              "mode": "LVHI",
+              "scheme": "1x 6-8 + 1x 9-10",
+              "restSeconds": 180.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 2,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Rumunský mrtvý tah (VČ / JČ)",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-10",
+                  180.0,
+                  35.0,
+                  35.0,
+                  9.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I2:M2)",
+                  "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N2": "=SUM(I2:M2)",
+                  "O2": "=IF(D2=\"Nubret\", IF(ISNUMBER(M2), M2/I2, L2/I2), \"-\")",
+                  "P2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), \"Zvýšit obě váhy\", IF(I2>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D2=\"Nubret\", IF(N2>=60, \"Zvýšit váhu\", IF(L2<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q2": "=IF(D2=\"LVHI\", IF(AND(I2>=8, J2>=12), (G2+2.5)&\" / \"&(H2+2.5), IF(I2>=8, (G2+2.5)&\" / \"&H2, G2&\" / \"&H2)), IF(D2=\"Nubret\", IF(N2>=60, G2+2.5, IF(L2<10, G2-2.5, G2)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Rumunský mrtvý tah (VČ / JČ)",
+                  "LVHI",
+                  "1x 6-8 + 1x 9-10",
+                  180.0,
+                  35.0,
+                  35.0,
+                  9.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  19,
+                  "-",
+                  "Zvýšit Top set",
+                  "37,5 / 35",
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "SCHEME_RULE_MISMATCH",
+                  "message": "Schéma back-off se liší od pravidla tabulky: pro navýšení se používá 12 opakování."
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "code": "SCHEME_RULE_MISMATCH",
+              "message": "Schéma back-off se liší od pravidla tabulky: pro navýšení se používá 12 opakování.",
+              "workoutId": "D",
+              "exerciseId": "D-5c65c13da635",
+              "sourceRow": 2
+            }
+          ]
+        },
+        {
+          "id": "D-ca2bcb6b4d69",
+          "name": "Leg Extension",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 20.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:3",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                15,
+                null
+              ],
+              "topWeight": 20.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 3,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Leg Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  20.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  "=SUM(I3:M3)",
+                  "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N3": "=SUM(I3:M3)",
+                  "O3": "=IF(D3=\"Nubret\", IF(ISNUMBER(M3), M3/I3, L3/I3), \"-\")",
+                  "P3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), \"Zvýšit obě váhy\", IF(I3>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D3=\"Nubret\", IF(N3>=60, \"Zvýšit váhu\", IF(L3<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q3": "=IF(D3=\"LVHI\", IF(AND(I3>=8, J3>=12), (G3+2.5)&\" / \"&(H3+2.5), IF(I3>=8, (G3+2.5)&\" / \"&H3, G3&\" / \"&H3)), IF(D3=\"Nubret\", IF(N3>=60, G3+2.5, IF(L3<10, G3-2.5, G3)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Leg Extension",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  20.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  60,
+                  1,
+                  "Zvýšit váhu",
+                  22.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "D-80f02a12f70f",
+          "name": "Zakopávání vsedě",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 45.0,
+          "topWeight": 20.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:4",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                15,
+                null
+              ],
+              "topWeight": 20.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 45.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 4,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Zakopávání vsedě",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  20.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  "=SUM(I4:M4)",
+                  "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N4": "=SUM(I4:M4)",
+                  "O4": "=IF(D4=\"Nubret\", IF(ISNUMBER(M4), M4/I4, L4/I4), \"-\")",
+                  "P4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), \"Zvýšit obě váhy\", IF(I4>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D4=\"Nubret\", IF(N4>=60, \"Zvýšit váhu\", IF(L4<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q4": "=IF(D4=\"LVHI\", IF(AND(I4>=8, J4>=12), (G4+2.5)&\" / \"&(H4+2.5), IF(I4>=8, (G4+2.5)&\" / \"&H4, G4&\" / \"&H4)), IF(D4=\"Nubret\", IF(N4>=60, G4+2.5, IF(L4<10, G4-2.5, G4)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Zakopávání vsedě",
+                  "Nubret",
+                  "4x 15",
+                  45.0,
+                  20.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  null,
+                  60,
+                  1,
+                  "Zvýšit váhu",
+                  22.5,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "D-9e2334db5f98",
+          "name": "Výpony vestoje na stroji",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 90.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:5",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                14,
+                12,
+                null
+              ],
+              "topWeight": 90.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 5,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Výpony vestoje na stroji",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  90.0,
+                  null,
+                  15.0,
+                  15.0,
+                  14.0,
+                  12.0,
+                  null,
+                  "=SUM(I5:M5)",
+                  "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N5": "=SUM(I5:M5)",
+                  "O5": "=IF(D5=\"Nubret\", IF(ISNUMBER(M5), M5/I5, L5/I5), \"-\")",
+                  "P5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), \"Zvýšit obě váhy\", IF(I5>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D5=\"Nubret\", IF(N5>=60, \"Zvýšit váhu\", IF(L5<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q5": "=IF(D5=\"LVHI\", IF(AND(I5>=8, J5>=12), (G5+2.5)&\" / \"&(H5+2.5), IF(I5>=8, (G5+2.5)&\" / \"&H5, G5&\" / \"&H5)), IF(D5=\"Nubret\", IF(N5>=60, G5+2.5, IF(L5<10, G5-2.5, G5)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Výpony vestoje na stroji",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  90.0,
+                  null,
+                  15.0,
+                  15.0,
+                  14.0,
+                  12.0,
+                  null,
+                  56,
+                  0.8,
+                  "Přidat opakování",
+                  90,
+                  null
+                ]
+              },
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "id": "D-aa64df33563b",
+          "name": "Zkracovačky na kladce",
+          "mode": "Nubret",
+          "scheme": "4x 15",
+          "restSeconds": 30.0,
+          "topWeight": 42.0,
+          "backoffWeight": null,
+          "note": "",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:6",
+              "date": "2026-10-30",
+              "status": "completed",
+              "reps": [
+                15,
+                15,
+                15,
+                15,
+                15
+              ],
+              "topWeight": 42.0,
+              "backoffWeight": null,
+              "note": "",
+              "mode": "Nubret",
+              "scheme": "4x 15",
+              "restSeconds": 30.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 6,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Zkracovačky na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  42.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  "=SUM(I6:M6)",
+                  "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))",
+                  null
+                ],
+                "formulas": {
+                  "N6": "=SUM(I6:M6)",
+                  "O6": "=IF(D6=\"Nubret\", IF(ISNUMBER(M6), M6/I6, L6/I6), \"-\")",
+                  "P6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), \"Zvýšit obě váhy\", IF(I6>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D6=\"Nubret\", IF(N6>=60, \"Zvýšit váhu\", IF(L6<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q6": "=IF(D6=\"LVHI\", IF(AND(I6>=8, J6>=12), (G6+2.5)&\" / \"&(H6+2.5), IF(I6>=8, (G6+2.5)&\" / \"&H6, G6&\" / \"&H6)), IF(D6=\"Nubret\", IF(N6>=60, G6+2.5, IF(L6<10, G6-2.5, G6)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "Zkracovačky na kladce",
+                  "Nubret",
+                  "4x 15",
+                  30.0,
+                  42.0,
+                  null,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  15.0,
+                  75,
+                  1,
+                  "Zvýšit váhu",
+                  44.5,
+                  null
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "EXTRA_SETS",
+                  "message": "Dodatečné série jsou zachovány, ale nejsou součástí výchozího pravidla progrese."
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "code": "EXTRA_SETS",
+              "message": "Dodatečné série jsou zachovány, ale nejsou součástí výchozího pravidla progrese.",
+              "workoutId": "D",
+              "exerciseId": "D-aa64df33563b",
+              "sourceRow": 6
+            }
+          ]
+        },
+        {
+          "id": "D-3a13166433c5",
+          "name": "super série upazovani a biceps",
+          "mode": "Nubret",
+          "scheme": "4x 16",
+          "restSeconds": 0.0,
+          "topWeight": null,
+          "backoffWeight": null,
+          "note": "upazovani 10x biceps 15x",
+          "incrementKg": 2.5,
+          "history": [
+            {
+              "id": "D:7",
+              "date": "2026-10-30",
+              "status": "in_progress",
+              "reps": [
+                10,
+                10,
+                null,
+                null,
+                null
+              ],
+              "topWeight": null,
+              "backoffWeight": null,
+              "note": "upazovani 10x biceps 15x",
+              "mode": "Nubret",
+              "scheme": "4x 16",
+              "restSeconds": 0.0,
+              "source": {
+                "sheet": "Trénink D - Dolní B",
+                "row": 7,
+                "raw": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "super série upazovani a biceps ",
+                  "Nubret",
+                  "4x 16",
+                  0.0,
+                  null,
+                  null,
+                  10.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  "=SUM(I7:M7)",
+                  "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))",
+                  "upazovani 10x biceps 15x"
+                ],
+                "formulas": {
+                  "N7": "=SUM(I7:M7)",
+                  "O7": "=IF(D7=\"Nubret\", IF(ISNUMBER(M7), M7/I7, L7/I7), \"-\")",
+                  "P7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), \"Zvýšit obě váhy\", IF(I7>=8, \"Zvýšit Top set\", \"Přidat opakování\")), IF(D7=\"Nubret\", IF(N7>=60, \"Zvýšit váhu\", IF(L7<10, \"Snížit váhu\", \"Přidat opakování\")), \"\"))",
+                  "Q7": "=IF(D7=\"LVHI\", IF(AND(I7>=8, J7>=12), (G7+2.5)&\" / \"&(H7+2.5), IF(I7>=8, (G7+2.5)&\" / \"&H7, G7&\" / \"&H7)), IF(D7=\"Nubret\", IF(N7>=60, G7+2.5, IF(L7<10, G7-2.5, G7)), \"\"))"
+                },
+                "cached": [
+                  "2026-10-30T00:00:00",
+                  "Trénink D",
+                  "super série upazovani a biceps ",
+                  "Nubret",
+                  "4x 16",
+                  0.0,
+                  null,
+                  null,
+                  10.0,
+                  10.0,
+                  null,
+                  null,
+                  null,
+                  20,
+                  0,
+                  "Snížit váhu",
+                  "1899-12-27T12:00:00",
+                  "upazovani 10x biceps 15x"
+                ]
+              },
+              "warnings": [
+                {
+                  "code": "SCHEME_RULE_MISMATCH",
+                  "message": "Schéma se liší od globálního pravidla Nubret 4×15."
+                }
+              ]
+            }
+          ],
+          "warnings": [
+            {
+              "code": "SCHEME_RULE_MISMATCH",
+              "message": "Schéma se liší od globálního pravidla Nubret 4×15.",
+              "workoutId": "D",
+              "exerciseId": "D-3a13166433c5",
+              "sourceRow": 7
+            }
+          ]
+        }
+      ],
+      "sourceRows": []
+    }
+  ],
+  "warnings": [
+    {
+      "code": "INVALID_WEIGHT",
+      "column": 7,
+      "value": "2026-05-11T00:00:00",
+      "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+      "workoutId": "A",
+      "exerciseId": "A-4cbb284dbee2",
+      "sourceRow": 6
+    },
+    {
+      "code": "INVALID_WEIGHT",
+      "column": 7,
+      "value": "2026-05-11T00:00:00",
+      "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+      "workoutId": "A",
+      "exerciseId": "A-4cbb284dbee2",
+      "sourceRow": 14
+    },
+    {
+      "code": "INVALID_WEIGHT",
+      "column": 7,
+      "value": "2026-05-22T00:00:00",
+      "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+      "workoutId": "C",
+      "exerciseId": "C-78b50f94a265",
+      "sourceRow": 8
+    },
+    {
+      "code": "INVALID_WEIGHT",
+      "column": 7,
+      "value": "2026-05-22T00:00:00",
+      "message": "Váha není platné číslo. Opravte ji ručně; datum nebylo převedeno na váhu.",
+      "workoutId": "C",
+      "exerciseId": "C-78b50f94a265",
+      "sourceRow": 16
+    },
+    {
+      "code": "SCHEME_RULE_MISMATCH",
+      "message": "Schéma back-off se liší od pravidla tabulky: pro navýšení se používá 12 opakování.",
+      "workoutId": "D",
+      "exerciseId": "D-5c65c13da635",
+      "sourceRow": 2
+    },
+    {
+      "code": "EXTRA_SETS",
+      "message": "Dodatečné série jsou zachovány, ale nejsou součástí výchozího pravidla progrese.",
+      "workoutId": "D",
+      "exerciseId": "D-aa64df33563b",
+      "sourceRow": 6
+    },
+    {
+      "code": "SCHEME_RULE_MISMATCH",
+      "message": "Schéma se liší od globálního pravidla Nubret 4×15.",
+      "workoutId": "D",
+      "exerciseId": "D-3a13166433c5",
+      "sourceRow": 7
+    },
+    {
+      "code": "SOURCE_NUBRET_CRITERION",
+      "message": "Výchozí pravidlo odpovídá vzorcům tabulky: součet prvních čtyř sérií ≥60 zvyšuje váhu před kontrolou čtvrté série <10. Volba each vyžaduje každou ze čtyř sérií ≥15. Případná pátá série je uchována v historii a objemu, ale nezapočítává se do výchozího čtyřsériového pravidla progrese."
+    }
+  ],
+  "otherSheets": [
+    {
+      "name": "Přehled a Pravidla",
+      "rows": [
+        {
+          "row": 2,
+          "values": [
+            null,
+            "Hybridní Tréninkový Dashboard",
+            null,
+            null
+          ],
+          "cached": [
+            null,
+            "Hybridní Tréninkový Dashboard",
+            null,
+            null
+          ]
+        },
+        {
+          "row": 4,
+          "values": [
+            null,
+            "Průměrný Drop-off %",
+            "Počet cviků k navýšení",
+            "Celkový objem opakování"
+          ],
+          "cached": [
+            null,
+            "Průměrný Drop-off %",
+            "Počet cviků k navýšení",
+            "Celkový objem opakování"
+          ]
+        },
+        {
+          "row": 5,
+          "values": [
+            null,
+            15.0,
+            8.0,
+            1015.0
+          ],
+          "cached": [
+            null,
+            15.0,
+            8.0,
+            1015.0
+          ]
+        },
+        {
+          "row": 7,
+          "values": [
+            null,
+            "Pravidla progrese",
+            null,
+            null
+          ],
+          "cached": [
+            null,
+            "Pravidla progrese",
+            null,
+            null
+          ]
+        },
+        {
+          "row": 8,
+          "values": [
+            null,
+            "LVHI",
+            "Cílem je 8 opak. v Top setu a 12 v Back-off. Pokud splníte oboje, zvedáte váhu. Pokud jen Top set, držíte back-off a zvedáte top set.",
+            null
+          ],
+          "cached": [
+            null,
+            "LVHI",
+            "Cílem je 8 opak. v Top setu a 12 v Back-off. Pokud splníte oboje, zvedáte váhu. Pokud jen Top set, držíte back-off a zvedáte top set.",
+            null
+          ]
+        },
+        {
+          "row": 9,
+          "values": [
+            null,
+            "Serge Nubret",
+            "Cílem je 4x15. Pokud zvládnete, zvedáte váhu. Pokud je poslední série pod 10, snižujete. Jinak se snažíte nahnat opakování do 60.",
+            null
+          ],
+          "cached": [
+            null,
+            "Serge Nubret",
+            "Cílem je 4x15. Pokud zvládnete, zvedáte váhu. Pokud je poslední série pod 10, snižujete. Jinak se snažíte nahnat opakování do 60.",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aktualizovaný Script",
+      "rows": [
+        {
+          "row": 1,
+          "values": [
+            "Při generování nového týdne skriptem musí zůstat prázdné oddělovací řádky zcela čisté bez vzorců ve sloupcích N až Q."
+          ],
+          "cached": [
+            "Při generování nového týdne skriptem musí zůstat prázdné oddělovací řádky zcela čisté bez vzorců ve sloupcích N až Q."
+          ]
+        },
+        {
+          "row": 2,
+          "values": [
+            "sheet.getRange(row, 14, 1, 4).clearContent(); // Vymaže sloupce N až Q pro oddělovací řádek"
+          ],
+          "cached": [
+            "sheet.getRange(row, 14, 1, 4).clearContent(); // Vymaže sloupce N až Q pro oddělovací řádek"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seznam cviků",
+      "rows": [
+        {
+          "row": 1,
+          "values": [
+            "Prsa",
+            "Záda",
+            "Kvadricepsy",
+            "Hamstringy & Hýždě",
+            "Ramena",
+            "Biceps",
+            "Triceps",
+            "Břicho",
+            "Lýtka"
+          ],
+          "cached": [
+            "Prsa",
+            "Záda",
+            "Kvadricepsy",
+            "Hamstringy & Hýždě",
+            "Ramena",
+            "Biceps",
+            "Triceps",
+            "Břicho",
+            "Lýtka"
+          ]
+        },
+        {
+          "row": 2,
+          "values": [
+            "Bench press",
+            "Pull-ups",
+            "High Bar Squat",
+            "Romanian Deadlift (RDL)",
+            "Overhead Press (OHP)",
+            "Barbell Curl",
+            "Close Grip Bench Press",
+            "Crunches",
+            "Standing Calf Raise"
+          ],
+          "cached": [
+            "Bench press",
+            "Pull-ups",
+            "High Bar Squat",
+            "Romanian Deadlift (RDL)",
+            "Overhead Press (OHP)",
+            "Barbell Curl",
+            "Close Grip Bench Press",
+            "Crunches",
+            "Standing Calf Raise"
+          ]
+        },
+        {
+          "row": 3,
+          "values": [
+            "Incline Bench",
+            "Weighted Pull-ups",
+            "Low Bar Squat",
+            "Stiff-leg Deadlift",
+            "Push Press",
+            "EZ Bar Curl",
+            "Triceps Pushdown (V-Bar)",
+            "Sit-ups",
+            "Seated Calf Raise"
+          ],
+          "cached": [
+            "Incline Bench",
+            "Weighted Pull-ups",
+            "Low Bar Squat",
+            "Stiff-leg Deadlift",
+            "Push Press",
+            "EZ Bar Curl",
+            "Triceps Pushdown (V-Bar)",
+            "Sit-ups",
+            "Seated Calf Raise"
+          ]
+        },
+        {
+          "row": 4,
+          "values": [
+            "Decline Bench",
+            "Chin-ups",
+            "Front Squat",
+            "Good Mornings",
+            "Seated DB Press",
+            "DB Alternate Curl",
+            "Triceps Pushdown (Straight Bar)",
+            "Decline Sit-ups",
+            "Leg Press Calf Raise"
+          ],
+          "cached": [
+            "Decline Bench",
+            "Chin-ups",
+            "Front Squat",
+            "Good Mornings",
+            "Seated DB Press",
+            "DB Alternate Curl",
+            "Triceps Pushdown (Straight Bar)",
+            "Decline Sit-ups",
+            "Leg Press Calf Raise"
+          ]
+        },
+        {
+          "row": 5,
+          "values": [
+            "DB Bench",
+            "Lat Pulldown",
+            "Goblet Squat",
+            "Lying Leg Curl",
+            "Arnold Press",
+            "Hammer Curl",
+            "Triceps Rope Pushdown",
+            "Hanging Leg Raises",
+            "Donkey Calf Raise"
+          ],
+          "cached": [
+            "DB Bench",
+            "Lat Pulldown",
+            "Goblet Squat",
+            "Lying Leg Curl",
+            "Arnold Press",
+            "Hammer Curl",
+            "Triceps Rope Pushdown",
+            "Hanging Leg Raises",
+            "Donkey Calf Raise"
+          ]
+        },
+        {
+          "row": 6,
+          "values": [
+            "Incline DB",
+            "Reverse Grip Pulldown",
+            "Hack Squat",
+            "Seated Leg Curl",
+            "Machine Shoulder Press",
+            "Preacher Curl",
+            "Overhead Cable Extension",
+            "Hanging Knee Raises",
+            "Single Leg Calf Raise (DB)"
+          ],
+          "cached": [
+            "Incline DB",
+            "Reverse Grip Pulldown",
+            "Hack Squat",
+            "Seated Leg Curl",
+            "Machine Shoulder Press",
+            "Preacher Curl",
+            "Overhead Cable Extension",
+            "Hanging Knee Raises",
+            "Single Leg Calf Raise (DB)"
+          ]
+        },
+        {
+          "row": 7,
+          "values": [
+            "Decline DB",
+            "V-Grip Pulldown",
+            "Pendulum Squat",
+            "Standing Single Leg Curl",
+            "Smith Machine OHP",
+            "Machine Preacher Curl",
+            "Skullcrushers",
+            "Captain's Chair Leg Raises",
+            "Smith Machine Calf Raise"
+          ],
+          "cached": [
+            "Decline DB",
+            "V-Grip Pulldown",
+            "Pendulum Squat",
+            "Standing Single Leg Curl",
+            "Smith Machine OHP",
+            "Machine Preacher Curl",
+            "Skullcrushers",
+            "Captain's Chair Leg Raises",
+            "Smith Machine Calf Raise"
+          ]
+        },
+        {
+          "row": 8,
+          "values": [
+            "DB Flyes",
+            "Barbell Row",
+            "Leg Press",
+            "Glute Ham Raise (GHR)",
+            "Lateral Raises",
+            "Cable Curl",
+            "EZ Bar French Press",
+            "Ab Wheel Rollout",
+            "Tibialis Raise"
+          ],
+          "cached": [
+            "DB Flyes",
+            "Barbell Row",
+            "Leg Press",
+            "Glute Ham Raise (GHR)",
+            "Lateral Raises",
+            "Cable Curl",
+            "EZ Bar French Press",
+            "Ab Wheel Rollout",
+            "Tibialis Raise"
+          ]
+        },
+        {
+          "row": 9,
+          "values": [
+            "Incline DB Flyes",
+            "Pendlay Row",
+            "Sissy Squat",
+            "Nordic Hamstring Curl",
+            "Cable Lateral Raises",
+            "Rope Hammer Curl",
+            "DB Overhead Extension",
+            "Cable Crunches",
+            "Machine Standing Calf Raise"
+          ],
+          "cached": [
+            "Incline DB Flyes",
+            "Pendlay Row",
+            "Sissy Squat",
+            "Nordic Hamstring Curl",
+            "Cable Lateral Raises",
+            "Rope Hammer Curl",
+            "DB Overhead Extension",
+            "Cable Crunches",
+            "Machine Standing Calf Raise"
+          ]
+        },
+        {
+          "row": 10,
+          "values": [
+            "Cable Crossover (High)",
+            "T-Bar Row",
+            "Bulgarian Split Squat",
+            "Hip Thrust",
+            "Machine Lateral Raises",
+            "Incline DB Curl",
+            "Single Arm DB Extension",
+            "Machine Crunches",
+            "Calf Jumps"
+          ],
+          "cached": [
+            "Cable Crossover (High)",
+            "T-Bar Row",
+            "Bulgarian Split Squat",
+            "Hip Thrust",
+            "Machine Lateral Raises",
+            "Incline DB Curl",
+            "Single Arm DB Extension",
+            "Machine Crunches",
+            "Calf Jumps"
+          ]
+        },
+        {
+          "row": 11,
+          "values": [
+            "Cable Crossover (Low)",
+            "DB Row",
+            "DB Lunges",
+            "Barbell Hip Thrust",
+            "Front Raises (DB)",
+            "Concentration Curl",
+            "Triceps Kickbacks",
+            "Russian Twists",
+            "Stair Calf Raises"
+          ],
+          "cached": [
+            "Cable Crossover (Low)",
+            "DB Row",
+            "DB Lunges",
+            "Barbell Hip Thrust",
+            "Front Raises (DB)",
+            "Concentration Curl",
+            "Triceps Kickbacks",
+            "Russian Twists",
+            "Stair Calf Raises"
+          ]
+        },
+        {
+          "row": 12,
+          "values": [
+            "Pec Deck",
+            "Meadows Row",
+            "Barbell Lunges",
+            "Single Leg Hip Thrust",
+            "Front Raises (Barbell)",
+            "Spider Curl",
+            "Cable Kickbacks",
+            "Weighted Russian Twists",
+            "Deficit Calf Raises"
+          ],
+          "cached": [
+            "Pec Deck",
+            "Meadows Row",
+            "Barbell Lunges",
+            "Single Leg Hip Thrust",
+            "Front Raises (Barbell)",
+            "Spider Curl",
+            "Cable Kickbacks",
+            "Weighted Russian Twists",
+            "Deficit Calf Raises"
+          ]
+        },
+        {
+          "row": 13,
+          "values": [
+            "Hammer Strength Chest Press",
+            "Seated Cable Row",
+            "Walking Lunges",
+            "Cable Pull-through",
+            "Front Raises (Cable)",
+            "Reverse Curl",
+            "Dips (Upright)",
+            "Plank",
+            "Hack Squat Calf Raises"
+          ],
+          "cached": [
+            "Hammer Strength Chest Press",
+            "Seated Cable Row",
+            "Walking Lunges",
+            "Cable Pull-through",
+            "Front Raises (Cable)",
+            "Reverse Curl",
+            "Dips (Upright)",
+            "Plank",
+            "Hack Squat Calf Raises"
+          ]
+        },
+        {
+          "row": 14,
+          "values": [
+            "Hammer Strength Incline Press",
+            "Single Arm Cable Row",
+            "Step-ups",
+            "Glute Kickback",
+            "Upright Row",
+            "Zottman Curl",
+            "Machine Triceps Extension",
+            "Side Plank",
+            "Seated Barbell Calf Raise"
+          ],
+          "cached": [
+            "Hammer Strength Incline Press",
+            "Single Arm Cable Row",
+            "Step-ups",
+            "Glute Kickback",
+            "Upright Row",
+            "Zottman Curl",
+            "Machine Triceps Extension",
+            "Side Plank",
+            "Seated Barbell Calf Raise"
+          ]
+        },
+        {
+          "row": 15,
+          "values": [
+            "Smith Machine Bench",
+            "Machine Row",
+            "Leg Extension",
+            "Machine Glute Kickback",
+            "Face Pulls",
+            "Drag Curl",
+            "Tate Press",
+            "Hollow Body Hold",
+            "Banded Calf Raises"
+          ],
+          "cached": [
+            "Smith Machine Bench",
+            "Machine Row",
+            "Leg Extension",
+            "Machine Glute Kickback",
+            "Face Pulls",
+            "Drag Curl",
+            "Tate Press",
+            "Hollow Body Hold",
+            "Banded Calf Raises"
+          ]
+        },
+        {
+          "row": 16,
+          "values": [
+            "Smith Machine Incline",
+            "Hammer Strength High Row",
+            "Single Leg Extension",
+            "Kettlebell Swings",
+            "Rear Delt Flyes (DB)",
+            "High Cable Curl",
+            "JM Press",
+            "V-ups",
+            "Bodyweight Calf Raises"
+          ],
+          "cached": [
+            "Smith Machine Incline",
+            "Hammer Strength High Row",
+            "Single Leg Extension",
+            "Kettlebell Swings",
+            "Rear Delt Flyes (DB)",
+            "High Cable Curl",
+            "JM Press",
+            "V-ups",
+            "Bodyweight Calf Raises"
+          ]
+        },
+        {
+          "row": 17,
+          "values": [
+            "Dips",
+            "Hammer Strength Low Row",
+            "Smith Machine Squat",
+            "Reverse Hypers",
+            "Reverse Pec Deck",
+            "Single Arm Cable Curl",
+            "Floor Press",
+            "Bicycle Crunches",
+            "Rotary Calf Machine"
+          ],
+          "cached": [
+            "Dips",
+            "Hammer Strength Low Row",
+            "Smith Machine Squat",
+            "Reverse Hypers",
+            "Reverse Pec Deck",
+            "Single Arm Cable Curl",
+            "Floor Press",
+            "Bicycle Crunches",
+            "Rotary Calf Machine"
+          ]
+        },
+        {
+          "row": 18,
+          "values": [
+            "Weighted Dips",
+            "Straight Arm Pulldown",
+            "Zercher Squat",
+            "Deficit RDL",
+            "Cable Rear Delt Pull",
+            "Waiter Curl",
+            "Diamond Push-ups",
+            "Toe Touches",
+            "Cable Calf Raise"
+          ],
+          "cached": [
+            "Weighted Dips",
+            "Straight Arm Pulldown",
+            "Zercher Squat",
+            "Deficit RDL",
+            "Cable Rear Delt Pull",
+            "Waiter Curl",
+            "Diamond Push-ups",
+            "Toe Touches",
+            "Cable Calf Raise"
+          ]
+        },
+        {
+          "row": 19,
+          "values": [
+            "Push-ups",
+            "Rack Pulls",
+            "Belt Squat",
+            "DB RDL",
+            "Y-Raises",
+            "Bayesian Curl",
+            "Reverse Grip Pushdown",
+            "Woodchoppers",
+            "Farmer's Walk on Toes"
+          ],
+          "cached": [
+            "Push-ups",
+            "Rack Pulls",
+            "Belt Squat",
+            "DB RDL",
+            "Y-Raises",
+            "Bayesian Curl",
+            "Reverse Grip Pushdown",
+            "Woodchoppers",
+            "Farmer's Walk on Toes"
+          ]
+        },
+        {
+          "row": 20,
+          "values": [
+            "Weighted Push-ups",
+            "Deadlift",
+            "Spanish Squat",
+            "B-Stance RDL",
+            "Bradford Press",
+            "Cross-body Hammer Curl",
+            "Katana Extensions",
+            "Pallof Press",
+            "Sled Push (Calf Focus)"
+          ],
+          "cached": [
+            "Weighted Push-ups",
+            "Deadlift",
+            "Spanish Squat",
+            "B-Stance RDL",
+            "Bradford Press",
+            "Cross-body Hammer Curl",
+            "Katana Extensions",
+            "Pallof Press",
+            "Sled Push (Calf Focus)"
+          ]
+        },
+        {
+          "row": 21,
+          "values": [
+            "Incline Push-ups",
+            "Hyperextensions",
+            "Box Squat",
+            "Sumo Deadlift",
+            "Landmine Press",
+            "Strict Wall Curl",
+            "Cross-body Cable Extension",
+            "Dragon Flag",
+            "Wall Sit Calf Raises"
+          ],
+          "cached": [
+            "Incline Push-ups",
+            "Hyperextensions",
+            "Box Squat",
+            "Sumo Deadlift",
+            "Landmine Press",
+            "Strict Wall Curl",
+            "Cross-body Cable Extension",
+            "Dragon Flag",
+            "Wall Sit Calf Raises"
+          ]
+        },
+        {
+          "row": 22,
+          "values": [
+            "Decline Push-ups",
+            "Chest Supported Row",
+            "Pistol Squat",
+            "Glute Bridge",
+            "Z-Press",
+            "Cable Preacher Curl",
+            "Bench Dips",
+            "L-Sit",
+            "DB Single Leg Stair Raise"
+          ],
+          "cached": [
+            "Decline Push-ups",
+            "Chest Supported Row",
+            "Pistol Squat",
+            "Glute Bridge",
+            "Z-Press",
+            "Cable Preacher Curl",
+            "Bench Dips",
+            "L-Sit",
+            "DB Single Leg Stair Raise"
+          ]
+        },
+        {
+          "row": 23,
+          "values": [
+            "Pullover",
+            "Seal Row",
+            "Machine Squat",
+            "Frog Pumps",
+            "Lu Raises",
+            "Lying Cable Curl",
+            "Tiger Bend Push-ups",
+            "Flutter Kicks",
+            "Jump Rope"
+          ],
+          "cached": [
+            "Pullover",
+            "Seal Row",
+            "Machine Squat",
+            "Frog Pumps",
+            "Lu Raises",
+            "Lying Cable Curl",
+            "Tiger Bend Push-ups",
+            "Flutter Kicks",
+            "Jump Rope"
+          ]
+        },
+        {
+          "row": 24,
+          "values": [
+            "DB Pullover",
+            "Shrugs",
+            "Wall Sit",
+            "Step-down",
+            "Plate Front Raise",
+            "Chin-up (Bicep Focus)",
+            "DB Rolling Triceps Extension",
+            "Dead Bug",
+            "Agility Ladder Drills"
+          ],
+          "cached": [
+            "DB Pullover",
+            "Shrugs",
+            "Wall Sit",
+            "Step-down",
+            "Plate Front Raise",
+            "Chin-up (Bicep Focus)",
+            "DB Rolling Triceps Extension",
+            "Dead Bug",
+            "Agility Ladder Drills"
+          ]
+        },
+        {
+          "row": 25,
+          "values": [
+            "Machine Chest Press",
+            "DB Shrugs",
+            "Cyclist Squat",
+            "Reverse Lunges",
+            "DB Clean and Press",
+            "DB Supinated Curl",
+            "Cable Skullcrushers",
+            "Suitcase Carry",
+            "Pogo Jumps"
+          ],
+          "cached": [
+            "Machine Chest Press",
+            "DB Shrugs",
+            "Cyclist Squat",
+            "Reverse Lunges",
+            "DB Clean and Press",
+            "DB Supinated Curl",
+            "Cable Skullcrushers",
+            "Suitcase Carry",
+            "Pogo Jumps"
+          ]
+        }
+      ]
+    }
+  ]
+}

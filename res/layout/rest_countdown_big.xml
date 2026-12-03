@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="26.0sp" android:textStyle="bold" android:id="@id/rest_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58.0dp" android:fontFeatureSettings="tnum" />
+        <Chronometer android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="26.0sp" android:textStyle="bold" android:id="@id/rest_chrono" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58.0dp" android:fontFeatureSettings="tnum" android:countDown="true" />
+        <ProgressBar android:id="@id/rest_bar" android:layout_width="0.0dp" android:layout_height="6.0dp" android:max="100" android:progress="100" android:layout_weight="1.0" android:layout_marginStart="12.0dp" android:progressBackgroundTint="#ff3a3a3c" style="?android:progressBarStyleHorizontal" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:id="@id/rest_pause" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="10.0dp" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:id="@id/rest_minus" android:padding="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:id="@id/rest_plus" android:padding="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff000000" android:gravity="center" android:id="@id/rest_skip" android:background="@drawable/rest_skip_bg" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="84.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" />
+    </LinearLayout>
+</LinearLayout>

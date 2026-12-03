@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/widget_root" android:background="@drawable/widget_bg" android:padding="14.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/col_a" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/icon_a" android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_widget_flame" android:importantForAccessibility="no" />
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/widget_text_2" android:ellipsize="end" android:id="@id/title_a" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:textAllCaps="true" android:layout_marginStart="6.0dp" />
+        </LinearLayout>
+        <TextView android:textSize="30.0sp" android:textStyle="bold" android:textColor="@color/widget_text" android:ellipsize="end" android:gravity="start|bottom" android:id="@id/value_a" android:layout_width="match_parent" android:layout_height="0.0dp" android:maxLines="2" android:layout_weight="1.0" android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14.0sp" android:autoSizeMaxTextSize="34.0sp" />
+        <ImageView android:id="@id/trend_a" android:visibility="gone" android:layout_width="match_parent" android:layout_height="22.0dp" android:layout_marginTop="2.0dp" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/widget_text_2" android:ellipsize="end" android:id="@id/caption_a" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="2" />
+    </LinearLayout>
+</LinearLayout>

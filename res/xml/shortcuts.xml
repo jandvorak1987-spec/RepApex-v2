@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <capability android:name="actions.intent.START_EXERCISE">
+        <intent android:action="android.intent.action.VIEW">
+            <url-template android:value="opengym://start?today=1" />
+        </intent>
+    </capability>
+    <capability android:name="custom.actions.intent.LOG_WEIGHT" app:queryPatterns="@array/voice_log_weight_queries">
+        <intent android:action="android.intent.action.VIEW">
+            <url-template android:value="opengym://weigh-in{?w}" />
+            <parameter android:name="weight" android:mimeType="https://schema.org/Number" android:key="w" />
+        </intent>
+    </capability>
+    <shortcut android:icon="@drawable/ic_shortcut_start" android:enabled="true" android:shortcutId="start" android:shortcutShortLabel="@string/shortcut_start" android:shortcutLongLabel="@string/shortcut_start">
+        <intent android:action="android.intent.action.VIEW" android:data="opengym://start?today=1" />
+        <capability-binding android:key="actions.intent.START_EXERCISE" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ic_shortcut_weigh" android:enabled="true" android:shortcutId="weigh-in" android:shortcutShortLabel="@string/shortcut_weigh" android:shortcutLongLabel="@string/shortcut_weigh">
+        <intent android:action="android.intent.action.VIEW" android:data="opengym://weigh-in" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ic_shortcut_stats" android:enabled="true" android:shortcutId="stats" android:shortcutShortLabel="@string/shortcut_stats" android:shortcutLongLabel="@string/shortcut_stats">
+        <intent android:action="android.intent.action.VIEW" android:data="opengym://stats" />
+    </shortcut>
+</shortcuts>

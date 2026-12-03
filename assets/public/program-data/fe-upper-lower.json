@@ -1,0 +1,3365 @@
+{
+  "id": "fe-upper-lower",
+  "title": "FE Upper/Lower · Acclimation",
+  "sourceFile": "Fe upper lower ap (1).pdf",
+  "kind": "rotation-with-week-rules",
+  "introduction": "Jeden plán ze dvou souvisejících souborů. Cviky a šablony A–F pocházejí z FE; Acclimation je vysvětlení postupu na osm týdnů. Rozvrh dnů volíte sami.\n\nKonkrétní seznam sérií a reps z FE se nepřepisuje příklady z průvodce. FE má podrobné pokyny pro šest týdnů, průvodce pro osm. Rozdíly jsou uvedené u týdne; u nejasného předpisu před zahájením potvrďte série, jejich typ a reps. Ukázkové kg nejsou vaše předepsané váhy.\n\nZDROJ: Fe upper lower ap (1).pdf\nŠest zdrojových tréninkových šablon Upper/Lower A–F a šestitýdenní pravidla intenzity. Přesný týdenní rozvrh není ve zdroji uveden. Číselné seznamy opakování jsou zachovány; typy sérií vyžadují potvrzení.\n\n2nd week we train in 2 rir each set\n\n3rd week we train at 2 rir rst set second 1 rir\n\n4th week we train at 1 rir and drop the weight by 10% second set and do 1 rir\n              fi\n\f5th week same\n\n6th week\nFirst set 1 rir\nSecond set failure as many as you can\n\nVYSVĚTLENÍ: Acclimation week - 8 weeks guide  (1).pdf\nPrůvodce osmi týdny progrese: zahřátí, top set, back-off, RIR, tempo a pauzy. Zdroj neobsahuje seznam konkrétních cviků ani rozvrh tréninkových dnů; není samostatným hotovým tréninkovým plánem. Všechny uvedené kilogramy jsou pouze příklady z dokumentu, nikoli osobní doporučení nebo automaticky doplňovaná váha.\n\nWeek 1 – Acclimation Phase\n\nPurpose:\nThis week is designed to help you ease into the new training\nblock. The goal is to get a few effective reps in, adjust to the\nnew movements, and prepare for a productive mesocycle.\n\nWarm-Up to Top Set Guidelines:\nYou’ll perform 2–3 warm-up sets to familiarize yourself with\nthe movement and dial in your loading. There’s flexibility\n(autoregulation) on your end to choose loads based on how\nyou feel.\n\nImportant:\n• Focus on getting comfortable with the motion\n• Use this week to establish your working weight\n• Stay conservative — better to leave more reps in reserve\n(RIR) than not enough.\n\nExample Setup (Rest 120 seconds between sets):\n• Set 1: 45 kg × 10\n• Set 2: 59 kg × 6\n• Top Set: 68 kg × 8 @ 2 RIR\n(If you’re at 3 RIR, that’s also okay — just don’t push to\nfailure.)\n\nTempo: 3112\n• 3 seconds lowering (eccentric)\n• 1 second pause at the bottom\n• 1 second to lift the weight\n• 2 seconds pause at the top",
+  "weeks": [
+    {
+      "number": 1,
+      "label": "Týden 1",
+      "notes": "FE – konkrétní pokyny k tréninku:\nZdroj neuvádí samostatný předpis intenzity pro první týden.\n\nAcclimation – vysvětlení týdne:\nWeek 1 – Acclimation Phase\n\nPurpose:\nThis week is designed to help you ease into the new training\nblock. The goal is to get a few effective reps in, adjust to the\nnew movements, and prepare for a productive mesocycle.\n\nWarm-Up to Top Set Guidelines:\nYou’ll perform 2–3 warm-up sets to familiarize yourself with\nthe movement and dial in your loading. There’s flexibility\n(autoregulation) on your end to choose loads based on how\nyou feel.\n\nImportant:\n• Focus on getting comfortable with the motion\n• Use this week to establish your working weight\n• Stay conservative — better to leave more reps in reserve\n(RIR) than not enough.\n\nExample Setup (Rest 120 seconds between sets):\n• Set 1: 45 kg × 10\n• Set 2: 59 kg × 6\n• Top Set: 68 kg × 8 @ 2 RIR\n(If you’re at 3 RIR, that’s also okay — just don’t push to\nfailure.)\n\nTempo: 3112\n• 3 seconds lowering (eccentric)\n• 1 second pause at the bottom\n• 1 second to lift the weight\n• 2 seconds pause at the top\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [
+        {
+          "id": "fe-a",
+          "title": "Workout A: Upper Body",
+          "sourcePages": [
+            1
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Machine Overhead Press",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Machine Overhead Press\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Machine Overhead Press\n- Reps: 10, 6, 8, 8, 6\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Wide Grip Pulldowns",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Wide Grip Pulldowns\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Wide Grip Pulldowns\n- Reps: 10, 6, 8, 8, 6\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Rear Delt Pec Deck (Unilateral)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Rear Delt Pec Deck (Unilateral)** - Reps: 10, 6, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Rear Delt Pec Deck (Unilateral)** - Reps: 10, 6, 6, 8",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Dip Machine",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Dip Machine** - Reps: 10, 6, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Dip Machine** - Reps: 10, 6, 6, 8",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "One Arm Machine Preacher Curls",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "One Arm Machine Preacher Curls** - Reps: 10, 6, 8, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "One Arm Machine Preacher Curls** - Reps: 10, 6, 8, 8",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            }
+          ]
+        },
+        {
+          "id": "fe-b",
+          "title": "Workout B: Lower Body",
+          "sourcePages": [
+            1
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Calf Press",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Calf Press**\n- Reps: 10, 6, 5, 5 pause 5 seconds at the stretch each rep and only come up half way ! -\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Calf Press**\n- Reps: 10, 6, 5, 5 pause 5 seconds at the stretch each rep and only come up half way ! -",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "glute kick back cable or machine",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "glute kick back cable or machine\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "glute kick back cable or machine\n- Reps: 10, 6, 8, 8, 6",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Abductor machine",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Abductor machine\nReps 10, 6, 6, 6,\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Abductor machine\nReps 10, 6, 6, 6,\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "One Legged Leg Curl",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 7,
+                  "repsMax": 7,
+                  "repsText": "7",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "One Legged Leg Curl** - Reps: 10, 6, 6, 7\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "One Legged Leg Curl** - Reps: 10, 6, 6, 7\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "one leg Leg Press",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "one leg Leg Press**\n- Reps: 10, 6, 6, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "one leg Leg Press**\n- Reps: 10, 6, 6, 6\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Adductor Machine",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Adductor Machine**\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Adductor Machine**\n- Reps: 10, 6, 8, 8, 6",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            }
+          ]
+        },
+        {
+          "id": "fe-c",
+          "title": "Workout C: Upper Body",
+          "sourcePages": [
+            1
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Converging Chest Press (Sternal)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Converging Chest Press (Sternal)** - Reps: 10, 6, 8,\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Converging Chest Press (Sternal)** - Reps: 10, 6, 8,\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "wide pronated grip machine row",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "wide pronated grip machine row\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "wide pronated grip machine row\n- Reps: 10, 6, 8, 8, 6\n-",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Machine lateral raise",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Machine lateral raise\nReps 10, 6, 8, 8,\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Machine lateral raise\nReps 10, 6, 8, 8,",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "One Arm Dumbbell Preacher Curls",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "One Arm Dumbbell Preacher Curls** - Reps: 10, 6, 5, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "One Arm Dumbbell Preacher Curls** - Reps: 10, 6, 5, 8",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "One Arm Triceps Pushdowns",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "One Arm Triceps Pushdowns** - Reps: 10, 6, 5, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "One Arm Triceps Pushdowns** - Reps: 10, 6, 5, 8",
+              "sourcePages": [
+                1
+              ],
+              "reviewRequired": true
+            }
+          ]
+        },
+        {
+          "id": "fe-d",
+          "title": "Workout D: Lower Body",
+          "sourcePages": [
+            2
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Single Legged Calf Press (on Leg Press)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 8, 5, 5,\n- pause 5 seconds at the stretch each rep and only come up half way !\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 8, 5, 5,\n- pause 5 seconds at the stretch each rep and only come up half way !",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Hip Thrusts",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 7,
+                  "repsMax": 7,
+                  "repsText": "7",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Hip Thrusts**\n- Reps: 10, 6, 7, 6, 5\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Hip Thrusts**\n- Reps: 10, 6, 7, 6, 5",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "45 banded hip extensions",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "45 banded hip extensions\nReps 10, 6, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "45 banded hip extensions\nReps 10, 6, 6, 6",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Leg Extension",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Leg Extension**\n Reps: 10, 6, 5\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Leg Extension**\n Reps: 10, 6, 5\n-",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Seated Leg Curls",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 7,
+                  "repsMax": 7,
+                  "repsText": "7",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Seated Leg Curls** -\nReps: 10, 6, 5, 7\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Seated Leg Curls** -\nReps: 10, 6, 5, 7\n-",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            }
+          ]
+        },
+        {
+          "id": "fe-e",
+          "title": "Workout E: Upper Body",
+          "sourcePages": [
+            2
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Chest Supported T-Bar Row",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Chest Supported T-Bar Row**\n- Reps: 10, 6, 8, 8, 5,\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Chest Supported T-Bar Row**\n- Reps: 10, 6, 8, 8, 5,",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Chest Supported one arm row",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Chest Supported one arm row\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Chest Supported one arm row\n- Reps: 10, 6, 8, 8, 6",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Lying Cable Laterals",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Lying Cable Laterals** - Reps: 10, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Lying Cable Laterals** - Reps: 10, 6, 6",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Cable Upright Rows",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Cable Upright Rows** - Reps: 10, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Cable Upright Rows** - Reps: 10, 6, 6",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Seated one arm tricep pushdown on lat pull down",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 7,
+                  "repsMax": 7,
+                  "repsText": "7",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Seated one arm tricep pushdown on lat pull down\nReps 10,6, 7\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Seated one arm tricep pushdown on lat pull down\nReps 10,6, 7",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Hammer dumbbell preacher curl",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Hammer dumbbell preacher curl\nReps 10, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Hammer dumbbell preacher curl\nReps 10, 6, 8",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            }
+          ]
+        },
+        {
+          "id": "fe-f",
+          "title": "Workout F: Lower Body",
+          "sourcePages": [
+            2
+          ],
+          "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+          "exercises": [
+            {
+              "name": "Single Legged Calf Press (on Leg Press)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 6, 5, 5\n- pause 5 seconds at the stretch each rep and only come up half way !\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 6, 5, 5\n- pause 5 seconds at the stretch each rep and only come up half way !\n-",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "One leg machine hip thrust",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "One leg machine hip thrust - Reps 10, 6, 5,5,5\n- **\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "One leg machine hip thrust - Reps 10, 6, 5,5,5\n- **",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Lying Leg Curl",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": null,
+                  "repsMax": null,
+                  "repsText": "then go for your max",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Lying Leg Curl**\n- Reps: 10, 6, 8, 8, then go for your max\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Lying Leg Curl**\n- Reps: 10, 6, 8, 8, then go for your max\n-",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Leg Extension (Unilateral)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 5,
+                  "repsMax": 5,
+                  "repsText": "5",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Leg Extension (Unilateral)**\n- Reps: 10, 6, 5\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Leg Extension (Unilateral)**\n- Reps: 10, 6, 5\n-",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            },
+            {
+              "name": "Barbell RDL (Romanian Deadlift)",
+              "sets": [
+                {
+                  "repsMin": 10,
+                  "repsMax": 10,
+                  "repsText": "10",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 6,
+                  "repsMax": 6,
+                  "repsText": "6",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                },
+                {
+                  "repsMin": 8,
+                  "repsMax": 8,
+                  "repsText": "8",
+                  "kind": "unspecified",
+                  "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                  "reviewRequired": true
+                }
+              ],
+              "notes": "Barbell RDL (Romanian Deadlift)** - Reps: 10, 6, 8, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+              "sourceText": "Barbell RDL (Romanian Deadlift)** - Reps: 10, 6, 8, 8",
+              "sourcePages": [
+                2
+              ],
+              "reviewRequired": true
+            }
+          ]
+        }
+      ],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "label": "Týden 2",
+      "notes": "FE – konkrétní pokyny k tréninku:\n2nd week we train in 2 rir each set\n\nAcclimation – vysvětlení týdne:\nWeek 2 – Progression Phase\n\nFocus:\nNow that you’ve gotten used to the movements, it’s time to\nstart building on your baseline. You’ll still be managing\nfatigue, but intensity should slightly increase from Week 1.\n\nTop Set Warm-Up Plan\n\nContinue using 2 warm-up sets to prepare your body for your\ntop working sets. You’ll aim to match or slightly exceed last\nweek’s performance — still keeping a couple reps in reserve.\n\nExample Loading (120 seconds rest between sets)\n• Warm-Up Set 1: 45 kg × 10\n• Warm-Up Set 2: 59 kg × 6\n• Top Set: 68 kg × 7 @ 2 RIR\n• Back-Off Set: 68 kg × 7 (RIR doesn’t matter on this one —\nmatch the top set and hold quality)\n\nTempo – 3112\n• 3 sec lower\n• 1 sec hold at the bottom\n• 1 sec lift\n• 2 sec pause/squeeze at the top\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "label": "Týden 3",
+      "notes": "FE – konkrétní pokyny k tréninku:\n3rd week we train at 2 rir first set second 1 rir\n\nAcclimation – vysvětlení týdne:\nWeek 3 – Load Progression Phase\n\nGoal:\nNow that your body is primed, we’re increasing the challenge.\nThis week you’ll build off previous numbers by progressing\nintensity — either through a slight load increase or better\nexecution with the same load.\n\nWarm-Up Strategy\n\nKeep using 2 warm-up sets. The goal is to prep your nervous\nsystem and joints while smoothly ramping up to your working\nset.\n\nCoaching Tips:\n• Don’t rush rest periods — 90 se\nExample Setup (in kg)\n\nWarm-Up Sets\n• Set 1: 45 kg × 10\n\n• Rest: 90 sec\n• Set 2: 54 kg × 6\n• Rest: 90 sec\n\nWorking Sets\n• Set 3: 68 kg × 7 reps @ 2 RIR\n• Rest: 2–3 minutes\n• Set 4: 68 kg × 7 reps (RIR not tracked)\n\nTempo: 3112\n• 3 sec eccentric (lowering phase)\n• 1 sec pause at the bottom\n• 1 sec concentric (lifting phase)\n• 2 sec squeeze/pause at the top\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "label": "Týden 4",
+      "notes": "FE – konkrétní pokyny k tréninku:\n4th week we train at 1 rir and drop the weight by 10% second set and do 1 rir\n\nAcclimation – vysvětlení týdne:\nWeek 4 – Volume + Intensity Progression\n\nGoal:\nYou’re increasing both reps and control this week while\nstaying just shy of failure. The first working set is still\n\nregulated, but you’ll push volume by adding a controlled\nsecond back-off set with a slightly lighter load.\n\nWarm-Up Phase\n• Set 1: 45 kg × 10 reps\n• Rest: 90 sec\n• Set 2: 54 kg × 6 reps\n• Rest: 90 sec\n\nWorking Sets\n• Set 3 (Top Set): 70 kg × 8 reps @ 1 RIR\n(Same load as previous week, but aim for more reps)\n• Rest: 2–3 minutes\n• Set 4 (Back-Off): 59 kg × 8 reps\n(RIR not important — reduce load by ~10% and maintain 8\nreps without hitting failure)\n\nCoaching Notes:\n• Stay one rep away from failure on your top set\n\n• Back-off set should feel manageable — no ego lifting\n• If 8 reps is a grind on set 4, reduce the weight slightly\n\nTempo Guide – 4321 Explained\n\n4 – Lowering Phase:\nTake four full seconds to lower the weight under control. This\nslow eccentric phase maximizes tension and muscular control.\n\n3 – Stretch Hold:\nPause for three seconds at the bottom of the lift — the fully\nlengthened or stretched position. Stay tight and engaged.\n\n2 – Lifting Phase:\nSpend two seconds lifting the weight — this should be\npowerful but not rushed.\n\n1 – Peak Contraction:\nHold the weight at the top of the movement for one second,\nfully squeezing the working muscles.\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            5,
+            6,
+            7
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "label": "Týden 5",
+      "notes": "FE – konkrétní pokyny k tréninku:\n5th week same\n\nAcclimation – vysvětlení týdne:\nWeek 5 – Controlled Intensity Push\n\nObjective:\nWe’re maintaining high output with slight progression. The top\nset increases in load, while the back-off set stays methodical.\nThis week ensures you’re pushing hard, but not hitting failure.\n\nWarm-Up Phase\n• Set 1: 45 kg × 10\n• Rest: 90 sec\n• Set 2: 54 kg × 6\n• Rest: 90 sec\n\nWorking Sets\n• Set 3 (Top Set): 70 kg × 9 reps @ 1 RIR\n(Same weight as last week, but higher rep target)\n• Rest: 2–3 minutes\n• Set 4 (Back-Off): 59 kg × 8 reps\n(~10% lighter — aim for 8 solid reps without pushing to\nfailure)\n\nCoaching Points\n• Progression comes from extra reps on the same load\n• Don’t overthink RIR on set 4 — just maintain quality\n• If set 4 is hard, lower the weight slightly next week\nTempo Guide – 4321 Explained\n\n4 – Lowering Phase:\nTake four full seconds to lower the weight under control. This\nslow eccentric phase maximizes tension and muscular control.\n\n3 – Stretch Hold:\nPause for three seconds at the bottom of the lift — the fully\nlengthened or stretched position. Stay tight and engaged.\n\n2 – Lifting Phase:\nSpend two seconds lifting the weight — this should be\npowerful but not rushed.\n\n1 – Peak Contraction:\nHold the weight at the top of the movement for one second,\nfully squeezing the working muscles.\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            8,
+            9
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "label": "Týden 6",
+      "notes": "FE – konkrétní pokyny k tréninku:\n6th week\nFirst set 1 rir\nSecond set failure as many as you can\n\nAcclimation – vysvětlení týdne:\nWeek 6 – Intensification Phase 3\n\nYou’re entering the third intensification phase. This week\nintroduces slightly heavier loads while keeping reps tight and\nfocused. Control, form, and recovery between sets are crucial\n\nWarm-Up Phase\n• Set 1: 45 kg × 10 reps\n• Rest: 90 sec\n• Set 2: 54 kg × 6 reps\n• Rest: 90 sec\n\nWorking Sets\n• Set 3 (Top Set): 72.5 kg × 7 reps @ 1 RIR\n(Increase load slightly from Week 5 while maintaining similar\nreps)\n\n• Rest: 2 minutes\n• Set 4 (Back-Off): 65.8 kg × 7 reps\n(~10% drop — hit all 7 reps clean, don’t grind)\n\nKey Notes\n• Make sure you’re lifting with intent — no wasted reps\n• The second set isn’t about fatigue — it’s about clean volume\n• If you’re struggling to finish the 7 reps, reduce back-off load\nfurther\n\nTempo Guide – 4321 Explained\n\n4 – Lowering Phase:\nTake four full seconds to lower the weight under control. This\nslow eccentric phase maximizes tension and muscular control.\n\n3 – Stretch Hold:\nPause for three seconds at the bottom of the lift — the fully\nlengthened or stretched position. Stay tight and engaged.\n\n2 – Lifting Phase:\nSpend two seconds lifting the weight — this should be\npowerful but not rushed.\n\n1 – Peak Contraction:\nHold the weight at the top of the movement for one second,\nfully squeezing the working muscles.\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.\n\nPozor: FE v tomto týdnu uvádí selhání ve druhé sérii; průvodce popisuje kvalitní back-off bez grindování. Oba pokyny jsou zachované a před tréninkem vyžadují vědomou volbu, nikoli automatický přepis.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "instructionSources": [
+        {
+          "document": "Fe upper lower ap (1).pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "role": "workout"
+        },
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            10,
+            11,
+            12
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "label": "Týden 7",
+      "notes": "FE pro tento týden neuvádí samostatné nové cviky ani číselné změny. Dostupné šablony A–F zůstávají původní; následuje vysvětlení z průvodce.\n\nAcclimation – vysvětlení týdne:\nWeek 7 – Load Challenge + Accountability\n\nObjective:\nThis week is about testing discipline and accuracy under\nheavier loads. The top set load increases again, and you’re\nexpected to match reps in the back-off set — no excuses.\n\nWarm-Up Phase\n• Set 1: 45 kg × 10\n• Rest: 90 sec\n• Set 2: 54 kg × 6\n• Rest: 90 sec\n\nWorking Sets\n\n• Set 3 (Top Set): 75 kg × 5 reps @ 2 RIR\n(Increase from previous weeks while staying 2 reps from\nfailure)\n• Rest: 2–3 minutes\n• Set 4 (Back-Off): 75 kg × 5 reps\n(Repeat the same load — no drop. You must hit 5 clean reps.)\n\nTempo Guide – 4321 Explained\n\n4 – Lowering Phase:\nTake four full seconds to lower the weight under control. This\nslow eccentric phase maximizes tension and muscular control.\n\n3 – Stretch Hold:\nPause for three seconds at the bottom of the lift — the fully\nlengthened or stretched position. Stay tight and engaged.\n\n2 – Lifting Phase:\nSpend two seconds lifting the weight — this should be\npowerful but not rushed.\n\n1 – Peak Contraction:\nHold the weight at the top of the movement for one second,\nfully squeezing the working muscles.\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [],
+      "instructionSources": [
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            12,
+            13
+          ],
+          "role": "explanation"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "label": "Týden 8",
+      "notes": "FE pro tento týden neuvádí samostatné nové cviky ani číselné změny. Dostupné šablony A–F zůstávají původní; následuje vysvětlení z průvodce.\n\nAcclimation – vysvětlení týdne:\nWeek 8 – Final Week of Block (Performance Checkpoint)\n\nObjective:\nYou’re closing out the block by holding strong under the\nheaviest load yet. The goal is simple: maintain output, manage\nfatigue, and own your numbers.\n\nWarm-Up Sets\n• Set 1: 45 kg × 10\n• Rest: 90 sec\n• Set 2: 54 kg × 6\n• Rest: 90 sec\n\nWorking Sets\n• Set 3 (Top Set): 77.5 kg × 5 reps @ 2 RIR\n(Same load as last week — prove consistency and control)\n\n• Rest: 2–3 minutes\n• Set 4 (Back-Off): 77.5 kg × 5 reps\n(Repeat same load — failure is not acceptable here)\nTempo Guide – 4321 Explained\n\n4 – Lowering Phase:\nTake four full seconds to lower the weight under control. This\nslow eccentric phase maximizes tension and muscular control.\n\n3 – Stretch Hold:\nPause for three seconds at the bottom of the lift — the fully\nlengthened or stretched position. Stay tight and engaged.\n\n2 – Lifting Phase:\nSpend two seconds lifting the weight — this should be\npowerful but not rushed.\n\n1 – Peak Contraction:\nHold the weight at the top of the movement for one second,\nfully squeezing the working muscles.\n\nZátěže v příkladech jsou pouze ilustrativní. Při rozdílu mezi konkrétním předpisem FE a obecnou ukázkou se předpis automaticky nemění; zkontrolujte jej před zahájením.",
+      "sessions": [],
+      "sessionTemplateIds": [
+        "fe-a",
+        "fe-b",
+        "fe-c",
+        "fe-d",
+        "fe-e",
+        "fe-f"
+      ],
+      "scheduleUnspecified": true,
+      "sourcePages": [],
+      "instructionSources": [
+        {
+          "document": "Acclimation week - 8 weeks guide  (1).pdf",
+          "pages": [
+            14,
+            15
+          ],
+          "role": "explanation"
+        }
+      ]
+    }
+  ],
+  "rotationOrder": [
+    "fe-a",
+    "fe-b",
+    "fe-c",
+    "fe-d",
+    "fe-e",
+    "fe-f"
+  ],
+  "warnings": [
+    "Plán obsahuje šablony A–F a pravidla týdnů 2–6, ale neurčuje kalendář, počet tréninků týdně ani přidělení A–F ke konkrétním dnům. Šablony nejsou automaticky interpretovány jako šest tréninků každý týden.",
+    "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+    "První týden nemá předepsané RIR. Pro třetí až šestý týden se hovoří o první a druhé sérii, ale jejich vztah k delším číselným seznamům není výslovně určen.",
+    "Tento soubor obsahuje Barbell RDL; import nesmí tento cvik bez výslovné změny zaměnit ani předpokládat vhodnost pro zdravotní omezení.",
+    "FE a Acclimation tvoří jeden plán. Šest týdnů konkrétních FE pravidel a osm týdnů vysvětlení jsou označené podle zdroje; typy sérií ani příkladové váhy se neodhadují."
+  ],
+  "reviewRequired": true,
+  "originalFeSource": {
+    "id": "fe-upper-lower",
+    "title": "FE Upper / Lower A–F",
+    "sourceFile": "Fe upper lower ap (1).pdf",
+    "kind": "rotation-with-week-rules",
+    "introduction": "Šest zdrojových tréninkových šablon Upper/Lower A–F a šestitýdenní pravidla intenzity. Přesný týdenní rozvrh není ve zdroji uveden. Číselné seznamy opakování jsou zachovány; typy sérií vyžadují potvrzení.\n\n2nd week we train in 2 rir each set\n\n3rd week we train at 2 rir rst set second 1 rir\n\n4th week we train at 1 rir and drop the weight by 10% second set and do 1 rir\n              fi\n\f5th week same\n\n6th week\nFirst set 1 rir\nSecond set failure as many as you can",
+    "weeks": [
+      {
+        "number": 1,
+        "label": "Týden 1",
+        "sourcePages": [
+          1,
+          2
+        ],
+        "notes": "Zdroj neuvádí samostatný předpis intenzity pro první týden.",
+        "sessions": [
+          {
+            "id": "fe-a",
+            "title": "Workout A: Upper Body",
+            "sourcePages": [
+              1
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Machine Overhead Press",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Machine Overhead Press\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Machine Overhead Press\n- Reps: 10, 6, 8, 8, 6\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Wide Grip Pulldowns",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Wide Grip Pulldowns\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Wide Grip Pulldowns\n- Reps: 10, 6, 8, 8, 6\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Rear Delt Pec Deck (Unilateral)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Rear Delt Pec Deck (Unilateral)** - Reps: 10, 6, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Rear Delt Pec Deck (Unilateral)** - Reps: 10, 6, 6, 8",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Dip Machine",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Dip Machine** - Reps: 10, 6, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Dip Machine** - Reps: 10, 6, 6, 8",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "One Arm Machine Preacher Curls",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "One Arm Machine Preacher Curls** - Reps: 10, 6, 8, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "One Arm Machine Preacher Curls** - Reps: 10, 6, 8, 8",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              }
+            ]
+          },
+          {
+            "id": "fe-b",
+            "title": "Workout B: Lower Body",
+            "sourcePages": [
+              1
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Calf Press",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Calf Press**\n- Reps: 10, 6, 5, 5 pause 5 seconds at the stretch each rep and only come up half way ! -\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Calf Press**\n- Reps: 10, 6, 5, 5 pause 5 seconds at the stretch each rep and only come up half way ! -",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "glute kick back cable or machine",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "glute kick back cable or machine\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "glute kick back cable or machine\n- Reps: 10, 6, 8, 8, 6",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Abductor machine",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Abductor machine\nReps 10, 6, 6, 6,\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Abductor machine\nReps 10, 6, 6, 6,\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "One Legged Leg Curl",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 7,
+                    "repsMax": 7,
+                    "repsText": "7",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "One Legged Leg Curl** - Reps: 10, 6, 6, 7\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "One Legged Leg Curl** - Reps: 10, 6, 6, 7\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "one leg Leg Press",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "one leg Leg Press**\n- Reps: 10, 6, 6, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "one leg Leg Press**\n- Reps: 10, 6, 6, 6\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Adductor Machine",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Adductor Machine**\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Adductor Machine**\n- Reps: 10, 6, 8, 8, 6",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              }
+            ]
+          },
+          {
+            "id": "fe-c",
+            "title": "Workout C: Upper Body",
+            "sourcePages": [
+              1
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Converging Chest Press (Sternal)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Converging Chest Press (Sternal)** - Reps: 10, 6, 8,\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Converging Chest Press (Sternal)** - Reps: 10, 6, 8,\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "wide pronated grip machine row",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "wide pronated grip machine row\n- Reps: 10, 6, 8, 8, 6\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "wide pronated grip machine row\n- Reps: 10, 6, 8, 8, 6\n-",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Machine lateral raise",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Machine lateral raise\nReps 10, 6, 8, 8,\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Machine lateral raise\nReps 10, 6, 8, 8,",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "One Arm Dumbbell Preacher Curls",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "One Arm Dumbbell Preacher Curls** - Reps: 10, 6, 5, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "One Arm Dumbbell Preacher Curls** - Reps: 10, 6, 5, 8",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "One Arm Triceps Pushdowns",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "One Arm Triceps Pushdowns** - Reps: 10, 6, 5, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "One Arm Triceps Pushdowns** - Reps: 10, 6, 5, 8",
+                "sourcePages": [
+                  1
+                ],
+                "reviewRequired": true
+              }
+            ]
+          },
+          {
+            "id": "fe-d",
+            "title": "Workout D: Lower Body",
+            "sourcePages": [
+              2
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Single Legged Calf Press (on Leg Press)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 8, 5, 5,\n- pause 5 seconds at the stretch each rep and only come up half way !\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 8, 5, 5,\n- pause 5 seconds at the stretch each rep and only come up half way !",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Hip Thrusts",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 7,
+                    "repsMax": 7,
+                    "repsText": "7",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Hip Thrusts**\n- Reps: 10, 6, 7, 6, 5\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Hip Thrusts**\n- Reps: 10, 6, 7, 6, 5",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "45 banded hip extensions",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "45 banded hip extensions\nReps 10, 6, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "45 banded hip extensions\nReps 10, 6, 6, 6",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Leg Extension",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Leg Extension**\n Reps: 10, 6, 5\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Leg Extension**\n Reps: 10, 6, 5\n-",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Seated Leg Curls",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 7,
+                    "repsMax": 7,
+                    "repsText": "7",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Seated Leg Curls** -\nReps: 10, 6, 5, 7\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Seated Leg Curls** -\nReps: 10, 6, 5, 7\n-",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              }
+            ]
+          },
+          {
+            "id": "fe-e",
+            "title": "Workout E: Upper Body",
+            "sourcePages": [
+              2
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Chest Supported T-Bar Row",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Chest Supported T-Bar Row**\n- Reps: 10, 6, 8, 8, 5,\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Chest Supported T-Bar Row**\n- Reps: 10, 6, 8, 8, 5,",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Chest Supported one arm row",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Chest Supported one arm row\n- Reps: 10, 6, 8, 8, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Chest Supported one arm row\n- Reps: 10, 6, 8, 8, 6",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Lying Cable Laterals",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Lying Cable Laterals** - Reps: 10, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Lying Cable Laterals** - Reps: 10, 6, 6",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Cable Upright Rows",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Cable Upright Rows** - Reps: 10, 6, 6\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Cable Upright Rows** - Reps: 10, 6, 6",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Seated one arm tricep pushdown on lat pull down",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 7,
+                    "repsMax": 7,
+                    "repsText": "7",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Seated one arm tricep pushdown on lat pull down\nReps 10,6, 7\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Seated one arm tricep pushdown on lat pull down\nReps 10,6, 7",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Hammer dumbbell preacher curl",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Hammer dumbbell preacher curl\nReps 10, 6, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Hammer dumbbell preacher curl\nReps 10, 6, 8",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              }
+            ]
+          },
+          {
+            "id": "fe-f",
+            "title": "Workout F: Lower Body",
+            "sourcePages": [
+              2
+            ],
+            "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+            "exercises": [
+              {
+                "name": "Single Legged Calf Press (on Leg Press)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 6, 5, 5\n- pause 5 seconds at the stretch each rep and only come up half way !\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Single Legged Calf Press (on Leg Press)**\n- Reps: 10, 6, 5, 5\n- pause 5 seconds at the stretch each rep and only come up half way !\n-",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "One leg machine hip thrust",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "One leg machine hip thrust - Reps 10, 6, 5,5,5\n- **\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "One leg machine hip thrust - Reps 10, 6, 5,5,5\n- **",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Lying Leg Curl",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": null,
+                    "repsMax": null,
+                    "repsText": "then go for your max",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Lying Leg Curl**\n- Reps: 10, 6, 8, 8, then go for your max\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Lying Leg Curl**\n- Reps: 10, 6, 8, 8, then go for your max\n-",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Leg Extension (Unilateral)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 5,
+                    "repsMax": 5,
+                    "repsText": "5",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Leg Extension (Unilateral)**\n- Reps: 10, 6, 5\n-\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Leg Extension (Unilateral)**\n- Reps: 10, 6, 5\n-",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              },
+              {
+                "name": "Barbell RDL (Romanian Deadlift)",
+                "sets": [
+                  {
+                    "repsMin": 10,
+                    "repsMax": 10,
+                    "repsText": "10",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 6,
+                    "repsMax": 6,
+                    "repsText": "6",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  },
+                  {
+                    "repsMin": 8,
+                    "repsMax": 8,
+                    "repsText": "8",
+                    "kind": "unspecified",
+                    "notes": "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                    "reviewRequired": true
+                  }
+                ],
+                "notes": "Barbell RDL (Romanian Deadlift)** - Reps: 10, 6, 8, 8\n\nZdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+                "sourceText": "Barbell RDL (Romanian Deadlift)** - Reps: 10, 6, 8, 8",
+                "sourcePages": [
+                  2
+                ],
+                "reviewRequired": true
+              }
+            ]
+          }
+        ],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      },
+      {
+        "number": 2,
+        "label": "Týden 2",
+        "sourcePages": [
+          2,
+          3
+        ],
+        "notes": "2nd week we train in 2 rir each set",
+        "sessions": [],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      },
+      {
+        "number": 3,
+        "label": "Týden 3",
+        "sourcePages": [
+          2,
+          3
+        ],
+        "notes": "3rd week we train at 2 rir first set second 1 rir",
+        "sessions": [],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      },
+      {
+        "number": 4,
+        "label": "Týden 4",
+        "sourcePages": [
+          2,
+          3
+        ],
+        "notes": "4th week we train at 1 rir and drop the weight by 10% second set and do 1 rir",
+        "sessions": [],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      },
+      {
+        "number": 5,
+        "label": "Týden 5",
+        "sourcePages": [
+          2,
+          3
+        ],
+        "notes": "5th week same",
+        "sessions": [],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      },
+      {
+        "number": 6,
+        "label": "Týden 6",
+        "sourcePages": [
+          2,
+          3
+        ],
+        "notes": "6th week\nFirst set 1 rir\nSecond set failure as many as you can",
+        "sessions": [],
+        "sessionTemplateIds": [
+          "fe-a",
+          "fe-b",
+          "fe-c",
+          "fe-d",
+          "fe-e",
+          "fe-f"
+        ],
+        "scheduleUnspecified": true
+      }
+    ],
+    "rotationOrder": [
+      "fe-a",
+      "fe-b",
+      "fe-c",
+      "fe-d",
+      "fe-e",
+      "fe-f"
+    ],
+    "warnings": [
+      "Plán obsahuje šablony A–F a pravidla týdnů 2–6, ale neurčuje kalendář, počet tréninků týdně ani přidělení A–F ke konkrétním dnům. Šablony nejsou automaticky interpretovány jako šest tréninků každý týden.",
+      "Zdroj nerozlišuje zahřívací a pracovní série. Před spuštěním potvrď jejich typ; nezařazovat automaticky všechny zápisy do pracovního objemu.",
+      "První týden nemá předepsané RIR. Pro třetí až šestý týden se hovoří o první a druhé sérii, ale jejich vztah k delším číselným seznamům není výslovně určen.",
+      "Tento soubor obsahuje Barbell RDL; import nesmí tento cvik bez výslovné změny zaměnit ani předpokládat vhodnost pro zdravotní omezení."
+    ],
+    "reviewRequired": true
+  },
+  "sourceDocuments": [
+    "Fe upper lower ap (1).pdf",
+    "Acclimation week - 8 weeks guide  (1).pdf"
+  ]
+}
