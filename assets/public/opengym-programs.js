@@ -229,64 +229,147 @@ function applyGymModeSwap(){
   say('Přepnuto na: '+names[lvl]+' ('+changed+' cviků).');
  }
 }
-function getBackoffRatio(){const v=parseFloat(localStorage.getItem('repapex_backoff_pct'));return(Number.isFinite(v)&&v>=0.5&&v<=0.99)?v:0.87;}
-function syncBackoffWeights(forceRecalc=false){
- const a=state().active;
- if(!a||a.editingWorkoutId||!Array.isArray(a.entries))return;
- const S=state();
- let dirty=false;
- for(const e of a.entries){
-  const work=(e.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
-  if(work.length<2)continue;
-  const top=work[0],bo=work[1];
-  const rObj=(S.routines||[]).find(r=>r.id===e.rid);
-  const rEx=(rObj?.ex||[]).find(x=>x.id===e.id);
-  const noteTxt=[e.target?.note,e.note,rEx?.note,rObj?.name].filter(Boolean).join(' ');
-  const topTarget=Number.isFinite(top.pdfRepsMax)?top.pdfRepsMax:(Number.isFinite(top.r)&&top.r>0?top.r:null);
-  const boTarget=Number.isFinite(bo.pdfRepsMax)?bo.pdfRepsMax:(Number.isFinite(bo.r)&&bo.r>0?bo.r:null);
-  const isTopBo=/back-?off|lvhi|top\s*\d+/i.test(noteTxt)||(topTarget&&boTarget&&boTarget>topTarget);
-  if(!isTopBo||bo.done||bo.sides?.L?.done||bo.sides?.R?.done)continue;
-  const topW=top.sides?(top.sides.L?.w||top.sides.R?.w||0):(top.w||0);
-  const ratio=getBackoffRatio();
-  if(topW>0&&(forceRecalc||top._lastSyncedTopW!==topW||top._lastSyncedRatio!==ratio)){
-   const calcW=Math.round((topW*ratio)/2.5)*2.5;
-   if(calcW>0){
-    top._lastSyncedTopW=topW;
-    top._lastSyncedRatio=ratio;
-    if(bo.sides){for(const side of['L','R'])if(bo.sides[side])bo.sides[side].w=calcW;}
-    bo.w=calcW;
-    dirty=true;
-   }
-  }
- }
- if(dirty)store.getState().update(()=>{});
-}
-function createBackoffBar(onAfterChange){
- const bar=el('div',undefined,'ogp-backoff-bar');
- bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,0.05);font-size:13px;';
- const render=()=>{
-  bar.innerHTML='';
-  bar.append(el('span','Back-off váha:'));
-  const cur=Math.round(getBackoffRatio()*100);
-  [80,85,87,90].forEach(pct=>{
-   const btn=button(pct+' %',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));render();syncBackoffWeights(true);onAfterChange?.(pct);});
-   if(cur===pct)btn.classList.add('ogp-primary');
-   btn.style.padding='4px 8px';
-   bar.append(btn);
-  });
-  const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',()=>{
-   const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84 pro 84 %):',String(cur));
-   const num=parseInt(raw,10);
-   if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));render();syncBackoffWeights(true);onAfterChange?.(num);}
-  });
-  if(![80,85,87,90].includes(cur))customBtn.classList.add('ogp-primary');
-  customBtn.style.padding='4px 8px';
-  bar.append(customBtn);const gymBtn=button('🔄 Jiné fitko',()=>applyGymModeSwap());gymBtn.style.padding='4px 8px';bar.append(gymBtn);
- };
- render();
- return bar;
-}
-function mount(){store.subscribe((a,b)=>{syncBackoffWeights();renderCoachHud();if(a.S.active!==b.S.active)applyRuntime();if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);new MutationObserver(()=>{schedule();renderCoachHud();}).observe(document.body,{childList:true,subtree:true});renderCoachHud();applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
+function mount(){store.subscribe((a,b)=>{syncBackoffWeights();if(a.S.active!==b.S.active)applyRuntime();if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
 window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+function calcE1RM(w,r){return(Number.isFinite(w)&&w>0&&Number.isFinite(r)&&r>0)?Math.round(w*(1+r/30)*10)/10:0;}
+function analyzeExerciseAnalytics(S,entry){
+try{
+const workouts=(S.workouts||[]).filter(w=>w&&w.id!==S.active?.id&&Array.isArray(w.entries)).slice().sort((a,b)=>String(b.d||'').localeCompare(String(a.d||'')));
+const hist=[];
+for(const w of workouts){
+const found=w.entries.filter(x=>x.id===entry.id).flatMap(x=>x.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup'&&(s.done||s.sides?.L?.done||s.sides?.R?.done));
+if(found.length){
+const top=found[0];
+const wVal=top.sides?Math.max(top.sides.L?.w||0,top.sides.R?.w||0):(top.w||0);
+const rVal=top.sides?Math.max(top.sides.L?.r||0,top.sides.R?.r||0):(top.r||0);
+hist.push({d:w.d,w:wVal,r:rVal,e1rm:calcE1RM(wVal,rVal)});
+}
+if(hist.length>=2)break;
+}
+const curWork=(entry.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
+const curTop=curWork[0];
+const curW=curTop?(curTop.sides?Math.max(curTop.sides.L?.w||0,curTop.sides.R?.w||0):(curTop.w||0)):0;
+const curR=curTop?(curTop.sides?Math.max(curTop.sides.L?.r||0,curTop.sides.R?.r||0):(curTop.r||0)):0;
+const curE1rm=calcE1RM(curW,curR);
+const prev=hist[0]||null,prev2=hist[1]||null;
+const deloadNeeded=!!(prev&&prev2&&prev.e1rm>0&&prev2.e1rm>0&&prev.e1rm<prev2.e1rm&&(curE1rm===0||curE1rm<=prev.e1rm));
+return{curE1rm,prev,deloadNeeded};
+}catch(e){return{curE1rm:0,prev:null,deloadNeeded:false};}
+}
+function ensureCoachHudStyles(){
+if(document.getElementById('ogp-coach-hud-css'))return;
+const st=document.createElement('style');
+st.id='ogp-coach-hud-css';
+st.textContent='.ogp-coach-hud{margin:8px 0;border-radius:12px;background:rgba(24,26,31,0.96);border:1px solid rgba(255,255,255,0.14);overflow:hidden;font-size:12.5px;position:relative;z-index:20;}.ogp-coach-hud.has-warn{border-color:rgba(255,152,0,0.55);background:rgba(42,30,14,0.96);}.ogp-hud-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;min-height:38px;cursor:pointer;user-select:none;}.ogp-hud-summary{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}.ogp-hud-pill{padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.09);font-size:11.5px;font-weight:600;}.ogp-hud-chevron{font-size:11px;opacity:0.75;flex-shrink:0;}.ogp-hud-drawer{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:10px;}.ogp-hud-drawer[hidden]{display:none !important;}.ogp-hud-stats{padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.05);line-height:1.4;font-size:12px;}.ogp-hud-sec-label{font-size:11px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.65;margin-bottom:4px;font-weight:600;}.ogp-hud-bo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;}.ogp-hud-bo-grid button{min-height:32px;padding:4px 2px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;width:100%;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:inherit;}.ogp-hud-bo-grid button.ogp-primary{background:#e53935;border-color:#e53935;color:#fff;}.ogp-hud-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;}.ogp-hud-actions button{min-height:34px;padding:5px 8px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;width:100%;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:inherit;}.ogp-hud-actions button.ogp-primary{background:#e53935;border-color:#e53935;color:#fff;}';
+document.head.appendChild(st);
+}
+function exportQuickBackup(){
+try{
+const blob=new Blob([JSON.stringify(state(),null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const link=document.createElement('a');
+link.href=url;link.download='repapex-backup-'+new Date().toISOString().slice(0,10)+'.json';
+document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+localStorage.setItem('repapex_last_backup_ts',String(Date.now()));
+say('Záloha byla uložena do Stažených souborů.');
+}catch(err){say('Zálohu se nepodařilo uložit.',true);}
+}
+function renderCoachHud(){
+try{
+const S=state(),a=S?.active;
+if(!a||!Array.isArray(a.entries)||!a.entries.length){
+document.getElementById('ogp-coach-hud')?.remove();
+return;
+}
+const bestBadge=Array.from(document.querySelectorAll('span,div,button')).find(x=>x.children.length===0&&/Nejlepší:|Best:/i.test(x.textContent||''));
+const targetRow=bestBadge?bestBadge.parentElement:null;
+if(!targetRow)return;
+ensureCoachHudStyles();
+let hud=document.getElementById('ogp-coach-hud');
+if(!hud){
+hud=el('div',undefined,'ogp-coach-hud');
+hud.id='ogp-coach-hud';
+}
+if(hud.previousElementSibling!==targetRow)targetRow.after(hud);
+const idx=Number.isInteger(a.focusIdx)?a.focusIdx:0;
+const entry=a.entries[idx]||a.entries[0];
+const info=entry?analyzeExerciseAnalytics(S,entry):{curE1rm:0,prev:null,deloadNeeded:false};
+const curPct=Math.round(getBackoffRatio()*100);
+const lastBk=Number(localStorage.getItem('repapex_last_backup_ts')||0);
+const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&(S.workouts||[]).length>0;
+const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
+const isOpen=localStorage.getItem('repapex_hud_open')==='1';
+hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
+const e1Text=info.curE1rm>0?('⚡ '+info.curE1rm+' kg'):'⚡ e1RM –';
+let deltaText='';
+if(info.curE1rm>0&&info.prev?.e1rm>0){
+const d=Math.round((info.curE1rm-info.prev.e1rm)*10)/10;
+deltaText=' ('+(d>0?'+'+d:d)+')';
+}
+const warnBadge=info.deloadNeeded?' ⚠️ Deload':(backupOld?' 🛡️ Záloha':'');
+const sig=[e1Text,deltaText,curPct,gymLabel,warnBadge,isOpen,info.prev?.w,info.prev?.r].join('|');
+if(hud.dataset.sig===sig)return;
+hud.dataset.sig=sig;
+hud.innerHTML='';
+const bar=el('div',undefined,'ogp-hud-bar');
+const sum=el('div',undefined,'ogp-hud-summary');
+sum.innerHTML='<span>'+e1Text+deltaText+'</span><span class="ogp-hud-pill">BO '+curPct+'%</span><span class="ogp-hud-pill">🏋️ '+gymLabel+'</span>'+(warnBadge?'<span>'+warnBadge+'</span>':'');
+const chev=el('span',isOpen?'▲':'▼','ogp-hud-chevron');
+bar.append(sum,chev);
+bar.onclick=()=>{
+localStorage.setItem('repapex_hud_open',!isOpen?'1':'0');
+hud.dataset.sig='';
+renderCoachHud();
+};
+const drawer=el('div',undefined,'ogp-hud-drawer');
+drawer.hidden=!isOpen;
+const detail=el('div',undefined,'ogp-hud-stats');
+const dParts=[];
+if(info.curE1rm>0)dParts.push('⚡ Top e1RM: <strong>'+info.curE1rm+' kg</strong>');
+if(info.prev?.e1rm>0)dParts.push('Minule: '+info.prev.w+'×'+info.prev.r+' (e1RM '+info.prev.e1rm+' kg)');
+if(info.deloadNeeded)dParts.push('<br>⚠️ <strong>Únava CNS/šlach:</strong> 2× pokles e1RM – zvaž deload (-15 %).');
+detail.innerHTML=dParts.length?dParts.join(' · '):'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
+const boWrap=el('div');
+boWrap.append(el('div','Back-off série (% z Top Setu)','ogp-hud-sec-label'));
+const boGrid=el('div',undefined,'ogp-hud-bo-grid');
+[80,85,87,90].forEach(pct=>{
+const b=button(pct+'%',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();});
+if(curPct===pct)b.classList.add('ogp-primary');
+boGrid.append(b);
+});
+const isCustom=![80,85,87,90].includes(curPct);
+const customB=button(isCustom?(curPct+'%'):'Jiná %',()=>{
+const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84):',String(curPct));
+const num=parseInt(raw,10);
+if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();}
+});
+if(isCustom)customB.classList.add('ogp-primary');
+boGrid.append(customB);
+boWrap.append(boGrid);
+const actWrap=el('div');
+actWrap.append(el('div','Rychlé akce tréninku','ogp-hud-sec-label'));
+const actRow=el('div',undefined,'ogp-hud-actions');
+const gymBtn=button('🔄 Fitko: '+gymLabel,()=>{
+applyGymModeSwap();
+const names=['Prime','Hammer','Kladky','Jednoručky'];
+const idxG=names.findIndex(x=>gymLabel.includes(x));
+localStorage.setItem('repapex_gym_mode_label',names[(idxG+1)%names.length]);
+hud.dataset.sig='';renderCoachHud();
+});
+const bkBtn=button(backupOld?'🛡️ Zálohovat (!)':'🛡️ Záloha (.json)',()=>{
+exportQuickBackup();hud.dataset.sig='';renderCoachHud();
+});
+if(backupOld)bkBtn.classList.add('ogp-primary');
+actRow.append(gymBtn,bkBtn);
+actWrap.append(actRow);
+drawer.append(detail,boWrap,actWrap);
+hud.append(bar,drawer);
+}catch(e){}
+}
+setInterval(renderCoachHud,700);
 export{open,close,load,prepareSession,applyRuntime};
+
+
+
+
