@@ -38,7 +38,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Shoulder Press",
+                                                                                     "Tlaky na multipressu vsedě s oporou zad",
+                                                                                     "Tlaky na ramena s jednoručkami vsedě"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Seated dumbbell lateral raise",
@@ -133,7 +138,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Dip Machine (kliky na stroji vsedě)",
+                                                                                     "Stahování horní kladky s lanem / rovnou tyčí",
+                                                                                     "Úzký bench-press na multipressu"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "SS1-B: Triceps tlaky stroj před hlavou",
@@ -156,7 +166,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Dip Machine (kliky na stroji vsedě)",
+                                                                                     "Stahování horní kladky s lanem / rovnou tyčí",
+                                                                                     "Úzký bench-press na multipressu"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zkracovačky na kladce",
@@ -241,7 +256,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength ISO-Lateral Row (s oporou)",
+                                                                                     "Přítahy střední kladky vsedě s oporou hrudníku",
+                                                                                     "Přítahy jednoruček s oporou hrudníku o šikmou lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Shyby se zátěží / Těžké stahování kladky",
@@ -264,7 +284,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength ISO-Lateral Pulldown",
+                                                                                     "Stahování horní kladky širokým/neutrálním úchopem",
+                                                                                     "Stahování horní kladky jednou rukou vkleče"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "One-arm dumbbell row",
@@ -303,7 +328,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Reverse Pec-Deck (zadní delty na stroji)",
+                                                                                     "Protisměrné horní kladky (křížení na zadní delty)",
+                                                                                     "Upažování v předklonu s oporou čela o lavici (JČ)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Back extension",
@@ -366,7 +396,12 @@
                                                                                   "repsMax":  8,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Incline Chest Press",
+                                                                                     "Tlaky na multipressu na šikmé lavici (30°)",
+                                                                                     "Tlaky s jednoručkami na šikmé lavici (30°)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Tlaky na stroji na hrudník  vleze",
@@ -388,7 +423,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Plate-Loaded Chest Press",
+                                                                                     "Tlaky na multipressu na rovné lavici",
+                                                                                     "Tlaky s jednoručkami na rovné lavici (JČ)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Střihy na kladkách",
@@ -411,7 +451,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Pec-Deck (stroj na rozpažování)",
+                                                                                     "Protisměrné kladky vsedě na lavici",
+                                                                                     "Rozpažování s jednoručkami na šikmé lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "SS1-A: Bicepsový zdvih s EZ činkou",
@@ -433,7 +478,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Scottova lavice na stroji (Machine Preacher Curl)",
+                                                                                     "Bicepsový zdvih na spodní kladce s EZ adaptérem",
+                                                                                     "Bicepsový zdvih s jednoručkami na šikmé lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "SS1-A: Bicepsový zdvih s EZ činkou",
@@ -456,7 +506,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Scottova lavice na stroji (Machine Preacher Curl)",
+                                                                                     "Bicepsový zdvih na spodní kladce s EZ adaptérem",
+                                                                                     "Bicepsový zdvih s jednoručkami na šikmé lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zvedání nohou ve visu",
@@ -513,7 +568,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Předkopávání na stroji (jednou nohou)",
+                                                                                     "Sissy dřepy s oporou o stojan",
+                                                                                     "Předkopávání na spodní kladce s kotníkovým páskem"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Hacken dřep / Legpress",
@@ -541,7 +601,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Pendulum Squat / klasický Hacken dřep",
+                                                                                     "Šikmý Legpress (45°) / Horizontální Legpress",
+                                                                                     "Bulharské dřepy s jednoručkami (s oporou ruky)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Hacken dřep / Legpress",
@@ -564,7 +629,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Pendulum Squat / klasický Hacken dřep",
+                                                                                     "Šikmý Legpress (45°) / Horizontální Legpress",
+                                                                                     "Bulharské dřepy s jednoručkami (s oporou ruky)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zakopávání vsedě",
@@ -586,7 +656,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Zakopávání vleže na stroji",
+                                                                                     "Zakopávání vestoje (jednou nohou)",
+                                                                                     "Rumunský mrtvý tah s jednoručkami (RDL)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zakopávání vleže",
@@ -609,7 +684,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  10
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Zakopávání vsedě na stroji",
+                                                                                     "Zakopávání vestoje (jednou nohou)",
+                                                                                     "Rumunský mrtvý tah s jednoručkami (RDL)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Výpony vestoje na stroji",
@@ -721,7 +801,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Shoulder Press",
+                                                                                     "Tlaky na multipressu vsedě s oporou zad",
+                                                                                     "Tlaky na ramena s jednoručkami vsedě"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Seated dumbbell lateral raise",
@@ -781,7 +866,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Dip Machine (kliky na stroji vsedě)",
+                                                                                     "Stahování horní kladky s lanem / rovnou tyčí",
+                                                                                     "Úzký bench-press na multipressu"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zkracovačky na kladce",
@@ -853,7 +943,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength ISO-Lateral Row (s oporou)",
+                                                                                     "Přítahy střední kladky vsedě s oporou hrudníku",
+                                                                                     "Přítahy jednoruček s oporou hrudníku o šikmou lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Shyby se zátěží / Těžké stahování kladky",
@@ -873,7 +968,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength ISO-Lateral Pulldown",
+                                                                                     "Stahování horní kladky širokým/neutrálním úchopem",
+                                                                                     "Stahování horní kladky jednou rukou vkleče"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "zadní ramena vrchní kladka 1 ruka",
@@ -893,7 +993,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Reverse Pec-Deck (zadní delty na stroji)",
+                                                                                     "Protisměrné horní kladky (křížení na zadní delty)",
+                                                                                     "Upažování v předklonu s oporou čela o lavici (JČ)"
+                                                                                 ]
                                                              }
                                                          ]
                                        },
@@ -925,7 +1030,12 @@
                                                                                   "repsMax":  8,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Incline Chest Press",
+                                                                                     "Tlaky na multipressu na šikmé lavici (30°)",
+                                                                                     "Tlaky s jednoručkami na šikmé lavici (30°)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Tlaky na stroji na hrudník  vleze",
@@ -945,7 +1055,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Hammer Strength Plate-Loaded Chest Press",
+                                                                                     "Tlaky na multipressu na rovné lavici",
+                                                                                     "Tlaky s jednoručkami na rovné lavici (JČ)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "SS1-A: Bicepsový zdvih s EZ činkou",
@@ -965,7 +1080,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Scottova lavice na stroji (Machine Preacher Curl)",
+                                                                                     "Bicepsový zdvih na spodní kladce s EZ adaptérem",
+                                                                                     "Bicepsový zdvih s jednoručkami na šikmé lavici"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zvedání nohou ve visu",
@@ -1017,7 +1137,12 @@
                                                                                   "repsMax":  12,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Předkopávání na stroji (jednou nohou)",
+                                                                                     "Sissy dřepy s oporou o stojan",
+                                                                                     "Předkopávání na spodní kladce s kotníkovým páskem"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Hacken dřep / Legpress",
@@ -1042,7 +1167,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Pendulum Squat / klasický Hacken dřep",
+                                                                                     "Šikmý Legpress (45°) / Horizontální Legpress",
+                                                                                     "Bulharské dřepy s jednoručkami (s oporou ruky)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Zakopávání vsedě",
@@ -1062,7 +1192,12 @@
                                                                                   "repsMax":  10,
                                                                                   "rpe":  8
                                                                               }
-                                                                          ]
+                                                                          ],
+                                                                 "substitutes":  [
+                                                                                     "Zakopávání vleže na stroji",
+                                                                                     "Zakopávání vestoje (jednou nohou)",
+                                                                                     "Rumunský mrtvý tah s jednoručkami (RDL)"
+                                                                                 ]
                                                              },
                                                              {
                                                                  "name":  "Výpony vestoje na stroji",

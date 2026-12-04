@@ -162,16 +162,206 @@ if(ready&&host&&['/plan','/routines'].includes(r)){
 }else check?.remove();
 const active=state().active,pdfRoutines=(active?.routineIds||[]).map(id=>(state().routines||[]).find(r=>r.id===id)).filter(r=>r?.pdf),workoutHost=document.querySelector('#root [data-path="/workout"] .narrow')||document.querySelector('#root [data-path="/workout"]'),existingNotes=document.getElementById('opengym-pdf-workout-notes');
 const ids=[...new Set(pdfRoutines.map(r=>r.pdf.planId).filter(Boolean))];for(const id of ids)if(translationStatus(id)==='idle')ensureTranslations(id).then(schedule,()=>schedule());const stamp=ids.map(id=>id+':'+translationStatus(id)).join('|'),translationsReady=ids.every(id=>translationStatus(id)==='ready');
-if(r==='/workout'&&workoutHost&&!document.getElementById('ogp-workout-bo-bar')){
- const wBar=createBackoffBar();
- wBar.id='ogp-workout-bo-bar';
- const wh=workoutHost.querySelector('.whdr,.hdr');
- if(wh)wh.after(wBar);else workoutHost.prepend(wBar);
-}
+
 if(r==='/workout'&&workoutHost&&pdfRoutines.length){if(!existingNotes||existingNotes.dataset.activeId!==active.id||existingNotes.dataset.localeState!==stamp){existingNotes?.remove();const notes=el('details',undefined,'ogp-workout-notes');notes.id='opengym-pdf-workout-notes';notes.dataset.activeId=active.id;notes.dataset.localeState=stamp;notes.append(el('summary','PDF · Jak cvičit tento trénink'));
 if(!translationsReady){const failed=ids.some(id=>translationStatus(id)==='error');notes.append(el('p',failed?'České pokyny se nepodařilo načíst.':'Načítám české pokyny…'));if(failed)notes.append(button('Zkusit znovu',()=>{for(const id of ids)ensureTranslations(id,{retry:true}).then(schedule,()=>schedule());schedule();}));}
 else for(const routine of pdfRoutines){const id=routine.pdf.planId;notes.append(el('p','Týden '+routine.pdf.week+' · '+translateText(routine.pdf.title,id)));if(routine.pdf.weekNotes)notes.append(details('Pokyny pro tento týden',translateText(routine.pdf.weekNotes,id)));if(routine.pdf.notes)notes.append(details('Pokyny k tréninku',translateText(routine.pdf.notes,id)));if(routine.pdf.nativeRoutineSignature&&routine.pdf.nativeRoutineSignature!==String(routine.prog)+'|'+String(routine.excludeFromProgression)||(routine.ex||[]).some(ex=>routine.pdf.nativeSignatures?.[ex.id]&&routine.pdf.nativeSignatures[ex.id]!==core.configurationKey(ex)))notes.append(el('p','Tato sestava byla upravena v původním editoru. Používá vaše aktuální nastavení; níže zůstává původní předpis PDF pro srovnání.'));for(const source of Object.values(routine.pdf.prescriptions||{})){const own=exerciseOnlyText(translateText(source.notes,id),routine);const sourceDetail=details(translateText(source.name,id)+' · předpis a technika',own);sourceDetail.append(el('p',source.rows.map((row,i)=>`S${i+1}: ${row.kind==='warmup'?'zahřívací':'pracovní'} · ${rowTarget(row)}`).join('\n')));notes.append(sourceDetail);}}notes.append(glossary());const whdr=workoutHost.querySelector('.whdr,.hdr');if(whdr)whdr.after(notes);else workoutHost.prepend(notes);}}else existingNotes?.remove();const hub=document.querySelector('.th-panel');if(ready&&hub&&!hub.querySelector('[data-ogp-hub]')){const b=button('Tréninkové plány z PDF',()=>{window.OpenGymTrainingHub?.close?.();open();},'th-button');b.dataset.ogpHub='1';hub.querySelector('.th-content')?.before(b)||hub.append(b);}}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+function resolveDynamicSubstitutes(exName){
+ const n=String(exName||'').toLowerCase();
+ if(/incline.*(press|bench)|šikm.*(tlak|lavic)/.test(n))return["Hammer Strength Incline Press","Tlaky na multipressu na šikmé lavici (30°)","Tlaky s jednoručkami na šikmé lavici (30°)"];
+ if(/(chest|bench|hrudník).*press|tlaky.*hrudník/.test(n))return["Hammer Strength Chest Press","Tlaky na multipressu na rovné lavici","Tlaky s jednoručkami na rovné lavici (JČ)"];
+ if(/fly|pec.?deck|cross.?over|střih|rozpaž/.test(n))return["Pec-Deck (stroj na rozpažování)","Protisměrné kladky vsedě","Rozpažování s jednoručkami na šikmé lavici"];
+ if(/pulldown|stahování.*kladk|shyb/.test(n))return["Hammer Strength ISO-Lateral Pulldown","Stahování horní kladky širokým úchopem","Stahování horní kladky jednou rukou vkleče"];
+ if(/chest.?supported.*row|oporou.*hrudník|t-bar|high row/.test(n))return["Hammer Strength ISO-Lateral Row (s oporou)","Přítahy střední kladky vsedě s oporou","Přítahy jednoruček s oporou o šikmou lavici"];
+ if(/row|přítahy/.test(n))return["Matrix / Technogym Seated Row (stroj)","Spodní kladka vsedě (úzký V-adaptér)","Přítahy jednoručky v předklonu s oporou o lavici"];
+ if(/pullover|svetr/.test(n))return["Stroj na pullover (Nautilus / Hammer)","Pullover na horní kladce s lanem","Pullover s jednoručkou napříč přes lavici"];
+ if(/(shoulder|overhead|viking).*press|tlaky.*ramen/.test(n))return["Hammer Strength Shoulder Press","Tlaky na multipressu vsedě s oporou zad","Tlaky na ramena s jednoručkami vsedě"];
+ if(/lateral.*raise|upažování/.test(n))return["Stroj na upažování vsedě (Lateral Raise)","Upažování spodní kladkou jednou rukou","Upažování s jednoručkami vsedě"];
+ if(/rear.*delt|reverse.*pec|face.?pull|zadní.*ramen/.test(n))return["Reverse Pec-Deck (zadní delty na stroji)","Protisměrné horní kladky (zadní delty)","Upažování v předklonu s oporou čela (JČ)"];
+ if(/hack|pendulum|leg.?press|squat|dřep/.test(n))return["Pendulum Squat / klasický Hacken dřep","Šikmý Legpress (45°) / Horizontální Legpress","Bulharské dřepy s jednoručkami (s oporou ruky)"];
+ if(/leg.*ext|předkop/.test(n))return["Předkopávání na stroji (jednou nohou)","Sissy dřepy s oporou o stojan","Předkopávání na spodní kladce s páskem"];
+ if(/lying.*leg.*curl|zakopávání.*vleže/.test(n))return["Zakopávání vsedě na stroji","Zakopávání vestoje (jednou nohou)","Rumunský mrtvý tah s jednoručkami (RDL)"];
+ if(/seated.*leg.*curl|leg.*curl|zakopávání|rdl|romanian|rumunsk/.test(n))return["Zakopávání vleže na stroji","Zakopávání vestoje (jednou nohou)","Rumunský mrtvý tah s jednoručkami (RDL)"];
+ if(/calf|lýtk|výpon/.test(n))return["Výpony na lýtka vsedě na stroji","Výpony na Legpressu (špičky na hraně)","Výpony na lýtka vestoje na jedné noze s JČ"];
+ if(/overhead.*ext|za hlavou|nad hlavou/.test(n))return["Stroj na extenze tricepsu nad hlavou","Extenze s lanem ze spodní kladky nad hlavou","Francouzský tlak s jednoručkou za hlavou vsedě"];
+ if(/tricep|pushdown|dip|kliky|triceps/.test(n))return["Dip Machine (kliky na stroji vsedě)","Stahování horní kladky s lanem / tyčí","Úzký bench-press na multipressu"];
+ if(/preacher|scott/.test(n))return["Scottova lavice na stroji (Machine Preacher)","Bicepsový zdvih na spodní kladce s EZ","Koncentrovaný bicepsový zdvih s JČ o stehno"];
+ if(/hammer|kladiv/.test(n))return["Kladivové zdvihy na spodní kladce s lanem","Kladivové zdvihy s JČ s oporou o šikmou lavici","Pinwheel zdvihy s jednoručkami ve stoji"];
+ if(/curl|biceps/.test(n))return["Scottova lavice na stroji (Machine Preacher)","Bicepsový zdvih na spodní kladce s EZ adaptérem","Bicepsový zdvih s jednoručkami na šikmé lavici"];
+ return[];
+}
+function applyGymModeSwap(){
+ const a=state().active;
+ if(!a||!Array.isArray(a.entries))return;
+ const modeRaw=prompt(
+  "Vyber úroveň vybavení pro toto fitko:\n" +
+  "0 = Původní plán (Prime / Matrix / Meadows)\n" +
+  "1 = Jiný stroj (Hammer Strength / Panatta)\n" +
+  "2 = Kladky & Multipress\n" +
+  "3 = Jednoručky (univerzální v každém fitku)",
+  "1"
+ );
+ if(modeRaw===null)return;
+ const lvl=parseInt(modeRaw,10);
+ if(![0,1,2,3].includes(lvl))return;
+ const S=state();
+ const allEx=[...(S.customEx||[]),...Object.values(window.OpenGymCatalog||{})];
+ let changed=0;
+ for(const entry of a.entries){
+  if(!entry._origExId)entry._origExId=entry.id;
+  const origObj=allEx.find(x=>x&&x.id===entry._origExId);
+  const origName=origObj?(origObj.n||origObj.name):entry._origExId;
+  const subs=(entry.target?.substitutes?.length)?entry.target.substitutes:resolveDynamicSubstitutes(origName);
+  if(!subs.length)continue;
+  if(lvl===0){
+   if(entry.id!==entry._origExId){entry.id=entry._origExId;changed++;}
+  }else{
+   const altName=subs[Math.min(lvl-1,subs.length-1)];
+   const match=allEx.find(x=>x&&String(x.n||x.name||'').toLowerCase()===altName.toLowerCase());
+   entry.id=match?match.id:altName;
+   changed++;
+  }
+ }
+ if(changed>0){
+  store.getState().update(()=>{});
+  const names=["Původní plán","Jiný stroj (Hammer / Panatta)","Kladky & Multipress","Jednoručky"];
+  say('Přepnuto na: '+names[lvl]+' ('+changed+' cviků).');
+ }
+}
+function calcE1RM(w,r){return(Number.isFinite(w)&&w>0&&Number.isFinite(r)&&r>0)?Math.round(w*(1+r/30)*10)/10:0;}
+function analyzeExerciseAnalytics(S,entry){
+ const workouts=(S.workouts||[]).filter(w=>w&&w.id!==S.active?.id&&Array.isArray(w.entries)).slice().sort((a,b)=>String(b.d||'').localeCompare(String(a.d||'')));
+ const hist=[];
+ for(const w of workouts){
+  const found=w.entries.filter(x=>x.id===entry.id).flatMap(x=>x.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup'&&(s.done||s.sides?.L?.done||s.sides?.R?.done));
+  if(found.length){
+   const top=found[0];
+   const wVal=top.sides?Math.max(top.sides.L?.w||0,top.sides.R?.w||0):(top.w||0);
+   const rVal=top.sides?Math.max(top.sides.L?.r||0,top.sides.R?.r||0):(top.r||0);
+   hist.push({d:w.d,w:wVal,r:rVal,e1rm:calcE1RM(wVal,rVal)});
+  }
+  if(hist.length>=2)break;
+ }
+ const curWork=(entry.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
+ const curTop=curWork[0];
+ const curW=curTop?(curTop.sides?Math.max(curTop.sides.L?.w||0,curTop.sides.R?.w||0):(curTop.w||0)):0;
+ const curR=curTop?(curTop.sides?Math.max(curTop.sides.L?.r||0,curTop.sides.R?.r||0):(curTop.r||0)):0;
+ const curE1rm=calcE1RM(curW,curR);
+ const prev=hist[0]||null,prev2=hist[1]||null;
+ const deloadNeeded=!!(prev&&prev2&&prev.e1rm>0&&prev2.e1rm>0&&prev.e1rm<prev2.e1rm&&(curE1rm===0||curE1rm<=prev.e1rm));
+ return{curE1rm,prev,deloadNeeded};
+}
+function injectProStyles(){
+ if(document.getElementById('ogp-pro-polish'))return;
+ const st=document.createElement('style');
+ st.id='ogp-pro-polish';
+ st.textContent=`
+  .ogp-overlay{z-index:9999 !important;background:rgba(0,0,0,0.88) !important;padding-top:max(44px, env(safe-area-inset-top)) !important;padding-bottom:max(24px, env(safe-area-inset-bottom)) !important;box-sizing:border-box;}
+  .ogp-panel{max-height:calc(100dvh - 72px) !important;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#121212 !important;}
+  .ogp-panel header{position:sticky;top:0;z-index:10;background:inherit;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ogp-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 24px;flex:1;}
+  .ogp-backoff-bar{position:relative;z-index:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);font-size:12.5px;}
+  .ogp-backoff-bar button{min-height:30px;border-radius:8px;font-weight:600;cursor:pointer;}
+  .ogp-analytics-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;padding:7px 10px;border-radius:9px;background:rgba(30,144,255,0.10);border:1px solid rgba(30,144,255,0.25);font-size:12px;line-height:1.35;}
+  .ogp-deload-warn{background:rgba(255,152,0,0.14);border-color:rgba(255,152,0,0.45);color:#ffd180;}
+  .ogp-backup-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:8px 0;border-radius:10px;background:rgba(76,175,80,0.14);border:1px solid rgba(76,175,80,0.35);font-size:12.5px;}
+  .ogp-coach-hud{margin:6px 0 8px;border-radius:11px;background:rgba(24,26,31,0.92);border:1px solid rgba(255,255,255,0.11);overflow:hidden;font-size:12.5px;}
+  .ogp-coach-hud.has-warn{border-color:rgba(255,152,0,0.55);background:rgba(42,30,14,0.92);}
+  .ogp-hud-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;min-height:36px;cursor:pointer;user-select:none;}
+  .ogp-hud-summary{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;}
+  .ogp-hud-pill{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,0.08);font-size:11.5px;font-weight:600;}
+  .ogp-hud-chevron{font-size:11px;opacity:0.75;flex-shrink:0;}
+  .ogp-hud-drawer{padding:8px 11px 11px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:8px;}
+  .ogp-hud-drawer[hidden]{display:none !important;}
+  .ogp-hud-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .ogp-hud-actions button{min-height:30px;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+ `;
+ document.head.appendChild(st);
+}
+function exportQuickBackup(){
+ try{
+  const blob=new Blob([JSON.stringify(state(),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='repapex-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  localStorage.setItem('repapex_last_backup_ts',String(Date.now()));
+  say('Záloha byla uložena do Stažených souborů.');
+ }catch(err){say('Zálohu se nepodařilo uložit.',true);}
+}
+function renderWorkoutProHud(workoutHost){
+ const S=state(),a=S.active;
+ if(!a||!Array.isArray(a.entries))return;
+ document.getElementById('ogp-workout-bo-bar')?.remove();
+ document.getElementById('ogp-live-analytics')?.remove();
+ document.getElementById('ogp-backup-reminder')?.remove();
+ const idx=Number.isInteger(a.focusIdx)?a.focusIdx:0;
+ const entry=a.entries[idx]||a.entries[0];
+ const info=entry?analyzeExerciseAnalytics(S,entry):{curE1rm:0,prev:null,deloadNeeded:false};
+ const curPct=Math.round(getBackoffRatio()*100);
+ const lastBk=Number(localStorage.getItem('repapex_last_backup_ts')||0);
+ const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&(S.workouts||[]).length>0;
+ const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
+ let hud=document.getElementById('ogp-coach-hud');
+ if(!hud){
+  hud=el('div',undefined,'ogp-coach-hud');
+  hud.id='ogp-coach-hud';
+  const wh=workoutHost.querySelector('.whdr,.hdr');
+  if(wh)wh.after(hud);else workoutHost.prepend(hud);
+ }
+ const isOpen=localStorage.getItem('repapex_hud_open')==='1';
+ hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
+ const e1Text=info.curE1rm>0?('⚡ '+info.curE1rm+' kg'):'⚡ e1RM –';
+ let deltaText='';
+ if(info.curE1rm>0&&info.prev?.e1rm>0){
+  const d=Math.round((info.curE1rm-info.prev.e1rm)*10)/10;
+  deltaText=' ('+(d>0?'+'+d:d)+')';
+ }
+ const warnBadge=info.deloadNeeded?' ⚠️ Deload':(backupOld?' 🛡️ Záloha':'');
+ const sig=[e1Text,deltaText,curPct,gymLabel,warnBadge,isOpen,info.prev?.w,info.prev?.r].join('|');
+ if(hud.dataset.sig===sig)return;
+ hud.dataset.sig=sig;
+ hud.innerHTML='';
+ const bar=el('div',undefined,'ogp-hud-bar');
+ const sum=el('div',undefined,'ogp-hud-summary');
+ sum.innerHTML='<span>'+e1Text+deltaText+'</span><span class="ogp-hud-pill">BO '+curPct+'%</span><span class="ogp-hud-pill">🏋️ '+gymLabel+'</span>'+(warnBadge?'<span>'+warnBadge+'</span>':'');
+ const chev=el('span',isOpen?'▲':'▼','ogp-hud-chevron');
+ bar.append(sum,chev);
+ bar.onclick=()=>{
+  const next=!isOpen;
+  localStorage.setItem('repapex_hud_open',next?'1':'0');
+  hud.dataset.sig='';
+  renderWorkoutProHud(workoutHost);
+ };
+ const drawer=el('div',undefined,'ogp-hud-drawer');
+ drawer.hidden=!isOpen;
+ const detail=el('div');
+ detail.style.lineHeight='1.4';
+ const dParts=[];
+ if(info.curE1rm>0)dParts.push('Aktuální Top e1RM: <strong>'+info.curE1rm+' kg</strong>');
+ if(info.prev?.e1rm>0)dParts.push('Minule: '+info.prev.w+'×'+info.prev.r+' (e1RM '+info.prev.e1rm+' kg)');
+ if(info.deloadNeeded)dParts.push('<br>⚠️ <strong>Únava CNS/šlach:</strong> 2× pokles e1RM – zvaž deload (-15 %).');
+ detail.innerHTML=dParts.length?dParts.join(' · '):'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
+ const boRow=createBackoffBar(()=>{hud.dataset.sig='';renderWorkoutProHud(workoutHost);});
+ boRow.style.margin='0';
+ boRow.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Jiné fitko'))b.remove();});
+ const actRow=el('div',undefined,'ogp-hud-actions');
+ const gymBtn=button('🔄 Fitko: '+gymLabel,()=>{
+  applyGymModeSwap();
+  const names=['Prime','Hammer','Kladky','Jednoručky'];
+  const idxG=names.findIndex(x=>gymLabel.includes(x));
+  localStorage.setItem('repapex_gym_mode_label',names[(idxG+1)%names.length]);
+  hud.dataset.sig='';renderWorkoutProHud(workoutHost);
+ });
+ const bkBtn=button(backupOld?'🛡️ Uložit zálohu (doporučeno)':'🛡️ Export zálohy (.json)',()=>{
+  exportQuickBackup();hud.dataset.sig='';renderWorkoutProHud(workoutHost);
+ });
+ if(backupOld)bkBtn.classList.add('ogp-primary');
+ actRow.append(gymBtn,bkBtn);
+ drawer.append(detail,boRow,actRow);
+ hud.append(bar,drawer);
+}
 function getBackoffRatio(){const v=parseFloat(localStorage.getItem('repapex_backoff_pct'));return(Number.isFinite(v)&&v>=0.5&&v<=0.99)?v:0.87;}
 function syncBackoffWeights(forceRecalc=false){
  const a=state().active;
@@ -224,7 +414,7 @@ function createBackoffBar(onAfterChange){
   });
   if(![80,85,87,90].includes(cur))customBtn.classList.add('ogp-primary');
   customBtn.style.padding='4px 8px';
-  bar.append(customBtn);
+  bar.append(customBtn);const gymBtn=button('🔄 Jiné fitko',()=>applyGymModeSwap());gymBtn.style.padding='4px 8px';bar.append(gymBtn);
  };
  render();
  return bar;
