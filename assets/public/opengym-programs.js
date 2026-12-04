@@ -24,7 +24,7 @@ pdfInput.onchange=async()=>{const f=pdfInput.files?.[0];if(!f)return;try{if(f.na
 body.append(pdfInput,button('+ Importovat plán (PDF / JSON)',()=>pdfInput.click(),'ogp-primary'));
 const customList=Object.values(state().pdfPrograms?.customPlans||{}).map(p=>[p.id,p.title]);
 const allSources=[...customList,...sources];
-const list=el('div',undefined,'ogp-plan-list '+(viewMode()==='catalog'?'ogp-catalog':''));for(const[id,title]of allSources){const card=el('section',undefined,'ogp-card ogp-plan-card');card.dataset.planId=id;card.append(cover('plan',id),el('h2',titleFor('plan',id,title)),el('p',id==='fe-upper-lower'?'Trénink FE a společné vysvětlivky Acclimation.':'Úvod, všechny zdrojové týdny, tréninky a poznámky.','ogp-muted'),button('Otevřít plán',()=>showPlan(id)),appearanceButton('plan',id,title,catalog));list.append(card);}body.append(list,glossary());}
+const list=el('div',undefined,'ogp-plan-list '+(viewMode()==='catalog'?'ogp-catalog':''));for(const[id,title]of allSources){const card=el('section',undefined,'ogp-card ogp-plan-card');card.dataset.planId=id;card.append(cover('plan',id),el('h2',titleFor('plan',id,title)),el('p',id==='fe-upper-lower'?'Trénink FE a společné vysvětlivky Acclimation.':'Úvod, všechny zdrojové týdny, tréninky a poznámky.','ogp-muted'),button('Otevřít plán',()=>showPlan(id)),appearanceButton('plan',id,title,catalog),...(state().pdfPrograms?.customPlans?.[id]?[button('Smazat',()=>{if(!confirm('Opravdu smazat plán '+title+'?'))return;store.getState().update(S=>{if(S.pdfPrograms?.customPlans)delete S.pdfPrograms.customPlans[id];if(S.pdfPrograms?.installed)delete S.pdfPrograms.installed[id];if(S.pdfPrograms?.selectedId===id)S.pdfPrograms.selectedId=null;});store.getState().saveNow?.();say('Plán '+title+' byl smazán.');catalog();})]:[]));list.append(card);}body.append(list,glossary());}
 function saveMetadata(m){store.getState().update(S=>{S.pdfPrograms=m;});store.getState().saveNow?.();}
 function askNewRun(p){if(state().active){say('Nejprve dokončete rozpracovaný trénink.',true);return;}const box=el('section',undefined,'ogp-card ogp-new-run');box.append(el('h2','Začít nový běh plánu?'),el('p','Nový běh začne původními předpisy. Vaše starší sestavy, váhy a historie zůstanou uložené. Zátěže staršího běhu se do nového automaticky nepřenášejí.'),button('Začít nový běh',()=>{saveMetadata(core.newRun(state(),p));selectedWeek=p.weeks[0].number;drawPlan();say('Nový běh je připravený od původních hodnot.');},'ogp-primary'),button('Zrušit',()=>box.remove()));body.prepend(box);box.scrollIntoView({block:'start'});}
 async function showPlan(id,week){try{say('Načítám plán…');const p=await load(id);if(!overlay)return;selectedPlan=p;view='plan';const progress=core.progress(state(),p);selectedWeek=week??progress.next?.week??p.weeks[0].number;drawPlan();}catch(e){say(e.message,true);}}
@@ -124,7 +124,31 @@ function prepareSession(planId,sid,drafts){const p=presentations.get(planId);if(
 function saveSession(start){try{if(start&&state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');const rid=savedRoutine(state(),selectedPlan,selectedSession)?.id||prepareSession(selectedPlan.id,selectedSession.id,readDrafts());if(start){close();startRoutine([rid],null);applyRuntime();}else{review(selectedSession.id);say('Trénink je uložený v sestavách.');}}catch(e){say(e.message,true);}}
 function applyRuntime(){const S=state(),a=S.active;if(!a||a.editingWorkoutId||!Array.isArray(a.entries))return;const pending=a.entries.map((e,i)=>{const r=(S.routines||[]).find(r=>r.id===e.rid);return r?.pdf&&!e.pdfPrepared&&!e.sets?.some(s=>s.done||s.sides?.L?.done||s.sides?.R?.done)?{i,rows:core.activeRows(S,e,r),notes:r.pdf.prescriptions[e.id]?.notes,cardNote:(r.ex||[]).find(x=>x.id===e.id)?.note||''}:null;}).filter(x=>x?.rows);if(!pending.length)return;store.getState().update(T=>{if(T.active?.id!==a.id)return;for(const x of pending){const e=T.active.entries[x.i];if(e.pdfPrepared)continue;e.sets=x.rows;e.pdfPrepared=true;e.pdfSourceNotes=x.notes;e.noProg=true;if(x.cardNote&&!(e.target?.note||'').trim())e.target={...e.target||{},note:x.cardNote};}});}
 function close(){overlay?.remove();overlay=body=notice=panel=null;document.body.style.overflow=oldOverflow;previous?.focus?.();schedule();}
-function open(){if(overlay)return;previous=document.activeElement;oldOverflow=document.body.style.overflow;overlay=el('div',undefined,'ogp-overlay');panel=el('section',undefined,'ogp-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Tréninkové plány z PDF');const header=el('header'),back=button('Zpět',catalog);back.dataset.ogpBack='1';header.append(back,el('h1','Tréninkové plány z PDF'),button('Zavřít',close));notice=el('p','','ogp-notice');notice.setAttribute('role','status');body=el('div',undefined,'ogp-body');panel.append(header,notice,body);overlay.append(panel);document.body.append(overlay);document.body.style.overflow='hidden';overlay.onclick=e=>{if(e.target===overlay)close();};panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const nodes=[...panel.querySelectorAll('button,input,select,summary')].filter(n=>!n.disabled&&!n.hidden&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};catalog();header.querySelector('button:last-child').focus();schedule();}
+function open(){if(overlay)return;previous=document.activeElement;oldOverflow=document.body.style.overflow;overlay=el('div',undefined,'ogp-overlay');panel=el('section',undefined,'ogp-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Tréninkové plány z PDF');const header=el('header'),back=button('Zpět',catalog);back.dataset.ogpBack='1';header.append(back,el('h1','Tréninkové plány z PDF'),button('Zavřít',close));notice=el('p','','ogp-notice');notice.setAttribute('role','status');body=el('div',undefined,'ogp-body');panel.append(header,notice,body);overlay.append(panel);document.body.append(overlay);document.body.style.overflow='hidden';overlay.onclick=e=>{if(e.target===overlay)close();};panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const nodes=[...panel.querySelectorAll('button,input,select,summary')].filter(n=>!n.disabled&&!n.hidden&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};const boBar=el('div',undefined,'ogp-backoff-bar');
+boBar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,0.05);font-size:13px;';
+const boLabel=el('span','Back-off váha:');
+boBar.append(boLabel);
+const renderBoBtns=()=>{
+boBar.querySelectorAll('button').forEach(b=>b.remove());
+const cur=Math.round(getBackoffRatio()*100);
+[80,85,87,90].forEach(pct=>{
+const btn=button(pct+' %',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));renderBoBtns();say('Back-off nastaven na '+pct+' %');});
+if(cur===pct)btn.classList.add('ogp-primary');
+btn.style.padding='4px 8px';
+boBar.append(btn);
+});
+const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',()=>{
+const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 82 pro 82 %):',String(cur));
+const num=parseInt(raw,10);
+if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));renderBoBtns();say('Back-off nastaven na '+num+' %');}
+});
+if(![80,85,87,90].includes(cur))customBtn.classList.add('ogp-primary');
+customBtn.style.padding='4px 8px';
+boBar.append(customBtn);
+};
+renderBoBtns();
+body.before(boBar);
+catalog();header.querySelector('button:last-child').focus();schedule();}
 
 const shortNotePacks=new Map();
 async function ensureShortNotes(id){if(!id)return {};if(shortNotePacks.has(id))return shortNotePacks.get(id);const cached=cache.get(id)?.shortNotes||presentations.get(id)?.shortNotes;if(cached){shortNotePacks.set(id,cached);return cached;}try{const r=await fetch('./program-data/'+id+'.short.cs.json');const j=r.ok?await r.json():{};shortNotePacks.set(id,j);return j;}catch{shortNotePacks.set(id,{});return {};}}
@@ -142,7 +166,31 @@ if(r==='/workout'&&workoutHost&&pdfRoutines.length){if(!existingNotes||existingN
 if(!translationsReady){const failed=ids.some(id=>translationStatus(id)==='error');notes.append(el('p',failed?'České pokyny se nepodařilo načíst.':'Načítám české pokyny…'));if(failed)notes.append(button('Zkusit znovu',()=>{for(const id of ids)ensureTranslations(id,{retry:true}).then(schedule,()=>schedule());schedule();}));}
 else for(const routine of pdfRoutines){const id=routine.pdf.planId;notes.append(el('p','Týden '+routine.pdf.week+' · '+translateText(routine.pdf.title,id)));if(routine.pdf.weekNotes)notes.append(details('Pokyny pro tento týden',translateText(routine.pdf.weekNotes,id)));if(routine.pdf.notes)notes.append(details('Pokyny k tréninku',translateText(routine.pdf.notes,id)));if(routine.pdf.nativeRoutineSignature&&routine.pdf.nativeRoutineSignature!==String(routine.prog)+'|'+String(routine.excludeFromProgression)||(routine.ex||[]).some(ex=>routine.pdf.nativeSignatures?.[ex.id]&&routine.pdf.nativeSignatures[ex.id]!==core.configurationKey(ex)))notes.append(el('p','Tato sestava byla upravena v původním editoru. Používá vaše aktuální nastavení; níže zůstává původní předpis PDF pro srovnání.'));for(const source of Object.values(routine.pdf.prescriptions||{})){const own=exerciseOnlyText(translateText(source.notes,id),routine);const sourceDetail=details(translateText(source.name,id)+' · předpis a technika',own);sourceDetail.append(el('p',source.rows.map((row,i)=>`S${i+1}: ${row.kind==='warmup'?'zahřívací':'pracovní'} · ${rowTarget(row)}`).join('\n')));notes.append(sourceDetail);}}notes.append(glossary());const whdr=workoutHost.querySelector('.whdr,.hdr');if(whdr)whdr.after(notes);else workoutHost.prepend(notes);}}else existingNotes?.remove();const hub=document.querySelector('.th-panel');if(ready&&hub&&!hub.querySelector('[data-ogp-hub]')){const b=button('Tréninkové plány z PDF',()=>{window.OpenGymTrainingHub?.close?.();open();},'th-button');b.dataset.ogpHub='1';hub.querySelector('.th-content')?.before(b)||hub.append(b);}}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
-function mount(){store.subscribe((a,b)=>{if(a.S.active!==b.S.active)applyRuntime();if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
+function getBackoffRatio(){const v=parseFloat(localStorage.getItem('repapex_backoff_pct'));return(Number.isFinite(v)&&v>=0.5&&v<=0.99)?v:0.87;}
+function syncBackoffWeights(){
+const a=state().active;
+if(!a||a.editingWorkoutId||!Array.isArray(a.entries))return;
+let dirty=false;
+for(const e of a.entries){
+const work=(e.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
+if(work.length<2)continue;
+const top=work[0],bo=work[1];
+const isTopBo=(Number.isFinite(top.pdfRepsMax)&&Number.isFinite(bo.pdfRepsMax)&&bo.pdfRepsMax>top.pdfRepsMax)||/back-?off/i.test(e.target?.note||'');
+if(!isTopBo||bo.done||bo.sides?.L?.done||bo.sides?.R?.done)continue;
+const topW=top.sides?(top.sides.L?.w||top.sides.R?.w||0):(top.w||0);
+if(topW>0&&top._lastSyncedTopW!==topW){
+const calcW=Math.round((topW*getBackoffRatio())/2.5)*2.5;
+if(calcW>0){
+top._lastSyncedTopW=topW;
+if(bo.sides){for(const side of['L','R'])if(bo.sides[side])bo.sides[side].w=calcW;}
+bo.w=calcW;
+dirty=true;
+}
+}
+}
+if(dirty)store.getState().update(()=>{});
+}
+function mount(){store.subscribe((a,b)=>{syncBackoffWeights();if(a.S.active!==b.S.active)applyRuntime();if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
 window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 export{open,close,load,prepareSession,applyRuntime};

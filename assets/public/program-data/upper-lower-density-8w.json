@@ -1,430 +1,1243 @@
 {
-  "id": "upper-lower-density-8w",
-  "title": "Upper / Lower · Hypertrophy & Density 40+",
-  "introduction": "8týdenní navazující blok po šokovém Blood and Guts. Každou partii procvičíte 2× týdně (8–10 přímých sérií/týden). Kombinuje těžké Top + Back-off série (5–8 opakování) pro sílu a izolované strojové cviky s Rest-Pause pojistkou (15 s pauza + 2–3 minisére po 3 opakováních) pro maximální hustotu svalů při ochraně beder, kolen a loktů. Týden 8 je řízený deload.",
-  "weeks": [
-    {
-      "number": 1,
-      "label": "Týden 1 · Kalibrace & Nastavení vah",
-      "notes": "Nastavte výchozí pracovní váhy. U cviků s REST-PAUSE: po základní sérii odpočiňte 15 s se stejnou váhou a udělejte 2–3 minisére po 3 opakováních.",
-      "sessions": [
-        {
-          "id": "uld-w1-d1",
-          "title": "Upper A · Síla & Těžké tlaky/tahy",
-          "notes": "Priorita: horní prsa, šířka zad, ramena. Top Set (5–7 opak.) + Back-off (-12 %) pro sílu, Rest-Pause pojistka na boční delty a triceps.",
-          "exercises": [
-            {
-              "name": "Incline dumbbell press",
-              "originalName": "Incline dumbbell press",
-              "restSeconds": 180,
-              "techniques": ["top-backoff"],
-              "shortNote": "1. SÉRIE (TOP): 5–7 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nSklon 30°, kontrolovaně dolů do protažení, silový tlak nahoru.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "warmup", "repsMin": 5, "repsMax": 6},
-                {"kind": "working", "repsMin": 5, "repsMax": 7, "rpe": 9.5},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9.5}
+    "id":  "upper-lower-density-8w",
+    "title":  "Upper / Lower · Max Hypertrophy \u0026 Density 40+",
+    "introduction":  "Vyvážený 8týdenní navazující blok pro maximální svalovou hypertrofii a hustotu (Natural 40+). Každou partii procvičíte 2× týdně: Prsa 8+RP, Záda 9, Boční delty 6+RP, Kvadricepsy 8+RP, Hamstringy 6+RP, Paže 3+RP + frakční série. Oba dny vršku jsou délkově vyrovnané (~60 min). Týden 8 je řízený deload.",
+    "weeks":  [
+                  {
+                      "number":  1,
+                      "label":  "Týden 1 · Kalibrace \u0026 Nastavení vah",
+                      "notes":  "Nastavte výchozí pracovní váhy. U cviků s REST-PAUSE: po základní sérii odpočiňte 15 s se stejnou váhou a udělejte 2–3 minisére po 3 opakováních.",
+                      "sessions":  [
+                                       {
+                                           "id":  "uld-w1-d1",
+                                           "title":  "Upper A · Síla, Prsa, Záda \u0026 Boční delty",
+                                           "notes":  "Vyrovnaný objem (~60 min): těžké tlaky a tahy (Top + Back-off), střihy prsou s RP, 3× boční delty (RP) a Precor triceps (RP).",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Tlaky na šikmé lavici (JČ/VČ)",
+                                                                 "originalName":  "Tlaky na šikmé lavici (JČ/VČ)",
+                                                                 "restSeconds":  180,
+                                                                 "techniques":  [
+                                                                                    "top-backoff"
+                                                                                ],
+                                                                 "shortNote":  "1. SÉRIE (TOP): 5–7 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nSklon 30°, kontrolovaně dolů do protažení, silový tlak nahoru.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  5,
+                                                                                  "repsMax":  6
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  5,
+                                                                                  "repsMax":  7,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Shyby se zátěží / Těžké stahování kladky",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  150,
+                                                                 "techniques":  [
+                                                                                    "top-backoff"
+                                                                                ],
+                                                                 "shortNote":  "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nŠiroký úchop (Hammer Strength / kladka), táhnout lokty k bokům.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  6,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Tlaky na stroji na hrudník  vleze",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "2× 8–10 · RPE 9–10\nPevná dráha stroje, bez odrážení ve spodní pozici.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Přítahy s oporou hrudníku prime",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "2× 8–10 · RPE 9–10\nPrime / Matrix s oporou hrudníku, 1 s výdrž v kontrakci lopatek.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Cable cross-over / Pec-deck fly",
+                                                                 "originalName":  "Cable cross-over",
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 1 s zatnutí v kontrakci; 15 s pauza + 3×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Machine / Cable lateral raise",
+                                                                 "originalName":  "Machine / Cable lateral raise",
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 3× 10–12 · RPE 9–10 · REST-PAUSE NA 3. SÉRII\n1.–2. série: čistě 10–12 opak. (1 RIR).\n3. série (POJISTKA): do selhání + 15 s pauza + 3×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  15
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "SS1-B: Triceps tlaky stroj před hlavou",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Stroj šetří loket; 15 s pauza + 3×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  15
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w1-d2",
+                                           "title":  "Lower A · Síla \u0026 Objem kvadricepsů",
+                                           "notes":  "Bez axiální zátěže páteře. Pendulum squat (Top + Back-off), 3× Leg press do RPE 9 + Rest-Pause pojistka na předkopávání.",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Hacken dřep / Legpress",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  180,
+                                                                 "techniques":  [
+                                                                                    "top-backoff"
+                                                                                ],
+                                                                 "shortNote":  "1. SÉRIE (TOP): 6–8 opak. · RPE 9 (těžká váha)\n2. SÉRIE (BACK-OFF): -15 % váhy, 8–10 opak. · RPE 9.5\nHluboký kontrolovaný rozsah, bedra pevně opřená.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  5,
+                                                                                  "repsMax":  6
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  6,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Zakopávání vsedě",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 2× 8–10 · RPE 9–10\nZakopávání vsedě pro maximální protažení hamstringů.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Hacken dřep / Legpress",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  150,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "3× 10–12 · RPE 9 (1 opak. v rezervě — ochrana beder)\nZastavit pohyb těsně před podsazením pánve a nepropínat kolena nahoře.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Předkopávání na stroji",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 15 s pauza se stejnou váhou + 3×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Výpony vestoje na stroji",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 2× 8–10 · RPE 10\n2 s pauza v plném protažení úplně dole.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  15
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Zkracovačky na kladce",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "2× 12–15 · RPE 9–10\nZkracovačky na horní kladce v kleče s výdechem.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  15,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  15,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w1-d3",
+                                           "title":  "Upper B · Hypertrofie, 3D Ramena \u0026 Paže",
+                                           "notes":  "Vyrovnaný objem (~60 min): těžké veslování (Top + Back-off), 3× šikmé tlaky, 3× úzké stahování, 3× boční delty + supersérie paží s Overhead rope extension.",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Přítahy spodní kladky vsedě prime",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  150,
+                                                                 "techniques":  [
+                                                                                    "top-backoff"
+                                                                                ],
+                                                                 "shortNote":  "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nHlavní silový tah pro hloubku zad s oporou hrudníku.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  5,
+                                                                                  "repsMax":  6
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  6,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Tlaky na stroji na hrudník  vleze",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 3× 8–10 · RPE 9–10\nDruhý silný impuls pro horní prsa s maximální stabilitou.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Shyby se zátěží / Těžké stahování kladky",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "3× 8–10 · RPE 9–10\nÚzký neutrální úchop na horní hrudník, 1 s výdrž dole.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Seated dumbbell lateral raise",
+                                                                 "originalName":  "Seated dumbbell lateral raise",
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "3× 10–12 · RPE 9–10\nDruhý blok pro boční delty (celkem 6 přímých sérií + RP týdně). Striktně vsedě bez švihu.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "zadní ramena vrchní kladka 1 ruka",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "2× 10–12 · RPE 9–10 · rest-pause na 2. sérii\nPo 2. sérii 12 s pauza + 2×3 opakování na zadní delty.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Incline dumbbell curl (Supersérie A1)",
+                                                                 "originalName":  "Incline dumbbell curl",
+                                                                 "restSeconds":  60,
+                                                                 "techniques":  [
+                                                                                    "supersérie"
+                                                                                ],
+                                                                 "shortNote":  "2× 8–10 · RPE 9–10 · SUPERSÉRIE S TRICEPSEM\nNepropínat úplně dole (ochrana úponu). Po sérii 60 s pauza a přejít na lano nad hlavou.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Overhead cable rope extension (Supersérie A2)",
+                                                                 "originalName":  "Overhead cable rope extension",
+                                                                 "restSeconds":  60,
+                                                                 "techniques":  [
+                                                                                    "supersérie"
+                                                                                ],
+                                                                 "shortNote":  "2× 10–12 · RPE 9–10 · SUPERSÉRIE S BICEPSEM\nPlné protažení dlouhé hlavy tricepsu za hlavou (pokud by se ozval loket, použijte předkloněný pushdown s lanem). Po sérii 60 s pauza.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "SS1-A: Bicepsový zdvih s EZ činkou",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Finální doražení bicepsu; 15 s pauza + 2×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w1-d4",
+                                           "title":  "Lower B · Zadní řetězec \u0026 Hýždě",
+                                           "notes":  "Silové zakopávání vleže (Top + Back-off), Hack squat, hyperextenze a 2× zakopávání vsedě s Rest-Pause pojistkou.",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Zakopávání vleže",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  150,
+                                                                 "techniques":  [
+                                                                                    "top-backoff"
+                                                                                ],
+                                                                 "shortNote":  "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nTisknout pánev pevně do lavičky, bez zapojení beder.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  5,
+                                                                                  "repsMax":  6
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  6,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  9.5
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9.5
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Hacken dřep / Legpress",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  180,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "1× zahř. + 2× 8–10 · RPE 9–10\nChodidla mírně výše na platformě, kontrolovaně dolů bez odlepení beder.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Back extension (Glute/Hamstring focus)",
+                                                                 "originalName":  "Back extension",
+                                                                 "restSeconds":  120,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "2× 10–12 · RPE 8–9\nTah přes hýždě a hamstringy, nepřepínat bedra v horní pozici.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Zakopávání vsedě",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "2× 10–12 · RPE 9–10 · REST-PAUSE NA 2. SÉRII\nPo 2. sérii 15 s pauza se stejnou váhou + 3×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Výpony na lýtka vsedě",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+                                                                                    "rest-pause"
+                                                                                ],
+                                                                 "shortNote":  "2× 10–12 · RPE 9–10 · rest-pause na 2. sérii\n2 s pauza dole; po 2. sérii 12 s pauza + 2×3 opakování.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Zvedání nohou ve visu",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "techniques":  [
+
+                                                                                ],
+                                                                 "shortNote":  "2× 10–15 · RPE 9–10\nPřednožování ve visu s podsazením pánve.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  15,
+                                                                                  "rpe":  9
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  15,
+                                                                                  "rpe":  10
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "number":  2,
+                      "label":  "Týden 2 · Dvojitá progrese (+1–2 opakování)",
+                      "notes":  "Udržte stejné váhy jako v Týdnu 1 a u každého cviku přidejte 1–2 čistá opakování.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  3,
+                      "label":  "Týden 3 · Přidání zátěže (+2,5 kg)",
+                      "notes":  "U cviků, kde jste v Týdnu 2 dosáhli horní hranice opakování, přidejte +2,5 kg (u izolací +1–2 kg) a začněte od spodní hranice opakování.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  4,
+                      "label":  "Týden 4 · Konsolidace síly",
+                      "notes":  "Zopakujte nové těžší váhy z Týdne 3 a navyšte počet opakování v Top Setu i Back-off sérii.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  5,
+                      "label":  "Týden 5 · Druhá silová vlna (+2,5 kg)",
+                      "notes":  "Další posun vah nahoru u hlavních tlaků a tahů. Dbejte na plný spánek a předtréninkové sacharidy.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  6,
+                      "label":  "Týden 6 · Vysoká hustota (Peak I)",
+                      "notes":  "Tlačte všechny pracovní série k 0–1 RIR a v Rest-Pause minisériích držte striktní 15s pauzy.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  7,
+                      "label":  "Týden 7 · Vrchol bloku (Peak II)",
+                      "notes":  "Poslední těžký týden před deloadem. Pokuste se o osobní rekordy v Top Setech.",
+                      "sessionTemplateIds":  [
+                                                 "uld-w1-d1",
+                                                 "uld-w1-d2",
+                                                 "uld-w1-d3",
+                                                 "uld-w1-d4"
+                                             ],
+                      "sessions":  [
+
+                                   ]
+                  },
+                  {
+                      "number":  8,
+                      "label":  "Týden 8 · Řízený Deload",
+                      "notes":  "REGENERACE CNS A ŠLACH: Snižte váhy o 15 %, vynechte všechny Rest-Pause minisére a končete 2–3 opakování před selháním (RPE 7–8).",
+                      "sessions":  [
+                                       {
+                                           "id":  "uld-w8-d1",
+                                           "title":  "Upper A · Deload",
+                                           "notes":  "Lehčí týden bez selhání (RPE 7–8).",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Tlaky na šikmé lavici (JČ/VČ)",
+                                                                 "originalName":  "Tlaky na šikmé lavici (JČ/VČ)",
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy, kontrolovaně.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Shyby se zátěží / Těžké stahování kladky",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "2× 8 · RPE 7–8 · deload\n-15 % váhy, s rezervou.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Přítahy s oporou hrudníku prime",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "shortNote":  "2× 10 · RPE 7–8 · deload",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Machine / Cable lateral raise",
+                                                                 "originalName":  "Machine / Cable lateral raise",
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "SS1-B: Triceps tlaky stroj před hlavou",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 10 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w8-d2",
+                                           "title":  "Lower A · Deload",
+                                           "notes":  "Lehčí týden bez selhání (RPE 7–8).",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Hacken dřep / Legpress",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Zakopávání vsedě",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "shortNote":  "2× 10 · RPE 7–8 · deload",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Předkopávání na stroji",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Výpony vestoje na stroji",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w8-d3",
+                                           "title":  "Upper B · Deload",
+                                           "notes":  "Lehčí týden bez selhání (RPE 7–8).",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Přítahy spodní kladky vsedě prime",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Tlaky na stroji na hrudník  vleze",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  90,
+                                                                 "shortNote":  "2× 10 · RPE 7–8 · deload",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Seated dumbbell lateral raise",
+                                                                 "originalName":  "Seated dumbbell lateral raise",
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nLehké prokrvení bočních delt.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "zadní ramena vrchní kladka 1 ruka",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "SS2-B: Overhead Cable Extension",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nKontrolované protažení.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "SS1-A: Bicepsový zdvih s EZ činkou",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 10 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  10,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       },
+                                       {
+                                           "id":  "uld-w8-d4",
+                                           "title":  "Lower B · Deload",
+                                           "notes":  "Lehčí týden bez selhání (RPE 7–8).",
+                                           "exercises":  [
+                                                             {
+                                                                 "name":  "Zakopávání vleže",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "warmup",
+                                                                                  "repsMin":  10,
+                                                                                  "repsMax":  12
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Hacken dřep / Legpress",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  120,
+                                                                 "shortNote":  "2× 8 · RPE 7–8 · deload\n-15 % váhy.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  8,
+                                                                                  "repsMax":  8,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             },
+                                                             {
+                                                                 "name":  "Výpony na lýtka vsedě",
+                                                                 "originalName":  null,
+                                                                 "restSeconds":  60,
+                                                                 "shortNote":  "2× 12 · RPE 7–8 · deload\nBez rest-pause.",
+                                                                 "sets":  [
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  7
+                                                                              },
+                                                                              {
+                                                                                  "kind":  "working",
+                                                                                  "repsMin":  12,
+                                                                                  "repsMax":  12,
+                                                                                  "rpe":  8
+                                                                              }
+                                                                          ]
+                                                             }
+                                                         ]
+                                       }
+                                   ]
+                  }
               ]
-            },
-            {
-              "name": "ISO-Lateral wide pulldown",
-              "originalName": "ISO-Lateral wide pulldown",
-              "restSeconds": 150,
-              "techniques": ["top-backoff"],
-              "shortNote": "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nŠiroký úchop (Hammer Strength / kladka), táhnout lokty k bokům.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 9.5},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9.5}
-              ]
-            },
-            {
-              "name": "Hammer Strength chest press",
-              "originalName": "Hammer Strength chest press",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "2× 8–10 · RPE 9–10\nPevná dráha stroje, bez odrážení ve spodní pozici.",
-              "sets": [
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Chest-supported machine row",
-              "originalName": "Chest-supported machine row",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "2× 8–10 · RPE 9–10\nPrime / Matrix s oporou hrudníku, 1 s výdrž v kontrakci lopatek.",
-              "sets": [
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Machine / Cable lateral raise",
-              "originalName": "Machine / Cable lateral raise",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× zahř. + 1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Po sérii 15 s pauza se stejnou váhou + 3×3 opakování.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 12, "repsMax": 15},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Precor machine triceps extension",
-              "originalName": "Precor machine triceps extension",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Stroj šetří loket; 15 s pauza + 3×3 opakování.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 12, "repsMax": 15},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            }
-          ]
-        },
-        {
-          "id": "uld-w1-d2",
-          "title": "Lower A · Síla & Hustota kvadricepsů",
-          "notes": "Bez axiální zátěže páteře. Pendulum squat (Top + Back-off) + Rest-Pause pojistka na předkopávání.",
-          "exercises": [
-            {
-              "name": "Pendulum squat",
-              "originalName": "Pendulum squat",
-              "restSeconds": 180,
-              "techniques": ["top-backoff"],
-              "shortNote": "1. SÉRIE (TOP): 6–8 opak. · RPE 9 (těžká váha)\n2. SÉRIE (BACK-OFF): -15 % váhy, 8–10 opak. · RPE 9.5\nHluboký kontrolovaný rozsah, bedra pevně opřená.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "warmup", "repsMin": 5, "repsMax": 6},
-                {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9.5}
-              ]
-            },
-            {
-              "name": "Seated leg curl",
-              "originalName": "Seated leg curl",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "1× zahř. + 2× 8–10 · RPE 9–10\nZakopávání vsedě pro maximální protažení hamstringů.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Leg press",
-              "originalName": "Leg press",
-              "restSeconds": 150,
-              "techniques": [],
-              "shortNote": "2× 10–12 · RPE 9–10\nNepropínat kolena nahoře, plynulý tah bez pauzy nahoře.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Leg extension",
-              "originalName": "Leg extension",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 15 s pauza se stejnou váhou + 3×3 opakování.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Standing calf raise",
-              "originalName": "Standing calf raise",
-              "restSeconds": 90,
-              "techniques": [],
-              "shortNote": "1× zahř. + 2× 8–10 · RPE 10\n2 s pauza v plném protažení úplně dole.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 12, "repsMax": 15},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Cable crunch",
-              "originalName": "Cable crunch",
-              "restSeconds": 90,
-              "techniques": [],
-              "shortNote": "2× 12–15 · RPE 9–10\nZkracovačky na horní kladce v kleče s výdechem.",
-              "sets": [
-                {"kind": "working", "repsMin": 12, "repsMax": 15, "rpe": 9},
-                {"kind": "working", "repsMin": 12, "repsMax": 15, "rpe": 10}
-              ]
-            }
-          ]
-        },
-        {
-          "id": "uld-w1-d3",
-          "title": "Upper B · Hypertrofie & Hustota vršku",
-          "notes": "Těžké veslování (Top + Back-off), Rest-Pause na střihy prsou, zadní delty a biceps na stroji + supersérie paží.",
-          "exercises": [
-            {
-              "name": "Linear Back Row (Prime / Matrix)",
-              "originalName": "Linear Back Row",
-              "restSeconds": 150,
-              "techniques": ["top-backoff"],
-              "shortNote": "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nHlavní silový tah pro hloubku zad s oporou hrudníku.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "warmup", "repsMin": 5, "repsMax": 6},
-                {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 9.5},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9.5}
-              ]
-            },
-            {
-              "name": "Incline machine chest press",
-              "originalName": "Incline machine chest press",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "1× zahř. + 2× 8–10 · RPE 9–10\nDruhý impuls pro horní prsa s maximální stabilitou.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Close-grip neutral pulldown",
-              "originalName": "Close-grip neutral pulldown",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "2× 8–10 · RPE 9–10\nÚzký neutrální úchop na horní hrudník, 1 s výdrž dole.",
-              "sets": [
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Cable cross-over / Pec-deck fly",
-              "originalName": "Cable cross-over",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 1 s zatnutí v kontrakci; 15 s pauza + 3×3 opakování.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Rear-delt machine fly (Reverse Pec-Deck)",
-              "originalName": "Rear-delt machine fly",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "2× 10–12 · RPE 9–10 · rest-pause na 2. sérii\nPo 2. sérii 12 s pauza + 2×3 opakování na zadní delty.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Incline dumbbell curl (Supersérie A1)",
-              "originalName": "Incline dumbbell curl",
-              "restSeconds": 60,
-              "techniques": ["supersérie"],
-              "shortNote": "2× 8–10 · RPE 9–10 · SUPERSÉRIE S TRICEPSEM\nNepropínat úplně dole (ochrana úponu). Po sérii 60 s pauza a přejít na lano.",
-              "sets": [
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Cable rope triceps pushdown (Supersérie A2)",
-              "originalName": "Cable triceps pushdown",
-              "restSeconds": 60,
-              "techniques": ["supersérie"],
-              "shortNote": "2× 10–12 · RPE 9–10 · SUPERSÉRIE S BICEPSEM\nPlné propnutí lana dole. Po sérii 60 s pauza a zpět na biceps.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Machine preacher curl",
-              "originalName": "Machine preacher curl",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Finální doražení bicepsu; 15 s pauza + 2×3 opakování.",
-              "sets": [
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            }
-          ]
-        },
-        {
-          "id": "uld-w1-d4",
-          "title": "Lower B · Zadní řetězec & Hýždě",
-          "notes": "Silové zakopávání vleže (Top + Back-off), Hack squat, hyperextenze a Rest-Pause pojistka na zakopávání vsedě a lýtka.",
-          "exercises": [
-            {
-              "name": "Lying leg curl",
-              "originalName": "Lying leg curl",
-              "restSeconds": 150,
-              "techniques": ["top-backoff"],
-              "shortNote": "1. SÉRIE (TOP): 6–8 opak. · RPE 9.5 (těžká váha)\n2. SÉRIE (BACK-OFF): -12 % váhy, 8–10 opak. · RPE 9.5\nTisknout pánev pevně do lavičky, bez zapojení beder.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "warmup", "repsMin": 5, "repsMax": 6},
-                {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 9.5},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9.5}
-              ]
-            },
-            {
-              "name": "Hack squat",
-              "originalName": "Hack squat",
-              "restSeconds": 180,
-              "techniques": [],
-              "shortNote": "1× zahř. + 2× 8–10 · RPE 9–10\nChodidla mírně výše na platformě, kontrolovaně dolů bez odlepení beder.",
-              "sets": [
-                {"kind": "warmup", "repsMin": 10, "repsMax": 12},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9},
-                {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Back extension (Glute/Hamstring focus)",
-              "originalName": "Back extension",
-              "restSeconds": 120,
-              "techniques": [],
-              "shortNote": "2× 10–12 · RPE 8–9\nTah přes hýždě a hamstringy, nepřepínat bedra v horní pozici.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 8},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}
-              ]
-            },
-            {
-              "name": "Seated leg curl",
-              "originalName": "Seated leg curl",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 15 s pauza se stejnou váhou + 3×3 opakování.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Seated calf raise",
-              "originalName": "Seated calf raise",
-              "restSeconds": 90,
-              "techniques": ["rest-pause"],
-              "shortNote": "2× 10–12 · RPE 9–10 · rest-pause na 2. sérii\n2 s pauza dole; po 2. sérii 12 s pauza + 2×3 opakování.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9},
-                {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}
-              ]
-            },
-            {
-              "name": "Hanging leg raise",
-              "originalName": "Hanging leg raise",
-              "restSeconds": 90,
-              "techniques": [],
-              "shortNote": "2× 10–15 · RPE 9–10\nPřednožování ve visu s podsazením pánve.",
-              "sets": [
-                {"kind": "working", "repsMin": 10, "repsMax": 15, "rpe": 9},
-                {"kind": "working", "repsMin": 10, "repsMax": 15, "rpe": 10}
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "number": 2,
-      "label": "Týden 2 · Dvojitá progrese (+1–2 opakování)",
-      "notes": "Udržte stejné váhy jako v Týdnu 1 a u každého cviku přidejte 1–2 čistá opakování.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 3,
-      "label": "Týden 3 · Přidání zátěže (+2,5 kg)",
-      "notes": "U cviků, kde jste v Týdnu 2 dosáhli horní hranice opakování, přidejte +2,5 kg (u izolací +1–2 kg) a začněte od spodní hranice opakování.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 4,
-      "label": "Týden 4 · Konsolidace síly",
-      "notes": "Zopakujte nové těžší váhy z Týdne 3 a navyšte počet opakování v Top Setu i Back-off sérii.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 5,
-      "label": "Týden 5 · Druhá silová vlna (+2,5 kg)",
-      "notes": "Další posun vah nahoru u hlavních tlaků a tahů. Dbejte na plný spánek a předtréninkové sacharidy.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 6,
-      "label": "Týden 6 · Vysoká hustota (Peak I)",
-      "notes": "Tlačte všechny pracovní série k 0–1 RIR a v Rest-Pause minisériích držte striktní 15s pauzy.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 7,
-      "label": "Týden 7 · Vrchol bloku (Peak II)",
-      "notes": "Poslední těžký týden před deloadem. Pokuste se o osobní rekordy v Top Setech.",
-      "sessionTemplateIds": ["uld-w1-d1", "uld-w1-d2", "uld-w1-d3", "uld-w1-d4"],
-      "sessions": []
-    },
-    {
-      "number": 8,
-      "label": "Týden 8 · Řízený Deload",
-      "notes": "REGENERACE CNS A ŠLACH: Snižte váhy o 15 %, vynechte všechny Rest-Pause minisére a končete 2–3 opakování před selháním (RPE 7–8).",
-      "sessions": [
-        {
-          "id": "uld-w8-d1",
-          "title": "Upper A · Deload",
-          "notes": "Lehčí týden bez selhání (RPE 7–8).",
-          "exercises": [
-            {"name": "Incline dumbbell press", "originalName": "Incline dumbbell press", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy, kontrolovaně.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "ISO-Lateral wide pulldown", "originalName": "ISO-Lateral wide pulldown", "restSeconds": 120, "shortNote": "2× 8 · RPE 7–8 · deload\n-15 % váhy, s rezervou.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "Chest-supported machine row", "originalName": "Chest-supported machine row", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
-            {"name": "Machine / Cable lateral raise", "originalName": "Machine / Cable lateral raise", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]},
-            {"name": "Precor machine triceps extension", "originalName": "Precor machine triceps extension", "restSeconds": 60, "shortNote": "2× 10 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]}
-          ]
-        },
-        {
-          "id": "uld-w8-d2",
-          "title": "Lower A · Deload",
-          "notes": "Lehčí týden bez selhání (RPE 7–8).",
-          "exercises": [
-            {"name": "Pendulum squat", "originalName": "Pendulum squat", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "Seated leg curl", "originalName": "Seated leg curl", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
-            {"name": "Leg extension", "originalName": "Leg extension", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]},
-            {"name": "Standing calf raise", "originalName": "Standing calf raise", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]}
-          ]
-        },
-        {
-          "id": "uld-w8-d3",
-          "title": "Upper B · Deload",
-          "notes": "Lehčí týden bez selhání (RPE 7–8).",
-          "exercises": [
-            {"name": "Linear Back Row (Prime / Matrix)", "originalName": "Linear Back Row", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "Incline machine chest press", "originalName": "Incline machine chest press", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
-            {"name": "Rear-delt machine fly (Reverse Pec-Deck)", "originalName": "Rear-delt machine fly", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]},
-            {"name": "Machine preacher curl", "originalName": "Machine preacher curl", "restSeconds": 60, "shortNote": "2× 10 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]}
-          ]
-        },
-        {
-          "id": "uld-w8-d4",
-          "title": "Lower B · Deload",
-          "notes": "Lehčí týden bez selhání (RPE 7–8).",
-          "exercises": [
-            {"name": "Lying leg curl", "originalName": "Lying leg curl", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "Hack squat", "originalName": "Hack squat", "restSeconds": 120, "shortNote": "2× 8 · RPE 7–8 · deload\n-15 % váhy.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
-            {"name": "Seated calf raise", "originalName": "Seated calf raise", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]}
-          ]
-        }
-      ]
-    }
-  ]
 }
