@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 36
 versionInfo:
-  versionCode: 49
-  versionName: 1.4.7
+  versionCode: 50
+  versionName: 1.4.8
 resourcesInfo:
   packageId: 127
   packageName: ch.duartesantos.opengym
@@ -22,6 +22,7 @@ doNotCompress:
 - assets/mlkit_barcode_models/barcode_ssd_mobilenet_v1_dmp25_quant.tflite
 - assets/mlkit_barcode_models/oned_auto_regressor_mobile.tflite
 - assets/mlkit_barcode_models/oned_feature_extractor_mobile.tflite
+
 
 
 

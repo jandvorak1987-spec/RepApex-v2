@@ -6,7 +6,6 @@ import {c as startRoutine} from './assets/sheets-DObTDx8L.js';
 import {t as ui} from './assets/useUI-DzNhKiG-.js';
 import {cover,titleFor,appearanceButton,viewToggle,viewMode,scheduleNative} from './opengym-program-covers.js';
 import {parsePdfWithGemini} from './opengym-pdf-import.js';
-import {parsePdfWithGemini} from './opengym-pdf-import.js';
 import {ensureTranslations,status as translationStatus,translateText,localizePlan} from './opengym-program-translations.js';
 const core=globalThis.OpenGymProgramsCore;
 const sources=[['fe-upper-lower','FE Upper/Lower · Acclimation'],['creeping-death','Creeping Death II'],['baby-groot','Baby Groot'],['intermediate-warlock','Intermediate Warlock'],['gamma-bomb','The Gamma Bomb']];
@@ -15,7 +14,7 @@ let overlay,body,notice,panel,previous,oldOverflow='',view='catalog',selectedPla
 function say(text,error=false){if(!notice)return;notice.textContent=text;notice.classList.toggle('ogp-error',error);}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function freeze(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
-async function load(id){if(id==='acclimation-guide')id='fe-upper-lower';const customPlan=state().pdfPrograms?.customPlans?.[id];if(customPlan)return clone(customPlan);const customPlan=state().pdfPrograms?.customPlans?.[id];if(customPlan)return clone(customPlan);if(!sources.some(s=>s[0]===id))throw Error('Neznámý plán.');if(!cache.has(id)){const r=await fetch('./program-data/'+id+'.json');if(!r.ok)throw Error('Plán nelze načíst.');const p=await r.json();core.validate(p);if(p.id!==id)throw Error('Nesouhlasí identifikátor plánu.');try{const sr=await fetch('./program-data/'+id+'.short.cs.json');if(sr.ok)p.shortNotes=await sr.json();}catch{}cache.set(id,freeze(p));}await ensureTranslations(id,{retry:true});if(!presentations.has(id))presentations.set(id,freeze(localizePlan(cache.get(id),id)));return clone(presentations.get(id));}
+async function load(id){if(id==='acclimation-guide')id='fe-upper-lower';const customPlan=state().pdfPrograms?.customPlans?.[id];if(customPlan)return clone(customPlan);if(!sources.some(s=>s[0]===id))throw Error('Neznámý plán.');if(!cache.has(id)){const r=await fetch('./program-data/'+id+'.json');if(!r.ok)throw Error('Plán nelze načíst.');const p=await r.json();core.validate(p);if(p.id!==id)throw Error('Nesouhlasí identifikátor plánu.');try{const sr=await fetch('./program-data/'+id+'.short.cs.json');if(sr.ok)p.shortNotes=await sr.json();}catch{}cache.set(id,freeze(p));}await ensureTranslations(id,{retry:true});if(!presentations.has(id))presentations.set(id,freeze(localizePlan(cache.get(id),id)));return clone(presentations.get(id));}
 function glossary(){const d=el('details',undefined,'ogp-card ogp-glossary');d.append(el('summary','Slovníček tréninkových technik'));for(const [term,text]of core.glossary)d.append(el('h3',term),el('p',text));return d;}
 function setHeader(title,back){panel.querySelector('h1').textContent=title;const b=panel.querySelector('[data-ogp-back]');b.hidden=!back;b.onclick=back||null;body.replaceChildren();say('');}
 function route(){return(location.hash.replace(/^#(?:!)?/,'')||location.pathname).split('?')[0];}
@@ -147,6 +146,7 @@ function mount(){store.subscribe((a,b)=>{if(a.S.active!==b.S.active)applyRuntime
 window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 export{open,close,load,prepareSession,applyRuntime};
+
 
 
 
