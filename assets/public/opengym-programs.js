@@ -304,17 +304,18 @@ function renderWorkoutProHud(workoutHost){
  const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&(S.workouts||[]).length>0;
  const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
  let hud=document.getElementById('ogp-coach-hud');
- const host=workoutHost||document.querySelector('[data-path="/workout"]')||document.body;
- const navStrip=Array.from(host.querySelectorAll('div')).find(d=>d.children.length>=2&&d.children.length<=15&&/^\s*1\b/.test(d.textContent||'')&&d.getBoundingClientRect().height>26&&d.getBoundingClientRect().height<80);
  if(!hud){
   hud=el('div',undefined,'ogp-coach-hud');
   hud.id='ogp-coach-hud';
  }
- if(navStrip&&hud.previousElementSibling!==navStrip){
-  navStrip.after(hud);
+ const headings=Array.from(document.querySelectorAll('h1,h2,h3,[class*="title"],[class*="name"]'));
+ const exTitle=headings.find(h=>h.offsetParent!==null&&h.getBoundingClientRect().top>70&&h.getBoundingClientRect().top<260&&h.textContent.trim().length>2&&!h.closest('#ogp-coach-hud')&&!h.textContent.includes('Trénink'));
+ if(exTitle){
+  const row=exTitle.parentElement&&exTitle.parentElement.getBoundingClientRect().height<75?exTitle.parentElement:exTitle;
+  if(hud.nextElementSibling!==row)row.before(hud);
  }else if(!hud.parentElement){
-  const wh=host.querySelector('.whdr,.hdr,header');
-  if(wh)wh.after(hud);else host.prepend(hud);
+  const main=document.querySelector('#root main,#root > div')||document.body;
+  main.prepend(hud);
  }
  const isOpen=localStorage.getItem('repapex_hud_open')==='1';
  hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
