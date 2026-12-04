@@ -1,0 +1,134 @@
+{
+  "id": "blood-and-guts-4w",
+  "title": "Blood and Guts · 4týdenní blok (Natural 40+)",
+  "introduction": "Kompletní 4týdenní blok založený na systému Blood and Guts upravený pro naturála 40+. Týden 1 nastavuje pracovní váhy a Rest-Pause pojistku (10–15 s pauza + 2–3 minisére po 2–3 opakováních) u 1 bezpečného strojového cviku na partii. Týden 2 přidává opakování nebo zátěž. Týden 3 je vrchol intenzity. Týden 4 je řízený deload (bez technik za selhání, 2–3 RIR).",
+  "weeks": [
+    {
+      "number": 1,
+      "label": "Týden 1 · Kalibrace vah",
+      "notes": "U cviků s REST-PAUSE: po základní sérii odpočiňte 10–15 s se stejnou váhou a udělejte 2–3 minisére po 2–3 opakováních.",
+      "sessions": [
+        {
+          "id": "bg4-w1-d1",
+          "title": "Den 1 · Ramena, trapézy, triceps, břicho",
+          "notes": "Rest-pause pojistka u tlaků na multipressu a u tricepsu na stroji.",
+          "exercises": [
+            {"name": "Smith machine shoulder press", "originalName": "Smith machine shoulder press", "restSeconds": 150, "techniques": ["rest-pause"], "shortNote": "2× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Po sérii 15 s pauza + 2–3 minisére po 2–3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "warmup", "repsMin": 6, "repsMax": 8}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Seated dumbbell lateral raise", "originalName": "Seated dumbbell lateral raise", "restSeconds": 120, "techniques": [], "shortNote": "1× zahř. + 2× 10–12 · RPE 9–10\nStriktní upažování vsedě bez švihu trupu.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "One-arm cable lateral raise", "originalName": "One-arm cable lateral raise", "restSeconds": 90, "techniques": ["částečná"], "shortNote": "1× 10–12 · RPE 10 · částečná\nPo selhání přidejte 4–5 částečných opakování ve spodní třetině.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Dumbbell shrug", "originalName": "Dumbbell shrug", "restSeconds": 120, "techniques": [], "shortNote": "1× zahř. + 2× 8–10 · RPE 9–10\n1–2 s výdrž nahoře v kontrakci.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Machine triceps extension", "originalName": "Machine triceps extension", "restSeconds": 120, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Po sérii 15 s pauza + 2–3 minisére po 2–3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Cable triceps pushdown", "originalName": "Cable triceps pushdown", "restSeconds": 90, "techniques": [], "shortNote": "2× 10–12 · RPE 9–10\nLano nebo neutrální adaptér, plné propnutí dole.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Cable crunch", "originalName": "Cable crunch", "restSeconds": 90, "techniques": [], "shortNote": "2× 12–15 · RPE 9–10\nZkracovačky na horní kladce v kleče s výdechem.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 15, "rpe": 9}, {"kind": "working", "repsMin": 12, "repsMax": 15, "rpe": 10}]}
+          ]
+        },
+        {
+          "id": "bg4-w1-d2",
+          "title": "Den 2 · Záda a zadní delty",
+          "notes": "Rest-pause pojistka u veslování s oporou hrudníku a u obráceného pec-decku.",
+          "exercises": [
+            {"name": "Standing cable pullover", "originalName": "Standing cable pullover", "restSeconds": 120, "techniques": ["protažení"], "shortNote": "1× zahř. + 2× 10–12 · RPE 9 · protažení\nPředvyčerpání latissimů, plné protažení nahoře.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}]},
+            {"name": "Chest-supported machine row", "originalName": "Chest-supported machine row", "restSeconds": 150, "techniques": ["rest-pause"], "shortNote": "2× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Opora hrudníku; 15 s pauza + 2–3 minisére po 2–3 opak.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "warmup", "repsMin": 6, "repsMax": 8}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Close-grip neutral pulldown", "originalName": "Close-grip neutral pulldown", "restSeconds": 120, "techniques": [], "shortNote": "2× 8–10 · RPE 9–10\nÚzký neutrální úchop na horní hrudník, 1 s výdrž dole.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "One-arm dumbbell row", "originalName": "One-arm dumbbell row", "restSeconds": 120, "techniques": [], "shortNote": "1× 8–10 · RPE 10\nS oporou o lavičku, nechte lopatku dole úplně protáhnout.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Rear-delt machine fly", "originalName": "Rear-delt machine fly", "restSeconds": 90, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Obrácený pec-deck; 12 s pauza + 2–3 minisére po 3 opak.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Back extension", "originalName": "Back extension", "restSeconds": 120, "techniques": [], "shortNote": "2× 10–12 · RPE 8–9\nKontrolované hyperextenze na vzpřimovače bez přepínání beder.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 8}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}]}
+          ]
+        },
+        {
+          "id": "bg4-w1-d3",
+          "title": "Den 3 · Prsa, biceps, břicho",
+          "notes": "Rest-pause pojistka u tlaků na stroji Hammer Strength a u bicepsu na stroji.",
+          "exercises": [
+            {"name": "Incline dumbbell press", "originalName": "Incline dumbbell press", "restSeconds": 150, "techniques": [], "shortNote": "2× zahř. + 2× 6–8 · RPE 9–10\nSklon 30°, kontrolovaně do hlubokého protažení prsních svalů.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "warmup", "repsMin": 6, "repsMax": 8}, {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 9}, {"kind": "working", "repsMin": 6, "repsMax": 8, "rpe": 10}]},
+            {"name": "Hammer Strength chest press", "originalName": "Hammer Strength chest press", "restSeconds": 150, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Tlaky na stroji; 15 s pauza + 2–3 minisére po 2–3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 8, "repsMax": 10}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Cable cross-over", "originalName": "Cable cross-over", "restSeconds": 90, "techniques": [], "shortNote": "2× 10–12 · RPE 9–10\nProtisměrné kladky s 1 s zatnutím v kontrakci.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Machine preacher curl", "originalName": "Machine preacher curl", "restSeconds": 120, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Nepropínat úplně dole; 15 s pauza + 2–3 minisére po 2–3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Incline dumbbell curl", "originalName": "Incline dumbbell curl", "restSeconds": 120, "techniques": [], "shortNote": "2× 8–10 · RPE 9–10\nPaže za tělem na šikmé lavici pro plné natažení bicepsu.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Hanging leg raise", "originalName": "Hanging leg raise", "restSeconds": 90, "techniques": [], "shortNote": "2× 10–15 · RPE 9–10\nPřednožování ve visu s podsazením pánve, pomalu dolů.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 15, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 15, "rpe": 10}]}
+          ]
+        },
+        {
+          "id": "bg4-w1-d4",
+          "title": "Den 4 · Nohy a lýtka",
+          "notes": "Rest-pause pojistka u předkopávání, zakopávání vsedě a výponů ve stoji.",
+          "exercises": [
+            {"name": "Leg extension", "originalName": "Leg extension", "restSeconds": 120, "techniques": ["rest-pause"], "shortNote": "2× zahř. + 1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 15 s pauza se stejnou váhou + 2–3 minisére po 3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Leg press", "originalName": "Leg press", "restSeconds": 180, "techniques": [], "shortNote": "1× zahř. + 2× 10–12 · RPE 9–10\nNepropínat kolena nahoře, bedra pevně v sedačce.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Pendulum squat", "originalName": "Pendulum squat", "restSeconds": 180, "techniques": [], "shortNote": "2× 8–10 · RPE 9–10\nHluboký kontrolovaný rozsah bez zátěže páteře.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Seated leg curl", "originalName": "Seated leg curl", "restSeconds": 120, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 8–10 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: Zakopávání vsedě; 15 s pauza + 2–3 minisére po 2–3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Lying leg curl", "originalName": "Lying leg curl", "restSeconds": 120, "techniques": [], "shortNote": "2× 8–10 · RPE 9–10\nTisknout pánev do lavičky, bez zvedání zadku.", "sets": [{"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 9}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 10}]},
+            {"name": "Standing calf raise", "originalName": "Standing calf raise", "restSeconds": 90, "techniques": ["rest-pause"], "shortNote": "1× zahř. + 1× 10–12 · RPE 10 · rest-pause\nPOJISTKA SELHÁNÍ: 2 s pauza v protažení dole; 12 s pauza + 2–3 minisére po 3 opakováních.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]},
+            {"name": "Seated calf raise", "originalName": "Seated calf raise", "restSeconds": 90, "techniques": [], "shortNote": "2× 10–12 · RPE 9–10\nVýpony vsedě se 2 s pauzou úplně dole.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 9}, {"kind": "working", "repsMin": 10, "repsMax": 12, "rpe": 10}]}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "label": "Týden 2 · Progrese opakování",
+      "notes": "Cíl: udržet stejné váhy jako v Týdnu 1 a přidat 1–2 opakování v základní sérii nebo v minisériích rest-pause.",
+      "sessionTemplateIds": ["bg4-w1-d1", "bg4-w1-d2", "bg4-w1-d3", "bg4-w1-d4"],
+      "sessions": []
+    },
+    {
+      "number": 3,
+      "label": "Týden 3 · Vrchol intenzity (Peak)",
+      "notes": "Cíl: u cviků, kde jste v Týdnu 2 dosáhli horní hranice opakování, přidejte +2,5 až +5 kg. Maximální nasazení před deloadem.",
+      "sessionTemplateIds": ["bg4-w1-d1", "bg4-w1-d2", "bg4-w1-d3", "bg4-w1-d4"],
+      "sessions": []
+    },
+    {
+      "number": 4,
+      "label": "Týden 4 · Řízený Deload",
+      "notes": "REGENERAČNÍ TÝDEN: Snižte pracovní váhy o 15–20 %, vynechte všechny Rest-Pause minisére a končete každou sérii 2–3 opakování před selháním (RPE 7–8).",
+      "sessions": [
+        {
+          "id": "bg4-w4-d1",
+          "title": "Den 1 · Ramena, triceps, břicho (Deload)",
+          "notes": "Lehčí týden bez selhání (RPE 7–8), prokrvení a obnova šlach.",
+          "exercises": [
+            {"name": "Smith machine shoulder press", "originalName": "Smith machine shoulder press", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8–10 · RPE 7–8 · deload\n-15 % váhy, bez rest-pause, 2–3 opakování v rezervě.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 10, "rpe": 8}]},
+            {"name": "Seated dumbbell lateral raise", "originalName": "Seated dumbbell lateral raise", "restSeconds": 90, "shortNote": "2× 12 · RPE 7–8 · deload\nČistá technika s rezervou.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]},
+            {"name": "Dumbbell shrug", "originalName": "Dumbbell shrug", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload\nBez přetěžování.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Machine triceps extension", "originalName": "Machine triceps extension", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload\n-15 % váhy, bez rest-pause.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Cable crunch", "originalName": "Cable crunch", "restSeconds": 60, "shortNote": "2× 15 · RPE 7–8 · deload\nKontrolovaně.", "sets": [{"kind": "working", "repsMin": 15, "repsMax": 15, "rpe": 8}, {"kind": "working", "repsMin": 15, "repsMax": 15, "rpe": 8}]}
+          ]
+        },
+        {
+          "id": "bg4-w4-d2",
+          "title": "Den 2 · Záda a zadní delty (Deload)",
+          "notes": "Lehčí týden bez selhání (RPE 7–8).",
+          "exercises": [
+            {"name": "Standing cable pullover", "originalName": "Standing cable pullover", "restSeconds": 90, "shortNote": "2× 12 · RPE 7 · deload\nLehké protažení.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}]},
+            {"name": "Chest-supported machine row", "originalName": "Chest-supported machine row", "restSeconds": 120, "shortNote": "1× zahř. + 2× 10 · RPE 7–8 · deload\n-15 % váhy, bez rest-pause.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Close-grip neutral pulldown", "originalName": "Close-grip neutral pulldown", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload\nS rezervou 2–3 opakování.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Rear-delt machine fly", "originalName": "Rear-delt machine fly", "restSeconds": 90, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]}
+          ]
+        },
+        {
+          "id": "bg4-w4-d3",
+          "title": "Den 3 · Prsa, biceps, břicho (Deload)",
+          "notes": "Lehčí týden bez selhání (RPE 7–8).",
+          "exercises": [
+            {"name": "Incline dumbbell press", "originalName": "Incline dumbbell press", "restSeconds": 120, "shortNote": "1× zahř. + 2× 8 · RPE 7–8 · deload\n-15 % váhy, plná kontrola.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 7}, {"kind": "working", "repsMin": 8, "repsMax": 8, "rpe": 8}]},
+            {"name": "Hammer Strength chest press", "originalName": "Hammer Strength chest press", "restSeconds": 120, "shortNote": "2× 10 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Machine preacher curl", "originalName": "Machine preacher curl", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload\nBez rest-pause, odpočinek pro lokty.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Hanging leg raise", "originalName": "Hanging leg raise", "restSeconds": 60, "shortNote": "2× 12 · RPE 7–8 · deload\nKontrolovaně.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]}
+          ]
+        },
+        {
+          "id": "bg4-w4-d4",
+          "title": "Den 4 · Nohy a lýtka (Deload)",
+          "notes": "Lehčí týden bez selhání (RPE 7–8).",
+          "exercises": [
+            {"name": "Leg extension", "originalName": "Leg extension", "restSeconds": 90, "shortNote": "1× zahř. + 2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "warmup", "repsMin": 12, "repsMax": 15}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]},
+            {"name": "Leg press", "originalName": "Leg press", "restSeconds": 150, "shortNote": "1× zahř. + 2× 10 · RPE 7–8 · deload\n-20 % váhy, kontrolovaně.", "sets": [{"kind": "warmup", "repsMin": 10, "repsMax": 12}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Seated leg curl", "originalName": "Seated leg curl", "restSeconds": 90, "shortNote": "2× 10 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 7}, {"kind": "working", "repsMin": 10, "repsMax": 10, "rpe": 8}]},
+            {"name": "Standing calf raise", "originalName": "Standing calf raise", "restSeconds": 90, "shortNote": "2× 12 · RPE 7–8 · deload\nBez rest-pause.", "sets": [{"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 7}, {"kind": "working", "repsMin": 12, "repsMax": 12, "rpe": 8}]}
+          ]
+        }
+      ]
+    }
+  ]
+}
