@@ -162,33 +162,72 @@ if(ready&&host&&['/plan','/routines'].includes(r)){
 }else check?.remove();
 const active=state().active,pdfRoutines=(active?.routineIds||[]).map(id=>(state().routines||[]).find(r=>r.id===id)).filter(r=>r?.pdf),workoutHost=document.querySelector('#root [data-path="/workout"] .narrow')||document.querySelector('#root [data-path="/workout"]'),existingNotes=document.getElementById('opengym-pdf-workout-notes');
 const ids=[...new Set(pdfRoutines.map(r=>r.pdf.planId).filter(Boolean))];for(const id of ids)if(translationStatus(id)==='idle')ensureTranslations(id).then(schedule,()=>schedule());const stamp=ids.map(id=>id+':'+translationStatus(id)).join('|'),translationsReady=ids.every(id=>translationStatus(id)==='ready');
+if(r==='/workout'&&workoutHost&&!document.getElementById('ogp-workout-bo-bar')){
+ const wBar=createBackoffBar();
+ wBar.id='ogp-workout-bo-bar';
+ const wh=workoutHost.querySelector('.whdr,.hdr');
+ if(wh)wh.after(wBar);else workoutHost.prepend(wBar);
+}
 if(r==='/workout'&&workoutHost&&pdfRoutines.length){if(!existingNotes||existingNotes.dataset.activeId!==active.id||existingNotes.dataset.localeState!==stamp){existingNotes?.remove();const notes=el('details',undefined,'ogp-workout-notes');notes.id='opengym-pdf-workout-notes';notes.dataset.activeId=active.id;notes.dataset.localeState=stamp;notes.append(el('summary','PDF · Jak cvičit tento trénink'));
 if(!translationsReady){const failed=ids.some(id=>translationStatus(id)==='error');notes.append(el('p',failed?'České pokyny se nepodařilo načíst.':'Načítám české pokyny…'));if(failed)notes.append(button('Zkusit znovu',()=>{for(const id of ids)ensureTranslations(id,{retry:true}).then(schedule,()=>schedule());schedule();}));}
 else for(const routine of pdfRoutines){const id=routine.pdf.planId;notes.append(el('p','Týden '+routine.pdf.week+' · '+translateText(routine.pdf.title,id)));if(routine.pdf.weekNotes)notes.append(details('Pokyny pro tento týden',translateText(routine.pdf.weekNotes,id)));if(routine.pdf.notes)notes.append(details('Pokyny k tréninku',translateText(routine.pdf.notes,id)));if(routine.pdf.nativeRoutineSignature&&routine.pdf.nativeRoutineSignature!==String(routine.prog)+'|'+String(routine.excludeFromProgression)||(routine.ex||[]).some(ex=>routine.pdf.nativeSignatures?.[ex.id]&&routine.pdf.nativeSignatures[ex.id]!==core.configurationKey(ex)))notes.append(el('p','Tato sestava byla upravena v původním editoru. Používá vaše aktuální nastavení; níže zůstává původní předpis PDF pro srovnání.'));for(const source of Object.values(routine.pdf.prescriptions||{})){const own=exerciseOnlyText(translateText(source.notes,id),routine);const sourceDetail=details(translateText(source.name,id)+' · předpis a technika',own);sourceDetail.append(el('p',source.rows.map((row,i)=>`S${i+1}: ${row.kind==='warmup'?'zahřívací':'pracovní'} · ${rowTarget(row)}`).join('\n')));notes.append(sourceDetail);}}notes.append(glossary());const whdr=workoutHost.querySelector('.whdr,.hdr');if(whdr)whdr.after(notes);else workoutHost.prepend(notes);}}else existingNotes?.remove();const hub=document.querySelector('.th-panel');if(ready&&hub&&!hub.querySelector('[data-ogp-hub]')){const b=button('Tréninkové plány z PDF',()=>{window.OpenGymTrainingHub?.close?.();open();},'th-button');b.dataset.ogpHub='1';hub.querySelector('.th-content')?.before(b)||hub.append(b);}}
 function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
 function getBackoffRatio(){const v=parseFloat(localStorage.getItem('repapex_backoff_pct'));return(Number.isFinite(v)&&v>=0.5&&v<=0.99)?v:0.87;}
-function syncBackoffWeights(){
-const a=state().active;
-if(!a||a.editingWorkoutId||!Array.isArray(a.entries))return;
-let dirty=false;
-for(const e of a.entries){
-const work=(e.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
-if(work.length<2)continue;
-const top=work[0],bo=work[1];
-const isTopBo=(Number.isFinite(top.pdfRepsMax)&&Number.isFinite(bo.pdfRepsMax)&&bo.pdfRepsMax>top.pdfRepsMax)||/back-?off/i.test(e.target?.note||'');
-if(!isTopBo||bo.done||bo.sides?.L?.done||bo.sides?.R?.done)continue;
-const topW=top.sides?(top.sides.L?.w||top.sides.R?.w||0):(top.w||0);
-if(topW>0&&top._lastSyncedTopW!==topW){
-const calcW=Math.round((topW*getBackoffRatio())/2.5)*2.5;
-if(calcW>0){
-top._lastSyncedTopW=topW;
-if(bo.sides){for(const side of['L','R'])if(bo.sides[side])bo.sides[side].w=calcW;}
-bo.w=calcW;
-dirty=true;
+function syncBackoffWeights(forceRecalc=false){
+ const a=state().active;
+ if(!a||a.editingWorkoutId||!Array.isArray(a.entries))return;
+ const S=state();
+ let dirty=false;
+ for(const e of a.entries){
+  const work=(e.sets||[]).filter(s=>s&&!s.warmup&&s.phase!=='warmup');
+  if(work.length<2)continue;
+  const top=work[0],bo=work[1];
+  const rObj=(S.routines||[]).find(r=>r.id===e.rid);
+  const rEx=(rObj?.ex||[]).find(x=>x.id===e.id);
+  const noteTxt=[e.target?.note,e.note,rEx?.note,rObj?.name].filter(Boolean).join(' ');
+  const topTarget=Number.isFinite(top.pdfRepsMax)?top.pdfRepsMax:(Number.isFinite(top.r)&&top.r>0?top.r:null);
+  const boTarget=Number.isFinite(bo.pdfRepsMax)?bo.pdfRepsMax:(Number.isFinite(bo.r)&&bo.r>0?bo.r:null);
+  const isTopBo=/back-?off|lvhi|top\s*\d+/i.test(noteTxt)||(topTarget&&boTarget&&boTarget>topTarget);
+  if(!isTopBo||bo.done||bo.sides?.L?.done||bo.sides?.R?.done)continue;
+  const topW=top.sides?(top.sides.L?.w||top.sides.R?.w||0):(top.w||0);
+  const ratio=getBackoffRatio();
+  if(topW>0&&(forceRecalc||top._lastSyncedTopW!==topW||top._lastSyncedRatio!==ratio)){
+   const calcW=Math.round((topW*ratio)/2.5)*2.5;
+   if(calcW>0){
+    top._lastSyncedTopW=topW;
+    top._lastSyncedRatio=ratio;
+    if(bo.sides){for(const side of['L','R'])if(bo.sides[side])bo.sides[side].w=calcW;}
+    bo.w=calcW;
+    dirty=true;
+   }
+  }
+ }
+ if(dirty)store.getState().update(()=>{});
 }
-}
-}
-if(dirty)store.getState().update(()=>{});
+function createBackoffBar(onAfterChange){
+ const bar=el('div',undefined,'ogp-backoff-bar');
+ bar.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,0.05);font-size:13px;';
+ const render=()=>{
+  bar.innerHTML='';
+  bar.append(el('span','Back-off váha:'));
+  const cur=Math.round(getBackoffRatio()*100);
+  [80,85,87,90].forEach(pct=>{
+   const btn=button(pct+' %',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));render();syncBackoffWeights(true);onAfterChange?.(pct);});
+   if(cur===pct)btn.classList.add('ogp-primary');
+   btn.style.padding='4px 8px';
+   bar.append(btn);
+  });
+  const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',()=>{
+   const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84 pro 84 %):',String(cur));
+   const num=parseInt(raw,10);
+   if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));render();syncBackoffWeights(true);onAfterChange?.(num);}
+  });
+  if(![80,85,87,90].includes(cur))customBtn.classList.add('ogp-primary');
+  customBtn.style.padding='4px 8px';
+  bar.append(customBtn);
+ };
+ render();
+ return bar;
 }
 function mount(){store.subscribe((a,b)=>{syncBackoffWeights();if(a.S.active!==b.S.active)applyRuntime();if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
 window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
