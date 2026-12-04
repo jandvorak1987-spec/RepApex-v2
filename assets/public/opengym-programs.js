@@ -266,7 +266,7 @@ function injectProStyles(){
   .ogp-analytics-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;padding:7px 10px;border-radius:9px;background:rgba(30,144,255,0.10);border:1px solid rgba(30,144,255,0.25);font-size:12px;line-height:1.35;}
   .ogp-deload-warn{background:rgba(255,152,0,0.14);border-color:rgba(255,152,0,0.45);color:#ffd180;}
   .ogp-backup-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:8px 0;border-radius:10px;background:rgba(76,175,80,0.14);border:1px solid rgba(76,175,80,0.35);font-size:12.5px;}
-  .ogp-coach-hud{margin:6px 0 8px;border-radius:11px;background:rgba(24,26,31,0.92);border:1px solid rgba(255,255,255,0.11);overflow:hidden;font-size:12.5px;}
+  /* ogp-fab-fix */ .ogp-coach-hud{margin:6px 12px 8px !important;border-radius:12px;background:rgba(22,24,29,0.96);border:1px solid rgba(255,255,255,0.14);overflow:hidden;font-size:12.5px;position:relative;z-index:20;} button[style*='position: fixed'], .ogp-fab, [class*='fab']{bottom:84px !important;} .ogp-coach-hud-base{margin:6px 0 8px;border-radius:11px;background:rgba(24,26,31,0.92);border:1px solid rgba(255,255,255,0.11);overflow:hidden;font-size:12.5px;}
   .ogp-coach-hud.has-warn{border-color:rgba(255,152,0,0.55);background:rgba(42,30,14,0.92);}
   .ogp-hud-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;min-height:36px;cursor:pointer;user-select:none;}
   .ogp-hud-summary{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;}
@@ -304,11 +304,17 @@ function renderWorkoutProHud(workoutHost){
  const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&(S.workouts||[]).length>0;
  const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
  let hud=document.getElementById('ogp-coach-hud');
+ const host=workoutHost||document.querySelector('[data-path="/workout"]')||document.body;
+ const navStrip=Array.from(host.querySelectorAll('div')).find(d=>d.children.length>=2&&d.children.length<=15&&/^\s*1\b/.test(d.textContent||'')&&d.getBoundingClientRect().height>26&&d.getBoundingClientRect().height<80);
  if(!hud){
   hud=el('div',undefined,'ogp-coach-hud');
   hud.id='ogp-coach-hud';
-  const wh=workoutHost.querySelector('.whdr,.hdr');
-  if(wh)wh.after(hud);else workoutHost.prepend(hud);
+ }
+ if(navStrip&&hud.previousElementSibling!==navStrip){
+  navStrip.after(hud);
+ }else if(!hud.parentElement){
+  const wh=host.querySelector('.whdr,.hdr,header');
+  if(wh)wh.after(hud);else host.prepend(hud);
  }
  const isOpen=localStorage.getItem('repapex_hud_open')==='1';
  hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
