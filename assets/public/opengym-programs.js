@@ -275,99 +275,124 @@ localStorage.setItem('repapex_last_backup_ts',String(Date.now()));
 say('Záloha byla uložena do Stažených souborů.');
 }catch(err){say('Zálohu se nepodařilo uložit.',true);}
 }
+function findLiveTopSetStats(){
+ try{
+  const inputs=Array.from(document.querySelectorAll('input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"]')).filter(i=>i.offsetParent!==null);
+  if(inputs.length>=2){
+   const w=parseFloat(String(inputs[0].value||'').replace(',','.'));
+   const r=parseFloat(String(inputs[1].value||'').replace(',','.'));
+   if(Number.isFinite(w)&&w>0&&Number.isFinite(r)&&r>0){
+    return{w,r,e1rm:calcE1RM(w,r)};
+   }
+  }
+ }catch(e){}
+ return{w:0,r:0,e1rm:0};
+}
 function renderCoachHud(){
-try{
-const S=state(),a=S?.active;
-if(!a||!Array.isArray(a.entries)||!a.entries.length){
-document.getElementById('ogp-coach-hud')?.remove();
-return;
+ try{
+  const allEls=Array.from(document.querySelectorAll('span,div,p,button'));
+  const hasFinishBtn=allEls.some(el=>el.offsetParent!==null&&/^\s*(Dokončit|Finish)\s*$/i.test(el.textContent||''));
+  const bestEl=allEls.find(el=>el.offsetParent!==null&&/^\s*(Nejlepší|Best)\s*:/i.test(el.textContent||'')&&el.getBoundingClientRect().height>14&&el.getBoundingClientRect().height<48);
+  const targetRow=bestEl?bestEl.parentElement:null;
+  if(!hasFinishBtn||!targetRow){
+   document.getElementById('ogp-coach-hud')?.remove();
+   return;
+  }
+  ensureCoachHudStyles();
+  let hud=document.getElementById('ogp-coach-hud');
+  if(!hud){
+   hud=el('div',undefined,'ogp-coach-hud');
+   hud.id='ogp-coach-hud';
+  }
+  if(hud.previousElementSibling!==targetRow)targetRow.after(hud);
+
+  const S=typeof state==='function'?state():{};
+  const a=S?.active;
+  const idx=Number.isInteger(a?.focusIdx)?a.focusIdx:0;
+  const entry=(a&&Array.isArray(a.entries))?(a.entries[idx]||a.entries[0]):null;
+  const info=entry?analyzeExerciseAnalytics(S,entry):{curE1rm:0,prev:null,deloadNeeded:false};
+  const live=findLiveTopSetStats();
+  const activeE1=info.curE1rm>0?info.curE1rm:live.e1rm;
+
+  const curPct=Math.round(getBackoffRatio()*100);
+  const lastBk=Number(localStorage.getItem('repapex_last_backup_ts')||0);
+  const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&((S?.workouts||[]).length>0);
+  const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
+  const isOpen=localStorage.getItem('repapex_hud_open')==='1';
+
+  hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
+  const e1Text=activeE1>0?('⚡ '+activeE1+' kg'):'⚡ e1RM –';
+  let deltaText='';
+  if(activeE1>0&&info.prev?.e1rm>0){
+   const d=Math.round((activeE1-info.prev.e1rm)*10)/10;
+   deltaText=' ('+(d>0?'+'+d:d)+')';
+  }
+  const warnBadge=info.deloadNeeded?' ⚠️ Deload':(backupOld?' 🛡️ Záloha':'');
+  const sig=[e1Text,deltaText,curPct,gymLabel,warnBadge,isOpen,info.prev?.w,info.prev?.r].join('|');
+  if(hud.dataset.sig===sig)return;
+  hud.dataset.sig=sig;
+  hud.innerHTML='';
+
+  const bar=el('div',undefined,'ogp-hud-bar');
+  const sum=el('div',undefined,'ogp-hud-summary');
+  sum.innerHTML='<span>'+e1Text+deltaText+'</span><span class="ogp-hud-pill">BO '+curPct+'%</span><span class="ogp-hud-pill">🏋️ '+gymLabel+'</span>'+(warnBadge?'<span>'+warnBadge+'</span>':'');
+  const chev=el('span',isOpen?'▲':'▼','ogp-hud-chevron');
+  bar.append(sum,chev);
+  bar.onclick=()=>{
+   localStorage.setItem('repapex_hud_open',!isOpen?'1':'0');
+   hud.dataset.sig='';
+   renderCoachHud();
+  };
+
+  const drawer=el('div',undefined,'ogp-hud-drawer');
+  drawer.hidden=!isOpen;
+  const detail=el('div',undefined,'ogp-hud-stats');
+  const dParts=[];
+  if(activeE1>0)dParts.push('⚡ Top e1RM: <strong>'+activeE1+' kg</strong>');
+  if(info.prev?.e1rm>0)dParts.push('Minule: '+info.prev.w+'×'+info.prev.r+' (e1RM '+info.prev.e1rm+' kg)');
+  if(info.deloadNeeded)dParts.push('<br>⚠️ <strong>Únava CNS/šlach:</strong> 2× pokles e1RM – zvaž deload (-15 %).');
+  detail.innerHTML=dParts.length?dParts.join(' · '):'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
+
+  const boWrap=el('div');
+  boWrap.append(el('div','Back-off série (% z Top Setu)','ogp-hud-sec-label'));
+  const boGrid=el('div',undefined,'ogp-hud-bo-grid');
+  [80,85,87,90].forEach(pct=>{
+   const b=button(pct+'%',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();});
+   if(curPct===pct)b.classList.add('ogp-primary');
+   boGrid.append(b);
+  });
+  const isCustom=![80,85,87,90].includes(curPct);
+  const customB=button(isCustom?(curPct+'%'):'Jiná %',()=>{
+   const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84):',String(curPct));
+   const num=parseInt(raw,10);
+   if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();}
+  });
+  if(isCustom)customB.classList.add('ogp-primary');
+  boGrid.append(customB);
+  boWrap.append(boGrid);
+
+  const actWrap=el('div');
+  actWrap.append(el('div','Rychlé akce tréninku','ogp-hud-sec-label'));
+  const actRow=el('div',undefined,'ogp-hud-actions');
+  const gymBtn=button('🔄 Fitko: '+gymLabel,()=>{
+   applyGymModeSwap();
+   const names=['Prime','Hammer','Kladky','Jednoručky'];
+   const idxG=names.findIndex(x=>gymLabel.includes(x));
+   localStorage.setItem('repapex_gym_mode_label',names[(idxG+1)%names.length]);
+   hud.dataset.sig='';renderCoachHud();
+  });
+  const bkBtn=button(backupOld?'🛡️ Zálohovat (!)':'🛡️ Záloha (.json)',()=>{
+   exportQuickBackup();hud.dataset.sig='';renderCoachHud();
+  });
+  if(backupOld)bkBtn.classList.add('ogp-primary');
+  actRow.append(gymBtn,bkBtn);
+  actWrap.append(actRow);
+
+  drawer.append(detail,boWrap,actWrap);
+  hud.append(bar,drawer);
+ }catch(e){}
 }
-const bestBadge=Array.from(document.querySelectorAll('span,div,button')).find(x=>x.children.length===0&&/Nejlepší:|Best:/i.test(x.textContent||''));
-const targetRow=bestBadge?bestBadge.parentElement:null;
-if(!targetRow)return;
-ensureCoachHudStyles();
-let hud=document.getElementById('ogp-coach-hud');
-if(!hud){
-hud=el('div',undefined,'ogp-coach-hud');
-hud.id='ogp-coach-hud';
-}
-if(hud.previousElementSibling!==targetRow)targetRow.after(hud);
-const idx=Number.isInteger(a.focusIdx)?a.focusIdx:0;
-const entry=a.entries[idx]||a.entries[0];
-const info=entry?analyzeExerciseAnalytics(S,entry):{curE1rm:0,prev:null,deloadNeeded:false};
-const curPct=Math.round(getBackoffRatio()*100);
-const lastBk=Number(localStorage.getItem('repapex_last_backup_ts')||0);
-const backupOld=((Date.now()-lastBk)/(1000*60*60*24))>=7&&(S.workouts||[]).length>0;
-const gymLabel=localStorage.getItem('repapex_gym_mode_label')||'Prime';
-const isOpen=localStorage.getItem('repapex_hud_open')==='1';
-hud.className='ogp-coach-hud'+((info.deloadNeeded||backupOld)?' has-warn':'');
-const e1Text=info.curE1rm>0?('⚡ '+info.curE1rm+' kg'):'⚡ e1RM –';
-let deltaText='';
-if(info.curE1rm>0&&info.prev?.e1rm>0){
-const d=Math.round((info.curE1rm-info.prev.e1rm)*10)/10;
-deltaText=' ('+(d>0?'+'+d:d)+')';
-}
-const warnBadge=info.deloadNeeded?' ⚠️ Deload':(backupOld?' 🛡️ Záloha':'');
-const sig=[e1Text,deltaText,curPct,gymLabel,warnBadge,isOpen,info.prev?.w,info.prev?.r].join('|');
-if(hud.dataset.sig===sig)return;
-hud.dataset.sig=sig;
-hud.innerHTML='';
-const bar=el('div',undefined,'ogp-hud-bar');
-const sum=el('div',undefined,'ogp-hud-summary');
-sum.innerHTML='<span>'+e1Text+deltaText+'</span><span class="ogp-hud-pill">BO '+curPct+'%</span><span class="ogp-hud-pill">🏋️ '+gymLabel+'</span>'+(warnBadge?'<span>'+warnBadge+'</span>':'');
-const chev=el('span',isOpen?'▲':'▼','ogp-hud-chevron');
-bar.append(sum,chev);
-bar.onclick=()=>{
-localStorage.setItem('repapex_hud_open',!isOpen?'1':'0');
-hud.dataset.sig='';
-renderCoachHud();
-};
-const drawer=el('div',undefined,'ogp-hud-drawer');
-drawer.hidden=!isOpen;
-const detail=el('div',undefined,'ogp-hud-stats');
-const dParts=[];
-if(info.curE1rm>0)dParts.push('⚡ Top e1RM: <strong>'+info.curE1rm+' kg</strong>');
-if(info.prev?.e1rm>0)dParts.push('Minule: '+info.prev.w+'×'+info.prev.r+' (e1RM '+info.prev.e1rm+' kg)');
-if(info.deloadNeeded)dParts.push('<br>⚠️ <strong>Únava CNS/šlach:</strong> 2× pokles e1RM – zvaž deload (-15 %).');
-detail.innerHTML=dParts.length?dParts.join(' · '):'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
-const boWrap=el('div');
-boWrap.append(el('div','Back-off série (% z Top Setu)','ogp-hud-sec-label'));
-const boGrid=el('div',undefined,'ogp-hud-bo-grid');
-[80,85,87,90].forEach(pct=>{
-const b=button(pct+'%',()=>{localStorage.setItem('repapex_backoff_pct',String(pct/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();});
-if(curPct===pct)b.classList.add('ogp-primary');
-boGrid.append(b);
-});
-const isCustom=![80,85,87,90].includes(curPct);
-const customB=button(isCustom?(curPct+'%'):'Jiná %',()=>{
-const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84):',String(curPct));
-const num=parseInt(raw,10);
-if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));syncBackoffWeights(true);hud.dataset.sig='';renderCoachHud();}
-});
-if(isCustom)customB.classList.add('ogp-primary');
-boGrid.append(customB);
-boWrap.append(boGrid);
-const actWrap=el('div');
-actWrap.append(el('div','Rychlé akce tréninku','ogp-hud-sec-label'));
-const actRow=el('div',undefined,'ogp-hud-actions');
-const gymBtn=button('🔄 Fitko: '+gymLabel,()=>{
-applyGymModeSwap();
-const names=['Prime','Hammer','Kladky','Jednoručky'];
-const idxG=names.findIndex(x=>gymLabel.includes(x));
-localStorage.setItem('repapex_gym_mode_label',names[(idxG+1)%names.length]);
-hud.dataset.sig='';renderCoachHud();
-});
-const bkBtn=button(backupOld?'🛡️ Zálohovat (!)':'🛡️ Záloha (.json)',()=>{
-exportQuickBackup();hud.dataset.sig='';renderCoachHud();
-});
-if(backupOld)bkBtn.classList.add('ogp-primary');
-actRow.append(gymBtn,bkBtn);
-actWrap.append(actRow);
-drawer.append(detail,boWrap,actWrap);
-hud.append(bar,drawer);
-}catch(e){}
-}
-setInterval(renderCoachHud,700);
+setInterval(renderCoachHud,500);
 export{open,close,load,prepareSession,applyRuntime};
 
 
