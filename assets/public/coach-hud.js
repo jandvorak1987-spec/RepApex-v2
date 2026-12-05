@@ -1,10 +1,17 @@
-// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max + primy napojeni na useStore)
+// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max + animovana anatomie + useStore)
 import { r as useStore } from './assets/useStore-DndfNqgN.js';
 
 const STORAGE_PCT = 'repapex_backoff_pct';
 const STORAGE_OPEN = 'repapex_hud_open';
 const STORAGE_GYM = 'repapex_gym_mode_label';
 const STORAGE_BK = 'repapex_last_backup_ts';
+const STORAGE_RANGE = 'repapex_analytics_days';
+const STORAGE_MUSCLE = 'repapex_selected_muscle';
+const STORAGE_SPARK_EX = 'repapex_spark_ex';
+
+let restEndTs = 0;
+let restTargetSec = 120;
+let restVibrated = false;
 
 function getState() {
   try {
@@ -53,10 +60,10 @@ function isWarmupSet(s) {
 
 function getEffectiveSetFactor(s, entryNote = '') {
   const tag = `${s?.type || ''} ${s?.phase || ''} ${s?.tag || ''} ${entryNote}`.toLowerCase();
-  if (/rest.?pause|rp\b|cluster|minisé|myo/.test(tag) || Array.isArray(s?.miniSets) && s.miniSets.length > 0) {
+  if (/rest.?pause|rp\b|cluster|minisé|myo/.test(tag) || (Array.isArray(s?.miniSets) && s.miniSets.length > 0)) {
     return 2.0;
   }
-  if (/drop|shazov/.test(tag) || Array.isArray(s?.drops) && s.drops.length > 0) {
+  if (/drop|shazov/.test(tag) || (Array.isArray(s?.drops) && s.drops.length > 0)) {
     return 1.5;
   }
   return 1.0;
@@ -72,6 +79,12 @@ function detectMuscleGroup(exName, entry = null) {
   if (/tricep|pushdown|dip|kliky|francouz/.test(n)) return 'Triceps';
   if (/quad|hamstring|glute|calf|nohy|steh|kvadr|dřep|squat|leg.?press|předkop|zakop|rumunsk|rdl|lýt/.test(n)) return 'Nohy';
   return 'Ostatní';
+}
+
+function getVisibleNumberInputs() {
+  return Array.from(
+    document.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
+  ).filter((el) => el.offsetParent !== null && !el.closest('#ogp-coach-hud') && !el.closest('#ogp-pro-dashboard'));
 }
 
 function findActiveEntryAndTitle(S) {
@@ -96,14 +109,12 @@ function findActiveEntryAndTitle(S) {
   const entries = Array.isArray(S?.active?.entries) ? S.active.entries : [];
   if (!entries.length) return { entry: null, entryIdx: -1, title };
 
-  // 1. Podle focusIdx / cur ve storu
   const storeIdx = Number.isInteger(S.active.focusIdx)
     ? S.active.focusIdx
     : Number.isInteger(S.active.cur)
       ? S.active.cur
       : -1;
 
-  // 2. Kontrola shody s viditelnym nadpisem cviku
   if (title) {
     const cleanTitle = title.replace(/^SS\d+-[A-Z]:\s*/i, '').trim().toLowerCase();
     const byNameIdx = entries.findIndex((e) => {
@@ -145,13 +156,10 @@ function analyzeStoreExercise(S, entry, exTitle) {
       const e1 = calcE1RM(sw, sr);
       if (e1 > bestSession.e1rm) bestSession = { w: sw, r: sr, e1rm: e1 };
     }
-    if (bestSession.e1rm > 0) {
-      hist.push({ d: w.d, ...bestSession });
-    }
+    if (bestSession.e1rm > 0) hist.push({ d: w.d, ...bestSession });
     if (hist.length >= 2) break;
   }
 
-  // Aktualni Top Set z aktivniho treninku (nebo viditelnych inputu)
   let curW = 0;
   let curR = 0;
   let curE1 = 0;
@@ -190,7 +198,6 @@ function syncBackoffInStoreAndDom(force = false) {
   const ratio = getBackoffRatio();
   const step = Number(S?.wdec) > 0 && Number(S?.wdec) <= 5 ? Number(S.wdec) : 2.5;
 
-  // 1. Nativni aktualizace primo pres Zustand store (S.active)
   if (S?.active && Array.isArray(S.active.entries) && typeof useStore.getState().update === 'function') {
     const { entryIdx } = findActiveEntryAndTitle(S);
     const targetEntry = S.active.entries[entryIdx];
@@ -237,7 +244,6 @@ function syncBackoffInStoreAndDom(force = false) {
     }
   }
 
-  // 2. Zalozni DOM synchronizace pro formulare mimo S.active
   const inputs = getVisibleNumberInputs();
   if (inputs.length >= 3) {
     const topW = parseFloat(String(inputs[0].value || '').replace(',', '.'));
@@ -303,10 +309,97 @@ function resolveSubstitutes(exName) {
   return ['Jiný pákový stroj (Hammer / Panatta)', 'Kladka / Multipress ve stejném úhlu', 'Varianta s jednoručkami'];
 }
 
-function getVisibleNumberInputs() {
-  return Array.from(
-    document.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
-  ).filter((el) => el.offsetParent !== null && !el.closest('#ogp-coach-hud') && !el.closest('#ogp-pro-dashboard'));
+function getHeatStyle(sets, maxSets) {
+  if (!sets || sets <= 0) {
+    return { fill: 'rgba(148, 163, 184, 0.16)', stroke: 'rgba(148, 163, 184, 0.35)', hot: false };
+  }
+  const ratio = Math.min(1, sets / Math.max(4, maxSets));
+  if (ratio >= 0.72) {
+    return { fill: 'rgba(239, 68, 68, 0.85)', stroke: '#fca5a5', hot: true };
+  }
+  if (ratio >= 0.4) {
+    return { fill: 'rgba(249, 115, 22, 0.72)', stroke: '#fdba74', hot: false };
+  }
+  return { fill: 'rgba(16, 185, 129, 0.62)', stroke: '#6ee7b7', hot: false };
+}
+
+function renderAnimatedBodySvg(muscleMap, selectedMuscle, activeMuscle = '', compact = false) {
+  const maxSets = Math.max(4, ...Object.values(muscleMap));
+  const mStyle = (mName) => {
+    if (activeMuscle && activeMuscle === mName) {
+      return { fill: 'rgba(239, 68, 68, 0.9)', stroke: '#ffffff', hot: true };
+    }
+    return getHeatStyle(muscleMap[mName] || 0, maxSets);
+  };
+
+  const cls = (mName) => {
+    const st = mStyle(mName);
+    const isSel = selectedMuscle === mName;
+    return `ogp-mzone${st.hot ? ' is-hot' : ''}${isSel ? ' is-selected' : ''}`;
+  };
+
+  const attr = (mName) => {
+    const st = mStyle(mName);
+    return `data-muscle="${mName}" class="${cls(mName)}" fill="${st.fill}" stroke="${st.stroke}"`;
+  };
+
+  const h = compact ? '138px' : '206px';
+
+  return `
+    <div class="ogp-body-stage${compact ? ' is-compact' : ''}">
+      <div class="ogp-body-col">
+        <svg viewBox="0 0 130 250" style="height:${h};width:auto;overflow:visible;" aria-label="Přední svalové partie">
+          <!-- Silueta hlava a trup vpredu -->
+          <circle cx="65" cy="22" r="13" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+          <path d="M55 36 L75 36 L82 46 L48 46 Z" fill="rgba(255,255,255,0.05)"/>
+          <!-- Ramena (predni/stredni delty) -->
+          <ellipse cx="37" cy="56" rx="11" ry="13" transform="rotate(-14 37 56)" ${attr('Ramena')}/>
+          <ellipse cx="93" cy="56" rx="11" ry="13" transform="rotate(14 93 56)" ${attr('Ramena')}/>
+          <!-- Prsa -->
+          <path d="M46 49 Q65 53 65 69 Q51 72 44 63 Z" ${attr('Prsa')}/>
+          <path d="M84 49 Q65 53 65 69 Q79 72 86 63 Z" ${attr('Prsa')}/>
+          <!-- Biceps -->
+          <ellipse cx="29" cy="82" rx="7.5" ry="15" transform="rotate(8 29 82)" ${attr('Biceps')}/>
+          <ellipse cx="101" cy="82" rx="7.5" ry="15" transform="rotate(-8 101 82)" ${attr('Biceps')}/>
+          <!-- Predlokti -->
+          <path d="M23 100 L31 101 L27 132 L20 131 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M107 100 L99 101 L103 132 L110 131 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <!-- Stred tela (stabilizace) -->
+          <rect x="52" y="73" width="26" height="44" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <!-- Nohy (Kvadricepsy) -->
+          <path d="M45 123 L62 123 L60 176 L46 176 Z" ${attr('Nohy')}/>
+          <path d="M85 123 L68 123 L70 176 L84 176 Z" ${attr('Nohy')}/>
+          <!-- Berce -->
+          <path d="M47 182 L59 182 L56 232 L49 232 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M83 182 L71 182 L74 232 L81 232 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        </svg>
+        <span class="ogp-body-cap">Vpředu</span>
+      </div>
+
+      <div class="ogp-body-col">
+        <svg viewBox="0 0 130 250" style="height:${h};width:auto;overflow:visible;" aria-label="Zadní svalové partie">
+          <circle cx="65" cy="22" r="13" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+          <!-- Zadni delty -->
+          <ellipse cx="37" cy="56" rx="10" ry="12" transform="rotate(-12 37 56)" ${attr('Ramena')}/>
+          <ellipse cx="93" cy="56" rx="10" ry="12" transform="rotate(12 93 56)" ${attr('Ramena')}/>
+          <!-- Zada (trapezy + siroky zadovy) -->
+          <path d="M48 43 L65 38 L82 43 L87 72 L65 110 L43 72 Z" ${attr('Záda')}/>
+          <!-- Triceps -->
+          <ellipse cx="29" cy="82" rx="7.5" ry="15" transform="rotate(8 29 82)" ${attr('Triceps')}/>
+          <ellipse cx="101" cy="82" rx="7.5" ry="15" transform="rotate(-8 101 82)" ${attr('Triceps')}/>
+          <!-- Predlokti -->
+          <path d="M23 100 L31 101 L27 132 L20 131 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M107 100 L99 101 L103 132 L110 131 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <!-- Hyzde & Hamstringy (Nohy) -->
+          <path d="M45 115 L85 115 L85 176 L68 176 L65 138 L62 176 L45 176 Z" ${attr('Nohy')}/>
+          <!-- Lytka -->
+          <path d="M47 182 L59 182 L57 228 L49 228 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M83 182 L71 182 L73 228 L81 228 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        </svg>
+        <span class="ogp-body-cap">Vzadu</span>
+      </div>
+    </div>
+  `;
 }
 
 function injectHudStyles() {
@@ -314,9 +407,13 @@ function injectHudStyles() {
   const st = document.createElement('style');
   st.id = 'ogp-coach-hud-css';
   st.textContent = `
+    /* UI/UX Pro Max: Touch Targets, Safe Area & Elevation */
     button[style*="position: fixed"], .ogp-fab, [class*="fab"] {
       bottom: 86px !important;
       z-index: 30 !important;
+    }
+    input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"] {
+      font-variant-numeric: tabular-nums !important;
     }
     .ogp-coach-hud, .ogp-pro-dash {
       font-variant-numeric: tabular-nums;
@@ -341,16 +438,16 @@ function injectHudStyles() {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      min-height: 42px;
+      gap: 6px;
+      padding: 8px 11px;
+      min-height: 44px;
       cursor: pointer;
       user-select: none;
     }
     .ogp-hud-summary {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -358,39 +455,49 @@ function injectHudStyles() {
       font-weight: 600;
     }
     .ogp-hud-pill {
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 7px;
       background: #242936;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       font-size: 11.5px;
       font-weight: 600;
       color: #e5e7eb;
     }
     .ogp-hud-pill.is-accent {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.38);
       color: #fca5a5;
+    }
+    .ogp-hud-pill.is-timer {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .ogp-hud-pill.is-timer-done {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fde68a;
     }
     .ogp-hud-chevron {
       font-size: 11px;
       color: #9ca3af;
       flex-shrink: 0;
-      padding-left: 4px;
+      padding-left: 2px;
     }
     .ogp-hud-drawer {
       padding: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       background: #13161d;
     }
     .ogp-hud-drawer[hidden] {
       display: none !important;
     }
     .ogp-hud-box {
-      padding: 9px 11px;
-      border-radius: 10px;
+      padding: 10px 11px;
+      border-radius: 11px;
       background: #1c202a;
       border: 1px solid rgba(255, 255, 255, 0.07);
       line-height: 1.45;
@@ -411,20 +518,23 @@ function injectHudStyles() {
       gap: 6px;
       width: 100%;
     }
-    .ogp-hud-grid5 button, .ogp-hud-grid2 button {
+    .ogp-hud-grid5 button, .ogp-hud-grid2 button, .ogp-chip-btn {
       min-height: 38px;
-      padding: 6px 4px;
+      padding: 6px 6px;
       border-radius: 9px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       text-align: center;
       cursor: pointer;
-      width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #222632;
       color: #f3f4f6;
+      transition: transform 120ms ease, background 150ms ease;
     }
-    .ogp-hud-grid5 button.is-active, .ogp-hud-grid2 button.is-active {
+    .ogp-hud-grid5 button, .ogp-hud-grid2 button {
+      width: 100%;
+    }
+    .ogp-hud-grid5 button.is-active, .ogp-hud-grid2 button.is-active, .ogp-chip-btn.is-active {
       background: #ef4444;
       border-color: #ef4444;
       color: #ffffff;
@@ -435,12 +545,66 @@ function injectHudStyles() {
       gap: 8px;
       width: 100%;
     }
+
+    /* Animated Body Map */
+    @keyframes ogpMusclePulse {
+      0%, 100% {
+        opacity: 0.84;
+        filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.35));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.85));
+      }
+    }
+    .ogp-body-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      padding: 8px 4px 4px;
+    }
+    .ogp-body-stage.is-compact {
+      padding: 2px 0;
+    }
+    .ogp-body-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .ogp-body-cap {
+      font-size: 10.5px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .ogp-mzone {
+      stroke-width: 1.4;
+      cursor: pointer;
+      transition: fill 240ms ease, stroke 240ms ease;
+    }
+    .ogp-mzone.is-hot {
+      animation: ogpMusclePulse 2.4s ease-in-out infinite;
+    }
+    .ogp-mzone.is-selected {
+      stroke: #ffffff !important;
+      stroke-width: 2.2 !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ogp-mzone.is-hot {
+        animation: none;
+      }
+    }
+
+    /* Dashboard & Analytics */
     .ogp-pro-dash {
-      margin: 14px 12px 96px;
+      margin: 14px 12px 98px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
     .ogp-dash-hdr {
       display: flex;
@@ -472,9 +636,9 @@ function injectHudStyles() {
       gap: 3px;
     }
     .ogp-kpi-lbl {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #9ca3af;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
     }
     .ogp-kpi-val {
@@ -514,6 +678,22 @@ function injectHudStyles() {
     .ogp-bar-fill.is-muscle {
       background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
     }
+    .ogp-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+    .ogp-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
   `;
   document.head.appendChild(st);
 }
@@ -535,23 +715,79 @@ function exportFullStateBackup() {
   } catch {}
 }
 
-function buildStoreAnalytics(S) {
+function buildSparklineSvg(points) {
+  if (!Array.isArray(points) || points.length < 2) {
+    return '<div style="color:#9ca3af;font-size:12px;padding:6px 0;">Pro zobrazení křivky vývoje jsou potřeba alespoň 2 tréninky tohoto cviku.</div>';
+  }
+  const slice = points.slice(-8);
+  const vals = slice.map((p) => p.e1rm);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const span = Math.max(1, maxV - minV);
+  const w = 280;
+  const h = 68;
+  const padX = 12;
+  const padY = 12;
+
+  const coords = slice.map((p, idx) => {
+    const x = padX + (idx / (slice.length - 1)) * (w - padX * 2);
+    const y = h - padY - ((p.e1rm - minV) / span) * (h - padY * 2);
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, val: p.e1rm, d: p.d };
+  });
+
+  const poly = coords.map((c) => `${c.x},${c.y}`).join(' ');
+  const area = `${coords[0].x},${h - 4} ${poly} ${coords[coords.length - 1].x},${h - 4}`;
+  const first = slice[0].e1rm;
+  const last = slice[slice.length - 1].e1rm;
+  const diff = Math.round((last - first) * 10) / 10;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px;">
+      <span style="color:#9ca3af;">Posledních ${slice.length} tréninků</span>
+      <span style="font-weight:700;color:${diff >= 0 ? '#34d399' : '#f87171'};">${last} kg (${diff >= 0 ? '+' + diff : diff} kg)</span>
+    </div>
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:72px;display:block;overflow:visible;">
+      <defs>
+        <linearGradient id="ogpSparkFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      <polygon points="${area}" fill="url(#ogpSparkFill)"/>
+      <polyline points="${poly}" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      ${coords
+        .map(
+          (c, i) =>
+            `<circle cx="${c.x}" cy="${c.y}" r="${i === coords.length - 1 ? 4 : 2.8}" fill="${i === coords.length - 1 ? '#ffffff' : '#ef4444'}" stroke="#ef4444" stroke-width="1.5"/>`
+        )
+        .join('')}
+    </svg>
+  `;
+}
+
+function buildStoreAnalytics(S, rangeDays) {
   const workouts = (Array.isArray(S?.workouts) ? S.workouts : [])
     .filter((w) => w && Array.isArray(w.entries))
     .slice()
     .sort((a, b) => String(a.d || '').localeCompare(String(b.d || '')) || (a.start || 0) - (b.start || 0));
 
-  const muscleMap = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0 };
+  const muscleStats = {
+    Prsa: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 },
+    Záda: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 },
+    Ramena: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 },
+    Biceps: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 },
+    Triceps: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 },
+    Nohy: { sets: 0, tonnage: 0, bestEx: '–', bestE1: 0 }
+  };
+
   const exTimeline = new Map();
   let totalEffSets = 0;
   let totalTonnage = 0;
-
-  // Poslednich 30 dni pro pokryti svalu (nebo vsechny treninky, pokud je jich mene)
-  const cutoffMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const cutoffMs = Date.now() - rangeDays * 24 * 60 * 60 * 1000;
 
   for (const w of workouts) {
     const wTs = w.start || (w.d ? Date.parse(w.d) : 0) || 0;
-    const isRecent = workouts.length <= 12 || wTs >= cutoffMs;
+    const inRange = workouts.length <= 4 || wTs >= cutoffMs;
 
     for (const e of w.entries) {
       if (!e || !Array.isArray(e.sets)) continue;
@@ -564,25 +800,33 @@ function buildStoreAnalytics(S) {
         if (isWarmupSet(s) || !isSetDone(s)) continue;
         const { w: sw, r: sr } = readSetWR(s);
         const factor = getEffectiveSetFactor(s, e.note || '');
+        const sidesMul = s.sides ? 2 : 1;
+        const setTon = sw > 0 && sr > 0 ? sw * sr * sidesMul : 0;
+
         totalEffSets += factor;
-        if (isRecent && Object.prototype.hasOwnProperty.call(muscleMap, muscle)) {
-          muscleMap[muscle] += factor;
+        totalTonnage += setTon;
+
+        if (inRange && Object.prototype.hasOwnProperty.call(muscleStats, muscle)) {
+          muscleStats[muscle].sets += factor;
+          muscleStats[muscle].tonnage += setTon;
         }
+
         if (sw > 0 && sr > 0) {
-          const sidesMul = s.sides ? 2 : 1;
-          totalTonnage += sw * sr * sidesMul;
           const e1 = calcE1RM(sw, sr);
           if (e1 > sessionBestE1) {
             sessionBestE1 = e1;
             sessionBestStr = `${sw}×${sr}`;
           }
+          if (Object.prototype.hasOwnProperty.call(muscleStats, muscle) && e1 > muscleStats[muscle].bestE1) {
+            muscleStats[muscle].bestE1 = e1;
+            muscleStats[muscle].bestEx = `${exName} (${e1} kg)`;
+          }
         }
       }
 
       if (sessionBestE1 > 0) {
-        const key = exName;
-        if (!exTimeline.has(key)) exTimeline.set(key, []);
-        exTimeline.get(key).push({ d: w.d, e1rm: sessionBestE1, str: sessionBestStr });
+        if (!exTimeline.has(exName)) exTimeline.set(exName, []);
+        exTimeline.get(exName).push({ d: w.d, e1rm: sessionBestE1, str: sessionBestStr });
       }
     }
   }
@@ -604,11 +848,17 @@ function buildStoreAnalytics(S) {
       name,
       e1rm: maxItem.e1rm,
       lastStr: last.str,
-      diff
+      diff,
+      points: list
     });
   }
 
   topLifts.sort((a, b) => b.e1rm - a.e1rm);
+
+  const muscleMap = {};
+  for (const [k, v] of Object.entries(muscleStats)) {
+    muscleMap[k] = Math.round(v.sets * 10) / 10;
+  }
 
   return {
     workoutsCount: workouts.length,
@@ -616,12 +866,24 @@ function buildStoreAnalytics(S) {
     totalTonnage,
     topRecord,
     totalDelta: Math.round(totalDelta * 10) / 10,
+    muscleStats,
     muscleMap,
-    top5: topLifts.slice(0, 6)
+    topLifts: topLifts.slice(0, 6)
   };
 }
 
+function isContextualDashboardScreen() {
+  const hash = (location.hash || '').toLowerCase();
+  if (/settings|nastaveni|account|login|tour|onboarding/.test(hash)) return false;
+  return true;
+}
+
 function renderProDashboard() {
+  if (!isContextualDashboardScreen()) {
+    document.getElementById('ogp-pro-dashboard')?.remove();
+    return;
+  }
+
   const S = getState();
   const host = document.querySelector('#root main, #root > div') || document.body;
   if (!host) return;
@@ -634,13 +896,29 @@ function renderProDashboard() {
     host.appendChild(dash);
   }
 
-  const stats = buildStoreAnalytics(S);
-  const sig = JSON.stringify(stats);
+  const rangeDays = Number(localStorage.getItem(STORAGE_RANGE)) === 7 ? 7 : 30;
+  const selectedMuscle = localStorage.getItem(STORAGE_MUSCLE) || 'Prsa';
+  const stats = buildStoreAnalytics(S, rangeDays);
+
+  let selectedSparkEx = localStorage.getItem(STORAGE_SPARK_EX) || '';
+  if (!stats.topLifts.some((x) => x.name === selectedSparkEx)) {
+    selectedSparkEx = stats.topLifts[0]?.name || '';
+  }
+
+  const sig = JSON.stringify({
+    workoutsCount: stats.workoutsCount,
+    totalEffSets: stats.totalEffSets,
+    topRecord: stats.topRecord,
+    rangeDays,
+    selectedMuscle,
+    selectedSparkEx
+  });
   if (dash.dataset.sig === sig) return;
   dash.dataset.sig = sig;
 
-  const maxLiftE1 = stats.top5[0]?.e1rm || 1;
-  const maxMuscleSets = Math.max(1, ...Object.values(stats.muscleMap));
+  const mInfo = stats.muscleStats[selectedMuscle] || { sets: 0, tonnage: 0, bestEx: '–' };
+  const activeSpark = stats.topLifts.find((x) => x.name === selectedSparkEx) || null;
+  const maxLiftE1 = stats.topLifts[0]?.e1rm || 1;
 
   dash.innerHTML = `
     <div class="ogp-dash-hdr">
@@ -648,7 +926,7 @@ function renderProDashboard() {
         <div class="ogp-dash-title">📊 RepApex Pro Analytika (${stats.workoutsCount} tréninků)</div>
         <div class="ogp-dash-sub">Kompletní databáze · 2× stimul pro Rest-Pause / Minisérie</div>
       </div>
-      <button type="button" id="ogp-dash-bk-btn" style="min-height:36px;padding:6px 11px;border-radius:9px;background:#222632;border:1px solid rgba(255,255,255,0.14);color:#f3f4f6;font-size:12px;font-weight:600;cursor:pointer;">🛡️ Záloha</button>
+      <button type="button" id="ogp-dash-bk-btn" class="ogp-chip-btn">🛡️ Záloha</button>
     </div>
 
     <div class="ogp-kpi-grid">
@@ -675,25 +953,57 @@ function renderProDashboard() {
     </div>
 
     <div class="ogp-hud-box">
-      <div class="ogp-hud-label">Pokrytí svalových partií (posledních 30 dní · efektivní série)</div>
-      ${Object.entries(stats.muscleMap)
-        .map(([m, val]) => {
-          const rounded = Math.round(val * 10) / 10;
-          const pct = Math.min(100, Math.round((rounded / maxMuscleSets) * 100));
-          return `
-            <div class="ogp-bar-row">
-              <div class="ogp-bar-top"><span>${m}</span><span>${rounded} sérií</span></div>
-              <div class="ogp-bar-track"><div class="ogp-bar-fill is-muscle" style="width:${pct}%"></div></div>
-            </div>`;
-        })
-        .join('')}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+        <div class="ogp-hud-label" style="margin:0;">Animovaná mapa zatížení svalů</div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" data-range="7" class="ogp-chip-btn${rangeDays === 7 ? ' is-active' : ''}" style="min-height:30px;padding:3px 9px;">7 dní</button>
+          <button type="button" data-range="30" class="ogp-chip-btn${rangeDays === 30 ? ' is-active' : ''}" style="min-height:30px;padding:3px 9px;">30 dní</button>
+        </div>
+      </div>
+
+      ${renderAnimatedBodySvg(stats.muscleMap, selectedMuscle, '', false)}
+
+      <div class="ogp-legend">
+        <span><i class="ogp-dot" style="background:rgba(148,163,184,0.4)"></i>0 sérií</span>
+        <span><i class="ogp-dot" style="background:#10b981"></i>Lehké</span>
+        <span><i class="ogp-dot" style="background:#f97316"></i>Střední</span>
+        <span><i class="ogp-dot" style="background:#ef4444"></i>Vysoké (pulzuje)</span>
+      </div>
+
+      <div style="margin-top:10px;padding:9px 10px;border-radius:9px;background:#141820;border:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:#ffffff;margin-bottom:2px;">
+          <span>Partie: ${selectedMuscle} (${rangeDays} dní)</span>
+          <span style="color:#34d399;">${Math.round(mInfo.sets * 10) / 10} efekt. sérií</span>
+        </div>
+        <div style="font-size:11.5px;color:#9ca3af;">
+          Tonáž: ${Math.round(mInfo.tonnage).toLocaleString('cs-CZ')} kg · Rekord: ${mInfo.bestEx}
+        </div>
+      </div>
     </div>
+
+    ${
+      stats.topLifts.length
+        ? `<div class="ogp-hud-box">
+            <div class="ogp-hud-label">Vývoj síly e1RM (vyber cvik)</div>
+            <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;">
+              ${stats.topLifts
+                .slice(0, 4)
+                .map(
+                  (item) =>
+                    `<button type="button" data-spark="${item.name.replace(/"/g, '&quot;')}" class="ogp-chip-btn${item.name === selectedSparkEx ? ' is-active' : ''}" style="min-height:32px;white-space:nowrap;flex-shrink:0;">${item.name.slice(0, 20)}</button>`
+                )
+                .join('')}
+            </div>
+            ${activeSpark ? buildSparklineSvg(activeSpark.points) : ''}
+          </div>`
+        : ''
+    }
 
     <div class="ogp-hud-box">
       <div class="ogp-hud-label">Top silové výkony z celé historie (e1RM)</div>
       ${
-        stats.top5.length
-          ? stats.top5
+        stats.topLifts.length
+          ? stats.topLifts
               .map((item) => {
                 const pct = Math.min(100, Math.round((item.e1rm / maxLiftE1) * 100));
                 const dBadge = item.diff !== 0 ? ` (${item.diff > 0 ? '+' + item.diff : item.diff} kg)` : '';
@@ -710,6 +1020,53 @@ function renderProDashboard() {
   `;
 
   document.getElementById('ogp-dash-bk-btn')?.addEventListener('click', exportFullStateBackup);
+
+  dash.querySelectorAll('[data-range]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      localStorage.setItem(STORAGE_RANGE, btn.getAttribute('data-range') || '30');
+      dash.dataset.sig = '';
+      renderProDashboard();
+    });
+  });
+
+  dash.querySelectorAll('[data-muscle]').forEach((zone) => {
+    zone.addEventListener('click', () => {
+      const m = zone.getAttribute('data-muscle');
+      if (m) {
+        localStorage.setItem(STORAGE_MUSCLE, m);
+        dash.dataset.sig = '';
+        renderProDashboard();
+      }
+    });
+  });
+
+  dash.querySelectorAll('[data-spark]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ex = btn.getAttribute('data-spark');
+      if (ex) {
+        localStorage.setItem(STORAGE_SPARK_EX, ex);
+        dash.dataset.sig = '';
+        renderProDashboard();
+      }
+    });
+  });
+}
+
+function getRestTimerBadge() {
+  if (!restEndTs) return { text: '⏱️ Pauza', cls: 'ogp-hud-pill' };
+  const rem = Math.ceil((restEndTs - Date.now()) / 1000);
+  if (rem > 0) {
+    const m = Math.floor(rem / 60);
+    const s = String(rem % 60).padStart(2, '0');
+    return { text: `⏱️ ${m}:${s}`, cls: 'ogp-hud-pill is-timer' };
+  }
+  if (!restVibrated) {
+    restVibrated = true;
+    try {
+      navigator.vibrate?.([160, 80, 160]);
+    } catch {}
+  }
+  return { text: '✅ Jdi na sérii', cls: 'ogp-hud-pill is-timer-done' };
 }
 
 function renderCoachHud() {
@@ -750,12 +1107,14 @@ function renderCoachHud() {
     }
 
     const { entry, title: exName } = findActiveEntryAndTitle(S);
+    const activeMuscle = detectMuscleGroup(exName, entry);
     const { curE1, prev, deloadNeeded } = analyzeStoreExercise(S, entry, exName);
     const curPct = Math.round(getBackoffRatio() * 100);
     const lastBk = Number(localStorage.getItem(STORAGE_BK) || 0);
     const backupOld = (Date.now() - lastBk) / (1000 * 60 * 60 * 24) >= 7 && (S?.workouts?.length || 0) > 0;
     const gymLabel = localStorage.getItem(STORAGE_GYM) || 'Prime';
     const isOpen = localStorage.getItem(STORAGE_OPEN) === '1';
+    const timerInfo = getRestTimerBadge();
 
     hud.className = 'ogp-coach-hud' + (deloadNeeded || backupOld ? ' has-warn' : '');
     const e1Text = curE1 > 0 ? `⚡ ${curE1} kg` : '⚡ e1RM –';
@@ -765,7 +1124,19 @@ function renderCoachHud() {
       deltaText = ` (${diff > 0 ? '+' + diff : diff})`;
     }
     const warnBadge = deloadNeeded ? ' ⚠️ Deload' : backupOld ? ' 🛡️ Záloha' : '';
-    const sig = [exName, e1Text, deltaText, curPct, gymLabel, warnBadge, isOpen, prev?.w, prev?.r].join('|');
+    const sig = [
+      exName,
+      activeMuscle,
+      e1Text,
+      deltaText,
+      curPct,
+      gymLabel,
+      warnBadge,
+      isOpen,
+      timerInfo.text,
+      prev?.w,
+      prev?.r
+    ].join('|');
     if (hud.dataset.sig === sig) return;
     hud.dataset.sig = sig;
     hud.innerHTML = '';
@@ -774,11 +1145,31 @@ function renderCoachHud() {
     bar.className = 'ogp-hud-bar';
     const sum = document.createElement('div');
     sum.className = 'ogp-hud-summary';
-    sum.innerHTML = `<span class="ogp-hud-pill is-accent">${e1Text}${deltaText}</span><span class="ogp-hud-pill">BO ${curPct}%</span><span class="ogp-hud-pill">🏋️ ${gymLabel}</span>${warnBadge ? `<span>${warnBadge}</span>` : ''}`;
+    sum.innerHTML = `<span class="ogp-hud-pill is-accent">${e1Text}${deltaText}</span><span class="ogp-hud-pill">BO ${curPct}%</span><span class="ogp-hud-pill">🏋️ ${gymLabel}</span>`;
+
+    const timerPill = document.createElement('button');
+    timerPill.type = 'button';
+    timerPill.className = timerInfo.cls;
+    timerPill.textContent = timerInfo.text;
+    timerPill.style.cursor = 'pointer';
+    timerPill.onclick = (ev) => {
+      ev.stopPropagation();
+      const rem = restEndTs ? Math.ceil((restEndTs - Date.now()) / 1000) : 0;
+      if (rem > 0) {
+        restEndTs = 0;
+      } else {
+        restTargetSec = Number(S?.restSec) > 30 ? Number(S.restSec) : 120;
+        restEndTs = Date.now() + restTargetSec * 1000;
+        restVibrated = false;
+      }
+      hud.dataset.sig = '';
+      renderCoachHud();
+    };
+
     const chev = document.createElement('span');
     chev.className = 'ogp-hud-chevron';
     chev.textContent = isOpen ? '▲' : '▼';
-    bar.append(sum, chev);
+    bar.append(sum, timerPill, chev);
     bar.onclick = () => {
       localStorage.setItem(STORAGE_OPEN, !isOpen ? '1' : '0');
       hud.dataset.sig = '';
@@ -789,18 +1180,28 @@ function renderCoachHud() {
     drawer.className = 'ogp-hud-drawer';
     drawer.hidden = !isOpen;
 
-    const statsBox = document.createElement('div');
-    statsBox.className = 'ogp-hud-box';
-    const parts = [];
-    if (curE1 > 0) parts.push(`⚡ Top e1RM: <strong>${curE1} kg</strong>`);
-    if (prev && prev.e1rm > 0) parts.push(`Minule: ${prev.w}×${prev.r} (${prev.e1rm} kg)`);
+    // 1. Statistiky + Mini animovana silueta svalu
+    const topSplit = document.createElement('div');
+    topSplit.className = 'ogp-hud-box';
+    topSplit.style.display = 'grid';
+    topSplit.style.gridTemplateColumns = '1fr auto';
+    topSplit.style.alignItems = 'center';
+    topSplit.style.gap = '10px';
+
+    const statsText = document.createElement('div');
+    const parts = [`🎯 Partie: <strong>${activeMuscle}</strong>`];
+    if (curE1 > 0) parts.push(`<br>⚡ Top e1RM: <strong>${curE1} kg</strong>`);
+    if (prev && prev.e1rm > 0) parts.push(`<br>Minule: ${prev.w}×${prev.r} (${prev.e1rm} kg)`);
     if (deloadNeeded) {
       parts.push('<br>⚠️ <strong>Únava CNS/šlach:</strong> 2× pokles e1RM – zvaž deload (-15 %).');
     }
-    statsBox.innerHTML = parts.length
-      ? parts.join(' · ')
-      : 'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
+    statsText.innerHTML = parts.join('');
 
+    const miniBody = document.createElement('div');
+    miniBody.innerHTML = renderAnimatedBodySvg({}, '', activeMuscle, true);
+    topSplit.append(statsText, miniBody);
+
+    // 2. Back-off mrizka
     const boWrap = document.createElement('div');
     const boLbl = document.createElement('div');
     boLbl.className = 'ogp-hud-label';
@@ -838,6 +1239,7 @@ function renderCoachHud() {
     grid5.appendChild(customBtn);
     boWrap.append(boLbl, grid5);
 
+    // 3. Nahrady pro jina fitka
     const subs = resolveSubstitutes(exName);
     const gymModes = ['Prime', 'Hammer/Stroj', 'Kladky/Multipress', 'Jednoručky'];
     const curGymIdx = Math.max(0, gymModes.indexOf(gymLabel));
@@ -849,6 +1251,7 @@ function renderCoachHud() {
       subBox.innerHTML = `🔄 <strong>Náhrada (${gymLabel}):</strong> ${subs[curGymIdx - 1]}`;
     }
 
+    // 4. Akcni tlacitka
     const grid2 = document.createElement('div');
     grid2.className = 'ogp-hud-grid2';
     const gymBtn = document.createElement('button');
@@ -871,7 +1274,7 @@ function renderCoachHud() {
     };
     grid2.append(gymBtn, bkBtn);
 
-    drawer.append(statsBox, boWrap, subBox, grid2);
+    drawer.append(topSplit, boWrap, subBox, grid2);
     hud.append(bar, drawer);
   } catch {}
 }
@@ -886,4 +1289,4 @@ if (typeof useStore?.subscribe === 'function') {
 setInterval(() => {
   syncBackoffInStoreAndDom(false);
   renderCoachHud();
-}, 600);
+}, 500);
