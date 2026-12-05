@@ -1,4 +1,4 @@
-// Izolovany modul Coach HUD pro RepApex (bez zasahu do opengym-programs.js)
+// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max izolovany modul)
 const STORAGE_PCT = 'repapex_backoff_pct';
 const STORAGE_OPEN = 'repapex_hud_open';
 const STORAGE_GYM = 'repapex_gym_mode_label';
@@ -16,35 +16,54 @@ function calcE1RM(w, r) {
     : 0;
 }
 
-function readHistoryMap() {
+function readJsonMap(key) {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_HIST) || '{}') || {};
+    return JSON.parse(localStorage.getItem(key) || '{}') || {};
   } catch {
     return {};
   }
 }
 
-function writeHistoryEntry(exName, w, r, e1rm) {
+function writeJsonMap(key, obj) {
+  try {
+    localStorage.setItem(key, JSON.stringify(obj));
+  } catch {}
+}
+
+function detectMuscleGroup(exName) {
+  const n = String(exName || '').toLowerCase();
+  if (/prsn|chest|bench|tlaky na.*lavic|fly|pec|střih|rozpaž/.test(n)) return 'Prsa';
+  if (/zád|lat|row|přítahy|pulldown|stahování|shyb|t-bar/.test(n)) return 'Záda';
+  if (/ramen|delt|shoulder|upažování|lateral|rear|reverse|face.?pull/.test(n)) return 'Ramena';
+  if (/biceps|curl|zdvih|scott|preacher|hammer/.test(n)) return 'Biceps';
+  if (/triceps|tricep|pushdown|dip|kliky|francouz/.test(n)) return 'Triceps';
+  if (/nohy|steh|kvadr|hamstr|dřep|squat|leg.?press|předkop|zakop|rumunsk|rdl|lýt/.test(n)) return 'Nohy';
+  return 'Ostatní';
+}
+
+function writeHistoryEntry(exName, w, r, e1rm, effSets) {
   if (!exName || e1rm <= 0) return;
-  const map = readHistoryMap();
+  const map = readJsonMap(STORAGE_HIST);
   const today = new Date().toISOString().slice(0, 10);
   const list = Array.isArray(map[exName]) ? map[exName] : [];
   const last = list[0];
+  const muscle = detectMuscleGroup(exName);
+  const setsCount = Math.max(1, effSets || 1);
   if (last && last.d === today) {
     last.w = w;
     last.r = r;
     last.e1rm = e1rm;
+    last.muscle = muscle;
+    last.effSets = setsCount;
   } else {
-    list.unshift({ d: today, w, r, e1rm });
+    list.unshift({ d: today, w, r, e1rm, muscle, effSets: setsCount });
   }
-  map[exName] = list.slice(0, 6);
-  try {
-    localStorage.setItem(STORAGE_HIST, JSON.stringify(map));
-  } catch {}
+  map[exName] = list.slice(0, 12);
+  writeJsonMap(STORAGE_HIST, map);
 }
 
-function getExerciseStats(exName, curW, curR, curE1) {
-  const map = readHistoryMap();
+function getExerciseStats(exName, curE1) {
+  const map = readJsonMap(STORAGE_HIST);
   const today = new Date().toISOString().slice(0, 10);
   const past = (Array.isArray(map[exName]) ? map[exName] : []).filter((x) => x && x.d !== today);
   const prev = past[0] || null;
@@ -122,13 +141,12 @@ function setNativeInputValue(input, val) {
 function getVisibleNumberInputs() {
   return Array.from(
     document.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
-  ).filter((el) => el.offsetParent !== null && !el.closest('#ogp-coach-hud'));
+  ).filter((el) => el.offsetParent !== null && !el.closest('#ogp-coach-hud') && !el.closest('#ogp-pro-dashboard'));
 }
 
 let lastAppliedKey = '';
 function syncBackoffDomInputs(force = false) {
   const inputs = getVisibleNumberInputs();
-  // Ocekavame poradi: [0]=TopW, [1]=TopR, [2]=BackoffW, [3]=BackoffR
   if (inputs.length < 3) return;
   const topW = parseFloat(String(inputs[0].value || '').replace(',', '.'));
   if (!Number.isFinite(topW) || topW <= 0) return;
@@ -149,20 +167,218 @@ function injectHudStyles() {
   const st = document.createElement('style');
   st.id = 'ogp-coach-hud-css';
   st.textContent = `
-    .ogp-coach-hud{margin:8px 0;border-radius:12px;background:rgba(24,26,31,0.96);border:1px solid rgba(255,255,255,0.14);overflow:hidden;font-size:12.5px;position:relative;z-index:20;color:#f3f4f6;}
-    .ogp-coach-hud.has-warn{border-color:rgba(255,152,0,0.55);background:rgba(42,30,14,0.96);}
-    .ogp-hud-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;min-height:38px;cursor:pointer;user-select:none;}
-    .ogp-hud-summary{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
-    .ogp-hud-pill{padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.10);font-size:11.5px;font-weight:600;}
-    .ogp-hud-chevron{font-size:11px;opacity:0.75;flex-shrink:0;}
-    .ogp-hud-drawer{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:10px;}
-    .ogp-hud-drawer[hidden]{display:none !important;}
-    .ogp-hud-box{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.05);line-height:1.4;font-size:12px;}
-    .ogp-hud-label{font-size:11px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.65;margin-bottom:4px;font-weight:600;}
-    .ogp-hud-grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;}
-    .ogp-hud-grid5 button,.ogp-hud-grid2 button{min-height:32px;padding:4px 4px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;width:100%;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:inherit;}
-    .ogp-hud-grid5 button.is-active,.ogp-hud-grid2 button.is-active{background:#e53935;border-color:#e53935;color:#fff;}
-    .ogp-hud-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;}
+    button[style*="position: fixed"], .ogp-fab, [class*="fab"] {
+      bottom: 86px !important;
+      z-index: 30 !important;
+    }
+    .ogp-coach-hud, .ogp-pro-dash {
+      font-variant-numeric: tabular-nums;
+      color: #f3f4f6;
+      background: linear-gradient(180deg, #1a1e27 0%, #14171f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      position: relative;
+      z-index: 20;
+    }
+    .ogp-coach-hud {
+      margin: 10px 0 12px;
+      font-size: 13px;
+    }
+    .ogp-coach-hud.has-warn {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, #2b2112 0%, #1c160d 100%);
+    }
+    .ogp-hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 42px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 150ms ease;
+    }
+    .ogp-hud-bar:active {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .ogp-hud-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .ogp-hud-pill {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #242936;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .ogp-hud-pill.is-accent {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .ogp-hud-chevron {
+      font-size: 11px;
+      color: #9ca3af;
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+    .ogp-hud-drawer {
+      padding: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #13161d;
+    }
+    .ogp-hud-drawer[hidden] {
+      display: none !important;
+    }
+    .ogp-hud-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #1c202a;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      line-height: 1.45;
+      font-size: 12.5px;
+      color: #e5e7eb;
+    }
+    .ogp-hud-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .ogp-hud-grid5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .ogp-hud-grid5 button, .ogp-hud-grid2 button {
+      min-height: 38px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #222632;
+      color: #f3f4f6;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+    .ogp-hud-grid5 button:active, .ogp-hud-grid2 button:active {
+      transform: scale(0.97);
+    }
+    .ogp-hud-grid5 button.is-active, .ogp-hud-grid2 button.is-active {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.35);
+    }
+    .ogp-hud-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .ogp-pro-dash {
+      margin: 14px 12px 96px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ogp-dash-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ogp-dash-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f9fafb;
+      letter-spacing: -0.01em;
+    }
+    .ogp-dash-sub {
+      font-size: 11.5px;
+      color: #9ca3af;
+    }
+    .ogp-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ogp-kpi-card {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #1d222d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ogp-kpi-lbl {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ogp-kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .ogp-kpi-meta {
+      font-size: 11px;
+      color: #34d399;
+      font-weight: 600;
+    }
+    .ogp-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .ogp-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .ogp-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #252b38;
+      overflow: hidden;
+    }
+    .ogp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f97316 100%);
+    }
+    .ogp-bar-fill.is-muscle {
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    }
   `;
   document.head.appendChild(st);
 }
@@ -189,7 +405,7 @@ function exportLocalStorageBackup() {
 
 function findExerciseTitle() {
   const candidates = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
-    if (!el.offsetParent || el.closest('#ogp-coach-hud')) return false;
+    if (!el.offsetParent || el.closest('#ogp-coach-hud') || el.closest('#ogp-pro-dashboard')) return false;
     const rect = el.getBoundingClientRect();
     const txt = (el.textContent || '').trim();
     return (
@@ -207,8 +423,142 @@ function findExerciseTitle() {
   return candidates[0] ? candidates[0].textContent.trim() : '';
 }
 
+function estimateEffectiveSetsOnScreen(inputsCount) {
+  const baseSets = Math.max(1, Math.floor(inputsCount / 2));
+  const bodyTxt = document.body.innerText || '';
+  const hasIntensifier = /Minisérie|Rest-Pause|Cluster|Shazování|Drop/i.test(bodyTxt);
+  return hasIntensifier ? baseSets + 1 : baseSets;
+}
+
+function renderProDashboard() {
+  const map = readJsonMap(STORAGE_HIST);
+  const entries = Object.entries(map).filter(([, list]) => Array.isArray(list) && list.length > 0);
+  const host = document.querySelector('#root main, #root > div') || document.body;
+  if (!host) return;
+
+  let dash = document.getElementById('ogp-pro-dashboard');
+  if (!dash) {
+    dash = document.createElement('section');
+    dash.id = 'ogp-pro-dashboard';
+    dash.className = 'ogp-pro-dash';
+    host.appendChild(dash);
+  }
+
+  let totalSets = 0;
+  let totalTonnage = 0;
+  let topRecord = { name: '–', e1rm: 0 };
+  let totalDelta = 0;
+  const muscleMap = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0 };
+  const topLifts = [];
+
+  for (const [name, list] of entries) {
+    const latest = list[0];
+    const oldest = list[list.length - 1];
+    if (latest.e1rm > topRecord.e1rm) {
+      topRecord = { name, e1rm: latest.e1rm };
+    }
+    if (list.length >= 2 && oldest.e1rm > 0) {
+      totalDelta += latest.e1rm - oldest.e1rm;
+    }
+    topLifts.push({
+      name,
+      e1rm: latest.e1rm,
+      lastStr: `${latest.w}×${latest.r}`,
+      diff: list.length >= 2 ? Math.round((latest.e1rm - oldest.e1rm) * 10) / 10 : 0
+    });
+    for (const item of list) {
+      const s = item.effSets || 2;
+      totalSets += s;
+      totalTonnage += (item.w || 0) * (item.r || 0) * s;
+      const m = item.muscle || detectMuscleGroup(name);
+      if (Object.prototype.hasOwnProperty.call(muscleMap, m)) {
+        muscleMap[m] += s;
+      }
+    }
+  }
+
+  topLifts.sort((a, b) => b.e1rm - a.e1rm);
+  const top5 = topLifts.slice(0, 5);
+  const maxLiftE1 = top5[0]?.e1rm || 1;
+  const maxMuscleSets = Math.max(1, ...Object.values(muscleMap));
+  const deltaRounded = Math.round(totalDelta * 10) / 10;
+
+  const sig = JSON.stringify({ entriesLen: entries.length, totalSets, topRecord, deltaRounded });
+  if (dash.dataset.sig === sig) return;
+  dash.dataset.sig = sig;
+
+  dash.innerHTML = `
+    <div class="ogp-dash-hdr">
+      <div>
+        <div class="ogp-dash-title">📊 RepApex Pro Analytika & Pokrok</div>
+        <div class="ogp-dash-sub">Efektivní stimul (vč. 2× Rest-Pause) a silový vývoj e1RM</div>
+      </div>
+      <button type="button" id="ogp-dash-bk-btn" style="min-height:34px;padding:5px 10px;border-radius:9px;background:#222632;border:1px solid rgba(255,255,255,0.14);color:#f3f4f6;font-size:12px;font-weight:600;cursor:pointer;">🛡️ Záloha</button>
+    </div>
+
+    <div class="ogp-kpi-grid">
+      <div class="ogp-kpi-card">
+        <span class="ogp-kpi-lbl">Nejsilnější e1RM</span>
+        <span class="ogp-kpi-val">${topRecord.e1rm > 0 ? topRecord.e1rm + ' kg' : '–'}</span>
+        <span class="ogp-kpi-meta">${topRecord.name.slice(0, 22)}</span>
+      </div>
+      <div class="ogp-kpi-card">
+        <span class="ogp-kpi-lbl">Silový posun</span>
+        <span class="ogp-kpi-val">${deltaRounded > 0 ? '+' + deltaRounded : deltaRounded} kg</span>
+        <span class="ogp-kpi-meta">Součet změn e1RM</span>
+      </div>
+      <div class="ogp-kpi-card">
+        <span class="ogp-kpi-lbl">Efektivní série</span>
+        <span class="ogp-kpi-val">${totalSets}</span>
+        <span class="ogp-kpi-meta">${entries.length} sledovaných cviků</span>
+      </div>
+      <div class="ogp-kpi-card">
+        <span class="ogp-kpi-lbl">Odhad objemu</span>
+        <span class="ogp-kpi-val">${Math.round(totalTonnage / 1000 * 10) / 10} t</span>
+        <span class="ogp-kpi-meta">Pracovní tonáž</span>
+      </div>
+    </div>
+
+    <div class="ogp-hud-box">
+      <div class="ogp-hud-label">Pokrytí svalových partií (efektivní série)</div>
+      ${Object.entries(muscleMap)
+        .map(([m, val]) => {
+          const pct = Math.min(100, Math.round((val / maxMuscleSets) * 100));
+          return `
+            <div class="ogp-bar-row">
+              <div class="ogp-bar-top"><span>${m}</span><span>${val} sérií</span></div>
+              <div class="ogp-bar-track"><div class="ogp-bar-fill is-muscle" style="width:${pct}%"></div></div>
+            </div>`;
+        })
+        .join('')}
+    </div>
+
+    <div class="ogp-hud-box">
+      <div class="ogp-hud-label">Top výkony (Odhad 1RM)</div>
+      ${
+        top5.length
+          ? top5
+              .map((item) => {
+                const pct = Math.min(100, Math.round((item.e1rm / maxLiftE1) * 100));
+                const dBadge = item.diff !== 0 ? ` (${item.diff > 0 ? '+' + item.diff : item.diff} kg)` : '';
+                return `
+                  <div class="ogp-bar-row">
+                    <div class="ogp-bar-top"><span>${item.name}</span><span>${item.e1rm} kg · ${item.lastStr}${dBadge}</span></div>
+                    <div class="ogp-bar-track"><div class="ogp-bar-fill" style="width:${pct}%"></div></div>
+                  </div>`;
+              })
+              .join('')
+          : '<div style="color:#9ca3af;font-size:12px;">Zatím nejsou zaznamenané žádné série. Jakmile zadáš váhu v tréninku, grafy se automaticky naplní.</div>'
+      }
+    </div>
+  `;
+
+  document.getElementById('ogp-dash-bk-btn')?.addEventListener('click', exportLocalStorageBackup);
+}
+
 function renderCoachHud() {
   try {
+    injectHudStyles();
     const allEls = Array.from(document.querySelectorAll('span, div, p, button'));
     const hasFinish = allEls.some(
       (el) => el.offsetParent !== null && /^\s*(Dokončit|Finish)\s*$/i.test(el.textContent || '')
@@ -217,6 +567,7 @@ function renderCoachHud() {
       (el) =>
         el.offsetParent !== null &&
         !el.closest('#ogp-coach-hud') &&
+        !el.closest('#ogp-pro-dashboard') &&
         /^\s*(Nejlepší|Best)\s*:/i.test(el.textContent || '') &&
         el.getBoundingClientRect().height >= 14 &&
         el.getBoundingClientRect().height <= 48
@@ -225,10 +576,12 @@ function renderCoachHud() {
 
     if (!hasFinish || !targetRow) {
       document.getElementById('ogp-coach-hud')?.remove();
+      renderProDashboard();
       return;
     }
 
-    injectHudStyles();
+    document.getElementById('ogp-pro-dashboard')?.remove();
+
     let hud = document.getElementById('ogp-coach-hud');
     if (!hud) {
       hud = document.createElement('div');
@@ -244,12 +597,13 @@ function renderCoachHud() {
     const curR = inputs.length >= 2 ? parseFloat(String(inputs[1].value || '').replace(',', '.')) : 0;
     const curE1 = calcE1RM(curW, curR);
     const exName = findExerciseTitle();
+    const effSets = estimateEffectiveSetsOnScreen(inputs.length);
 
     if (exName && curE1 > 0) {
-      writeHistoryEntry(exName, curW, curR, curE1);
+      writeHistoryEntry(exName, curW, curR, curE1, effSets);
     }
 
-    const { prev, deloadNeeded } = getExerciseStats(exName, curW, curR, curE1);
+    const { prev, deloadNeeded } = getExerciseStats(exName, curE1);
     const curPct = Math.round(getBackoffRatio() * 100);
     const lastBk = Number(localStorage.getItem(STORAGE_BK) || 0);
     const backupOld = (Date.now() - lastBk) / (1000 * 60 * 60 * 24) >= 7;
@@ -273,7 +627,7 @@ function renderCoachHud() {
     bar.className = 'ogp-hud-bar';
     const sum = document.createElement('div');
     sum.className = 'ogp-hud-summary';
-    sum.innerHTML = `<span>${e1Text}${deltaText}</span><span class="ogp-hud-pill">BO ${curPct}%</span><span class="ogp-hud-pill">🏋️ ${gymLabel}</span>${warnBadge ? `<span>${warnBadge}</span>` : ''}`;
+    sum.innerHTML = `<span class="ogp-hud-pill is-accent">${e1Text}${deltaText}</span><span class="ogp-hud-pill">BO ${curPct}%</span><span class="ogp-hud-pill">🏋️ ${gymLabel}</span>${warnBadge ? `<span>${warnBadge}</span>` : ''}`;
     const chev = document.createElement('span');
     chev.className = 'ogp-hud-chevron';
     chev.textContent = isOpen ? '▲' : '▼';
@@ -288,7 +642,6 @@ function renderCoachHud() {
     drawer.className = 'ogp-hud-drawer';
     drawer.hidden = !isOpen;
 
-    // 1. Statistiky e1RM + Deload
     const statsBox = document.createElement('div');
     statsBox.className = 'ogp-hud-box';
     const parts = [];
@@ -301,7 +654,6 @@ function renderCoachHud() {
       ? parts.join(' · ')
       : 'Zadej váhu a opakování 1. série pro živý výpočet e1RM.';
 
-    // 2. Back-off mrizka (5 tlacitek v 1 rade)
     const boWrap = document.createElement('div');
     const boLbl = document.createElement('div');
     boLbl.className = 'ogp-hud-label';
@@ -339,19 +691,17 @@ function renderCoachHud() {
     grid5.appendChild(customBtn);
     boWrap.append(boLbl, grid5);
 
-    // 3. Náhrady pro jiné fitko (podle aktualniho cviku)
     const subs = resolveSubstitutes(exName);
     const gymModes = ['Prime', 'Hammer/Stroj', 'Kladky/Multipress', 'Jednoručky'];
     const curGymIdx = Math.max(0, gymModes.indexOf(gymLabel));
     const subBox = document.createElement('div');
     subBox.className = 'ogp-hud-box';
     if (curGymIdx === 0) {
-      subBox.innerHTML = `🏋️ <strong>Režim Prime (hlavní fitko)</strong> · Alternativy připraveny (${subs.length})`;
+      subBox.innerHTML = `🏋️ <strong>Režim Prime (hlavní fitko)</strong> · Připraveny ${subs.length} alternativy`;
     } else {
       subBox.innerHTML = `🔄 <strong>Náhrada (${gymLabel}):</strong> ${subs[curGymIdx - 1]}`;
     }
 
-    // 4. Akcni tlacitka (2 v 1 rade)
     const grid2 = document.createElement('div');
     grid2.className = 'ogp-hud-grid2';
     const gymBtn = document.createElement('button');
