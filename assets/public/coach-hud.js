@@ -1,9 +1,18 @@
-// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max izolovany modul)
+// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max + primy napojeni na useStore)
+import { r as useStore } from './assets/useStore-DndfNqgN.js';
+
 const STORAGE_PCT = 'repapex_backoff_pct';
 const STORAGE_OPEN = 'repapex_hud_open';
 const STORAGE_GYM = 'repapex_gym_mode_label';
-const STORAGE_HIST = 'repapex_hud_history_v1';
 const STORAGE_BK = 'repapex_last_backup_ts';
+
+function getState() {
+  try {
+    return useStore.getState()?.S || {};
+  } catch {
+    return {};
+  }
+}
 
 function getBackoffRatio() {
   const v = parseFloat(localStorage.getItem(STORAGE_PCT));
@@ -16,58 +25,154 @@ function calcE1RM(w, r) {
     : 0;
 }
 
-function readJsonMap(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || '{}') || {};
-  } catch {
-    return {};
+function roundToStep(val, step = 2.5) {
+  return Math.round(val / step) * step;
+}
+
+function readSetWR(s) {
+  if (!s || typeof s !== 'object') return { w: 0, r: 0 };
+  if (s.sides && (s.sides.L || s.sides.R)) {
+    const lw = Number(s.sides.L?.w) || 0;
+    const rw = Number(s.sides.R?.w) || 0;
+    const lr = Number(s.sides.L?.r) || 0;
+    const rr = Number(s.sides.R?.r) || 0;
+    return { w: Math.max(lw, rw), r: Math.max(lr, rr) };
   }
+  return { w: Number(s.w) || 0, r: Number(s.r) || 0 };
 }
 
-function writeJsonMap(key, obj) {
-  try {
-    localStorage.setItem(key, JSON.stringify(obj));
-  } catch {}
+function isSetDone(s) {
+  if (!s) return false;
+  if (s.sides) return Boolean(s.sides.L?.done || s.sides.R?.done || s.done);
+  return Boolean(s.done);
 }
 
-function detectMuscleGroup(exName) {
-  const n = String(exName || '').toLowerCase();
-  if (/prsn|chest|bench|tlaky na.*lavic|fly|pec|střih|rozpaž/.test(n)) return 'Prsa';
-  if (/zád|lat|row|přítahy|pulldown|stahování|shyb|t-bar/.test(n)) return 'Záda';
-  if (/ramen|delt|shoulder|upažování|lateral|rear|reverse|face.?pull/.test(n)) return 'Ramena';
-  if (/biceps|curl|zdvih|scott|preacher|hammer/.test(n)) return 'Biceps';
-  if (/triceps|tricep|pushdown|dip|kliky|francouz/.test(n)) return 'Triceps';
-  if (/nohy|steh|kvadr|hamstr|dřep|squat|leg.?press|předkop|zakop|rumunsk|rdl|lýt/.test(n)) return 'Nohy';
+function isWarmupSet(s) {
+  return Boolean(!s || s.warmup === true || s.phase === 'warmup' || s.type === 'warmup');
+}
+
+function getEffectiveSetFactor(s, entryNote = '') {
+  const tag = `${s?.type || ''} ${s?.phase || ''} ${s?.tag || ''} ${entryNote}`.toLowerCase();
+  if (/rest.?pause|rp\b|cluster|minisé|myo/.test(tag) || Array.isArray(s?.miniSets) && s.miniSets.length > 0) {
+    return 2.0;
+  }
+  if (/drop|shazov/.test(tag) || Array.isArray(s?.drops) && s.drops.length > 0) {
+    return 1.5;
+  }
+  return 1.0;
+}
+
+function detectMuscleGroup(exName, entry = null) {
+  const snapKeys = entry?.muscleSnapshot ? Object.keys(entry.muscleSnapshot).join(' ') : '';
+  const n = `${exName || ''} ${snapKeys}`.toLowerCase();
+  if (/chest|pectoral|prsn|bench|tlaky na.*lavic|fly|pec|střih|rozpaž/.test(n)) return 'Prsa';
+  if (/back|lat|trap|rhomboid|zád|row|přítahy|pulldown|stahování|shyb|t-bar/.test(n)) return 'Záda';
+  if (/delt|shoulder|ramen|upažování|lateral|rear|reverse|face.?pull/.test(n)) return 'Ramena';
+  if (/bicep|brachialis|curl|zdvih|scott|preacher|hammer/.test(n)) return 'Biceps';
+  if (/tricep|pushdown|dip|kliky|francouz/.test(n)) return 'Triceps';
+  if (/quad|hamstring|glute|calf|nohy|steh|kvadr|dřep|squat|leg.?press|předkop|zakop|rumunsk|rdl|lýt/.test(n)) return 'Nohy';
   return 'Ostatní';
 }
 
-function writeHistoryEntry(exName, w, r, e1rm, effSets) {
-  if (!exName || e1rm <= 0) return;
-  const map = readJsonMap(STORAGE_HIST);
-  const today = new Date().toISOString().slice(0, 10);
-  const list = Array.isArray(map[exName]) ? map[exName] : [];
-  const last = list[0];
-  const muscle = detectMuscleGroup(exName);
-  const setsCount = Math.max(1, effSets || 1);
-  if (last && last.d === today) {
-    last.w = w;
-    last.r = r;
-    last.e1rm = e1rm;
-    last.muscle = muscle;
-    last.effSets = setsCount;
-  } else {
-    list.unshift({ d: today, w, r, e1rm, muscle, effSets: setsCount });
+function findActiveEntryAndTitle(S) {
+  const candidates = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
+    if (!el.offsetParent || el.closest('#ogp-coach-hud') || el.closest('#ogp-pro-dashboard')) return false;
+    const rect = el.getBoundingClientRect();
+    const txt = (el.textContent || '').trim();
+    return (
+      rect.top > 95 &&
+      rect.top < 250 &&
+      rect.height >= 20 &&
+      rect.height <= 64 &&
+      txt.length >= 3 &&
+      txt.length <= 75 &&
+      !/^(Trénink|Dokončit|Spojit|Nejlepší|Best)/i.test(txt) &&
+      el.children.length <= 2
+    );
+  });
+  candidates.sort((a, b) => parseFloat(getComputedStyle(b).fontSize) - parseFloat(getComputedStyle(a).fontSize));
+  const title = candidates[0] ? candidates[0].textContent.trim() : '';
+
+  const entries = Array.isArray(S?.active?.entries) ? S.active.entries : [];
+  if (!entries.length) return { entry: null, entryIdx: -1, title };
+
+  // 1. Podle focusIdx / cur ve storu
+  const storeIdx = Number.isInteger(S.active.focusIdx)
+    ? S.active.focusIdx
+    : Number.isInteger(S.active.cur)
+      ? S.active.cur
+      : -1;
+
+  // 2. Kontrola shody s viditelnym nadpisem cviku
+  if (title) {
+    const cleanTitle = title.replace(/^SS\d+-[A-Z]:\s*/i, '').trim().toLowerCase();
+    const byNameIdx = entries.findIndex((e) => {
+      const n = String(e?.name || e?.title || '').toLowerCase();
+      return n && (n.includes(cleanTitle) || cleanTitle.includes(n));
+    });
+    if (byNameIdx >= 0) return { entry: entries[byNameIdx], entryIdx: byNameIdx, title };
   }
-  map[exName] = list.slice(0, 12);
-  writeJsonMap(STORAGE_HIST, map);
+
+  const fallbackIdx = storeIdx >= 0 && storeIdx < entries.length ? storeIdx : 0;
+  return { entry: entries[fallbackIdx], entryIdx: fallbackIdx, title: title || entries[fallbackIdx]?.name || '' };
 }
 
-function getExerciseStats(exName, curE1) {
-  const map = readJsonMap(STORAGE_HIST);
-  const today = new Date().toISOString().slice(0, 10);
-  const past = (Array.isArray(map[exName]) ? map[exName] : []).filter((x) => x && x.d !== today);
-  const prev = past[0] || null;
-  const prev2 = past[1] || null;
+function analyzeStoreExercise(S, entry, exTitle) {
+  const workouts = Array.isArray(S?.workouts) ? S.workouts : [];
+  const activeId = S?.active?.id;
+  const exId = entry?.id;
+  const cleanTitle = String(exTitle || entry?.name || '').replace(/^SS\d+-[A-Z]:\s*/i, '').trim().toLowerCase();
+
+  const sorted = workouts
+    .filter((w) => w && w.id !== activeId && Array.isArray(w.entries))
+    .slice()
+    .sort((a, b) => String(b.d || '').localeCompare(String(a.d || '')) || (b.start || 0) - (a.start || 0));
+
+  const hist = [];
+  for (const w of sorted) {
+    const matched = w.entries.filter((e) => {
+      if (!e) return false;
+      if (exId != null && e.id === exId) return true;
+      const n = String(e.name || '').toLowerCase();
+      return cleanTitle && n && (n.includes(cleanTitle) || cleanTitle.includes(n));
+    });
+    if (!matched.length) continue;
+    const workSets = matched.flatMap((e) => e.sets || []).filter((s) => !isWarmupSet(s) && isSetDone(s));
+    if (!workSets.length) continue;
+    let bestSession = { w: 0, r: 0, e1rm: 0 };
+    for (const s of workSets) {
+      const { w: sw, r: sr } = readSetWR(s);
+      const e1 = calcE1RM(sw, sr);
+      if (e1 > bestSession.e1rm) bestSession = { w: sw, r: sr, e1rm: e1 };
+    }
+    if (bestSession.e1rm > 0) {
+      hist.push({ d: w.d, ...bestSession });
+    }
+    if (hist.length >= 2) break;
+  }
+
+  // Aktualni Top Set z aktivniho treninku (nebo viditelnych inputu)
+  let curW = 0;
+  let curR = 0;
+  let curE1 = 0;
+  const curWorkSets = (entry?.sets || []).filter((s) => !isWarmupSet(s));
+  if (curWorkSets.length) {
+    const first = readSetWR(curWorkSets[0]);
+    curW = first.w;
+    curR = first.r;
+    curE1 = calcE1RM(curW, curR);
+  }
+  if (curE1 === 0) {
+    const inputs = getVisibleNumberInputs();
+    if (inputs.length >= 2) {
+      curW = parseFloat(String(inputs[0].value || '').replace(',', '.')) || 0;
+      curR = parseFloat(String(inputs[1].value || '').replace(',', '.')) || 0;
+      curE1 = calcE1RM(curW, curR);
+    }
+  }
+
+  const prev = hist[0] || null;
+  const prev2 = hist[1] || null;
   const deloadNeeded = Boolean(
     prev &&
       prev2 &&
@@ -76,7 +181,79 @@ function getExerciseStats(exName, curE1) {
       prev.e1rm < prev2.e1rm &&
       (curE1 === 0 || curE1 <= prev.e1rm)
   );
-  return { prev, deloadNeeded };
+
+  return { curW, curR, curE1, prev, deloadNeeded };
+}
+
+function syncBackoffInStoreAndDom(force = false) {
+  const S = getState();
+  const ratio = getBackoffRatio();
+  const step = Number(S?.wdec) > 0 && Number(S?.wdec) <= 5 ? Number(S.wdec) : 2.5;
+
+  // 1. Nativni aktualizace primo pres Zustand store (S.active)
+  if (S?.active && Array.isArray(S.active.entries) && typeof useStore.getState().update === 'function') {
+    const { entryIdx } = findActiveEntryAndTitle(S);
+    const targetEntry = S.active.entries[entryIdx];
+    if (targetEntry && Array.isArray(targetEntry.sets)) {
+      const workIndices = [];
+      targetEntry.sets.forEach((s, idx) => {
+        if (!isWarmupSet(s)) workIndices.push(idx);
+      });
+      if (workIndices.length >= 2) {
+        const topSet = targetEntry.sets[workIndices[0]];
+        const { w: topW } = readSetWR(topSet);
+        if (topW > 0) {
+          const targetBoW = roundToStep(topW * ratio, step);
+          let needsUpdate = false;
+          for (let i = 1; i < workIndices.length; i++) {
+            const boSet = targetEntry.sets[workIndices[i]];
+            if (isSetDone(boSet)) continue;
+            const { w: curBoW } = readSetWR(boSet);
+            if (force || (curBoW > 0 && Math.abs(curBoW - targetBoW) >= 0.1)) {
+              needsUpdate = true;
+              break;
+            }
+          }
+          if (needsUpdate && targetBoW > 0) {
+            useStore.getState().update((draft) => {
+              const e = draft.active?.entries?.[entryIdx];
+              if (!e || !Array.isArray(e.sets)) return;
+              for (let i = 1; i < workIndices.length; i++) {
+                const s = e.sets[workIndices[i]];
+                if (!s || isSetDone(s)) continue;
+                if (s.sides) {
+                  if (s.sides.L && !s.sides.L.done) s.sides.L.w = targetBoW;
+                  if (s.sides.R && !s.sides.R.done) s.sides.R.w = targetBoW;
+                  s.w = targetBoW;
+                } else {
+                  s.w = targetBoW;
+                }
+              }
+            });
+            return;
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Zalozni DOM synchronizace pro formulare mimo S.active
+  const inputs = getVisibleNumberInputs();
+  if (inputs.length >= 3) {
+    const topW = parseFloat(String(inputs[0].value || '').replace(',', '.'));
+    if (Number.isFinite(topW) && topW > 0) {
+      const calcW = roundToStep(topW * ratio, step);
+      const currentBoW = parseFloat(String(inputs[2].value || '').replace(',', '.'));
+      if (force && calcW > 0 && Math.abs((currentBoW || 0) - calcW) >= 0.1) {
+        const proto = Object.getPrototypeOf(inputs[2]);
+        const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+        if (desc && desc.set) desc.set.call(inputs[2], String(calcW));
+        else inputs[2].value = String(calcW);
+        inputs[2].dispatchEvent(new Event('input', { bubbles: true }));
+        inputs[2].dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
 }
 
 function resolveSubstitutes(exName) {
@@ -126,40 +303,10 @@ function resolveSubstitutes(exName) {
   return ['Jiný pákový stroj (Hammer / Panatta)', 'Kladka / Multipress ve stejném úhlu', 'Varianta s jednoručkami'];
 }
 
-function setNativeInputValue(input, val) {
-  const proto = Object.getPrototypeOf(input);
-  const desc = Object.getOwnPropertyDescriptor(proto, 'value');
-  if (desc && desc.set) {
-    desc.set.call(input, String(val));
-  } else {
-    input.value = String(val);
-  }
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  input.dispatchEvent(new Event('change', { bubbles: true }));
-}
-
 function getVisibleNumberInputs() {
   return Array.from(
     document.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
   ).filter((el) => el.offsetParent !== null && !el.closest('#ogp-coach-hud') && !el.closest('#ogp-pro-dashboard'));
-}
-
-let lastAppliedKey = '';
-function syncBackoffDomInputs(force = false) {
-  const inputs = getVisibleNumberInputs();
-  if (inputs.length < 3) return;
-  const topW = parseFloat(String(inputs[0].value || '').replace(',', '.'));
-  if (!Number.isFinite(topW) || topW <= 0) return;
-  const ratio = getBackoffRatio();
-  const calcW = Math.round((topW * ratio) / 2.5) * 2.5;
-  if (calcW <= 0) return;
-  const key = `${topW}|${ratio}`;
-  if (!force && lastAppliedKey === key) return;
-  const currentBoW = parseFloat(String(inputs[2].value || '').replace(',', '.'));
-  if (force || Math.abs((currentBoW || 0) - calcW) >= 0.1) {
-    setNativeInputValue(inputs[2], calcW);
-  }
-  lastAppliedKey = key;
 }
 
 function injectHudStyles() {
@@ -199,10 +346,6 @@ function injectHudStyles() {
       min-height: 42px;
       cursor: pointer;
       user-select: none;
-      transition: background 150ms ease;
-    }
-    .ogp-hud-bar:active {
-      background: rgba(255, 255, 255, 0.05);
     }
     .ogp-hud-summary {
       display: flex;
@@ -213,7 +356,6 @@ function injectHudStyles() {
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
     .ogp-hud-pill {
       padding: 3px 8px;
@@ -281,16 +423,11 @@ function injectHudStyles() {
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #222632;
       color: #f3f4f6;
-      transition: transform 120ms ease, background 150ms ease;
-    }
-    .ogp-hud-grid5 button:active, .ogp-hud-grid2 button:active {
-      transform: scale(0.97);
     }
     .ogp-hud-grid5 button.is-active, .ogp-hud-grid2 button.is-active {
       background: #ef4444;
       border-color: #ef4444;
       color: #ffffff;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.35);
     }
     .ogp-hud-grid2 {
       display: grid;
@@ -315,7 +452,6 @@ function injectHudStyles() {
       font-size: 15px;
       font-weight: 700;
       color: #f9fafb;
-      letter-spacing: -0.01em;
     }
     .ogp-dash-sub {
       font-size: 11.5px;
@@ -340,7 +476,6 @@ function injectHudStyles() {
       color: #9ca3af;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
     .ogp-kpi-val {
       font-size: 18px;
@@ -383,14 +518,11 @@ function injectHudStyles() {
   document.head.appendChild(st);
 }
 
-function exportLocalStorageBackup() {
+function exportFullStateBackup() {
   try {
-    const dump = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k) dump[k] = localStorage.getItem(k);
-    }
-    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+    const S = getState();
+    const payload = S && Object.keys(S).length ? S : { localStorage: { ...localStorage } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -403,36 +535,94 @@ function exportLocalStorageBackup() {
   } catch {}
 }
 
-function findExerciseTitle() {
-  const candidates = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
-    if (!el.offsetParent || el.closest('#ogp-coach-hud') || el.closest('#ogp-pro-dashboard')) return false;
-    const rect = el.getBoundingClientRect();
-    const txt = (el.textContent || '').trim();
-    return (
-      rect.top > 95 &&
-      rect.top < 250 &&
-      rect.height >= 20 &&
-      rect.height <= 64 &&
-      txt.length >= 4 &&
-      txt.length <= 70 &&
-      !/^(Trénink|Dokončit|Spojit|Nejlepší|Best)/i.test(txt) &&
-      el.children.length <= 2
-    );
-  });
-  candidates.sort((a, b) => parseFloat(getComputedStyle(b).fontSize) - parseFloat(getComputedStyle(a).fontSize));
-  return candidates[0] ? candidates[0].textContent.trim() : '';
-}
+function buildStoreAnalytics(S) {
+  const workouts = (Array.isArray(S?.workouts) ? S.workouts : [])
+    .filter((w) => w && Array.isArray(w.entries))
+    .slice()
+    .sort((a, b) => String(a.d || '').localeCompare(String(b.d || '')) || (a.start || 0) - (b.start || 0));
 
-function estimateEffectiveSetsOnScreen(inputsCount) {
-  const baseSets = Math.max(1, Math.floor(inputsCount / 2));
-  const bodyTxt = document.body.innerText || '';
-  const hasIntensifier = /Minisérie|Rest-Pause|Cluster|Shazování|Drop/i.test(bodyTxt);
-  return hasIntensifier ? baseSets + 1 : baseSets;
+  const muscleMap = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0 };
+  const exTimeline = new Map();
+  let totalEffSets = 0;
+  let totalTonnage = 0;
+
+  // Poslednich 30 dni pro pokryti svalu (nebo vsechny treninky, pokud je jich mene)
+  const cutoffMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+
+  for (const w of workouts) {
+    const wTs = w.start || (w.d ? Date.parse(w.d) : 0) || 0;
+    const isRecent = workouts.length <= 12 || wTs >= cutoffMs;
+
+    for (const e of w.entries) {
+      if (!e || !Array.isArray(e.sets)) continue;
+      const exName = String(e.name || e.id || 'Cvik').trim();
+      const muscle = detectMuscleGroup(exName, e);
+      let sessionBestE1 = 0;
+      let sessionBestStr = '';
+
+      for (const s of e.sets) {
+        if (isWarmupSet(s) || !isSetDone(s)) continue;
+        const { w: sw, r: sr } = readSetWR(s);
+        const factor = getEffectiveSetFactor(s, e.note || '');
+        totalEffSets += factor;
+        if (isRecent && Object.prototype.hasOwnProperty.call(muscleMap, muscle)) {
+          muscleMap[muscle] += factor;
+        }
+        if (sw > 0 && sr > 0) {
+          const sidesMul = s.sides ? 2 : 1;
+          totalTonnage += sw * sr * sidesMul;
+          const e1 = calcE1RM(sw, sr);
+          if (e1 > sessionBestE1) {
+            sessionBestE1 = e1;
+            sessionBestStr = `${sw}×${sr}`;
+          }
+        }
+      }
+
+      if (sessionBestE1 > 0) {
+        const key = exName;
+        if (!exTimeline.has(key)) exTimeline.set(key, []);
+        exTimeline.get(key).push({ d: w.d, e1rm: sessionBestE1, str: sessionBestStr });
+      }
+    }
+  }
+
+  let topRecord = { name: '–', e1rm: 0 };
+  let totalDelta = 0;
+  const topLifts = [];
+
+  for (const [name, list] of exTimeline.entries()) {
+    const first = list[0];
+    const last = list[list.length - 1];
+    const maxItem = list.reduce((acc, cur) => (cur.e1rm > acc.e1rm ? cur : acc), list[0]);
+    if (maxItem.e1rm > topRecord.e1rm) {
+      topRecord = { name, e1rm: maxItem.e1rm };
+    }
+    const diff = list.length >= 2 ? Math.round((last.e1rm - first.e1rm) * 10) / 10 : 0;
+    totalDelta += diff;
+    topLifts.push({
+      name,
+      e1rm: maxItem.e1rm,
+      lastStr: last.str,
+      diff
+    });
+  }
+
+  topLifts.sort((a, b) => b.e1rm - a.e1rm);
+
+  return {
+    workoutsCount: workouts.length,
+    totalEffSets: Math.round(totalEffSets * 10) / 10,
+    totalTonnage,
+    topRecord,
+    totalDelta: Math.round(totalDelta * 10) / 10,
+    muscleMap,
+    top5: topLifts.slice(0, 6)
+  };
 }
 
 function renderProDashboard() {
-  const map = readJsonMap(STORAGE_HIST);
-  const entries = Object.entries(map).filter(([, list]) => Array.isArray(list) && list.length > 0);
+  const S = getState();
   const host = document.querySelector('#root main, #root > div') || document.body;
   if (!host) return;
 
@@ -444,89 +634,55 @@ function renderProDashboard() {
     host.appendChild(dash);
   }
 
-  let totalSets = 0;
-  let totalTonnage = 0;
-  let topRecord = { name: '–', e1rm: 0 };
-  let totalDelta = 0;
-  const muscleMap = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0 };
-  const topLifts = [];
-
-  for (const [name, list] of entries) {
-    const latest = list[0];
-    const oldest = list[list.length - 1];
-    if (latest.e1rm > topRecord.e1rm) {
-      topRecord = { name, e1rm: latest.e1rm };
-    }
-    if (list.length >= 2 && oldest.e1rm > 0) {
-      totalDelta += latest.e1rm - oldest.e1rm;
-    }
-    topLifts.push({
-      name,
-      e1rm: latest.e1rm,
-      lastStr: `${latest.w}×${latest.r}`,
-      diff: list.length >= 2 ? Math.round((latest.e1rm - oldest.e1rm) * 10) / 10 : 0
-    });
-    for (const item of list) {
-      const s = item.effSets || 2;
-      totalSets += s;
-      totalTonnage += (item.w || 0) * (item.r || 0) * s;
-      const m = item.muscle || detectMuscleGroup(name);
-      if (Object.prototype.hasOwnProperty.call(muscleMap, m)) {
-        muscleMap[m] += s;
-      }
-    }
-  }
-
-  topLifts.sort((a, b) => b.e1rm - a.e1rm);
-  const top5 = topLifts.slice(0, 5);
-  const maxLiftE1 = top5[0]?.e1rm || 1;
-  const maxMuscleSets = Math.max(1, ...Object.values(muscleMap));
-  const deltaRounded = Math.round(totalDelta * 10) / 10;
-
-  const sig = JSON.stringify({ entriesLen: entries.length, totalSets, topRecord, deltaRounded });
+  const stats = buildStoreAnalytics(S);
+  const sig = JSON.stringify(stats);
   if (dash.dataset.sig === sig) return;
   dash.dataset.sig = sig;
+
+  const maxLiftE1 = stats.top5[0]?.e1rm || 1;
+  const maxMuscleSets = Math.max(1, ...Object.values(stats.muscleMap));
 
   dash.innerHTML = `
     <div class="ogp-dash-hdr">
       <div>
-        <div class="ogp-dash-title">📊 RepApex Pro Analytika & Pokrok</div>
-        <div class="ogp-dash-sub">Efektivní stimul (vč. 2× Rest-Pause) a silový vývoj e1RM</div>
+        <div class="ogp-dash-title">📊 RepApex Pro Analytika (${stats.workoutsCount} tréninků)</div>
+        <div class="ogp-dash-sub">Kompletní databáze · 2× stimul pro Rest-Pause / Minisérie</div>
       </div>
-      <button type="button" id="ogp-dash-bk-btn" style="min-height:34px;padding:5px 10px;border-radius:9px;background:#222632;border:1px solid rgba(255,255,255,0.14);color:#f3f4f6;font-size:12px;font-weight:600;cursor:pointer;">🛡️ Záloha</button>
+      <button type="button" id="ogp-dash-bk-btn" style="min-height:36px;padding:6px 11px;border-radius:9px;background:#222632;border:1px solid rgba(255,255,255,0.14);color:#f3f4f6;font-size:12px;font-weight:600;cursor:pointer;">🛡️ Záloha</button>
     </div>
 
     <div class="ogp-kpi-grid">
       <div class="ogp-kpi-card">
         <span class="ogp-kpi-lbl">Nejsilnější e1RM</span>
-        <span class="ogp-kpi-val">${topRecord.e1rm > 0 ? topRecord.e1rm + ' kg' : '–'}</span>
-        <span class="ogp-kpi-meta">${topRecord.name.slice(0, 22)}</span>
+        <span class="ogp-kpi-val">${stats.topRecord.e1rm > 0 ? stats.topRecord.e1rm + ' kg' : '–'}</span>
+        <span class="ogp-kpi-meta">${stats.topRecord.name.slice(0, 24)}</span>
       </div>
       <div class="ogp-kpi-card">
         <span class="ogp-kpi-lbl">Silový posun</span>
-        <span class="ogp-kpi-val">${deltaRounded > 0 ? '+' + deltaRounded : deltaRounded} kg</span>
-        <span class="ogp-kpi-meta">Součet změn e1RM</span>
+        <span class="ogp-kpi-val">${stats.totalDelta > 0 ? '+' + stats.totalDelta : stats.totalDelta} kg</span>
+        <span class="ogp-kpi-meta">Součet progresu e1RM</span>
       </div>
       <div class="ogp-kpi-card">
         <span class="ogp-kpi-lbl">Efektivní série</span>
-        <span class="ogp-kpi-val">${totalSets}</span>
-        <span class="ogp-kpi-meta">${entries.length} sledovaných cviků</span>
+        <span class="ogp-kpi-val">${stats.totalEffSets}</span>
+        <span class="ogp-kpi-meta">Vč. intenzifikačních technik</span>
       </div>
       <div class="ogp-kpi-card">
-        <span class="ogp-kpi-lbl">Odhad objemu</span>
-        <span class="ogp-kpi-val">${Math.round(totalTonnage / 1000 * 10) / 10} t</span>
-        <span class="ogp-kpi-meta">Pracovní tonáž</span>
+        <span class="ogp-kpi-lbl">Celková tonáž</span>
+        <span class="ogp-kpi-val">${(Math.round((stats.totalTonnage / 1000) * 10) / 10).toLocaleString('cs-CZ')} t</span>
+        <span class="ogp-kpi-meta">Odpracovaná zátěž</span>
       </div>
     </div>
 
     <div class="ogp-hud-box">
-      <div class="ogp-hud-label">Pokrytí svalových partií (efektivní série)</div>
-      ${Object.entries(muscleMap)
+      <div class="ogp-hud-label">Pokrytí svalových partií (posledních 30 dní · efektivní série)</div>
+      ${Object.entries(stats.muscleMap)
         .map(([m, val]) => {
-          const pct = Math.min(100, Math.round((val / maxMuscleSets) * 100));
+          const rounded = Math.round(val * 10) / 10;
+          const pct = Math.min(100, Math.round((rounded / maxMuscleSets) * 100));
           return `
             <div class="ogp-bar-row">
-              <div class="ogp-bar-top"><span>${m}</span><span>${val} sérií</span></div>
+              <div class="ogp-bar-top"><span>${m}</span><span>${rounded} sérií</span></div>
               <div class="ogp-bar-track"><div class="ogp-bar-fill is-muscle" style="width:${pct}%"></div></div>
             </div>`;
         })
@@ -534,10 +690,10 @@ function renderProDashboard() {
     </div>
 
     <div class="ogp-hud-box">
-      <div class="ogp-hud-label">Top výkony (Odhad 1RM)</div>
+      <div class="ogp-hud-label">Top silové výkony z celé historie (e1RM)</div>
       ${
-        top5.length
-          ? top5
+        stats.top5.length
+          ? stats.top5
               .map((item) => {
                 const pct = Math.min(100, Math.round((item.e1rm / maxLiftE1) * 100));
                 const dBadge = item.diff !== 0 ? ` (${item.diff > 0 ? '+' + item.diff : item.diff} kg)` : '';
@@ -548,17 +704,18 @@ function renderProDashboard() {
                   </div>`;
               })
               .join('')
-          : '<div style="color:#9ca3af;font-size:12px;">Zatím nejsou zaznamenané žádné série. Jakmile zadáš váhu v tréninku, grafy se automaticky naplní.</div>'
+          : '<div style="color:#9ca3af;font-size:12px;">Zatím žádné dokončené série v databázi.</div>'
       }
     </div>
   `;
 
-  document.getElementById('ogp-dash-bk-btn')?.addEventListener('click', exportLocalStorageBackup);
+  document.getElementById('ogp-dash-bk-btn')?.addEventListener('click', exportFullStateBackup);
 }
 
 function renderCoachHud() {
   try {
     injectHudStyles();
+    const S = getState();
     const allEls = Array.from(document.querySelectorAll('span, div, p, button'));
     const hasFinish = allEls.some(
       (el) => el.offsetParent !== null && /^\s*(Dokončit|Finish)\s*$/i.test(el.textContent || '')
@@ -592,21 +749,11 @@ function renderCoachHud() {
       targetRow.after(hud);
     }
 
-    const inputs = getVisibleNumberInputs();
-    const curW = inputs.length >= 1 ? parseFloat(String(inputs[0].value || '').replace(',', '.')) : 0;
-    const curR = inputs.length >= 2 ? parseFloat(String(inputs[1].value || '').replace(',', '.')) : 0;
-    const curE1 = calcE1RM(curW, curR);
-    const exName = findExerciseTitle();
-    const effSets = estimateEffectiveSetsOnScreen(inputs.length);
-
-    if (exName && curE1 > 0) {
-      writeHistoryEntry(exName, curW, curR, curE1, effSets);
-    }
-
-    const { prev, deloadNeeded } = getExerciseStats(exName, curE1);
+    const { entry, title: exName } = findActiveEntryAndTitle(S);
+    const { curE1, prev, deloadNeeded } = analyzeStoreExercise(S, entry, exName);
     const curPct = Math.round(getBackoffRatio() * 100);
     const lastBk = Number(localStorage.getItem(STORAGE_BK) || 0);
-    const backupOld = (Date.now() - lastBk) / (1000 * 60 * 60 * 24) >= 7;
+    const backupOld = (Date.now() - lastBk) / (1000 * 60 * 60 * 24) >= 7 && (S?.workouts?.length || 0) > 0;
     const gymLabel = localStorage.getItem(STORAGE_GYM) || 'Prime';
     const isOpen = localStorage.getItem(STORAGE_OPEN) === '1';
 
@@ -667,7 +814,7 @@ function renderCoachHud() {
       if (curPct === pct) btn.classList.add('is-active');
       btn.onclick = () => {
         localStorage.setItem(STORAGE_PCT, String(pct / 100));
-        syncBackoffDomInputs(true);
+        syncBackoffInStoreAndDom(true);
         hud.dataset.sig = '';
         renderCoachHud();
       };
@@ -683,7 +830,7 @@ function renderCoachHud() {
       const num = parseInt(raw, 10);
       if (Number.isFinite(num) && num >= 50 && num <= 99) {
         localStorage.setItem(STORAGE_PCT, String(num / 100));
-        syncBackoffDomInputs(true);
+        syncBackoffInStoreAndDom(true);
         hud.dataset.sig = '';
         renderCoachHud();
       }
@@ -718,7 +865,7 @@ function renderCoachHud() {
     bkBtn.textContent = backupOld ? '🛡️ Zálohovat (!)' : '🛡️ Záloha (.json)';
     if (backupOld) bkBtn.classList.add('is-active');
     bkBtn.onclick = () => {
-      exportLocalStorageBackup();
+      exportFullStateBackup();
       hud.dataset.sig = '';
       renderCoachHud();
     };
@@ -729,14 +876,14 @@ function renderCoachHud() {
   } catch {}
 }
 
-document.addEventListener('input', (e) => {
-  if (e.target && e.target.matches('input')) {
-    syncBackoffDomInputs(false);
-    setTimeout(renderCoachHud, 60);
-  }
-}, true);
+if (typeof useStore?.subscribe === 'function') {
+  useStore.subscribe(() => {
+    syncBackoffInStoreAndDom(false);
+    renderCoachHud();
+  });
+}
 
 setInterval(() => {
-  syncBackoffDomInputs(false);
+  syncBackoffInStoreAndDom(false);
   renderCoachHud();
 }, 600);
