@@ -1,4 +1,4 @@
-// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max + napojeni na useStore + animace puvodni anatomie)
+// RepApex Coach HUD & Pro Analytics (UI/UX Pro Max + useStore + overeny preklad nazvu cviku)
 import { r as useStore } from './assets/useStore-DndfNqgN.js';
 import * as ExMod from './assets/exercises-CVUJgN8u.js';
 
@@ -20,18 +20,37 @@ function getState() {
   }
 }
 
-function extractReadableLabel(obj, lang = 'cs') {
+function isValidExerciseName(val, rawId = '') {
+  if (typeof val !== 'string') return false;
+  const s = val.trim();
+  if (s.length < 3 || s.length > 80) return false;
+  if (s === rawId) return false;
+  // Vyradime kody jazyku (cs, en, sk...), ID hybrid-ex-... a technicke identifikatory
+  if (/^(cs|en|sk|de|es|fr|it|pt|pl|ru|zh|ja|ko|uk|nl|sv|tr|vi|ar|hi|id|th|zh-TW)$/i.test(s)) return false;
+  if (/^hybrid-ex-/i.test(s)) return false;
+  if (/^[0-9a-f-]{6,}$/i.test(s)) return false;
+  return true;
+}
+
+function extractReadableLabel(obj, rawId = '', lang = 'cs') {
   if (!obj) return '';
-  if (typeof obj === 'string') return obj.trim();
+  if (isValidExerciseName(obj, rawId)) return obj.trim();
   if (typeof obj !== 'object') return '';
+
   if (obj.i18n && typeof obj.i18n === 'object') {
-    const loc = obj.i18n[lang] || obj.i18n.cs || obj.i18n.en;
-    if (typeof loc === 'string' && loc.trim()) return loc.trim();
-  }
-  for (const k of ['name', 'title', 'label', 'cs', 'en', 'text', 'displayName']) {
-    if (typeof obj[k] === 'string' && obj[k].trim() && !/^hybrid-ex-/.test(obj[k].trim())) {
-      return obj[k].trim();
+    for (const code of [lang, 'cs', 'en']) {
+      if (isValidExerciseName(obj.i18n[code], rawId)) return obj.i18n[code].trim();
     }
+  }
+
+  for (const k of ['name', 'title', 'label', 'cs', 'en', 'text', 'displayName', 'n']) {
+    if (isValidExerciseName(obj[k], rawId)) return obj[k].trim();
+  }
+
+  // Posledni pojistka: projdeme vsechny textove hodnoty objektu
+  for (const [k, v] of Object.entries(obj)) {
+    if (/^(id|exId|key|lang|type|category|muscle|group|equip|equipment|unit|note)$/i.test(k)) continue;
+    if (isValidExerciseName(v, rawId)) return v.trim();
   }
   return '';
 }
@@ -40,60 +59,71 @@ function buildExerciseNameMap(S) {
   const map = new Map();
   const lang = S?.lang || 'cs';
 
+  // 1. Vlastni cviky uzivatele (S.customEx)
   const custom = S?.customEx;
   if (Array.isArray(custom)) {
     for (const cx of custom) {
       if (!cx || typeof cx !== 'object') continue;
       const id = cx.id ?? cx.exId ?? cx.key;
-      const lbl = extractReadableLabel(cx, lang);
+      const lbl = extractReadableLabel(cx, String(id || ''), lang);
       if (id != null && lbl) map.set(String(id), lbl);
     }
   } else if (custom && typeof custom === 'object') {
     for (const [id, cx] of Object.entries(custom)) {
-      const lbl = extractReadableLabel(cx, lang);
+      const lbl = extractReadableLabel(cx, String(id), lang);
       if (lbl) map.set(String(id), lbl);
     }
   }
 
+  // 2. Aliasy cviku (S.exAliases)
   if (S?.exAliases && typeof S.exAliases === 'object') {
     for (const [id, val] of Object.entries(S.exAliases)) {
       if (map.has(String(id))) continue;
-      if (Array.isArray(val) && typeof val[0] === 'string' && val[0].trim()) {
+      if (Array.isArray(val) && isValidExerciseName(val[0], String(id))) {
         map.set(String(id), val[0].trim());
       } else {
-        const lbl = extractReadableLabel(val, lang);
+        const lbl = extractReadableLabel(val, String(id), lang);
         if (lbl) map.set(String(id), lbl);
       }
     }
   }
 
-  const planCollections = [
+  // 3. Plany a sablony (S.routines, S.active, S.workouts)
+  const allEntries = [
     ...(Array.isArray(S?.active?.entries) ? S.active.entries : []),
-    ...(Array.isArray(S?.routines) ? S.routines.flatMap((r) => r?.entries || r?.exercises || r?.days?.flatMap((d) => d?.entries || d?.exercises || []) || []) : [])
+    ...(Array.isArray(S?.routines)
+      ? S.routines.flatMap((r) => [
+          ...(r?.entries || []),
+          ...(r?.exercises || []),
+          ...(Array.isArray(r?.days) ? r.days.flatMap((d) => d?.entries || d?.exercises || []) : [])
+        ])
+      : []),
+    ...(Array.isArray(S?.workouts) ? S.workouts.flatMap((w) => w?.entries || []) : [])
   ];
-  for (const pe of planCollections) {
+  for (const pe of allEntries) {
     if (!pe || typeof pe !== 'object') continue;
     const id = pe.id ?? pe.exId;
-    const lbl = extractReadableLabel(pe, lang);
+    const lbl = extractReadableLabel(pe, String(id || ''), lang);
     if (id != null && lbl && !map.has(String(id))) {
       map.set(String(id), lbl);
     }
   }
 
+  // 4. Staticka data ze zabudovaneho katalogu (bez volani neznamych funkci)
   try {
     for (const item of Object.values(ExMod || {})) {
       if (Array.isArray(item)) {
         for (const ex of item) {
           if (!ex || typeof ex !== 'object') continue;
           const id = ex.id ?? ex.code;
-          const lbl = extractReadableLabel(ex, lang);
+          const lbl = extractReadableLabel(ex, String(id || ''), lang);
           if (id != null && lbl && !map.has(String(id))) {
             map.set(String(id), lbl);
           }
         }
-      } else if (item && typeof item === 'object') {
+      } else if (item && typeof item === 'object' && !(item instanceof Set) && !(item instanceof Map)) {
         for (const [id, ex] of Object.entries(item)) {
-          const lbl = extractReadableLabel(ex, lang);
+          const lbl = extractReadableLabel(ex, String(id), lang);
           if (lbl && !map.has(String(id))) {
             map.set(String(id), lbl);
           }
@@ -109,23 +139,6 @@ function resolveExerciseDisplayName(rawIdOrName, S, nameMap) {
   const key = String(rawIdOrName || '').trim();
   if (!key) return 'Cvik';
   if (nameMap.has(key)) return nameMap.get(key);
-
-  try {
-    for (const fn of Object.values(ExMod || {})) {
-      if (typeof fn !== 'function') continue;
-      for (const arg of [key, { id: key }]) {
-        try {
-          const res = fn(arg, S?.lang || 'cs');
-          const lbl = typeof res === 'string' ? res.trim() : extractReadableLabel(res, S?.lang || 'cs');
-          if (lbl && lbl !== key && !/^hybrid-ex-/.test(lbl) && lbl.length >= 2) {
-            nameMap.set(key, lbl);
-            return lbl;
-          }
-        } catch {}
-      }
-    }
-  } catch {}
-
   return key;
 }
 
