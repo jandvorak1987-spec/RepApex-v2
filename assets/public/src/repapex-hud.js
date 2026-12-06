@@ -1,4 +1,4 @@
-// RepApex Non-Invasive One-Line Coach HUD, Card Rest Timer & Unified "Moje treninky" Styling
+// RepApex Non-Invasive One-Line Coach HUD, Card Rest Timer & Native "Moje treninky" Unifier
 const BACKOFF_RATIO = 0.87;
 const WEIGHT_STEP = 2.5;
 const activeTimers = new WeakMap();
@@ -91,7 +91,7 @@ function findExerciseCards() {
       if (
         el.closest('.repapex-hud-strip') ||
         el.closest('.repapex-rest-footer') ||
-        el.closest('.repapex-programs-sheet')
+        el.closest('.repapex-programs-root')
       ) {
         return false;
       }
@@ -269,52 +269,58 @@ function syncCardHud(card, heading) {
   }
 }
 
-// Sjednoceni tlacitka a otevreneho modalu "Moje treninky" do designu RepApexu
+// Presne zachyceni a sjednoceni okna "Moje treninky" do nativniho designu RepApex
 function unifyProgramsUi() {
   // 1. Plovouci tlacitko "Moje treninky"
-  const buttons = Array.from(document.querySelectorAll('button'));
-  for (const btn of buttons) {
-    const txt = (btn.textContent || '').trim();
-    if (/^Moje tréninky$/i.test(txt)) {
+  for (const btn of document.querySelectorAll('button')) {
+    if (/^Moje tréninky$/i.test((btn.textContent || '').trim())) {
       btn.classList.add('repapex-programs-fab');
     }
   }
 
-  // 2. Otevreny modal / drawer "Moje treninky"
-  const headings = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
-    if (!el.offsetParent || el.classList.contains('repapex-programs-fab')) return false;
-    const txt = (el.textContent || '').trim();
-    return /^Moje tréninky$/i.test(txt) && el.tagName !== 'BUTTON';
-  });
+  // 2. Otevrene okno "Moje treninky" (najdeme element s textem "Moje treninky" a jeho nejvyssi obal pod body)
+  const titleEl = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
+    (el) =>
+      el.offsetParent !== null &&
+      el.tagName !== 'BUTTON' &&
+      el.children.length === 0 &&
+      /^Moje tréninky$/i.test((el.textContent || '').trim())
+  );
+  if (!titleEl) return;
 
-  for (const h of headings) {
-    let sheet = h.parentElement;
-    while (sheet && sheet !== document.body) {
-      const cs = getComputedStyle(sheet);
-      if (
-        (cs.position === 'fixed' || cs.position === 'absolute') &&
-        sheet.getBoundingClientRect().height > 180
-      ) {
-        break;
-      }
-      sheet = sheet.parentElement;
-    }
-
-    if (sheet && sheet !== document.body) {
-      sheet.classList.add('repapex-programs-sheet');
-      const parent = sheet.parentElement;
-      if (parent && parent !== document.body && getComputedStyle(parent).position === 'fixed') {
-        parent.classList.add('repapex-programs-backdrop');
-      }
-
-      sheet.querySelectorAll('button').forEach((b) => {
-        const bTxt = (b.textContent || '').trim();
-        if (/^(Spustit|Start|Aktivovat|Načíst|Uložit|Vytvořit|Přidat|\+)/i.test(bTxt)) {
-          b.classList.add('repapex-btn-primary');
-        }
-      });
-    }
+  let overlay = titleEl;
+  while (overlay.parentElement && overlay.parentElement !== document.body && overlay.parentElement.id !== 'root') {
+    overlay = overlay.parentElement;
   }
+  if (!overlay || overlay === document.body) return;
+
+  overlay.classList.add('repapex-programs-root');
+
+  // Segmentovany prepinac zalozek (Kalendar | Historie | Sestavy | Progrese)
+  const tabBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+    /^(Kalendář|Historie|Sestavy|Progrese)$/i.test((b.textContent || '').trim())
+  );
+  if (tabBtns.length >= 2 && tabBtns[0].parentElement) {
+    tabBtns[0].parentElement.classList.add('repapex-prog-tabs');
+  }
+
+  // Mrizka dnu kalendare (tlacitka 1..31)
+  const dayBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+    /^(?:[1-9]|[12][0-9]|3[01])$/.test((b.textContent || '').trim())
+  );
+  if (dayBtns.length >= 28 && dayBtns[0].parentElement) {
+    dayBtns[0].parentElement.classList.add('repapex-prog-calgrid');
+  }
+
+  // Tlacitko zavrit (x / ×) a primarni akce
+  overlay.querySelectorAll('button').forEach((b) => {
+    const t = (b.textContent || '').trim();
+    if (/^[x×✕]$/i.test(t)) {
+      b.classList.add('repapex-btn-close');
+    } else if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test(t)) {
+      b.classList.add('repapex-btn-primary');
+    }
+  });
 }
 
 function syncAllCards() {

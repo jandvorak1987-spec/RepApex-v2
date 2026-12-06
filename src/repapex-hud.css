@@ -1,4 +1,4 @@
-/* RepApex Non-Invasive One-Line Coach HUD, Rest Timer & Unified "Moje treninky" Theme */
+/* RepApex Non-Invasive One-Line Coach HUD, Rest Timer & Native RepApex Theme for "Moje treninky" */
 .repapex-hud-strip {
   display: flex;
   align-items: center;
@@ -182,34 +182,26 @@
 }
 
 /* ==========================================================================
-   Sjednoceni vzhledu tlacitka a modalu "Moje treninky" (opengym-programs.js)
+   Nativni RepApex Dark Design pro "Moje treninky" (1:1 s hlavni aplikaci)
    ========================================================================== */
 .repapex-programs-fab {
-  bottom: 86px !important;
+  bottom: 84px !important;
   right: 14px !important;
   height: 40px !important;
   min-height: 40px !important;
   padding: 0 14px !important;
-  border-radius: 12px !important;
-  background: rgba(24, 27, 34, 0.94) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  border-radius: 999px !important;
+  background: #141416 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
-  color: #f3f4f6 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65) !important;
+  color: #f4f4f5 !important;
   font-family: inherit !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
   z-index: 40 !important;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease !important;
-}
-
-.repapex-programs-fab:active {
-  transform: scale(0.96) !important;
 }
 
 .repapex-programs-fab::before {
@@ -218,110 +210,140 @@
   height: 7px;
   border-radius: 50%;
   background: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
   flex-shrink: 0;
 }
 
-/* Prekryvna vrstva a okno "Moje treninky" */
-.repapex-programs-backdrop {
-  background: rgba(8, 10, 14, 0.78) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  z-index: 9990 !important;
-}
-
-.repapex-programs-sheet {
-  background: #12151c !important;
-  color: #f3f4f6 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 20px 20px 0 0 !important;
-  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+/* Fullscreen vrstva "Moje treninky" - stejne ciste cerne pozadi jako zbytek RepApexu */
+.repapex-programs-root,
+.repapex-programs-root > div {
+  background: #000000 !important;
+  color: #f4f4f5 !important;
   font-family: inherit !important;
   font-variant-numeric: tabular-nums !important;
 }
 
-.repapex-programs-sheet h1,
-.repapex-programs-sheet h2,
-.repapex-programs-sheet h3,
-.repapex-programs-sheet h4,
-.repapex-programs-sheet strong {
-  color: #f9fafb !important;
-  letter-spacing: -0.01em !important;
+.repapex-programs-root {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
-.repapex-programs-sheet p,
-.repapex-programs-sheet small,
-.repapex-programs-sheet span {
-  color: #d1d5db;
+/* Segmentovany prepinac zalozek (jako Prehled | Telo | Cviky | Usili ve Statistikach) */
+.repapex-prog-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  background: #141416 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  margin-bottom: 10px !important;
 }
 
-/* Karty programu a dnu uvnitr "Moje treninky" */
-.repapex-programs-sheet [class*="card"],
-.repapex-programs-sheet [class*="item"],
-.repapex-programs-sheet [class*="box"],
-.repapex-programs-sheet [class*="panel"],
-.repapex-programs-sheet li,
-.repapex-programs-sheet article,
-.repapex-programs-sheet section {
-  background: #1a1e28 !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
-  border-radius: 14px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
-  color: #f3f4f6 !important;
-}
-
-/* Inputy a vybery uvnitr "Moje treninky" */
-.repapex-programs-sheet input,
-.repapex-programs-sheet select,
-.repapex-programs-sheet textarea {
-  background: #222632 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 10px !important;
-  color: #f9fafb !important;
-  min-height: 38px !important;
-  padding: 6px 10px !important;
-  font-family: inherit !important;
-}
-
-/* Sjednocena tlacitka uvnitr "Moje treninky" */
-.repapex-programs-sheet button {
-  min-height: 38px !important;
-  padding: 6px 12px !important;
-  border-radius: 10px !important;
-  background: #222632 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #f3f4f6 !important;
-  font-family: inherit !important;
+.repapex-prog-tabs button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 9px !important;
+  color: #a1a1aa !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 4px !important;
   box-shadow: none !important;
-  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease !important;
 }
 
-.repapex-programs-sheet button:active {
-  transform: scale(0.96) !important;
+.repapex-prog-tabs button[aria-selected="true"],
+.repapex-prog-tabs button.active,
+.repapex-prog-tabs button.is-active {
+  background: #27272a !important;
+  color: #ffffff !important;
 }
 
-/* Primarni akcni tlacitka (Spustit / Aktivovat / Ulozit / Novy) v cervenem akcentu RepApexu */
-.repapex-programs-sheet button.repapex-btn-primary {
+/* Plochy cisty kalendar bez tezky 3D ramecku */
+.repapex-prog-calgrid {
+  gap: 4px !important;
+  padding: 8px !important;
+  background: #111113 !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.repapex-prog-calgrid button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: #e4e4e7 !important;
+  font-weight: 600 !important;
+  min-height: 38px !important;
+  height: 38px !important;
+}
+
+/* Dnesni den nebo aktivni vyber v kalendari */
+.repapex-prog-calgrid button[style*="border"],
+.repapex-prog-calgrid button.active,
+.repapex-prog-calgrid button.selected {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.55) !important;
+  color: #ffffff !important;
+}
+
+/* Karty, panely a tlacitka uvnitr "Moje treninky" v nativnim stylu RepApexu */
+.repapex-programs-root [class*="card"],
+.repapex-programs-root [class*="box"],
+.repapex-programs-root [class*="panel"],
+.repapex-programs-root li,
+.repapex-programs-root article,
+.repapex-programs-root section {
+  background: #141416 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+.repapex-programs-root input,
+.repapex-programs-root select,
+.repapex-programs-root textarea {
+  background: #141416 !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 11px !important;
+  color: #f4f4f5 !important;
+  min-height: 40px !important;
+}
+
+/* Ostatni tlacitka mimo tab-bar a kalendar */
+.repapex-programs-root button:not(.repapex-prog-tabs button):not(.repapex-prog-calgrid button) {
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+  color: #f4f4f5 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  min-height: 40px !important;
+}
+
+.repapex-programs-root button.repapex-btn-primary {
   background: #ef4444 !important;
   border-color: #ef4444 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.32) !important;
+}
+
+/* Zavřít (×) vpravo nahoře jako kulaté nativní tlačítko */
+.repapex-programs-root button.repapex-btn-close {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: #18181b !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .repapex-hud-apply,
   .repapex-rest-btn,
-  .repapex-rest-progress,
-  .repapex-programs-fab,
-  .repapex-programs-sheet button {
+  .repapex-rest-progress {
     transition: none !important;
-  }
-  .repapex-hud-apply:active,
-  .repapex-rest-btn:active,
-  .repapex-programs-fab:active,
-  .repapex-programs-sheet button:active {
-    transform: none !important;
   }
 }
