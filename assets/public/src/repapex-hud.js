@@ -1,7 +1,8 @@
-// RepApex Non-Invasive One-Line Coach HUD & Card Rest Timer
+// RepApex Non-Invasive One-Line Coach HUD, Card Rest Timer & Unified "Moje treninky" Styling
 const BACKOFF_RATIO = 0.87;
 const WEIGHT_STEP = 2.5;
 const activeTimers = new WeakMap();
+let rafScheduled = false;
 
 function calcE1RM(weight, reps) {
   if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(reps) || reps <= 0) return 0;
@@ -59,7 +60,6 @@ function computeCardRecommendation(card) {
   const checks = getCardSetCheckboxes(card);
   const rowsCount = Math.max(1, Math.floor(inputs.length / 2));
 
-  // Zjisteni prvni neodsouhlasene serie (0 = Top Set, >= 1 = Back-off)
   let activeRowIdx = 0;
   if (checks.length > 0) {
     const firstUnchecked = checks.findIndex((c) => !isControlChecked(c));
@@ -70,42 +70,34 @@ function computeCardRecommendation(card) {
   const topR = parseFloat(String(inputs[1]?.value || '').replace(',', '.')) || 0;
 
   if (activeRowIdx === 0) {
-    // Top Set doporuceni (vychazi z aktualne predvyplnene hodnoty nebo posledniho vykonu)
     const targetW = topW > 0 ? topW : 0;
     const targetR = topR > 0 ? topR : 8;
     const e1rm = calcE1RM(targetW, targetR);
-    return {
-      isTopSet: true,
-      rowIdx: 0,
-      weight: targetW,
-      reps: targetR,
-      e1rm
-    };
+    return { isTopSet: true, rowIdx: 0, weight: targetW, reps: targetR, e1rm };
   }
 
-  // Back-off serie (87 % z Top Setu zaokrouhleno na 2,5 kg)
   const boInputW = parseFloat(String(inputs[activeRowIdx * 2]?.value || '').replace(',', '.')) || 0;
   const boInputR = parseFloat(String(inputs[activeRowIdx * 2 + 1]?.value || '').replace(',', '.')) || 0;
   const targetW = topW > 0 ? roundToStep(topW * BACKOFF_RATIO, WEIGHT_STEP) : boInputW;
   const targetR = boInputR > 0 ? boInputR : topR > 0 ? topR + 3 : 12;
   const e1rm = calcE1RM(topW > 0 ? topW : targetW, topR > 0 ? topR : targetR);
 
-  return {
-    isTopSet: false,
-    rowIdx: activeRowIdx,
-    weight: targetW,
-    reps: targetR,
-    e1rm
-  };
+  return { isTopSet: false, rowIdx: activeRowIdx, weight: targetW, reps: targetR, e1rm };
 }
 
 function findExerciseCards() {
   const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, [class*="title"], [class*="name"]')).filter(
     (el) => {
-      if (el.closest('.repapex-hud-strip') || el.closest('.repapex-rest-footer')) return false;
+      if (
+        el.closest('.repapex-hud-strip') ||
+        el.closest('.repapex-rest-footer') ||
+        el.closest('.repapex-programs-sheet')
+      ) {
+        return false;
+      }
       const txt = (el.textContent || '').trim();
       if (txt.length < 3 || txt.length > 80) return false;
-      if (/^(Trénink|Dokončit|Spojit|Nejlepší|Best|Plán|Statistiky|Cviky|Domů)/i.test(txt)) return false;
+      if (/^(Trénink|Dokončit|Spojit|Nejlepší|Best|Plán|Statistiky|Cviky|Domů|Moje tréninky)/i.test(txt)) return false;
       const card = el.closest('article, section, [class*="card"], div');
       if (!card) return false;
       const inputs = getCardNumberInputs(card);
@@ -141,7 +133,10 @@ function ensureRestFooter(card) {
     inheritCardTypographyAndRadius(card, footer);
     footer.innerHTML = `
       <div class="repapex-rest-progress"></div>
-      <div class="repapex-rest-label">⏱️ <span class="repapex-rest-time">0:00</span></div>
+      <div class="repapex-rest-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+        <span class="repapex-rest-time">0:00</span>
+      </div>
       <div class="repapex-rest-controls">
         <button type="button" class="repapex-rest-btn" data-delta="-15">−15s</button>
         <button type="button" class="repapex-rest-btn" data-delta="30">+30s</button>
@@ -151,6 +146,9 @@ function ensureRestFooter(card) {
     footer.addEventListener('click', (ev) => {
       const btn = ev.target.closest('button');
       if (!btn) return;
+      try {
+        navigator.vibrate?.(15);
+      } catch {}
       const state = activeTimers.get(card);
       if (btn.dataset.cancel) {
         activeTimers.delete(card);
@@ -231,7 +229,7 @@ function syncCardHud(card, heading) {
   strip.dataset.sig = sig;
 
   const badgeClass = rec.isTopSet ? 'is-top' : 'is-backoff';
-  const badgeText = rec.isTopSet ? 'TOP SET' : 'BACK-OFF';
+  const badgeText = rec.isTopSet ? 'TOP SET' : 'BACK-OFF 87%';
   const targetText = rec.weight > 0 ? `${rec.weight} kg × ${rec.reps}` : `— × ${rec.reps}`;
   const e1Text = rec.e1rm > 0 ? `e1RM ${rec.e1rm} kg` : '';
 
@@ -248,6 +246,9 @@ function syncCardHud(card, heading) {
   if (applyBtn) {
     applyBtn.addEventListener('click', (ev) => {
       ev.stopPropagation();
+      try {
+        navigator.vibrate?.(15);
+      } catch {}
       const inputs = getCardNumberInputs(card);
       const wInput = inputs[rec.rowIdx * 2];
       const rInput = inputs[rec.rowIdx * 2 + 1];
@@ -268,14 +269,71 @@ function syncCardHud(card, heading) {
   }
 }
 
+// Sjednoceni tlacitka a otevreneho modalu "Moje treninky" do designu RepApexu
+function unifyProgramsUi() {
+  // 1. Plovouci tlacitko "Moje treninky"
+  const buttons = Array.from(document.querySelectorAll('button'));
+  for (const btn of buttons) {
+    const txt = (btn.textContent || '').trim();
+    if (/^Moje tréninky$/i.test(txt)) {
+      btn.classList.add('repapex-programs-fab');
+    }
+  }
+
+  // 2. Otevreny modal / drawer "Moje treninky"
+  const headings = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
+    if (!el.offsetParent || el.classList.contains('repapex-programs-fab')) return false;
+    const txt = (el.textContent || '').trim();
+    return /^Moje tréninky$/i.test(txt) && el.tagName !== 'BUTTON';
+  });
+
+  for (const h of headings) {
+    let sheet = h.parentElement;
+    while (sheet && sheet !== document.body) {
+      const cs = getComputedStyle(sheet);
+      if (
+        (cs.position === 'fixed' || cs.position === 'absolute') &&
+        sheet.getBoundingClientRect().height > 180
+      ) {
+        break;
+      }
+      sheet = sheet.parentElement;
+    }
+
+    if (sheet && sheet !== document.body) {
+      sheet.classList.add('repapex-programs-sheet');
+      const parent = sheet.parentElement;
+      if (parent && parent !== document.body && getComputedStyle(parent).position === 'fixed') {
+        parent.classList.add('repapex-programs-backdrop');
+      }
+
+      sheet.querySelectorAll('button').forEach((b) => {
+        const bTxt = (b.textContent || '').trim();
+        if (/^(Spustit|Start|Aktivovat|Načíst|Uložit|Vytvořit|Přidat|\+)/i.test(bTxt)) {
+          b.classList.add('repapex-btn-primary');
+        }
+      });
+    }
+  }
+}
+
 function syncAllCards() {
   const pairs = findExerciseCards();
   for (const { card, heading } of pairs) {
     syncCardHud(card, heading);
   }
+  unifyProgramsUi();
 }
 
-// Automaticke spusteni casovace po odskrtnuti serie (180 s Top Set, 120 s Back-off)
+function scheduleSync() {
+  if (rafScheduled) return;
+  rafScheduled = true;
+  requestAnimationFrame(() => {
+    rafScheduled = false;
+    syncAllCards();
+  });
+}
+
 document.addEventListener(
   'click',
   (ev) => {
@@ -296,15 +354,12 @@ document.addEventListener(
 );
 
 const observer = new MutationObserver(() => {
-  syncAllCards();
+  scheduleSync();
 });
 
 function initRepApexHud() {
   syncAllCards();
-  const root = document.getElementById('root') || document.body;
-  if (root) {
-    observer.observe(root, { childList: true, subtree: true });
-  }
+  observer.observe(document.body, { childList: true, subtree: true });
   setInterval(() => {
     document.querySelectorAll('.repapex-rest-footer').forEach((footer) => {
       if (!footer.hidden && footer.parentElement) {
