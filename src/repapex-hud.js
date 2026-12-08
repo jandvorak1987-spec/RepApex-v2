@@ -1,7 +1,9 @@
-// RepApex Non-Invasive One-Line Coach HUD, Card Rest Timer & Native "Moje treninky" Unifier
+// RepApex Non-Invasive Coach HUD, Series Role Badges, Cue Drawer, Rest Timer & Unified "Moje treninky"
 const BACKOFF_RATIO = 0.87;
 const WEIGHT_STEP = 2.5;
 const activeTimers = new WeakMap();
+const expandedCards = new WeakSet();
+const selectedSwapMap = new Map();
 let rafScheduled = false;
 
 function calcE1RM(weight, reps) {
@@ -29,12 +31,12 @@ function setNativeInputValue(input, value) {
 function getCardNumberInputs(card) {
   return Array.from(
     card.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
-  ).filter((el) => !el.closest('.repapex-hud-strip') && !el.closest('.repapex-rest-footer'));
+  ).filter((el) => !el.closest('.repapex-hud-wrap') && !el.closest('.repapex-rest-footer'));
 }
 
 function getCardSetCheckboxes(card) {
   return Array.from(card.querySelectorAll('input[type="checkbox"], button[role="checkbox"], [aria-checked]')).filter(
-    (el) => !el.closest('.repapex-hud-strip') && !el.closest('.repapex-rest-footer')
+    (el) => !el.closest('.repapex-hud-wrap') && !el.closest('.repapex-rest-footer')
   );
 }
 
@@ -55,10 +57,112 @@ function inheritCardTypographyAndRadius(card, targetEl) {
   } catch {}
 }
 
+function resolveExerciseCoaching(exName) {
+  const n = String(exName || '').toLowerCase();
+  if (/incline.*(press|bench)|šikm.*(tlak|lavic)/.test(n)) {
+    return {
+      pattern: 'Horní hrudník · Tlakový vzorec (30°)',
+      cue: 'Lopatky stažené do opěrky, lokty pod úhlem 45° a plná kontrola ve spodní pozici.',
+      swaps: ['Prime (výchozí)', 'Hammer Incline', 'Multipress 30°', 'Jednoručky 30°']
+    };
+  }
+  if (/(chest|bench|hrudník).*press|tlaky.*hrudník/.test(n)) {
+    return {
+      pattern: 'Střední hrudník · Horizontální tlak',
+      cue: 'Drž předloktí kolmo k dráze pohybu, bez odrazu ve spodní fázi (0–1 RIR).',
+      swaps: ['Prime (výchozí)', 'Hammer Chest', 'Multipress rovný', 'Jednoručky']
+    };
+  }
+  if (/fly|pec.?deck|cross.?over|střih|rozpaž/.test(n)) {
+    return {
+      pattern: 'Hrudník · Horizontální addukce (streč)',
+      cue: 'Mírně pokrčené lokty uzamkni, ve streči 1s pauza a silná kontrakce uprostřed.',
+      swaps: ['Prime / Pec-Deck', 'Protisměrné kladky', 'Rozpažování JČ']
+    };
+  }
+  if (/pulldown|stahování.*kladk|shyb/.test(n)) {
+    return {
+      pattern: 'Šířka zad · Vertikální tah',
+      cue: 'Táhni lokty dolů k bokům, hrudník proti kladce a nekrč ramena k uším.',
+      swaps: ['Prime / Kladka', 'Hammer Pulldown', 'Jednoruční kladka', 'Neutrální úchop']
+    };
+  }
+  if (/row|přítahy|t-bar/.test(n)) {
+    return {
+      pattern: 'Hloubka zad · Horizontální tah',
+      cue: 'Zpevni střed těla, táhni lokty podél trupu a na vrcholu přitáhni lopatky k sobě.',
+      swaps: ['Prime Row', 'Hammer ISO Row', 'Spodní kladka', 'Přítahy JČ s oporou']
+    };
+  }
+  if (/(shoulder|overhead|viking).*press|tlaky.*ramen/.test(n)) {
+    return {
+      pattern: 'Přední & střední delty · Vertikální tlak',
+      cue: 'Zpevni břicho bez prohýbání v bedrech, lokty mírně před osou těla.',
+      swaps: ['Prime Shoulder', 'Hammer Press', 'Multipress vsedě', 'Tlaky JČ vsedě']
+    };
+  }
+  if (/lateral.*raise|upažování/.test(n)) {
+    return {
+      pattern: 'Střední delty · Abdukce ramene',
+      cue: 'Veď pohyb lokty do stran do výšky ramen, bez švihu trupem a s pomalým spouštěním.',
+      swaps: ['Stroj upažování', 'Spodní kladka', 'Jednoručky vsedě']
+    };
+  }
+  if (/rear.*delt|reverse.*pec|face.?pull|zadní.*ramen/.test(n)) {
+    return {
+      pattern: 'Zadní delty & horní záda · Horizontální abdukce',
+      cue: 'Táhni dlaně od sebe širokým obloukem, lokty drž vysoko bez zapojení trapézů.',
+      swaps: ['Reverse Pec-Deck', 'Horní kladky', 'Předklon s JČ']
+    };
+  }
+  if (/hack|pendulum|leg.?press|squat|dřep/.test(n)) {
+    return {
+      pattern: 'Kvadricepsy & hýždě · Tlakový vzorec nohou',
+      cue: 'Kolenům dovol přirozený pohyb vpřed přes špičky, paty pevně opřené o desku.',
+      swaps: ['Hlavní stroj', 'Pendulum / Hacken', 'Legpress 45°', 'Bulharské dřepy']
+    };
+  }
+  if (/leg.*ext|předkop/.test(n)) {
+    return {
+      pattern: 'Kvadricepsy · Izolovaná extenze kolene',
+      cue: 'Zatni kvadriceps na 1 sekundu v horní propnuté pozici a kontroluj návrat.',
+      swaps: ['Stroj předkopávání', 'Jednou nohou', 'Spodní kladka']
+    };
+  }
+  if (/leg.*curl|zakopávání|rdl|romanian|rumunsk/.test(n)) {
+    return {
+      pattern: 'Hamstringy · Flexe kolene / Kyčelní ohyb',
+      cue: 'Pánev přitiskni k podložce, neprohýbej bedra a brzdi negativní fázi 2–3 s.',
+      swaps: ['Zakopávání stroj', 'Jednou nohou', 'RDL s jednoručkami']
+    };
+  }
+  if (/tricep|pushdown|dip|kliky|triceps|overhead.*ext/.test(n)) {
+    return {
+      pattern: 'Triceps · Extenze lokte',
+      cue: 'Lokty drž ukotvené na jednom místě vedle těla, v dolní pozici plně propni.',
+      swaps: ['Kladka / Stroj', 'Dip Machine', 'Lano nad hlavou', 'Francouzský tlak']
+    };
+  }
+  if (/curl|biceps|preacher|scott|hammer/.test(n)) {
+    return {
+      pattern: 'Biceps & brachialis · Flexe lokte',
+      cue: 'Bez zaklánění v zádech, plné protažení dole a pevná kontrakce nahoře.',
+      swaps: ['Scottova lavice', 'Spodní kladka', 'Jednoručky na šikmé']
+    };
+  }
+  return {
+    pattern: 'Silový & hypertrofický stimul · Kontrolované tempo',
+    cue: 'Plný rozsah pohybu bez švihu, 2–3 s kontrolovaná excentrická fáze (0–2 RIR).',
+    swaps: ['Prime (výchozí)', 'Hammer / Pákový stroj', 'Kladka / Multipress', 'Jednoručky']
+  };
+}
+
 function computeCardRecommendation(card) {
   const inputs = getCardNumberInputs(card);
   const checks = getCardSetCheckboxes(card);
   const rowsCount = Math.max(1, Math.floor(inputs.length / 2));
+  const cardTxt = (card.textContent || '').toLowerCase();
+  const hasIntensifier = /rest.?pause|minisérie|cluster|shazov|drop/i.test(cardTxt);
 
   let activeRowIdx = 0;
   if (checks.length > 0) {
@@ -73,23 +177,40 @@ function computeCardRecommendation(card) {
     const targetW = topW > 0 ? topW : 0;
     const targetR = topR > 0 ? topR : 8;
     const e1rm = calcE1RM(targetW, targetR);
-    return { isTopSet: true, rowIdx: 0, weight: targetW, reps: targetR, e1rm };
+    return {
+      role: 'top',
+      badgeText: 'TOP SET',
+      hintText: 'PR check',
+      rowIdx: 0,
+      weight: targetW,
+      reps: targetR,
+      e1rm
+    };
   }
 
+  const isLastIntensifier = hasIntensifier && activeRowIdx === rowsCount - 1;
   const boInputW = parseFloat(String(inputs[activeRowIdx * 2]?.value || '').replace(',', '.')) || 0;
   const boInputR = parseFloat(String(inputs[activeRowIdx * 2 + 1]?.value || '').replace(',', '.')) || 0;
   const targetW = topW > 0 ? roundToStep(topW * BACKOFF_RATIO, WEIGHT_STEP) : boInputW;
   const targetR = boInputR > 0 ? boInputR : topR > 0 ? topR + 3 : 12;
   const e1rm = calcE1RM(topW > 0 ? topW : targetW, topR > 0 ? topR : targetR);
 
-  return { isTopSet: false, rowIdx: activeRowIdx, weight: targetW, reps: targetR, e1rm };
+  return {
+    role: isLastIntensifier ? 'intensifier' : 'backoff',
+    badgeText: isLastIntensifier ? 'REST-PAUSE / DROP' : 'BACK-OFF 87%',
+    hintText: isLastIntensifier ? '2× stimul' : 'tempo & pumpa',
+    rowIdx: activeRowIdx,
+    weight: targetW,
+    reps: targetR,
+    e1rm
+  };
 }
 
 function findExerciseCards() {
   const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, [class*="title"], [class*="name"]')).filter(
     (el) => {
       if (
-        el.closest('.repapex-hud-strip') ||
+        el.closest('.repapex-hud-wrap') ||
         el.closest('.repapex-rest-footer') ||
         el.closest('.repapex-programs-root')
       ) {
@@ -122,6 +243,46 @@ function findExerciseCards() {
     }
   }
   return pairs;
+}
+
+function syncSessionSummaryBar(pairs) {
+  const existing = document.getElementById('repapex-session-summary-bar');
+  if (!pairs.length) {
+    existing?.remove();
+    return;
+  }
+
+  let totalSets = 0;
+  for (const { card } of pairs) {
+    totalSets += Math.max(1, Math.floor(getCardNumberInputs(card).length / 2));
+  }
+  const estMin = Math.max(20, Math.round(pairs.length * 4 + totalSets * 2.5));
+  const sig = `${pairs.length}|${totalSets}|${estMin}`;
+
+  const firstCard = pairs[0].card;
+  const container = firstCard.parentElement;
+  if (!container) return;
+
+  let bar = existing;
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'repapex-session-summary-bar';
+    bar.className = 'repapex-session-summary';
+  }
+  if (bar.nextElementSibling !== firstCard) {
+    container.insertBefore(bar, firstCard);
+  }
+  if (bar.dataset.sig === sig) return;
+  bar.dataset.sig = sig;
+
+  bar.innerHTML = `
+    <div class="repapex-session-pills">
+      <span class="repapex-session-pill">~<strong>${estMin}</strong> min</span>
+      <span class="repapex-session-pill"><strong>${pairs.length}</strong> cviků</span>
+      <span class="repapex-session-pill"><strong>${totalSets}</strong> sérií</span>
+    </div>
+    <span>0–2 RIR</span>
+  `;
 }
 
 function ensureRestFooter(card) {
@@ -213,36 +374,85 @@ function updateRestFooterVisual(card, footer) {
 }
 
 function syncCardHud(card, heading) {
-  let strip = card.querySelector(':scope .repapex-hud-strip');
-  if (!strip) {
-    strip = document.createElement('div');
-    strip.className = 'repapex-hud-strip';
-    inheritCardTypographyAndRadius(card, strip);
-    heading.insertAdjacentElement('afterend', strip);
+  let wrap = card.querySelector(':scope .repapex-hud-wrap');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.className = 'repapex-hud-wrap';
+    inheritCardTypographyAndRadius(card, wrap);
+    heading.insertAdjacentElement('afterend', wrap);
   }
 
   ensureRestFooter(card);
 
+  const exName = (heading.textContent || '').trim();
   const rec = computeCardRecommendation(card);
-  const sig = `${rec.isTopSet}|${rec.rowIdx}|${rec.weight}|${rec.reps}|${rec.e1rm}`;
-  if (strip.dataset.sig === sig || strip.dataset.locked === '1') return;
-  strip.dataset.sig = sig;
+  const isOpen = expandedCards.has(card);
+  const activeSwap = selectedSwapMap.get(exName) || 0;
+  const sig = `${exName}|${rec.role}|${rec.rowIdx}|${rec.weight}|${rec.reps}|${rec.e1rm}|${isOpen}|${activeSwap}`;
 
-  const badgeClass = rec.isTopSet ? 'is-top' : 'is-backoff';
-  const badgeText = rec.isTopSet ? 'TOP SET' : 'BACK-OFF 87%';
+  if (wrap.dataset.sig === sig || wrap.dataset.locked === '1') return;
+  wrap.dataset.sig = sig;
+
+  const badgeClass =
+    rec.role === 'top' ? 'is-top' : rec.role === 'intensifier' ? 'is-intensifier' : 'is-backoff';
   const targetText = rec.weight > 0 ? `${rec.weight} kg × ${rec.reps}` : `— × ${rec.reps}`;
-  const e1Text = rec.e1rm > 0 ? `e1RM ${rec.e1rm} kg` : '';
+  const e1Text = rec.e1rm > 0 ? `e1RM ${rec.e1rm} kg` : rec.hintText;
+  const coach = resolveExerciseCoaching(exName);
 
-  strip.innerHTML = `
-    <div class="repapex-hud-info">
-      <span class="repapex-hud-badge ${badgeClass}">${badgeText}</span>
-      <span class="repapex-hud-target">${targetText}</span>
-      ${e1Text ? `<span class="repapex-hud-e1rm">· ${e1Text}</span>` : ''}
+  wrap.innerHTML = `
+    <div class="repapex-hud-strip">
+      <div class="repapex-hud-info">
+        <span class="repapex-hud-badge ${badgeClass}">${rec.badgeText}</span>
+        <span class="repapex-hud-target">${targetText}</span>
+        <span class="repapex-hud-e1rm">· ${e1Text}</span>
+      </div>
+      <div class="repapex-hud-actions">
+        <span class="repapex-hud-chevron">${isOpen ? '▲' : '▼'}</span>
+        <button type="button" class="repapex-hud-apply">Použít</button>
+      </div>
     </div>
-    <button type="button" class="repapex-hud-apply">Použít</button>
+    <div class="repapex-hud-drawer"${isOpen ? '' : ' hidden'}>
+      <div class="repapex-hud-pattern">${coach.pattern}</div>
+      <div class="repapex-hud-cue">${coach.cue}</div>
+      <div class="repapex-hud-swap-row">
+        ${coach.swaps
+          .map(
+            (label, idx) =>
+              `<button type="button" class="repapex-hud-swap-chip${idx === activeSwap ? ' is-selected' : ''}" data-swap-idx="${idx}">${label}</button>`
+          )
+          .join('')}
+      </div>
+    </div>
   `;
 
-  const applyBtn = strip.querySelector('.repapex-hud-apply');
+  const strip = wrap.querySelector('.repapex-hud-strip');
+  if (strip) {
+    strip.addEventListener('click', (ev) => {
+      if (ev.target.closest('.repapex-hud-apply')) return;
+      if (expandedCards.has(card)) {
+        expandedCards.delete(card);
+      } else {
+        expandedCards.add(card);
+      }
+      wrap.dataset.sig = '';
+      syncCardHud(card, heading);
+    });
+  }
+
+  wrap.querySelectorAll('.repapex-hud-swap-chip').forEach((chip) => {
+    chip.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      try {
+        navigator.vibrate?.(12);
+      } catch {}
+      const idx = Number(chip.getAttribute('data-swap-idx')) || 0;
+      selectedSwapMap.set(exName, idx);
+      wrap.dataset.sig = '';
+      syncCardHud(card, heading);
+    });
+  });
+
+  const applyBtn = wrap.querySelector('.repapex-hud-apply');
   if (applyBtn) {
     applyBtn.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -255,12 +465,12 @@ function syncCardHud(card, heading) {
       if (wInput && rec.weight > 0) setNativeInputValue(wInput, rec.weight);
       if (rInput && rec.reps > 0) setNativeInputValue(rInput, rec.reps);
 
-      strip.dataset.locked = '1';
+      wrap.dataset.locked = '1';
       applyBtn.textContent = 'Hotovo ✓';
       applyBtn.classList.add('is-done');
       setTimeout(() => {
-        strip.dataset.locked = '';
-        strip.dataset.sig = '';
+        wrap.dataset.locked = '';
+        wrap.dataset.sig = '';
         applyBtn.textContent = 'Použít';
         applyBtn.classList.remove('is-done');
         syncAllCards();
@@ -269,16 +479,13 @@ function syncCardHud(card, heading) {
   }
 }
 
-// Presne zachyceni a sjednoceni okna "Moje treninky" do nativniho designu RepApex
 function unifyProgramsUi() {
-  // 1. Plovouci tlacitko "Moje treninky"
   for (const btn of document.querySelectorAll('button')) {
     if (/^Moje tréninky$/i.test((btn.textContent || '').trim())) {
       btn.classList.add('repapex-programs-fab');
     }
   }
 
-  // 2. Otevrene okno "Moje treninky" (najdeme element s textem "Moje treninky" a jeho nejvyssi obal pod body)
   const titleEl = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
     (el) =>
       el.offsetParent !== null &&
@@ -296,7 +503,6 @@ function unifyProgramsUi() {
 
   overlay.classList.add('repapex-programs-root');
 
-  // Segmentovany prepinac zalozek (Kalendar | Historie | Sestavy | Progrese)
   const tabBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
     /^(Kalendář|Historie|Sestavy|Progrese)$/i.test((b.textContent || '').trim())
   );
@@ -304,7 +510,6 @@ function unifyProgramsUi() {
     tabBtns[0].parentElement.classList.add('repapex-prog-tabs');
   }
 
-  // Mrizka dnu kalendare (tlacitka 1..31)
   const dayBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
     /^(?:[1-9]|[12][0-9]|3[01])$/.test((b.textContent || '').trim())
   );
@@ -312,7 +517,6 @@ function unifyProgramsUi() {
     dayBtns[0].parentElement.classList.add('repapex-prog-calgrid');
   }
 
-  // Tlacitko zavrit (x / ×) a primarni akce
   overlay.querySelectorAll('button').forEach((b) => {
     const t = (b.textContent || '').trim();
     if (/^[x×✕]$/i.test(t)) {
@@ -325,6 +529,7 @@ function unifyProgramsUi() {
 
 function syncAllCards() {
   const pairs = findExerciseCards();
+  syncSessionSummaryBar(pairs);
   for (const { card, heading } of pairs) {
     syncCardHud(card, heading);
   }
@@ -344,9 +549,9 @@ document.addEventListener(
   'click',
   (ev) => {
     const checkEl = ev.target.closest('input[type="checkbox"], button[role="checkbox"], [aria-checked]');
-    if (!checkEl || checkEl.closest('.repapex-hud-strip') || checkEl.closest('.repapex-rest-footer')) return;
+    if (!checkEl || checkEl.closest('.repapex-hud-wrap') || checkEl.closest('.repapex-rest-footer')) return;
     const card = checkEl.closest('article, section, [class*="card"], div');
-    if (!card || !card.querySelector('.repapex-hud-strip')) return;
+    if (!card || !card.querySelector('.repapex-hud-wrap')) return;
 
     setTimeout(() => {
       if (!isControlChecked(checkEl)) return;
