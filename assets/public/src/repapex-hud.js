@@ -15,7 +15,7 @@ import { r as exerciseLibrary, G as displayName } from '../assets/exercises-CVUJ
 import { c as startRoutine } from '../assets/sheets-DObTDx8L.js';
 
 const BACKOFF_DEFAULT = 0.87;
-// Sdílené nastavení s panelem Coach HUD (coach-hud.js): uživatel volí 80/85/87/90 % nebo vlastní.
+// Sdílené nastavení „Back-off váha“ z okna PDF plánů (80/85/87/90 % nebo vlastní).
 function backoffRatio() {
   const v = parseFloat(localStorage.getItem('repapex_backoff_pct'));
   return Number.isFinite(v) && v >= 0.5 && v <= 0.98 ? v : BACKOFF_DEFAULT;
@@ -46,11 +46,8 @@ const norm = (s) =>
 const unit = () => (S().unit === 'lb' ? 'lb' : 'kg');
 // Krok progrese (přidání váhy na top setu).
 const weightStep = () => (unit() === 'lb' ? 5 : 2.5);
-// Zaokrouhlení back-off váhy stejně jako panel Coach HUD (coach-hud.js), aby se hodnoty nepřebíjely.
-const backoffStep = () => {
-  const w = Number(S().wdec);
-  return w > 0 && w <= 5 ? w : 2.5;
-};
+// Zaokrouhlení back-off váhy stejně jako opengym-programs.js (syncBackoffWeights), aby se hodnoty nepřebíjely.
+const backoffStep = () => (unit() === 'lb' ? 5 : 2.5);
 const roundToStep = (v, step = weightStep()) => Math.round(v / step) * step;
 const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
 const calcE1RM = (w, r) => (w > 0 && r > 0 ? Math.round(w * (1 + r / 30) * 10) / 10 : 0);
@@ -296,79 +293,74 @@ function applyRecommendation(entryIdx, rec) {
 
 const hudOpen = new Set();
 
-function findHudAnchor() {
-  const root = document.getElementById('root');
-  if (!root) return null;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (/^\s*(Plán|Plan):/.test(n.nodeValue || '')) {
-      const el = n.parentElement;
-      if (el && el.offsetParent !== null && !el.closest('.repapex-hud')) return el;
-    }
+// Spodní dock mimo #root (princip z 1.4.48: žádné zásahy do stromu Reactu).
+function coreLayer() {
+  let layer = document.getElementById('repapex-core-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'repapex-core-layer';
+    document.body.appendChild(layer);
   }
-  return null;
+  return layer;
 }
 
 function renderHud() {
   const state = S();
   const active = state.active;
-  const existing = document.querySelectorAll('.repapex-hud');
-  if (route() !== '/workout' || !active || active.editingWorkoutId || !Array.isArray(active.entries)) {
-    existing.forEach((n) => n.remove());
+  const layer = coreLayer();
+  const show = route() === '/workout' && active && !active.editingWorkoutId && Array.isArray(active.entries) && active.entries.length;
+  document.body.classList.toggle('repapex-dock-visible', !!show);
+  if (!show) {
+    if (layer.innerHTML) layer.innerHTML = '';
+    layer.dataset.sig = '';
     return;
   }
   const idx = Math.min(Number(active.cur) || 0, active.entries.length - 1);
   const entry = active.entries[idx];
-  const anchor = entry && findHudAnchor();
-  if (!anchor) {
-    existing.forEach((n) => n.remove());
-    return;
-  }
   const lib = libraryList(state);
   const exObj = lib.find((e) => e.id === entry.id) || (state.customEx || []).find((e) => e.id === entry.id);
-  const exName = exObj ? displayName(exObj) || exObj.n : '';
+  const dn = exObj ? displayName(exObj) || '' : '';
+  const exName = dn && dn !== dn.toLowerCase() ? dn : exObj?.n || dn;
   const rec = recommendation(state, entry);
   const open = hudOpen.has(entry.id);
-  const coachPanel = !!document.querySelector('#root .ogp-hud-bar');
-  const sig = [entry.id, idx, rec.top, rec.backoff, rec.best, open, unit(), coachPanel].join('|');
-
-  let hud = anchor.nextElementSibling?.classList?.contains('repapex-hud') ? anchor.nextElementSibling : null;
-  existing.forEach((n) => n !== hud && n.remove());
-  if (hud && hud.dataset.sig === sig) return;
-  if (!hud) {
-    hud = document.createElement('div');
-    hud.className = 'repapex-hud';
-    anchor.insertAdjacentElement('afterend', hud);
-  }
-  hud.dataset.sig = sig;
-  const coach = coachingFor(`${exObj?.n || ''} ${exName}`);
   const u = unit();
-  hud.innerHTML = `
-    <button type="button" class="repapex-hud-row" aria-expanded="${open}">
-      <span class="repapex-hud-badge">TOP</span>
-      <span class="repapex-hud-target">${rec.top > 0 ? `${esc(fmt(rec.top))} ${u}` : '—'} × ${esc(rec.topReps)}</span>
-      <span class="repapex-hud-badge is-backoff">BO</span>
-      <span class="repapex-hud-target">${rec.backoff > 0 ? `${esc(fmt(rec.backoff))} ${u}` : '—'}</span>
-      <span class="repapex-hud-e1rm">${rec.best > 0 && !coachPanel ? `e1RM ${esc(fmt(rec.best))}` : ''}</span>
-      <span class="repapex-hud-chevron" aria-hidden="true">${open ? '▲' : '▼'}</span>
-    </button>
-    <div class="repapex-hud-drawer"${open ? '' : ' hidden'}>
-      <div class="repapex-hud-reason">${esc(rec.reason)}</div>
-      <div class="repapex-hud-pattern">${esc(coach.pattern)}</div>
-      <div class="repapex-hud-cue">${esc(coach.cue)}</div>
-      ${rec.top > 0 ? `<button type="button" class="repapex-hud-apply">Doplnit váhy do sérií</button>` : ''}
+  const sig = [entry.id, idx, rec.top, rec.backoff, rec.best, open, u].join('|');
+  if (layer.dataset.sig === sig) return;
+  layer.dataset.sig = sig;
+  const coach = coachingFor(`${exObj?.n || ''} ${exName}`);
+  layer.innerHTML = `
+    <div class="rx-dock-bar rx-hud">
+      <div class="rx-hud-row">
+        <button type="button" class="rx-hud-toggle" aria-expanded="${open}" aria-label="Coach – podrobnosti">
+          <span class="rx-badge is-top">TOP</span>
+          <span class="rx-val">${rec.top > 0 ? `${esc(fmt(rec.top))} ${u}` : '—'} × ${esc(rec.topReps)}</span>
+          <span class="rx-badge is-bo">BO</span>
+          <span class="rx-val">${rec.backoff > 0 ? `${esc(fmt(rec.backoff))} ${u}` : '—'}</span>
+          ${rec.best > 0 ? `<span class="rx-muted">e1RM ${esc(fmt(rec.best))}</span>` : ''}
+          <span class="rx-muted" aria-hidden="true">${open ? '▼' : '▲'}</span>
+        </button>
+        ${rec.top > 0 ? '<button type="button" class="rx-btn is-primary" data-hud-apply="1">Použít</button>' : ''}
+      </div>
+      <div class="rx-hud-drawer"${open ? '' : ' hidden'}>
+        ${exName ? `<div class="rx-hud-name">${esc(exName)}</div>` : ''}
+        <div>${esc(rec.reason)}</div>
+        <div class="rx-hud-pattern">${esc(coach.pattern)}</div>
+        <div class="rx-muted">${esc(coach.cue)}</div>
+      </div>
     </div>`;
-  hud.querySelector('.repapex-hud-row').addEventListener('click', () => {
+  layer.querySelector('.rx-hud-toggle').addEventListener('click', () => {
     vibrate(10);
     if (hudOpen.has(entry.id)) hudOpen.delete(entry.id);
     else hudOpen.add(entry.id);
-    hud.dataset.sig = '';
+    layer.dataset.sig = '';
     renderHud();
   });
-  hud.querySelector('.repapex-hud-apply')?.addEventListener('click', (ev) => {
-    ev.stopPropagation();
+  layer.querySelector('[data-hud-apply]')?.addEventListener('click', (ev) => {
     vibrate(15);
     applyRecommendation(idx, rec);
+    const b = ev.currentTarget;
+    b.textContent = 'Hotovo ✓';
+    b.classList.add('is-done');
     toast(`Top set ${fmt(rec.top)} ${u}, back-off ${fmt(rec.backoff)} ${u}`);
   });
 }
@@ -713,110 +705,131 @@ function startProgramDay(prog, dayIdx) {
   location.hash = '#/workout';
 }
 
-function renderProgramLauncher() {
-  const show = route() === '/workout' && !S().active;
-  let box = document.getElementById('repapex-program-launcher');
-  if (!show) {
-    box?.remove();
-    return;
-  }
-  // Ukotvíme pod tlačítko „Tréninkové plány z PDF“ (vlastní uzel, React ho nespravuje).
-  const pdfBtn = Array.from(document.querySelectorAll('#root button')).find((b) => /Tréninkové plány z PDF/.test(b.textContent || ''));
-  if (!pdfBtn) return;
-  if (!box) {
-    box = document.createElement('section');
-    box.id = 'repapex-program-launcher';
-    box.className = 'repapex-pl';
-  }
-  if (box.previousElementSibling !== pdfBtn) pdfBtn.insertAdjacentElement('afterend', box);
+function openProgramLauncher() {
+  if (document.getElementById('repapex-split-modal')) return;
+  const prevFocus = document.activeElement;
+  const modal = document.createElement('div');
+  modal.id = 'repapex-split-modal';
+  modal.className = 'repapex-split-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Rychlý start programu');
+  document.body.appendChild(modal);
+  document.body.classList.add('repapex-modal-open');
+  const close = () => {
+    modal.remove();
+    document.body.classList.remove('repapex-modal-open');
+    document.removeEventListener('keydown', onKey);
+    prevFocus?.focus?.();
+  };
+  const onKey = (ev) => ev.key === 'Escape' && close();
+  document.addEventListener('keydown', onKey);
 
-  const last = programLastDays();
-  const openId = localStorage.getItem(LS_PROG_OPEN) || '';
-  const sig = JSON.stringify([last, openId]);
-  if (box.dataset.sig === sig) return;
-  box.dataset.sig = sig;
-  box.innerHTML = `
-    <div class="repapex-pl-hdr">Rychlý start programu</div>
-    ${PROGRAMS.map((p) => {
-      const open = p.id === openId;
-      const next = Number.isFinite(last[p.id]) ? (last[p.id] + 1) % p.days.length : 0;
-      return `
-      <div class="repapex-pl-card${p.id in last ? ' is-active' : ''}">
-        <button type="button" class="repapex-pl-head" data-toggle="${esc(p.id)}" aria-expanded="${open}">
-          <span><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small></span><span aria-hidden="true">${open ? '▲' : '▼'}</span>
-        </button>
-        <div class="repapex-pl-days"${open ? '' : ' hidden'}>
-          ${p.days
-            .map(
-              (d, i) => `
-            <div class="repapex-pl-day${i === next ? ' is-next' : ''}">
-              <span><strong>${esc(d.code)} · ${esc(d.name)}</strong><small>${d.entries.length} cviků${i === next ? ' · další na řadě' : ''}</small></span>
-              <button type="button" class="repapex-pl-start" data-prog="${esc(p.id)}" data-day="${i}">Spustit ${esc(d.code)}</button>
-            </div>`
-            )
-            .join('')}
-        </div>
+  function render() {
+    const last = programLastDays();
+    const openId = localStorage.getItem(LS_PROG_OPEN) || PROGRAMS[0].id;
+    modal.innerHTML = `
+      <div class="repapex-split-top">
+        <span></span>
+        <div class="repapex-split-title">Rychlý start programu</div>
+        <button type="button" class="repapex-split-iconbtn" data-act="close" aria-label="Zavřít">✕</button>
+      </div>
+      <div class="repapex-split-body">
+        <div class="repapex-split-qsub">Vyber program a den. Trénink se spustí jako běžný trénink RepApexu, sestava se uloží do Sestav.</div>
+        ${PROGRAMS.map((p) => {
+          const open = p.id === openId;
+          const next = Number.isFinite(last[p.id]) ? (last[p.id] + 1) % p.days.length : 0;
+          return `
+          <div class="repapex-pl-card${p.id in last ? ' is-active' : ''}">
+            <button type="button" class="repapex-pl-head" data-toggle="${esc(p.id)}" aria-expanded="${open}">
+              <span><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small></span><span aria-hidden="true">${open ? '▲' : '▼'}</span>
+            </button>
+            <div class="repapex-pl-days"${open ? '' : ' hidden'}>
+              ${p.days
+                .map(
+                  (d, i) => `
+                <div class="repapex-pl-day${i === next ? ' is-next' : ''}">
+                  <span><strong>${esc(d.code)} · ${esc(d.name)}</strong><small>${d.entries.length} cviků${i === next ? ' · další na řadě' : ''}</small></span>
+                  <button type="button" class="repapex-pl-start" data-prog="${esc(p.id)}" data-day="${i}">Spustit ${esc(d.code)}</button>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>`;
+        }).join('')}
       </div>`;
-    }).join('')}`;
-  box.querySelectorAll('[data-toggle]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const id = b.dataset.toggle;
-      localStorage.setItem(LS_PROG_OPEN, openId === id ? '' : id);
-      box.dataset.sig = '';
-      renderProgramLauncher();
-    })
-  );
-  box.querySelectorAll('[data-prog]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const prog = PROGRAMS.find((p) => p.id === b.dataset.prog);
-      if (prog) startProgramDay(prog, Number(b.dataset.day) || 0);
-    })
-  );
+    modal.querySelector('[data-act="close"]').addEventListener('click', close);
+    modal.querySelectorAll('[data-toggle]').forEach((b) =>
+      b.addEventListener('click', () => {
+        localStorage.setItem(LS_PROG_OPEN, openId === b.dataset.toggle ? '' : b.dataset.toggle);
+        render();
+      })
+    );
+    modal.querySelectorAll('[data-prog]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const prog = PROGRAMS.find((p) => p.id === b.dataset.prog);
+        if (!prog) return;
+        close();
+        startProgramDay(prog, Number(b.dataset.day) || 0);
+      })
+    );
+  }
+  render();
 }
 
 // ---------------------------------------------------------------------------
 // Plovoucí tlačítka – jen tam, kde nepřekáží
 // ---------------------------------------------------------------------------
+function ensureFab(id, label, cls, onClick, show) {
+  let fab = document.getElementById(id);
+  if (show && !fab) {
+    fab = document.createElement('button');
+    fab.id = id;
+    fab.type = 'button';
+    fab.className = cls;
+    fab.textContent = label;
+    fab.addEventListener('click', onClick);
+    document.body.appendChild(fab);
+  }
+  if (fab) fab.hidden = !show;
+  return !!show;
+}
+
 function syncChrome() {
   const r = route();
   const ready = appReady();
+  const active = !!S().active;
   document.body.classList.toggle('repapex-not-ready', !ready);
-  document.body.classList.toggle('repapex-route-workout', r === '/workout' && !!S().active);
-  let fab = document.getElementById('repapex-quiz-fab');
-  const showFab = ready && (r === '/home' || r === '/plan' || r === '/');
-  if (showFab && !fab) {
-    fab = document.createElement('button');
-    fab.id = 'repapex-quiz-fab';
-    fab.type = 'button';
-    fab.className = 'repapex-quiz-fab';
-    fab.textContent = '✨ Najdi split';
-    fab.addEventListener('click', openSplitBuilder);
-    document.body.appendChild(fab);
-  }
-  if (fab) fab.hidden = !showFab;
-  document.body.classList.toggle('repapex-fab-visible', showFab);
+  document.body.classList.toggle('repapex-route-workout', r === '/workout' && active);
+  const split = ensureFab('repapex-quiz-fab', '✨ Najdi split', 'repapex-quiz-fab', openSplitBuilder, ready && (r === '/home' || r === '/plan' || r === '/'));
+  const progs = ensureFab('repapex-prog-fab', '⚡ Programy A/B/C/D', 'repapex-quiz-fab', openProgramLauncher, ready && r === '/workout' && !active);
+  document.body.classList.toggle('repapex-fab-visible', split || progs);
 }
 
-// Vzhled okna „Moje tréninky“ (hybrid-hub) a odsazení okna PDF plánů pod stavový řádek.
-// Dřív se to hledalo textem přes celé DOM každých 300–400 ms, teď přímo podle tříd modulů.
+// Vzhled okna „Moje tréninky“ (hybrid-hub) a okna PDF plánů – jednotný design z 1.4.48 (třídy rx-unified-*).
+// Okna doplňků leží mimo #root; hledají se přímo podle tříd modulů, ne textem přes celé DOM.
+function keepThemeCssLastInHead() {
+  const link = document.querySelector('link[href*="repapex-hud.css"]');
+  if (link && link.parentElement === document.head && document.head.lastElementChild !== link) document.head.appendChild(link);
+}
+
 function decorateOverlays() {
-  document.querySelector('.th-launch:not(.repapex-programs-fab)')?.classList.add('repapex-programs-fab');
+  keepThemeCssLastInHead();
+  document.querySelector('.th-launch:not(.rx-unified-fab)')?.classList.add('rx-unified-fab');
   const hub = document.querySelector('.th-overlay');
-  if (hub && !hub.classList.contains('repapex-programs-root')) hub.classList.add('repapex-programs-root');
   if (hub) {
-    hub.querySelector('.th-tabs')?.classList.add('repapex-prog-tabs');
+    hub.classList.add('rx-unified-overlay');
+    hub.querySelector('.th-tabs')?.classList.add('rx-unified-tabs');
     const dayBtns = Array.from(hub.querySelectorAll('button')).filter((b) => /^(?:[1-9]|[12]\d|3[01])$/.test((b.textContent || '').trim()));
-    if (dayBtns.length >= 28) dayBtns[0].parentElement?.classList.add('repapex-prog-calgrid');
-    hub.querySelectorAll('button:not(.repapex-btn-close):not(.repapex-btn-primary)').forEach((b) => {
-      const t = (b.textContent || '').trim();
-      if (/^[x×✕]$/i.test(t)) b.classList.add('repapex-btn-close');
-      else if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test(t)) b.classList.add('repapex-btn-primary');
+    if (dayBtns.length >= 28) dayBtns[0].parentElement?.classList.add('rx-unified-cal');
+    hub.querySelectorAll('button:not(.rx-primary-btn)').forEach((b) => {
+      if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test((b.textContent || '').trim())) b.classList.add('rx-primary-btn');
     });
   }
   const pdf = document.querySelector('.ogp-overlay');
   if (pdf) {
-    pdf.classList.add('repapex-pdf-overlay');
-    pdf.querySelector('.ogp-panel header')?.classList.add('repapex-pdf-topbar-fix');
+    pdf.classList.add('rx-unified-overlay');
+    pdf.querySelector('.ogp-panel header')?.classList.add('rx-pdf-topbar');
   }
 }
 
@@ -833,7 +846,6 @@ function schedule() {
       decorateOverlays();
       if (!appReady()) return;
       renderHud();
-      renderProgramLauncher();
     } catch (err) {
       console.error('RepApex HUD', err);
     }
@@ -870,14 +882,14 @@ function init() {
   window.addEventListener('hashchange', schedule);
   // Observer jen přeplánuje překreslení; samotná práce běží max. 1× za snímek.
   new MutationObserver((records) => {
-    if (records.every((r) => r.target.closest?.('.repapex-hud, .repapex-pl, #repapex-split-modal, #repapex-toast'))) return;
+    if (records.every((r) => r.target.closest?.('#repapex-core-layer, #repapex-split-modal, #repapex-toast'))) return;
     schedule();
   }).observe(document.body, { childList: true, subtree: true });
   schedule();
 }
 
 // Ladicí rozhraní pro konzoli (např. RepApex.repair()).
-window.RepApex = { version: '2.0.0', repair: repairLegacyData, openSplitBuilder, generateSplit, PROGRAMS };
+window.RepApex = { version: '2.0.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

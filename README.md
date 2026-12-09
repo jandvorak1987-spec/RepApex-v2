@@ -1,8 +1,8 @@
 # RepApex v2.0.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
-aplikaci openGym, licence AGPL-3.0). Původní verze 1.4.43 zůstává beze změny v repozitáři
-`RepApex`; tento repozitář na ni navazuje celou historií a přidává verzi 2.0.0.
+aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
+repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přidává verzi 2.0.0.
 
 ## Revize verze 1.4.43 – co bylo špatně
 
@@ -31,18 +31,28 @@ aplikaci openGym, licence AGPL-3.0). Původní verze 1.4.43 zůstává beze změ
   „Nejprve načtěte plán“. Zahájení tréninku z PDF jde znovu nativní cestou aplikace.
 - `assets/cs-personal.js` – středa „St“ místo „My“.
 
+**Sloučeno s 1.4.45 / 1.4.48**
+- Převzatý princip 1.4.48: doplňky **nezasahují do stromu Reactu (`#root`)** – Coach HUD je ve
+  spodním docku (`#repapex-core-layer`), rychlý start programů v samostatném okně.
+- Převzatý jednotný vzhled 1.4.48 (černá / #141416 / červený akcent, třídy `rx-*`) pro dock,
+  okno „Moje tréninky“ a okno PDF plánů; `coach-hud.js` se už nenačítá (jako v 1.4.48).
+- Nepřevzato: mazání sestav z PDF/Najdi split při startu (1.4.45) – v2 je místo smazání **převede**
+  do platného formátu; vlastní časovač pauzy (aplikace má nativní); PDF průvodce, který místo
+  plánu spouštěl prázdný trénink – v2 opravila nativní spuštění PDF plánu, takže průvodce
+  není potřeba; doporučení počítané z hodnot na obrazovce – v2 počítá z historie tréninků.
+
 **`src/repapex-hud.js` přepsaný jako ES modul nad daty aplikace (store), ne nad DOM**
-- **Coach HUD v tréninku** (pod řádkem „Plán: …“): návrh top setu podle minulého výkonu
+- **Coach HUD v tréninku** (dock dole, klepnutím se rozbalí detail): návrh top setu podle minulého výkonu
   (splněná horní hranice opakování → +2,5 kg, pod rozsahem → −5 %), back-off váha, e1RM,
-  technický tip podle pohybového vzorce a tlačítko **„Doplnit váhy do sérií“**, které zapíše
-  váhy přímo do tréninku. Back-off % sdílí s panelem Coach (80/85/87/90 % / vlastní).
+  technický tip podle pohybového vzorce a tlačítko **„Použít“**, které zapíše
+  váhy přímo do tréninku. Back-off % sdílí s oknem PDF plánů (80/85/87/90 % / vlastní).
 - **Najdi split** – 5 kroků, vyhodnocení týdenního objemu na partie (upozorní na málo / moc sérií),
   výběr cviku pro každý pohybový vzorec. Cviky se párují s katalogem aplikace (obrázky, svaly,
   historie) a český název se uloží jako další jméno cviku (najdeš ho i česky ve vyhledávání).
   Volitelně rovnou nastaví **týdenní rozvrh**. Bez přenačtení aplikace.
-- **Rychlý start programu** na obrazovce Spustit trénink: Blood & Guts, Upper/Lower,
-  4× Push/Pull – tlačítka A/B/C/D, zvýrazněný další den na řadě. Spouští nativní trénink.
-- Plovoucí tlačítka jen na Domů a Plán, schovaná v tréninku, onboardingu a dialozích;
+- **Rychlý start programu** (tlačítko „⚡ Programy A/B/C/D“ na obrazovce Spustit trénink):
+  Blood & Guts, Upper/Lower, 4× Push/Pull – tlačítka A/B/C/D, zvýrazněný další den na řadě. Spouští nativní trénink.
+- Plovoucí tlačítka jen tam, kde nepřekáží, schovaná v tréninku, onboardingu a dialozích;
   pod obsahem je místo, aby nezakrývala poslední kartu.
 - Jediný MutationObserver throttlovaný přes `requestAnimationFrame` + `store.subscribe`,
   žádné intervaly. Dialog má `role="dialog"`, zavírá se Escape, tlačítka mají focus styl.
@@ -58,7 +68,7 @@ a prošly tyto scénáře:
 - poškozená data ze 1.4.x (sestavy + rozpracovaný trénink) → aplikace naběhne bez pádu, data opravena;
 - Najdi split → uložení → Plán / Sestavy / Rozvrh se vykreslí, cviky jsou z katalogu;
 - Rychlý start programu → nativní trénink s obrázky cviků;
-- HUD s historií: 60 kg × 10 → návrh 62,5 kg × 8, back-off 54 kg; „Doplnit váhy“ zapíše hodnoty;
+- HUD s historií: 60 kg × 10 → návrh 62,5 kg × 8, back-off 55 kg; „Použít“ zapíše hodnoty;
 - okno Tréninkové plány z PDF → otevření plánu a tréninku nativní cestou;
 - bez chyb v konzoli.
 
@@ -75,7 +85,7 @@ Potřeba: Java 17+, [apktool](https://apktool.org) a Android SDK build-tools (`z
 
 Výsledek: `dist\RepApex-v2.0.0.apk`.
 
-> **Pozor na podpis.** Aby šla v2 nainstalovat jako aktualizace přes 1.4.43 a **zachovala data**,
+> **Pozor na podpis.** Aby šla v2 nainstalovat jako aktualizace přes 1.4.x a **zachovala data**,
 > musí být podepsaná **stejným klíčem** jako předchozí APK. Pokud ho nemáš, Android vyžaduje
 > starou verzi odinstalovat – tím se smažou data na telefonu. V tom případě
 > si v Nastavení aplikace exportuj zálohu a po instalaci ji importuj.
@@ -85,7 +95,7 @@ Výsledek: `dist\RepApex-v2.0.0.apk`.
 - `assets/public/` – webová část aplikace (Capacitor `webDir`)
   - `src/repapex-hud.js`, `src/repapex-hud.css` – doplňky RepApex v2
   - `repapex-preboot.js` – oprava dat před startem
-  - `opengym-*.js`, `hybrid-*.js`, `coach-hud.js`, `repapex-*.js` – další doplňky
+  - `opengym-*.js`, `hybrid-*.js`, `repapex-*.js` – další doplňky
   - `assets/` – sestavený balík aplikace (minifikovaný, needitovat ručně)
 - `src/` – kopie `assets/public/src` (pro pohodlí; do APK se balí ta v `assets/public/src`)
 - `smali*`, `res/`, `lib/`, `AndroidManifest.xml`, `apktool.yml` – nativní část z apktool
