@@ -734,3 +734,133 @@
   padding-top: calc(max(env(safe-area-inset-top, 0px), 36px) + 10px) !important;
   box-sizing: border-box !important;
 }
+/* ==========================================================================
+   PDF Programy & Aktivni rotace A/B/C/D na obrazovce "Spustit trenink"
+   ========================================================================== */
+.repapex-pdf-launcher {
+  margin: 12px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.repapex-pdf-sec-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1a1aa;
+  padding: 0 2px;
+}
+
+.repapex-pdf-prog-card {
+  border-radius: 14px;
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.repapex-pdf-prog-card.is-active-prog {
+  border-color: rgba(239, 68, 68, 0.55);
+  box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.18);
+}
+
+.repapex-pdf-prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.repapex-pdf-prog-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.repapex-pdf-active-pill {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.repapex-pdf-prog-sub {
+  font-size: 11.5px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.repapex-pdf-days-list {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 10px;
+}
+
+.repapex-pdf-days-list[hidden] {
+  display: none !important;
+}
+
+.repapex-pdf-day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #1b1b1f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.repapex-pdf-day-row.is-next-day {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.repapex-pdf-day-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.repapex-pdf-day-meta {
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.repapex-pdf-start-btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: none;
+  background: #ef4444;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 120ms ease;
+}
+
+.repapex-pdf-start-btn:active {
+  transform: scale(0.95);
+}
