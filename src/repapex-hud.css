@@ -406,141 +406,74 @@
   transform: scale(0.98);
 }
 
-/* Nativni spodni dock mimo #root (Coach HUD + Casovac pauzy + PDF pruvodce) */
-#repapex-core-layer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(64px + var(--rx-safe-bottom));
-  z-index: 60;
-  pointer-events: none;
-  padding: 0 10px;
+/* ---- Coach HUD uvnitř karty cviku ----
+   Rozhodnutí (design): HUD je součást nativní karty, ne plovoucí panel. Sedí mezi „Plán: …“
+   a řádkem s žárovkou, protože čte stejná data (plán, minulý výkon) a odpovídá na otázku
+   „kolik dnes naložit“. Přebírá typografii a barvy aplikace (systémové písmo, #1c1c1e karty,
+   zelená #30d158 jako tlačítko „Přidat sérii“) – žádné štítky s proloženými verzálkami,
+   žádné přechody ani záře. Čísla tabulárně, popisky tlumeně, jediná akce = „Použít“. */
+.repapex-hud {
+  margin: 8px 0 2px;
+  border-radius: 12px;
+  background: rgba(118, 118, 128, 0.12);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.repapex-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+}
+.repapex-hud-toggle {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 14px;
+  row-gap: 1px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  justify-content: start;
+}
+.repapex-hud-label { font-size: 12px; color: rgba(235, 235, 245, 0.6); }
+.repapex-hud-val { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.repapex-hud-val small { font-size: 13px; font-weight: 500; color: rgba(235, 235, 245, 0.6); }
+.repapex-hud-more { grid-column: 1 / -1; font-size: 12px; color: rgba(235, 235, 245, 0.45); margin-top: 3px; }
+.repapex-hud-apply {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(48, 209, 88, 0.16);
+  color: #30d158;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.repapex-hud-apply:active { transform: scale(0.97); }
+.repapex-hud-apply.is-done { background: rgba(118, 118, 128, 0.24); color: rgba(235, 235, 245, 0.6); }
+.repapex-hud-toggle:focus-visible, .repapex-hud-apply:focus-visible { outline: 2px solid #30d158; outline-offset: 2px; border-radius: 8px; }
+.repapex-hud-drawer {
+  padding: 0 12px 11px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(235, 235, 245, 0.8);
 }
-
-.rx-dock-bar {
-  pointer-events: auto;
-  background: rgba(14, 14, 17, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--rx-border-strong);
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: var(--rx-text);
-  overflow: hidden;
-}
-
-.rx-hud-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 10px;
-  font-size: 12.5px;
-}
-
-.rx-hud-left {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.rx-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 6px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.rx-badge.is-top {
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
-}
-
-.rx-badge.is-bo {
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #fcd34d;
-}
-
-.rx-badge.is-pdf {
-  background: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #93c5fd;
-}
-
-.rx-val {
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.rx-muted {
-  color: var(--rx-muted);
-  font-size: 11.5px;
-}
-
-.rx-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  min-height: 28px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid var(--rx-border-strong);
-  background: var(--rx-surface-2);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 120ms ease, background 140ms ease;
-}
-
-.rx-btn:active {
-  transform: scale(0.95);
-}
-
-.rx-btn.is-primary {
-  background: var(--rx-accent);
-  border-color: var(--rx-accent);
-}
-
-.rx-btn.is-done {
-  background: rgba(16, 185, 129, 0.24);
-  border-color: rgba(16, 185, 129, 0.5);
-  color: #6ee7b7;
-}
-
-/* Casovac pauzy v docku */
-
-/* v2: Coach HUD v docku – rozbalovací detail */
-.rx-hud { display: flex; flex-direction: column; }
-.rx-hud-toggle { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; }
-.rx-hud-toggle:focus-visible { outline: 2px solid var(--rx-accent); outline-offset: 2px; border-radius: 6px; }
-.rx-hud-drawer { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.4; color: #e4e4e7; }
-.rx-hud-drawer[hidden] { display: none; }
-.rx-hud-name { font-weight: 700; color: #fff; text-transform: capitalize; }
-.rx-hud-pattern { font-weight: 700; color: #fcd34d; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-/* Dock nesmí zakrýt poslední sérii ani tlačítko „Přidat cvik“. */
-body.repapex-dock-visible #root [data-path="/workout"] { padding-bottom: 72px; }
-body.repapex-modal-open #repapex-core-layer { display: none; }
+.repapex-hud-drawer[hidden] { display: none; }
+.repapex-hud-drawer b { color: #fff; font-weight: 600; }
+.repapex-hud-cue { color: rgba(235, 235, 245, 0.6); }
+@media (prefers-reduced-motion: reduce) { .repapex-hud-apply:active { transform: none; } }
 
 /* ---- v2: Rychlý start programu na obrazovce Spustit trénink ---- */
 .repapex-pl { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; font-variant-numeric: tabular-nums; }
@@ -641,5 +574,4 @@ body.repapex-modal-open .repapex-quiz-fab { display: none !important; }
 /* Místo pod obsahem, aby plovoucí tlačítka nezakrývala poslední kartu stránky. */
 body.repapex-fab-visible #root [data-path="/home"],
 body.repapex-fab-visible #root [data-path="/plan"] { padding-bottom: 60px; }
-/* Toast nad dockem, aby nezakrýval doporučení. */
-body.repapex-dock-visible .repapex-toast { bottom: calc(130px + var(--rx-safe-bottom)); }
+.repapex-hud-empty { font-size: 13px; line-height: 1.4; color: rgba(235, 235, 245, 0.6); padding: 2px 4px 2px 0; }

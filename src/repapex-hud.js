@@ -49,7 +49,7 @@ const weightStep = () => (unit() === 'lb' ? 5 : 2.5);
 // Zaokrouhlení back-off váhy stejně jako opengym-programs.js (syncBackoffWeights), aby se hodnoty nepřebíjely.
 const backoffStep = () => (unit() === 'lb' ? 5 : 2.5);
 const roundToStep = (v, step = weightStep()) => Math.round(v / step) * step;
-const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
+const fmt = (n) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100).replace('.', ','));
 const calcE1RM = (w, r) => (w > 0 && r > 0 ? Math.round(w * (1 + r / 30) * 10) / 10 : 0);
 
 function toast(msg, ok = true) {
@@ -293,75 +293,93 @@ function applyRecommendation(entryIdx, rec) {
 
 const hudOpen = new Set();
 
-// Spodní dock mimo #root (princip z 1.4.48: žádné zásahy do stromu Reactu).
-function coreLayer() {
-  let layer = document.getElementById('repapex-core-layer');
-  if (!layer) {
-    layer = document.createElement('div');
-    layer.id = 'repapex-core-layer';
-    document.body.appendChild(layer);
+// Coach HUD sedí v kartě cviku mezi „Plán: …“ a řádkem s žárovkou (.progline).
+// Vkládáme jediný vlastní uzel vedle nativních; React ho nespravuje a při překreslení karty
+// ho znovu doplníme. Data bereme ze store, z DOM jen místo ukotvení a název cviku na kartě.
+function exerciseOf(state, id) {
+  return libraryList(state).find((e) => e.id === id) || (state.customEx || []).find((e) => e.id === id) || null;
+}
+function exerciseLabel(exObj) {
+  if (!exObj) return '';
+  const dn = displayName(exObj) || '';
+  return dn && dn !== dn.toLowerCase() ? dn : exObj.n || dn;
+}
+
+function entryForCard(state, card, active) {
+  const title = norm(card.querySelector('.exhd')?.textContent || '');
+  if (title) {
+    const idx = active.entries.findIndex((e) => {
+      const ex = exerciseOf(state, e.id);
+      return ex && [ex.n, displayName(ex)].some((n) => n && norm(n) === title);
+    });
+    if (idx >= 0) return idx;
   }
-  return layer;
+  return Math.min(Number(active.cur) || 0, active.entries.length - 1);
 }
 
 function renderHud() {
   const state = S();
   const active = state.active;
-  const layer = coreLayer();
   const show = route() === '/workout' && active && !active.editingWorkoutId && Array.isArray(active.entries) && active.entries.length;
-  document.body.classList.toggle('repapex-dock-visible', !!show);
-  if (!show) {
-    if (layer.innerHTML) layer.innerHTML = '';
-    layer.dataset.sig = '';
-    return;
-  }
-  const idx = Math.min(Number(active.cur) || 0, active.entries.length - 1);
+  const card = show ? document.querySelector('#root .workout-swipe-card') : null;
+  const anchor = card && (card.querySelector(':scope > .progline') || card.querySelector(':scope > .planline')?.nextElementSibling);
+  document.querySelectorAll('.repapex-hud').forEach((n) => {
+    if (!anchor || n.parentElement !== card) n.remove();
+  });
+  if (!anchor) return;
+
+  const idx = entryForCard(state, card, active);
   const entry = active.entries[idx];
-  const lib = libraryList(state);
-  const exObj = lib.find((e) => e.id === entry.id) || (state.customEx || []).find((e) => e.id === entry.id);
-  const dn = exObj ? displayName(exObj) || '' : '';
-  const exName = dn && dn !== dn.toLowerCase() ? dn : exObj?.n || dn;
+  const exObj = exerciseOf(state, entry.id);
   const rec = recommendation(state, entry);
   const open = hudOpen.has(entry.id);
   const u = unit();
+  const boReps = rec.topReps + 2;
   const sig = [entry.id, idx, rec.top, rec.backoff, rec.best, open, u].join('|');
-  if (layer.dataset.sig === sig) return;
-  layer.dataset.sig = sig;
-  const coach = coachingFor(`${exObj?.n || ''} ${exName}`);
-  layer.innerHTML = `
-    <div class="rx-dock-bar rx-hud">
-      <div class="rx-hud-row">
-        <button type="button" class="rx-hud-toggle" aria-expanded="${open}" aria-label="Coach – podrobnosti">
-          <span class="rx-badge is-top">TOP</span>
-          <span class="rx-val">${rec.top > 0 ? `${esc(fmt(rec.top))} ${u}` : '—'} × ${esc(rec.topReps)}</span>
-          <span class="rx-badge is-bo">BO</span>
-          <span class="rx-val">${rec.backoff > 0 ? `${esc(fmt(rec.backoff))} ${u}` : '—'}</span>
-          ${rec.best > 0 ? `<span class="rx-muted">e1RM ${esc(fmt(rec.best))}</span>` : ''}
-          <span class="rx-muted" aria-hidden="true">${open ? '▼' : '▲'}</span>
-        </button>
-        ${rec.top > 0 ? '<button type="button" class="rx-btn is-primary" data-hud-apply="1">Použít</button>' : ''}
-      </div>
-      <div class="rx-hud-drawer"${open ? '' : ' hidden'}>
-        ${exName ? `<div class="rx-hud-name">${esc(exName)}</div>` : ''}
-        <div>${esc(rec.reason)}</div>
-        <div class="rx-hud-pattern">${esc(coach.pattern)}</div>
-        <div class="rx-muted">${esc(coach.cue)}</div>
-      </div>
+
+  let hud = card.querySelector(':scope > .repapex-hud');
+  if (hud && hud.nextElementSibling !== anchor) anchor.insertAdjacentElement('beforebegin', hud);
+  if (hud && hud.dataset.sig === sig) return;
+  if (!hud) {
+    hud = document.createElement('div');
+    hud.className = 'repapex-hud';
+    anchor.insertAdjacentElement('beforebegin', hud);
+  }
+  hud.dataset.sig = sig;
+  const coach = coachingFor(`${exObj?.n || ''} ${exerciseLabel(exObj)}`);
+  if (!(rec.top > 0)) {
+    hud.innerHTML = `<div class="repapex-hud-row"><span class="repapex-hud-empty">Zatím bez historie. Zapiš dnešní top set – příště tu uvidíš návrh váhy i back-off.</span></div>`;
+    return;
+  }
+  const kg = (v) => (v > 0 ? `${esc(fmt(v))} <small>${u}</small>` : '—');
+  hud.innerHTML = `
+    <div class="repapex-hud-row">
+      <button type="button" class="repapex-hud-toggle" aria-expanded="${open}">
+        <span class="repapex-hud-label">Dnes top set</span>
+        <span class="repapex-hud-label">Back-off ${Math.round(backoffRatio() * 100)} %</span>
+        <span class="repapex-hud-val">${kg(rec.top)} × ${esc(rec.topReps)}</span>
+        <span class="repapex-hud-val">${kg(rec.backoff)} × ${esc(boReps)}</span>
+        <span class="repapex-hud-more">${open ? 'Skrýt zdůvodnění' : 'Proč tahle váha?'}</span>
+      </button>
+      ${rec.top > 0 ? '<button type="button" class="repapex-hud-apply">Použít</button>' : ''}
+    </div>
+    <div class="repapex-hud-drawer"${open ? '' : ' hidden'}>
+      <div>${esc(rec.reason)}${rec.best > 0 ? ` Nejlepší odhad 1RM: <b>${esc(fmt(rec.best))} ${u}</b>.` : ''}</div>
+      <div><b>${esc(coach.pattern)}</b> – <span class="repapex-hud-cue">${esc(coach.cue)}</span></div>
     </div>`;
-  layer.querySelector('.rx-hud-toggle').addEventListener('click', () => {
+  hud.querySelector('.repapex-hud-toggle').addEventListener('click', () => {
     vibrate(10);
     if (hudOpen.has(entry.id)) hudOpen.delete(entry.id);
     else hudOpen.add(entry.id);
-    layer.dataset.sig = '';
+    hud.dataset.sig = '';
     renderHud();
   });
-  layer.querySelector('[data-hud-apply]')?.addEventListener('click', (ev) => {
+  hud.querySelector('.repapex-hud-apply')?.addEventListener('click', (ev) => {
     vibrate(15);
     applyRecommendation(idx, rec);
     const b = ev.currentTarget;
-    b.textContent = 'Hotovo ✓';
+    b.textContent = 'Zapsáno';
     b.classList.add('is-done');
-    toast(`Top set ${fmt(rec.top)} ${u}, back-off ${fmt(rec.backoff)} ${u}`);
   });
 }
 
@@ -882,7 +900,7 @@ function init() {
   window.addEventListener('hashchange', schedule);
   // Observer jen přeplánuje překreslení; samotná práce běží max. 1× za snímek.
   new MutationObserver((records) => {
-    if (records.every((r) => r.target.closest?.('#repapex-core-layer, #repapex-split-modal, #repapex-toast'))) return;
+    if (records.every((r) => r.target.closest?.('.repapex-hud, #repapex-split-modal, #repapex-toast'))) return;
     schedule();
   }).observe(document.body, { childList: true, subtree: true });
   schedule();

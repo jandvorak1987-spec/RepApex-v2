@@ -32,9 +32,9 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 - `assets/cs-personal.js` – středa „St“ místo „My“.
 
 **Sloučeno s 1.4.45 / 1.4.48**
-- Převzatý princip 1.4.48: doplňky **nezasahují do stromu Reactu (`#root`)** – Coach HUD je ve
-  spodním docku (`#repapex-core-layer`), rychlý start programů v samostatném okně.
-- Převzatý jednotný vzhled 1.4.48 (černá / #141416 / červený akcent, třídy `rx-*`) pro dock,
+- Převzatý princip 1.4.48 co nejmenších zásahů do Reactu: rychlý start programů je samostatné
+  okno; do karty cviku se vkládá jen jeden vlastní uzel (Coach HUD).
+- Převzatý jednotný vzhled 1.4.48 (černá / #141416 / červený akcent, třídy `rx-*`) pro
   okno „Moje tréninky“ a okno PDF plánů; `coach-hud.js` se už nenačítá (jako v 1.4.48).
 - Nepřevzato: mazání sestav z PDF/Najdi split při startu (1.4.45) – v2 je místo smazání **převede**
   do platného formátu; vlastní časovač pauzy (aplikace má nativní); PDF průvodce, který místo
@@ -42,7 +42,8 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
   není potřeba; doporučení počítané z hodnot na obrazovce – v2 počítá z historie tréninků.
 
 **`src/repapex-hud.js` přepsaný jako ES modul nad daty aplikace (store), ne nad DOM**
-- **Coach HUD v tréninku** (dock dole, klepnutím se rozbalí detail): návrh top setu podle minulého výkonu
+- **Coach HUD v kartě cviku** (pod „Plán / Minule“, nad řádkem s žárovkou; vzhled převzatý
+  z nativní karty, klepnutím „Proč tahle váha?“ se rozbalí zdůvodnění): návrh top setu podle minulého výkonu
   (splněná horní hranice opakování → +2,5 kg, pod rozsahem → −5 %), back-off váha, e1RM,
   technický tip podle pohybového vzorce a tlačítko **„Použít“**, které zapíše
   váhy přímo do tréninku. Back-off % sdílí s oknem PDF plánů (80/85/87/90 % / vlastní).
