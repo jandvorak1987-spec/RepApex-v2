@@ -1,4 +1,4 @@
-# RepApex v2.2.0
+# RepApex v2.3.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,17 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 2.3.0 – jedna cesta k plánům, jednotný vzhled
+
+- **Bublina „Plány“** (`src/repapex-plans-hub.js`) nahrazuje čtyři roztroušené vstupy (karta
+  „Tréninkové plány z PDF“, plovoucí „Najdi split“, „Moje tréninky“, „Programy A/B/C/D“).
+  Panel: *Pokračuj v plánu* (postup, další trénink, Začít trénink → náhled → Zahájit), *Další plány*,
+  *Najít nový plán* (katalog a import PDF/JSON, programy, Najdi split), *Přehled* (kalendář a historie,
+  kontrola týdne). Během tréninku je bublina skrytá.
+- **Okna doplňků** (plány, Moje tréninky, programy, Najdi split) mají stejný vysouvací panel
+  jako zbytek: úchyt, zaoblení 28 px, pilulková tlačítka, karty #2c2c2e, segmentový přepínač.
+- Skupiny sestav i na stránce Spustit.
 
 ## Verze 2.2.0 – rest-pause z plánu a skupiny sestav
 

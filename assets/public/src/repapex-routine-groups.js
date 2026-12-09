@@ -67,12 +67,23 @@ const czCount = (n) => `${n} ${n === 1 ? 'sestava' : n < 5 ? 'sestavy' : 'sestav
 function decorate() {
   const S = store.getState().S;
   const { byId, groups } = groupsFor(S);
-  for (const list of document.querySelectorAll('.routine-list')) {
-    const rows = [...list.children].filter((c) => !c.classList.contains('repapex-group-h') && c.querySelector('[data-routine-id]'));
+  const routines = S?.routines || [];
+  const lists = [...document.querySelectorAll('.routine-list'), ...document.querySelectorAll('#root .narrow > .list')];
+  for (const list of new Set(lists)) {
+    const kids = [...list.children].filter((c) => !c.classList.contains('repapex-group-h'));
+    let rows = kids.filter((c) => c.querySelector('[data-routine-id]'));
+    let idOf = (row) => row.querySelector('[data-routine-id]').dataset.routineId;
+    if (!rows.length) {
+      // Seznam bez id (stránka Spustit): řádky jdou ve stejném pořadí jako sestavy → párujeme podle pořadí a názvu.
+      const title = (c) => (c.querySelector('.tt')?.dataset.ogpOriginal || c.querySelector('.tt')?.textContent || '').trim();
+      if (kids.length !== routines.length || kids.some((c, i) => title(c) !== String(routines[i].name).trim())) continue;
+      rows = kids;
+      idOf = (row) => routines[kids.indexOf(row)].id;
+    }
     const plan = [];
     let last = null;
     for (const row of rows) {
-      const G = byId.get(row.querySelector('[data-routine-id]').dataset.routineId);
+      const G = byId.get(idOf(row));
       if (G && G !== last) plan.push({ row, G });
       last = G || last;
     }
