@@ -1,4 +1,4 @@
-# RepApex v2.3.0
+# RepApex v2.4.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,14 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 2.4.0 – další běh plánu navazuje na předchozí
+
+- Nový běh plánu (např. 2. kolo Blood and Guts) dřív začínal na 0 kg. Teď, dokud v novém běhu
+  není historie, se váhy berou ze **stejného tréninku předchozího běhu** (jinak z posledního výskytu
+  cviku v plánu, nakonec z jakéhokoli tréninku). Série, která minule dosáhla horní hranice opakování,
+  dostane **+2,5 kg** (+5 lb); ostatní zůstávají. Rest-pause se počítá jen hlavní částí.
+- Funguje to i pro první běh plánu u cviků, které už máš odcvičené jinde.
 
 ## Verze 2.3.0 – jedna cesta k plánům, jednotný vzhled
 
