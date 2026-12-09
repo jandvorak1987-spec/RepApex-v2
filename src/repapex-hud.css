@@ -1,302 +1,4 @@
-/* RepApex Non-Invasive Coach HUD, Rest Timer, Unified "Moje treninky" & Smart Split Builder */
-.repapex-session-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  height: 32px;
-  margin: 4px 0 8px;
-  padding: 0 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #a1a1aa;
-  box-sizing: border-box;
-}
-
-.repapex-session-pills {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.repapex-session-pill strong {
-  color: #f4f4f5;
-  font-weight: 700;
-}
-
-.repapex-hud-wrap {
-  margin: 6px 0 8px;
-  border-radius: var(--repapex-hud-radius, 10px);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.repapex-hud-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 36px;
-  min-height: 36px;
-  max-height: 36px;
-  padding: 0 10px;
-  font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
-  line-height: 1;
-  box-sizing: border-box;
-  overflow: hidden;
-  user-select: none;
-  cursor: pointer;
-}
-
-.repapex-hud-info {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.repapex-hud-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 6px;
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.repapex-hud-badge.is-top {
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.36);
-  color: #fca5a5;
-}
-
-.repapex-hud-badge.is-backoff {
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.36);
-  color: #fcd34d;
-}
-
-.repapex-hud-badge.is-intensifier {
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.38);
-  color: #d8b4fe;
-}
-
-.repapex-hud-target {
-  font-weight: 600;
-  opacity: 0.96;
-}
-
-.repapex-hud-e1rm {
-  font-size: 11.5px;
-  opacity: 0.68;
-}
-
-.repapex-hud-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.repapex-hud-chevron {
-  font-size: 10px;
-  opacity: 0.55;
-  padding: 0 2px;
-}
-
-.repapex-hud-apply {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 26px;
-  min-height: 26px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: inherit;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease, border-color 150ms ease;
-}
-
-.repapex-hud-apply:active {
-  transform: scale(0.96);
-}
-
-.repapex-hud-apply.is-done {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: rgba(16, 185, 129, 0.48);
-  color: #6ee7b7;
-}
-
-.repapex-hud-drawer {
-  padding: 9px 10px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.22);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.repapex-hud-drawer[hidden] {
-  display: none !important;
-}
-
-.repapex-hud-pattern {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #a1a1aa;
-}
-
-.repapex-hud-cue {
-  line-height: 1.4;
-  color: #e4e4e7;
-}
-
-.repapex-hud-swap-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
-.repapex-hud-swap-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(255, 255, 255, 0.05);
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 120ms ease, background 140ms ease;
-}
-
-.repapex-hud-swap-chip:active {
-  transform: scale(0.96);
-}
-
-.repapex-hud-swap-chip.is-selected {
-  background: rgba(239, 68, 68, 0.18);
-  border-color: rgba(239, 68, 68, 0.42);
-  color: #fca5a5;
-}
-
-/* Integrated Card Footer Rest Timer */
-.repapex-rest-footer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 38px;
-  min-height: 38px;
-  max-height: 38px;
-  margin-top: 8px;
-  padding: 0 10px;
-  border-radius: var(--repapex-hud-radius, 10px);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
-  box-sizing: border-box;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.repapex-rest-footer[hidden] {
-  display: none !important;
-}
-
-.repapex-rest-progress {
-  position: absolute;
-  inset: 0;
-  width: var(--rest-progress, 100%);
-  background: linear-gradient(90deg, rgba(239, 68, 68, 0.18) 0%, rgba(245, 158, 11, 0.22) 100%);
-  pointer-events: none;
-  z-index: -1;
-  transition: width 220ms linear;
-}
-
-.repapex-rest-footer.is-finished .repapex-rest-progress {
-  width: 100%;
-  background: rgba(16, 185, 129, 0.22);
-}
-
-.repapex-rest-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.repapex-rest-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.repapex-rest-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  min-height: 28px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.07);
-  color: inherit;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease;
-}
-
-.repapex-rest-btn::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-}
-
-.repapex-rest-btn:active {
-  transform: scale(0.95);
-}
+/* RepApex v2.0 – styly HUD, Najdi split, rychlého startu programů a oprav rozhraní */
 
 /* Unified Floating Action Buttons ("Moje treninky" + "Chytry split") */
 .repapex-programs-fab {
@@ -719,153 +421,177 @@
   transform: scale(0.98);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .repapex-hud-apply,
-  .repapex-rest-btn,
-  .repapex-rest-progress,
-  .repapex-hud-swap-chip,
-  .repapex-split-opt,
-  .repapex-split-progfill {
-    transition: none !important;
-  }
-}
 /* Oprava horniho okraje pro okno Treninkove plany z PDF (pod stavovou listou Androidu) */
 .repapex-pdf-overlay {
   padding-top: calc(max(env(safe-area-inset-top, 0px), 36px) + 10px) !important;
   box-sizing: border-box !important;
 }
-/* ==========================================================================
-   PDF Programy & Aktivni rotace A/B/C/D na obrazovce "Spustit trenink"
-   ========================================================================== */
-.repapex-pdf-launcher {
-  margin: 12px 0 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-variant-numeric: tabular-nums;
-}
-
-.repapex-pdf-sec-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 700;
-  color: #a1a1aa;
-  padding: 0 2px;
-}
-
-.repapex-pdf-prog-card {
-  border-radius: 14px;
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  transition: border-color 150ms ease;
-}
-
-.repapex-pdf-prog-card.is-active-prog {
-  border-color: rgba(239, 68, 68, 0.55);
-  box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.18);
-}
-
-.repapex-pdf-prog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.repapex-pdf-prog-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.repapex-pdf-active-pill {
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
-}
-
-.repapex-pdf-prog-sub {
-  font-size: 11.5px;
-  color: #a1a1aa;
-  margin-top: 2px;
-}
-
-.repapex-pdf-days-list {
-  padding: 0 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 10px;
-}
-
-.repapex-pdf-days-list[hidden] {
-  display: none !important;
-}
-
-.repapex-pdf-day-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: 11px;
-  background: #1b1b1f;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.repapex-pdf-day-row.is-next-day {
-  border-color: rgba(239, 68, 68, 0.45);
-  background: rgba(239, 68, 68, 0.08);
-}
-
-.repapex-pdf-day-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #f4f4f5;
-}
-
-.repapex-pdf-day-meta {
-  font-size: 11px;
-  color: #a1a1aa;
-  margin-top: 2px;
-}
-
-.repapex-pdf-start-btn {
-  height: 34px;
-  min-height: 34px;
-  padding: 0 13px;
-  border-radius: 9px;
-  border: none;
-  background: #ef4444;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 120ms ease;
-}
-
-.repapex-pdf-start-btn:active {
-  transform: scale(0.95);
 }
 /* Spolehlive odsazeni horni listy PDF planu pod stavovy radek Androidu */
 .repapex-pdf-topbar-fix {
   margin-top: calc(max(env(safe-area-inset-top, 0px), 38px) + 6px) !important;
   padding-top: 6px !important;
 }
+
+/* ---- v2: Coach HUD v tréninku (čte data ze store) ---- */
+.repapex-hud {
+  margin: 8px 0 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.repapex-hud-row {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: inherit;
+}
+.repapex-hud-row:focus-visible { outline: 2px solid #a3e635; outline-offset: -2px; }
+.repapex-hud-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(163, 230, 53, 0.16);
+  color: #bef264;
+}
+.repapex-hud-badge.is-backoff { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+.repapex-hud-target { font-weight: 700; white-space: nowrap; }
+.repapex-hud-e1rm { margin-left: auto; color: #a1a1aa; font-size: 12px; white-space: nowrap; }
+.repapex-hud-chevron { color: #71717a; font-size: 10px; }
+.repapex-hud-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 10px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.repapex-hud-drawer[hidden] { display: none; }
+.repapex-hud-reason { color: #e4e4e7; }
+.repapex-hud-pattern { font-weight: 700; color: #bef264; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+.repapex-hud-cue { color: #a1a1aa; }
+.repapex-hud-apply {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #a3e635;
+  color: #0c0e12;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.repapex-hud-apply:active { transform: scale(0.97); }
+
+/* ---- v2: Rychlý start programu na obrazovce Spustit trénink ---- */
+.repapex-pl { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; font-variant-numeric: tabular-nums; }
+.repapex-pl-hdr { font-size: 12px; font-weight: 700; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 4px; }
+.repapex-pl-card { border-radius: 14px; background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+.repapex-pl-card.is-active { border-color: rgba(163, 230, 53, 0.45); }
+.repapex-pl-head {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: #f4f4f5;
+}
+.repapex-pl-head:focus-visible { outline: 2px solid #a3e635; outline-offset: -2px; }
+.repapex-pl-head span:first-child, .repapex-pl-day span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.repapex-pl-head strong { font-size: 14.5px; }
+.repapex-pl-card small { font-size: 12px; color: #a1a1aa; font-weight: 400; }
+.repapex-pl-days { display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.repapex-pl-days[hidden] { display: none; }
+.repapex-pl-day { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; color: #f4f4f5; font-size: 13.5px; }
+.repapex-pl-day + .repapex-pl-day { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.repapex-pl-day.is-next { background: rgba(163, 230, 53, 0.07); }
+.repapex-pl-start {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(163, 230, 53, 0.4);
+  background: rgba(163, 230, 53, 0.12);
+  color: #bef264;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.repapex-pl-day.is-next .repapex-pl-start { background: #a3e635; color: #0c0e12; border-color: #a3e635; }
+
+/* ---- v2: Najdi split – doplňky ---- */
+.repapex-split-step { font-size: 12px; color: #a1a1aa; font-weight: 600; }
+.repapex-split-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.repapex-split-title { font-size: 13px; font-weight: 700; color: #fff; }
+.repapex-split-name { font-size: 19px; font-weight: 800; color: #fff; }
+.repapex-split-sched { font-size: 12.5px; color: #d4d4d8; line-height: 1.4; }
+.repapex-split-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #a1a1aa; }
+.repapex-split-volume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.repapex-split-volume > div { padding: 8px; border-radius: 10px; background: #111113; border: 1px solid rgba(255, 255, 255, 0.07); display: flex; justify-content: space-between; font-size: 12px; color: #a1a1aa; }
+.repapex-split-volume strong { color: #fff; }
+.repapex-split-volume > .is-low strong { color: #fbbf24; }
+.repapex-split-volume > .is-high strong { color: #f87171; }
+.repapex-split-hint { font-size: 11.5px; color: #71717a; }
+.repapex-split-dayname { font-size: 15px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; }
+.repapex-split-dayname span { color: #a1a1aa; font-weight: 600; font-size: 12px; }
+.repapex-split-sets { color: #bef264; white-space: nowrap; }
+.repapex-split-check { display: flex; gap: 10px; align-items: flex-start; padding: 4px 2px 8px; font-size: 13px; color: #d4d4d8; line-height: 1.4; }
+.repapex-split-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: #a3e635; flex-shrink: 0; }
+.repapex-split-opt:focus-visible, .repapex-split-exchip:focus-visible, .repapex-split-cta:focus-visible, .repapex-split-iconbtn:focus-visible { outline: 2px solid #a3e635; outline-offset: 2px; }
+body.repapex-modal-open { overflow: hidden; }
+
+/* ---- v2: Toast ---- */
+.repapex-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 420px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2147483001;
+}
+.repapex-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.repapex-toast.is-error { background: #7f1d1d; }
+
+/* ---- v2: plovoucí tlačítka nepřekrývají trénink, onboarding ani dialogy ---- */
+.repapex-quiz-fab[hidden] { display: none !important; }
+body.repapex-not-ready .th-launch,
+body.repapex-route-workout .th-launch,
+body.repapex-modal-open .th-launch,
+body.repapex-modal-open .repapex-quiz-fab { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .repapex-toast, .repapex-hud-apply, .repapex-pl-start { transition: none !important; }
+}
+
+.repapex-pl-head > span:last-child { font-size: 11px; color: #a1a1aa; flex-shrink: 0; }
+
+/* Místo pod obsahem, aby plovoucí tlačítka nezakrývala poslední kartu stránky. */
+body.repapex-fab-visible #root [data-path="/home"],
+body.repapex-fab-visible #root [data-path="/plan"] { padding-bottom: 60px; }

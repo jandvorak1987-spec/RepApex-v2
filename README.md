@@ -1,0 +1,97 @@
+# RepApex v2.0.0
+
+Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
+aplikaci openGym, licence AGPL-3.0). Původní verze 1.4.43 zůstává beze změny v repozitáři
+`RepApex`; tento repozitář na ni navazuje celou historií a přidává verzi 2.0.0.
+
+## Revize verze 1.4.43 – co bylo špatně
+
+| # | Problém | Dopad |
+|---|---------|-------|
+| 1 | **„Najdi split“ a spouštění PDF tréninků ukládaly sestavy ve špatném formátu** (`entries: [{ name, sets: [...] }]` místo nativního `ex: [{ id, sets, reps, weight }]`). | Záložka **Plán → Sestavy** i rozpracovaný trénink padaly na **„Něco se nepovedlo“**. Poškozená data zůstala uložená, takže chyba se vracela po každém spuštění. Reprodukováno. |
+| 2 | Skript přebíjel tlačítka „Zahájit trénink“ / „Uložit do sestav“ v okně PDF plánů a místo nativního postupu parsoval text obrazovky. | Obcházel kontroly plánu a zapisoval data z bodu 1. |
+| 3 | Skutečná příčina hlášky **„Nejprve načtěte plán“**: vlastní (importované) PDF plány se při načtení neukládaly do interní mapy `presentations` v `opengym-programs.js`. | Vlastní PDF plány nešly spustit. |
+| 4 | **Coach HUD a časovač pauzy v kartě cviku se nikdy nezobrazily** – hledaly nadpisy `h1–h4`, které nativní obrazovka tréninku nemá. | Funkce z verzí 1.4.26–1.4.37 nefungovaly. |
+| 5 | Výkon: čtyři smyčky `setInterval` (každých 250–400 ms) procházely celé DOM, jedna volala `getComputedStyle` na každý `div`, plus MutationObserver nad celým `body` bez omezení. | Zbytečná zátěž baterie a sekání UI. |
+| 6 | ~115 řádků mrtvého kódu (funkce s `return` na prvním řádku, která přesto běžela každých 350 ms) a dva duplicitní globální click handlery. | Údržba, výkon. |
+| 7 | Plovoucí tlačítka „Najdi split“ a „Moje tréninky“ překrývala obsah: onboarding, dialogy, „Přidat cvik“ a „Ukončit trénink dříve“ v tréninku. | Špatná ovladatelnost. |
+| 8 | Datum tréninku se počítalo v UTC (`toISOString`) – po půlnoci se trénink zapsal ke špatnému dni. | Chybná historie. |
+| 9 | Názvy cviků a texty se vkládaly přes `innerHTML` bez escapování. | Rozbité zobrazení u názvů s `<`, `&`, uvozovkami. |
+| 10 | Kvíz „Najdi split“ ignoroval odpověď na prioritu nohou; tlačítka výměny stroje v HUD nic nedělala; po uložení se celá aplikace natvrdo přenačítala. | Nefunkční části UI. |
+| 11 | Český překlad: středa se v kalendáři zobrazovala jako **„My“** (překlad anglického „We“). | Viditelná chyba v UI. |
+
+## Co je ve verzi 2.0.0
+
+**Opravy**
+- `repapex-preboot.js` – při startu, **ještě před vykreslením aplikace**, převede poškozená data
+  z verzí 1.4.38–1.4.43 do platného formátu (záloha původních dat v `localStorage`
+  pod klíčem `repapex_preboot_backup_v1`). Aplikace po aktualizaci rovnou naběhne a ukáže hlášku
+  „Opraveno N poškozených záznamů“.
+- `opengym-programs.js` – vlastní PDF plány se ukládají do `presentations` → konec chyby
+  „Nejprve načtěte plán“. Zahájení tréninku z PDF jde znovu nativní cestou aplikace.
+- `assets/cs-personal.js` – středa „St“ místo „My“.
+
+**`src/repapex-hud.js` přepsaný jako ES modul nad daty aplikace (store), ne nad DOM**
+- **Coach HUD v tréninku** (pod řádkem „Plán: …“): návrh top setu podle minulého výkonu
+  (splněná horní hranice opakování → +2,5 kg, pod rozsahem → −5 %), back-off váha, e1RM,
+  technický tip podle pohybového vzorce a tlačítko **„Doplnit váhy do sérií“**, které zapíše
+  váhy přímo do tréninku. Back-off % sdílí s panelem Coach (80/85/87/90 % / vlastní).
+- **Najdi split** – 5 kroků, vyhodnocení týdenního objemu na partie (upozorní na málo / moc sérií),
+  výběr cviku pro každý pohybový vzorec. Cviky se párují s katalogem aplikace (obrázky, svaly,
+  historie) a český název se uloží jako další jméno cviku (najdeš ho i česky ve vyhledávání).
+  Volitelně rovnou nastaví **týdenní rozvrh**. Bez přenačtení aplikace.
+- **Rychlý start programu** na obrazovce Spustit trénink: Blood & Guts, Upper/Lower,
+  4× Push/Pull – tlačítka A/B/C/D, zvýrazněný další den na řadě. Spouští nativní trénink.
+- Plovoucí tlačítka jen na Domů a Plán, schovaná v tréninku, onboardingu a dialozích;
+  pod obsahem je místo, aby nezakrývala poslední kartu.
+- Jediný MutationObserver throttlovaný přes `requestAnimationFrame` + `store.subscribe`,
+  žádné intervaly. Dialog má `role="dialog"`, zavírá se Escape, tlačítka mají focus styl.
+- Konzole: `RepApex.repair()` spustí opravu dat ručně, `RepApex.version`.
+
+Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
+„Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Ověření
+
+Web část aplikace (`assets/public`) byla spuštěná v prohlížeči (mobilní viewport, čeština)
+a prošly tyto scénáře:
+- poškozená data ze 1.4.x (sestavy + rozpracovaný trénink) → aplikace naběhne bez pádu, data opravena;
+- Najdi split → uložení → Plán / Sestavy / Rozvrh se vykreslí, cviky jsou z katalogu;
+- Rychlý start programu → nativní trénink s obrázky cviků;
+- HUD s historií: 60 kg × 10 → návrh 62,5 kg × 8, back-off 54 kg; „Doplnit váhy“ zapíše hodnoty;
+- okno Tréninkové plány z PDF → otevření plánu a tréninku nativní cestou;
+- bez chyb v konzoli.
+
+Nativní část (Android, Health Connect, notifikace) se netestovala – APK je potřeba sestavit
+a vyzkoušet na telefonu.
+
+## Sestavení APK
+
+Potřeba: Java 17+, [apktool](https://apktool.org) a Android SDK build-tools (`zipalign`, `apksigner`).
+
+```powershell
+.\build-apk.ps1 -Apktool C:\nastroje\apktool.jar -Keystore C:\cesta\k\mojeklice.jks -KeyAlias repapex
+```
+
+Výsledek: `dist\RepApex-v2.0.0.apk`.
+
+> **Pozor na podpis.** Aby šla v2 nainstalovat jako aktualizace přes 1.4.43 a **zachovala data**,
+> musí být podepsaná **stejným klíčem** jako předchozí APK. Pokud ho nemáš, Android vyžaduje
+> starou verzi odinstalovat – tím se smažou data na telefonu. V tom případě
+> si v Nastavení aplikace exportuj zálohu a po instalaci ji importuj.
+
+## Struktura
+
+- `assets/public/` – webová část aplikace (Capacitor `webDir`)
+  - `src/repapex-hud.js`, `src/repapex-hud.css` – doplňky RepApex v2
+  - `repapex-preboot.js` – oprava dat před startem
+  - `opengym-*.js`, `hybrid-*.js`, `coach-hud.js`, `repapex-*.js` – další doplňky
+  - `assets/` – sestavený balík aplikace (minifikovaný, needitovat ručně)
+- `src/` – kopie `assets/public/src` (pro pohodlí; do APK se balí ta v `assets/public/src`)
+- `smali*`, `res/`, `lib/`, `AndroidManifest.xml`, `apktool.yml` – nativní část z apktool
+
+## Licence
+
+Aplikace vychází z openGym (AGPL-3.0). Animace a obrázky cviků v `assets/public/exercise-media`
+jsou licencované zvlášť (Gym visual) – viz `assets/public/exercise-media/NOTICE.md`;
+repozitář proto drž soukromý.
