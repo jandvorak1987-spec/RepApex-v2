@@ -1,10 +1,184 @@
-// RepApex Non-Invasive Coach HUD, Rest Timer, Unified "Moje treninky" & Smart Split Builder
+// RepApex Unified Architecture: Crash-Proof Native Schema Cloning, Coach HUD & Rest Timer (v1.4.45)
 const BACKOFF_RATIO = 0.87;
 const WEIGHT_STEP = 2.5;
 const activeTimers = new WeakMap();
 const expandedCards = new WeakSet();
 const selectedSwapMap = new Map();
 let rafScheduled = false;
+let routinesSyncedOnce = false;
+
+// 1. Automaticka oprava poskozeneho S.active v localStorage (prevence obrazovky "Neco se nepovedlo")
+function sanitizeCorruptedActiveWorkout() {
+  try {
+    const raw = localStorage.getItem('gym_state_v1');
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    if (!st || typeof st !== 'object') return;
+    if (st.active && typeof st.active === 'object') {
+      const id = String(st.active.id || '');
+      const hasInvalidEntries =
+        !Array.isArray(st.active.entries) ||
+        st.active.entries.some((e) => !e || !Array.isArray(e.sets) || e.sets.some((s) => !s || typeof s.w !== 'number' && s.w !== '' && s.w !== null));
+      if (id.startsWith('pdf-active-') || hasInvalidEntries) {
+        delete st.active;
+        st._ts = Date.now();
+        localStorage.setItem('gym_state_v1', JSON.stringify(st));
+      }
+    }
+  } catch {}
+}
+sanitizeCorruptedActiveWorkout();
+
+// Odvozeni presne nativni struktury cviku a serie ze skutecnych dat v useStore
+function getNativeTemplatesFromState(S) {
+  const sampleWorkout = (Array.isArray(S?.workouts) ? S.workouts : []).find(
+    (w) => w && Array.isArray(w.entries) && w.entries.length > 0
+  );
+  const sampleRoutine = (Array.isArray(S?.routines) ? S.routines : []).find(
+    (r) => r && Array.isArray(r.entries) && r.entries.length > 0 && !String(r.id || '').startsWith('pdf-')
+  );
+  const sampleEntry = sampleRoutine?.entries?.[0] || sampleWorkout?.entries?.[0] || null;
+  const sampleSet = sampleEntry?.sets?.find((s) => s && !s.sides) || sampleEntry?.sets?.[0] || null;
+  return { sampleRoutine, sampleEntry, sampleSet };
+}
+
+function buildNativeCompatibleEntry(S, rawName, note, rawSets, fallbackIdx) {
+  const { sampleEntry, sampleSet } = getNativeTemplatesFromState(S);
+  const customId = `hybrid-ex-${Math.random().toString(36).slice(2, 8)}`;
+
+  // Zaregistrujeme vlastni cvik do S.customEx, aby ho React katalog 100% znal
+  if (S && typeof S === 'object') {
+    if (!S.customEx || typeof S.customEx !== 'object') S.customEx = {};
+    if (!Array.isArray(S.customEx)) {
+      if (!S.customEx[customId]) {
+        S.customEx[customId] = { id: customId, name: rawName, muscle: 'chest', equip: 'machine' };
+      }
+    }
+  }
+
+  const normalizedSets = (rawSets && rawSets.length ? rawSets : [{ w: 0, r: 8 }]).map((rs) => {
+    const baseSet = sampleSet ? JSON.parse(JSON.stringify(sampleSet)) : { w: 0, r: 8, done: false };
+    delete baseSet.sides;
+    baseSet.w = Number(rs.w) || 0;
+    baseSet.r = Number(rs.r) || 8;
+    baseSet.done = false;
+    if (rs.warmup) {
+      baseSet.warmup = true;
+    } else {
+      delete baseSet.warmup;
+    }
+    return baseSet;
+  });
+
+  if (sampleEntry && typeof sampleEntry === 'object') {
+    const cloned = JSON.parse(JSON.stringify(sampleEntry));
+    cloned.id = customId;
+    cloned.name = rawName;
+    cloned.note = note || '';
+    cloned.sets = normalizedSets;
+    return cloned;
+  }
+
+  return {
+    id: customId,
+    name: rawName,
+    note: note || '',
+    sets: normalizedSets
+  };
+}
+
+const BUILTIN_PDF_ROUTINES = [
+  {
+    id: 'pdf-sync-bg-a',
+    name: 'Blood & Guts · A (Prsa & Biceps)',
+    entries: [
+      { name: 'Tlaky na šikmé lavici (Smith / Prime)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Tlaky na hrudník (Hammer / Prime)', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Pec-Deck / Rozpažování na šikmé lavici', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
+      { name: 'Bicepsový zdvih s jednoručkami na šikmé', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Biceps na Scottově lavici (stroj)', note: '1× Top Set do selhání (8–10)', sets: [{ w: 0, r: 9 }] }
+    ]
+  },
+  {
+    id: 'pdf-sync-bg-b',
+    name: 'Blood & Guts · B (Záda & Zadní delty)',
+    entries: [
+      { name: 'Nautilus / Kladkový Pullover', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
+      { name: 'Stahování horní kladky podhmatem / úzko', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Přítahy s oporou hrudníku (Prime / Hammer)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Reverse Pec-Deck (zadní delty)', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] }
+    ]
+  },
+  {
+    id: 'pdf-sync-bg-c',
+    name: 'Blood & Guts · C (Ramena & Triceps)',
+    entries: [
+      { name: 'Tlaky na ramena (Prime / Smith)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
+      { name: 'Upažování na stroji / s jednoručkami', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
+      { name: 'Upažování spodní kladkou 1 rukou', note: '1× Top Set (8–10)', sets: [{ w: 0, r: 10 }] },
+      { name: 'Stahování horní kladky (triceps)', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 9 }, { w: 0, r: 12 }] },
+      { name: 'Francouzský tlak / Dip Machine', note: '1× Top Set (8–10)', sets: [{ w: 0, r: 9 }] }
+    ]
+  },
+  {
+    id: 'pdf-sync-bg-d',
+    name: 'Blood & Guts · D (Nohy – šetrné)',
+    entries: [
+      { name: 'Předkopávání na stroji (předvyčerpání)', note: '1× Top Set (10–12) + 1× Back-off', sets: [{ w: 0, r: 11 }, { w: 0, r: 14 }] },
+      { name: 'Šikmý Legpress (45°) / Pendulum', note: '1× Top Set (8–10) + 1× Back-off 85%', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
+      { name: 'Zakopávání vsedě na stroji', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
+      { name: 'Výpony na lýtka v legpressu / vestoje', note: '1× Top Set (10–12) + Rest-Pause', sets: [{ w: 0, r: 12 }, { w: 0, r: 15 }] }
+    ]
+  },
+  {
+    id: 'pdf-sync-ul-a',
+    name: 'Upper / Lower · Upper A (Síla & Hypertrofie)',
+    entries: [
+      { name: 'Incline dumbbell press', note: 'TOP SET 5–7 · BACK-OFF 8–10', sets: [{ w: 0, r: 6 }, { w: 0, r: 9 }] },
+      { name: 'ISO-Lateral wide pulldown', note: 'TOP SET 6–8 · BACK-OFF 8–10', sets: [{ w: 0, r: 7 }, { w: 0, r: 9 }] },
+      { name: 'Přítahy s oporou hrudníku (Prime)', note: 'TOP SET 6–8 · BACK-OFF 10–12', sets: [{ w: 0, r: 7 }, { w: 0, r: 11 }] },
+      { name: 'Upažování na stroji vsedě', note: '2× pracovní série (10–14)', sets: [{ w: 0, r: 12 }, { w: 0, r: 14 }] }
+    ]
+  },
+  {
+    id: 'pdf-sync-ul-b',
+    name: 'Upper / Lower · Upper B (Ramena & Paže)',
+    entries: [
+      { name: 'Tlaky na ramena (Prime / Hammer)', note: 'TOP SET 6–8 · BACK-OFF 9–11', sets: [{ w: 0, r: 7 }, { w: 0, r: 10 }] },
+      { name: 'Hammer ISO-Lateral High Row', note: 'TOP SET 7–9 · BACK-OFF 10–12', sets: [{ w: 0, r: 8 }, { w: 0, r: 11 }] },
+      { name: 'Pec-Deck (stroj)', note: '2× pracovní série (10–12)', sets: [{ w: 0, r: 11 }, { w: 0, r: 12 }] },
+      { name: 'Biceps na Scottově lavici + Triceps kladka', note: 'Supersérie · 2× 8–12', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] }
+    ]
+  }
+];
+
+function syncBuiltinPdfRoutinesIntoNativeStore() {
+  if (routinesSyncedOnce) return;
+  try {
+    const store = window.__repapexStoreRef;
+    if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
+      const S = store.getState().S || {};
+      const curRoutines = Array.isArray(S.routines) ? S.routines : [];
+      const missing = BUILTIN_PDF_ROUTINES.filter(
+        (fr) => !curRoutines.some((cr) => cr && (cr.id === fr.id || cr.name === fr.name))
+      );
+      if (missing.length > 0) {
+        store.getState().update((draft) => {
+          if (!Array.isArray(draft.routines)) draft.routines = [];
+          for (const fr of missing) {
+            if (draft.routines.some((cr) => cr && (cr.id === fr.id || cr.name === fr.name))) continue;
+            draft.routines.push({
+              id: fr.id,
+              name: fr.name,
+              entries: fr.entries.map((e, idx) => buildNativeCompatibleEntry(draft, e.name, e.note, e.sets, idx))
+            });
+          }
+        });
+      }
+      routinesSyncedOnce = true;
+    }
+  } catch {}
+}
 
 function calcE1RM(weight, reps) {
   if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(reps) || reps <= 0) return 0;
@@ -481,7 +655,158 @@ function syncCardHud(card, heading) {
 }
 
 /* ==========================================================================
-   Smart Split Quiz & Exercise Pattern Builder (inspirovano TitanGoat Lift)
+   Bezpecne ulozeni PDF planu do nativnich Sestav (S.routines) bez padu Reactu
+   ========================================================================== */
+function parsePdfWorkoutFromScreen(container) {
+  const titleCandidates = Array.from(container.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
+    const t = (el.textContent || '').trim();
+    return t.length >= 4 && t.length <= 90 && /Týden|Upper|Lower|Push|Pull|Fullbody|Blood|Den \d+|Trénink/i.test(t) && el.children.length === 0;
+  });
+  const workoutTitle = titleCandidates[0] ? titleCandidates[0].textContent.trim() : 'PDF Trénink';
+
+  const exHeaders = Array.from(container.querySelectorAll('h1, h2, h3, h4, div, span, strong')).filter((el) => {
+    const t = (el.textContent || '').trim();
+    return /^\d+\.\s+[A-Za-zÁ-Žá-ž]/.test(t) && !/Zahřívací|Pracovní|SÉRIE/i.test(t) && el.children.length === 0;
+  });
+
+  const entries = [];
+  for (const h of exHeaders) {
+    const rawName = h.textContent.trim().replace(/^\d+\.\s*/, '').trim();
+    const card = h.closest('div, section, article') || h.parentElement;
+    const cardText = card ? card.innerText || card.textContent || '' : '';
+    const lines = cardText.split('\n').map((l) => l.trim()).filter(Boolean);
+
+    const sets = [];
+    for (const line of lines) {
+      const m = line.match(/^\d+\.\s*(Zahřívací|Pracovní)\s+(\d+)(?:\s*[-–]\s*(\d+))?/i);
+      if (m) {
+        const isWarmup = /zahřívací/i.test(m[1]);
+        const targetReps = Number(m[3] || m[2]) || 8;
+        sets.push({ w: 0, r: targetReps, warmup: isWarmup });
+      }
+    }
+
+    if (!sets.length) {
+      sets.push({ w: 0, r: 8, warmup: false }, { w: 0, r: 10, warmup: false });
+    }
+
+    const noteLines = lines.filter((l) => /SÉRIE|RPE|Sklon|kontrolovan|pauza/i.test(l));
+    entries.push({
+      name: rawName,
+      note: noteLines.join(' · '),
+      sets
+    });
+  }
+
+  return { workoutTitle, entries };
+}
+
+function savePdfWorkoutAsNativeRoutine(workoutTitle, rawEntries) {
+  if (!rawEntries.length) return false;
+  const now = Date.now();
+  const routineId = `pdf-routine-${now}`;
+
+  try {
+    const store = window.__repapexStoreRef;
+    if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
+      store.getState().update((draft) => {
+        if (!Array.isArray(draft.routines)) draft.routines = [];
+        const existingIdx = draft.routines.findIndex((r) => r && r.name === workoutTitle);
+        const builtEntries = rawEntries.map((e, idx) =>
+          buildNativeCompatibleEntry(draft, e.name, e.note, e.sets, idx)
+        );
+        if (existingIdx >= 0) {
+          draft.routines[existingIdx].entries = builtEntries;
+        } else {
+          draft.routines.push({
+            id: routineId,
+            name: workoutTitle,
+            entries: builtEntries
+          });
+        }
+      });
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
+/* ==========================================================================
+   Sjednoceni vzhledu externich vrstev ("Moje treninky" + "PDF plany")
+   ========================================================================== */
+function unifyAllExternalOverlays() {
+  for (const btn of document.querySelectorAll('button')) {
+    if (/^Moje tréninky$/i.test((btn.textContent || '').trim())) {
+      btn.classList.add('repapex-programs-fab');
+    }
+  }
+
+  const titleEl = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
+    (el) =>
+      el.offsetParent !== null &&
+      el.tagName !== 'BUTTON' &&
+      el.children.length === 0 &&
+      /^Moje tréninky$/i.test((el.textContent || '').trim())
+  );
+  if (titleEl) {
+    let overlay = titleEl;
+    while (overlay.parentElement && overlay.parentElement !== document.body && overlay.parentElement.id !== 'root') {
+      overlay = overlay.parentElement;
+    }
+    if (overlay && overlay !== document.body) {
+      overlay.classList.add('repapex-programs-root');
+
+      const tabBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+        /^(Kalendář|Historie|Sestavy|Progrese)$/i.test((b.textContent || '').trim())
+      );
+      if (tabBtns.length >= 2 && tabBtns[0].parentElement) {
+        tabBtns[0].parentElement.classList.add('repapex-prog-tabs');
+      }
+
+      const dayBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+        /^(?:[1-9]|[12][0-9]|3[01])$/.test((b.textContent || '').trim())
+      );
+      if (dayBtns.length >= 28 && dayBtns[0].parentElement) {
+        dayBtns[0].parentElement.classList.add('repapex-prog-calgrid');
+      }
+
+      overlay.querySelectorAll('button').forEach((b) => {
+        const t = (b.textContent || '').trim();
+        if (/^[x×✕]$/i.test(t)) {
+          b.classList.add('repapex-btn-close');
+        } else if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test(t)) {
+          b.classList.add('repapex-btn-primary');
+        }
+      });
+    }
+  }
+
+  const backBtn = Array.from(document.querySelectorAll('button')).find(
+    (b) => b.offsetParent !== null && /^Zpět$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 95
+  );
+  const closeBtn = Array.from(document.querySelectorAll('button')).find(
+    (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 95
+  );
+  if (backBtn && closeBtn) {
+    let headerRow = backBtn.parentElement;
+    while (headerRow && headerRow !== document.body && !headerRow.contains(closeBtn)) {
+      headerRow = headerRow.parentElement;
+    }
+    if (headerRow && headerRow !== document.body) {
+      headerRow.classList.add('repapex-pdf-topbar-fix');
+      let pdfRoot = headerRow;
+      while (pdfRoot.parentElement && pdfRoot.parentElement !== document.body && pdfRoot.parentElement.id !== 'root') {
+        pdfRoot = pdfRoot.parentElement;
+      }
+      if (pdfRoot && pdfRoot !== document.body) {
+        pdfRoot.classList.add('repapex-pdf-unified-root');
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Smart Split Quiz Builder (uklada sestavy pres buildNativeCompatibleEntry)
    ========================================================================== */
 const QUIZ_QUESTIONS = [
   {
@@ -509,25 +834,13 @@ const QUIZ_QUESTIONS = [
     ]
   },
   {
-    key: 'lowerPrio',
-    title: 'Kterou partii chceš na spodku zlepšit nejvíc?',
-    sub: 'Vyber hlavní důraz pro dolní polovinu těla.',
-    options: [
-      { val: 'quads', label: 'Přední stehna' },
-      { val: 'hams', label: 'Zadní stehna' },
-      { val: 'glutes', label: 'Zadek' },
-      { val: 'calves', label: 'Lýtka' },
-      { val: 'balancedLegs', label: 'Vyvážené celé nohy' }
-    ]
-  },
-  {
     key: 'legFocus',
     title: 'Jak moc chceš zlepšit nohy?',
     sub: 'Podle toho nastavíme rozložení dnů a objem.',
     options: [
-      { val: 'maintain', label: 'Nohy nejsou moje priorita – stačí mi je udržet' },
-      { val: 'moderate', label: 'Chci je zlepšit, ale nechci samostatný leg day' },
-      { val: 'high', label: 'Chci je výrazně zlepšit – klidně i samostatný leg day' }
+      { val: 'maintain', label: 'Nohy nejsou priorita – stačí udržet (šetrně ke kolenům)' },
+      { val: 'moderate', label: 'Chci je zlepšit v rámci tréninků vršku/spodku' },
+      { val: 'high', label: 'Chci samostatný Leg Day' }
     ]
   },
   {
@@ -537,16 +850,7 @@ const QUIZ_QUESTIONS = [
     options: [
       { val: 'beginner', label: 'Začínám / učím se techniku cviků' },
       { val: 'intermediate', label: 'Techniku zvládám, buduji sílu a objem' },
-      { val: 'advanced', label: 'Pokročilý (umím 0–2 RIR, Top Set + Back-off)' }
-    ]
-  },
-  {
-    key: 'style',
-    title: 'Co ti víc vyhovuje?',
-    sub: 'Tréninkový styl ovlivní frekvenci procvičení každé partie.',
-    options: [
-      { val: '2x', label: 'Větší objem sérií na sval za trénink, sval cvičíš 2× týdně' },
-      { val: '3x', label: 'Menší objem sérií na sval za trénink, ale sval cvičíš častěji (3× týdně)' }
+      { val: 'advanced', label: 'Pokročilý (0–2 RIR, Top Set + Back-off)' }
     ]
   }
 ];
@@ -554,84 +858,72 @@ const QUIZ_QUESTIONS = [
 const PATTERN_SLOTS = {
   inclinePress: {
     pattern: 'Horní hrudník · Tlakový vzorec (30°)',
-    muscle: 'Prsa',
     sets: 2,
     reps: '6–8 + 10–12 BO',
     exercises: ['Tlaky na šikmé lavici (Prime)', 'Hammer Strength Incline Press', 'Tlaky na multipressu (30°)', 'Tlaky s jednoručkami (30°)']
   },
   flatPress: {
     pattern: 'Střední hrudník · Horizontální tlak',
-    muscle: 'Prsa',
     sets: 2,
     reps: '6–8 + 10–12 BO',
     exercises: ['Tlaky na hrudník (Prime)', 'Hammer Strength Chest Press', 'Bench press na multipressu', 'Tlaky s JČ na rovné lavici']
   },
   chestFly: {
     pattern: 'Hrudník · Izolovaná addukce (streč)',
-    muscle: 'Prsa',
     sets: 2,
     reps: '10–14 + Rest-Pause',
     exercises: ['Pec-Deck (stroj)', 'Protisměrné kladky vsedě', 'Rozpažování s JČ na šikmé lavici']
   },
   latPulldown: {
     pattern: 'Šířka zad · Vertikální tah',
-    muscle: 'Záda',
     sets: 2,
     reps: '7–9 + 10–13 BO',
     exercises: ['Stahování horní kladky (Prime)', 'Hammer ISO-Lateral Pulldown', 'Stahování kladky neutrální úchop', 'Jednoruční kladka vkleče']
   },
   supportedRow: {
     pattern: 'Hloubka zad · Horizontální tah s oporou',
-    muscle: 'Záda',
     sets: 2,
     reps: '7–9 + 10–12 BO',
     exercises: ['Přítahy s oporou hrudníku (Prime)', 'Hammer ISO-Lateral Row', 'Střední kladka vsedě s oporou', 'Přítahy JČ s oporou o lavici']
   },
   shoulderPress: {
     pattern: 'Přední & střední delty · Vertikální tlak',
-    muscle: 'Ramena',
     sets: 2,
     reps: '6–9 + 10–12 BO',
     exercises: ['Tlaky na ramena (Prime)', 'Hammer Strength Shoulder Press', 'Tlaky na multipressu vsedě', 'Tlaky na ramena s JČ']
   },
   lateralRaise: {
     pattern: 'Střední delty · Abdukce ramene',
-    muscle: 'Ramena',
     sets: 3,
     reps: '12–15 + Rest-Pause',
     exercises: ['Upažování na stroji vsedě', 'Upažování spodní kladkou 1 rukou', 'Upažování s jednoručkami vsedě']
   },
   rearDelt: {
     pattern: 'Zadní delty · Horizontální abdukce',
-    muscle: 'Ramena',
     sets: 2,
     reps: '12–15',
     exercises: ['Reverse Pec-Deck', 'Protisměrné horní kladky', 'Upažování v předklonu s oporou čela']
   },
   bicepsCurl: {
     pattern: 'Biceps & brachialis · Flexe lokte',
-    muscle: 'Biceps',
     sets: 2,
     reps: '8–12 + Rest-Pause',
-    exercises: ['Biceps na Scottově lavici (stroj)', 'Bicepsový zdvih spodní kladka (EZ)', 'Zdvihy s jednoručkami na šikmé lavici', 'Kladivové zdvihy s JČ']
+    exercises: ['Biceps na Scottově lavici (stroj)', 'Bicepsový zdvih spodní kladka (EZ)', 'Zdvihy s jednoručkami na šikmé lavici']
   },
   tricepsExt: {
     pattern: 'Triceps · Extenze lokte',
-    muscle: 'Triceps',
     sets: 2,
     reps: '8–12 + Rest-Pause',
-    exercises: ['Tricepsový stroj / Dip Machine', 'Stahování horní kladky (lano / V)', 'Extenze nad hlavou na kladce', 'Francouzský tlak s JČ']
+    exercises: ['Tricepsový stroj / Dip Machine', 'Stahování horní kladky (lano / V)', 'Extenze nad hlavou na kladce']
   },
   quadsPress: {
     pattern: 'Přední stehna · Tlakový vzorec (šetrný ke kolenům)',
-    muscle: 'Nohy',
     sets: 2,
     reps: '8–10 + 12–15 BO',
-    exercises: ['Šikmý Legpress (45°)', 'Pendulum Squat / Hacken dřep', 'Bulharské dřepy s JČ (s oporou)', 'Předkopávání na stroji']
+    exercises: ['Šikmý Legpress (45°)', 'Pendulum Squat / Hacken dřep', 'Předkopávání na stroji']
   },
   hamsCurl: {
     pattern: 'Zadní stehna · Flexe kolene / Kyčelní ohyb',
-    muscle: 'Nohy',
     sets: 2,
     reps: '8–12',
     exercises: ['Zakopávání vsedě na stroji', 'Zakopávání vleže na stroji', 'Rumunský mrtvý tah s jednoručkami']
@@ -641,153 +933,41 @@ const PATTERN_SLOTS = {
 function generateSmartSplitPlan(ans) {
   const freq = Number(ans.freq) || 4;
   const legFocus = ans.legFocus || 'maintain';
-  const style = ans.style || '2x';
-  const upperPrio = ans.upperPrio || 'balancedUpper';
-  const isAdv = ans.level === 'advanced';
-
-  let splitName = 'Upper / Lower + 2× Fullbody';
-  let schedule = 'Po: Upper A · Út: Lower A · Čt: Fullbody A · So: Fullbody B';
-  let frequencyLabel = style === '3x' ? '3× frekvence vršku' : '2× frekvence partií';
+  let splitName = '4× Upper Push / Pull LVHI';
   let days = [];
 
-  if (freq === 2) {
-    splitName = '2× Fullbody LVHI (Top Set + Back-off)';
-    schedule = 'Po: Fullbody A · Čt: Fullbody B';
-    days = [
-      { name: 'Fullbody A (Důraz tlaky)', slots: ['inclinePress', 'latPulldown', 'lateralRaise', 'quadsPress', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Fullbody B (Důraz záda & ramena)', slots: ['supportedRow', 'flatPress', 'shoulderPress', 'hamsCurl', 'rearDelt', 'bicepsCurl'] }
-    ];
-  } else if (freq === 3) {
-    splitName = legFocus === 'maintain' ? 'Push / Pull / Upper-Mix (3× týdně)' : '3-denní Heavy Duty / Doggcrapp A-B-C';
-    schedule = 'Po: Trénink A · St: Trénink B · Pá: Trénink C';
+  if (freq <= 3) {
+    splitName = '3-denní Heavy Duty / Doggcrapp A-B-C';
     days = [
       { name: 'Trénink A (Prsa · Ramena · Triceps)', slots: ['inclinePress', 'chestFly', 'shoulderPress', 'lateralRaise', 'tricepsExt'] },
       { name: 'Trénink B (Záda · Zadní delty · Biceps)', slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
       { name: 'Trénink C (Nohy + Doplněk vršku)', slots: ['quadsPress', 'hamsCurl', 'flatPress', 'lateralRaise'] }
     ];
-  } else if (freq === 4 && legFocus === 'maintain') {
-    splitName = '4× Upper Push / Pull LVHI (Priorita vršek těla)';
-    schedule = 'Po: Push A · Út: Pull A · Čt: Push B · So: Pull B';
+  } else if (legFocus === 'maintain') {
+    splitName = '4× Upper Push / Pull LVHI (Priorita vršek)';
     days = [
       { name: 'Push A (Hrudník & Střední delty)', slots: ['inclinePress', 'flatPress', 'lateralRaise', 'tricepsExt', 'quadsPress'] },
       { name: 'Pull A (Šířka & Hloubka zad)', slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
       { name: 'Push B (Ramena & Horní hrudník)', slots: ['shoulderPress', 'inclinePress', 'chestFly', 'lateralRaise', 'tricepsExt'] },
       { name: 'Pull B (Záda & Zadní řetězec)', slots: ['supportedRow', 'latPulldown', 'hamsCurl', 'rearDelt', 'bicepsCurl'] }
     ];
-  } else if (freq === 4) {
+  } else {
     splitName = 'Upper / Lower + 2× Fullbody';
-    schedule = 'Po: Upper A · Út: Lower A · Čt: Fullbody A · So: Fullbody B';
     days = [
       { name: 'Upper A (Vrch těla)', slots: ['inclinePress', 'latPulldown', 'supportedRow', 'lateralRaise', 'bicepsCurl', 'tricepsExt'] },
       { name: 'Lower A (Nohy)', slots: ['quadsPress', 'hamsCurl', 'lateralRaise', 'rearDelt'] },
       { name: 'Fullbody A (Víc vrchu)', slots: ['flatPress', 'latPulldown', 'shoulderPress', 'hamsCurl', 'bicepsCurl'] },
       { name: 'Fullbody B (Víc spodku & paží)', slots: ['quadsPress', 'supportedRow', 'chestFly', 'tricepsExt', 'rearDelt'] }
     ];
-  } else {
-    splitName = '5× Push / Pull / Legs / Upper / Lower';
-    schedule = 'Po: Push · Út: Pull · St: Legs · Pá: Upper · So: Lower';
-    days = [
-      { name: 'Push (Prsa · Ramena · Triceps)', slots: ['inclinePress', 'flatPress', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Pull (Záda · Zadní delty · Biceps)', slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: 'Legs (Nohy)', slots: ['quadsPress', 'hamsCurl'] },
-      { name: 'Upper (Komplexní vršek)', slots: ['shoulderPress', 'supportedRow', 'chestFly', 'lateralRaise', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Lower & Doplněk', slots: ['quadsPress', 'hamsCurl', 'rearDelt'] }
-    ];
   }
 
-  // Prioritizace podle odpovedi na horni cast tela
-  const prioSlotMap = {
-    chest: 'chestFly',
-    backWidth: 'latPulldown',
-    backThick: 'supportedRow',
-    shoulders: 'lateralRaise',
-    arms: 'bicepsCurl'
-  };
-  const extraSlot = prioSlotMap[upperPrio];
-  if (extraSlot && days[0] && !days[0].slots.includes(extraSlot)) {
-    days[0].slots.unshift(extraSlot);
-  }
-
-  // Vypocet tydenniho objemu efektivnich serii na partie (vc. 2x stimulu pro pokrocile)
-  const volumeMap = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0 };
-  const intensityBonus = isAdv ? 1 : 0;
-  for (const d of days) {
-    for (const sk of d.slots) {
-      const def = PATTERN_SLOTS[sk];
-      if (def && Object.prototype.hasOwnProperty.call(volumeMap, def.muscle)) {
-        volumeMap[def.muscle] += def.sets + intensityBonus;
-      }
-    }
-  }
-
-  return {
-    splitName,
-    schedule,
-    frequencyLabel,
-    freq,
-    days,
-    volumeMap
-  };
-}
-
-function saveGeneratedPlanToRepApex(plan, chosenExercises) {
-  const routinesToCreate = plan.days.map((day, dIdx) => ({
-    id: `smart-routine-${Date.now()}-${dIdx}`,
-    name: day.name,
-    entries: day.slots.map((slotKey, sIdx) => {
-      const def = PATTERN_SLOTS[slotKey];
-      const exName = chosenExercises[`${dIdx}-${sIdx}`] || def.exercises[0];
-      return {
-        id: `smart-ex-${dIdx}-${sIdx}-${Math.random().toString(36).slice(2, 6)}`,
-        name: exName,
-        note: `${def.pattern} · ${def.reps}`,
-        sets: Array.from({ length: def.sets }, () => ({ w: '', r: '', done: false }))
-      };
-    })
-  }));
-
-  // 1. Pokus o zapis primo do Zustand storu (S.routines)
-  let savedToStore = false;
-  try {
-    const mod = window.__repapexStoreRef;
-    if (mod && typeof mod.getState === 'function') {
-      mod.getState().update((draft) => {
-        if (!Array.isArray(draft.routines)) draft.routines = [];
-        draft.routines.push(...routinesToCreate);
-      });
-      savedToStore = true;
-    }
-  } catch {}
-
-  // 2. Zalozni / primy zapis do localStorage (gym_state_v1)
-  if (!savedToStore) {
-    try {
-      const raw = localStorage.getItem('gym_state_v1');
-      if (raw) {
-        const st = JSON.parse(raw);
-        if (!Array.isArray(st.routines)) st.routines = [];
-        st.routines.push(...routinesToCreate);
-        st._ts = Date.now();
-        localStorage.setItem('gym_state_v1', JSON.stringify(st));
-      }
-    } catch {}
-  }
-
-  localStorage.setItem('repapex_last_smart_split', JSON.stringify({ plan, chosenExercises, at: Date.now() }));
+  return { splitName, freq, days };
 }
 
 function openSmartSplitBuilder() {
   if (document.getElementById('repapex-split-modal')) return;
-
-  let step = 0; // 0..5 otazky, 6 = vysledny split a vyber cviku
-  const answers = {
-    freq: 4,
-    upperPrio: 'chest',
-    lowerPrio: 'quads',
-    legFocus: 'maintain',
-    level: 'advanced',
-    style: '2x'
-  };
+  let step = 0;
+  const answers = { freq: 4, upperPrio: 'chest', legFocus: 'maintain', level: 'advanced' };
   const chosenExercises = {};
 
   const modal = document.createElement('div');
@@ -841,9 +1021,6 @@ function openSmartSplitBuilder() {
 
       modal.querySelectorAll('.repapex-split-opt').forEach((btn) => {
         btn.addEventListener('click', () => {
-          try {
-            navigator.vibrate?.(12);
-          } catch {}
           const rawVal = btn.getAttribute('data-val');
           answers[q.key] = q.key === 'freq' ? Number(rawVal) : rawVal;
           renderModal();
@@ -851,18 +1028,13 @@ function openSmartSplitBuilder() {
       });
 
       modal.querySelector('#repapex-sq-next')?.addEventListener('click', () => {
-        try {
-          navigator.vibrate?.(15);
-        } catch {}
         step++;
         renderModal();
       });
       return;
     }
 
-    // Vysledny split + interaktivni vyber cviku podle pohybovych vzorcu a frekvence
     const plan = generateSmartSplitPlan(answers);
-
     modal.innerHTML = `
       <div class="repapex-split-top">
         <button type="button" class="repapex-split-iconbtn" id="repapex-sq-back" aria-label="Zpět na kvíz">‹</button>
@@ -871,30 +1043,12 @@ function openSmartSplitBuilder() {
       </div>
       <div class="repapex-split-body">
         <div class="repapex-split-card">
-          <div style="font-size:19px;font-weight:800;color:#ffffff;">${plan.splitName}</div>
+          <div style="font-size:18px;font-weight:800;color:#ffffff;">${plan.splitName}</div>
           <div class="repapex-split-badges">
-            <span class="repapex-split-tag">${plan.frequencyLabel}</span>
-            <span class="repapex-split-tag is-neutral">${plan.freq} tréninky / týden</span>
+            <span class="repapex-split-tag">${plan.freq} tréninky / týden</span>
             <span class="repapex-split-tag is-neutral">Top Set + Back-off 87%</span>
           </div>
-          <div style="font-size:12.5px;color:#d4d4d8;line-height:1.4;">${plan.schedule}</div>
         </div>
-
-        <div class="repapex-split-card">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#a1a1aa;">Týdenní stimul podle svalů (efektivní série)</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-            ${Object.entries(plan.volumeMap)
-              .map(
-                ([m, s]) => `
-                <div style="padding:8px;border-radius:10px;background:#111113;border:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;font-size:12px;">
-                  <span style="color:#a1a1aa;">${m}</span>
-                  <strong style="color:#ffffff;">${s}</strong>
-                </div>`
-              )
-              .join('')}
-          </div>
-        </div>
-
         ${plan.days
           .map(
             (day, dIdx) => `
@@ -927,7 +1081,7 @@ function openSmartSplitBuilder() {
           .join('')}
       </div>
       <div class="repapex-split-footer">
-        <button type="button" class="repapex-split-cta" id="repapex-sq-save">Uložit plán do RepApexu (${plan.days.length} dny)</button>
+        <button type="button" class="repapex-split-cta" id="repapex-sq-save">Uložit plán do Sestav (${plan.days.length} dny)</button>
       </div>
     `;
 
@@ -939,9 +1093,6 @@ function openSmartSplitBuilder() {
 
     modal.querySelectorAll('.repapex-split-exchip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        try {
-          navigator.vibrate?.(10);
-        } catch {}
         const selKey = chip.getAttribute('data-sel');
         const exLabel = chip.getAttribute('data-ex');
         if (selKey && exLabel) {
@@ -953,24 +1104,40 @@ function openSmartSplitBuilder() {
 
     modal.querySelector('#repapex-sq-save')?.addEventListener('click', (ev) => {
       const btn = ev.currentTarget;
-      saveGeneratedPlanToRepApex(plan, chosenExercises);
       try {
-        navigator.vibrate?.([40, 40, 80]);
+        const store = window.__repapexStoreRef;
+        if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
+          store.getState().update((draft) => {
+            if (!Array.isArray(draft.routines)) draft.routines = [];
+            plan.days.forEach((day, dIdx) => {
+              const builtEntries = day.slots.map((slotKey, sIdx) => {
+                const def = PATTERN_SLOTS[slotKey];
+                const exName = chosenExercises[`${dIdx}-${sIdx}`] || def.exercises[0];
+                const sets = Array.from({ length: def.sets }, () => ({ w: 0, r: 8, warmup: false }));
+                return buildNativeCompatibleEntry(draft, exName, `${def.pattern} · ${def.reps}`, sets, sIdx);
+              });
+              draft.routines.push({
+                id: `smart-routine-${Date.now()}-${dIdx}`,
+                name: day.name,
+                entries: builtEntries
+              });
+            });
+          });
+        }
       } catch {}
-      btn.textContent = 'Plán uložen do Sestav ✓';
+
+      btn.textContent = 'Uloženo v Sestavách ✓';
       btn.style.background = '#10b981';
       setTimeout(() => {
         modal.remove();
-        location.reload();
-      }, 950);
+      }, 850);
     });
   }
 
   renderModal();
 }
 
-function ensureSmartSplitTriggers() {
-  // 1. Plovouci tlacitko vlevo dole (symetricky vuci "Moje treninky" vpravo dole)
+function ensureSmartSplitFab() {
   if (!document.getElementById('repapex-quiz-fab')) {
     const fab = document.createElement('button');
     fab.id = 'repapex-quiz-fab';
@@ -982,62 +1149,15 @@ function ensureSmartSplitTriggers() {
   }
 }
 
-function unifyProgramsUi() {
-  for (const btn of document.querySelectorAll('button')) {
-    if (/^Moje tréninky$/i.test((btn.textContent || '').trim())) {
-      btn.classList.add('repapex-programs-fab');
-    }
-  }
-
-  const titleEl = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
-    (el) =>
-      el.offsetParent !== null &&
-      el.tagName !== 'BUTTON' &&
-      el.children.length === 0 &&
-      /^Moje tréninky$/i.test((el.textContent || '').trim())
-  );
-  if (!titleEl) return;
-
-  let overlay = titleEl;
-  while (overlay.parentElement && overlay.parentElement !== document.body && overlay.parentElement.id !== 'root') {
-    overlay = overlay.parentElement;
-  }
-  if (!overlay || overlay === document.body) return;
-
-  overlay.classList.add('repapex-programs-root');
-
-  const tabBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
-    /^(Kalendář|Historie|Sestavy|Progrese)$/i.test((b.textContent || '').trim())
-  );
-  if (tabBtns.length >= 2 && tabBtns[0].parentElement) {
-    tabBtns[0].parentElement.classList.add('repapex-prog-tabs');
-  }
-
-  const dayBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
-    /^(?:[1-9]|[12][0-9]|3[01])$/.test((b.textContent || '').trim())
-  );
-  if (dayBtns.length >= 28 && dayBtns[0].parentElement) {
-    dayBtns[0].parentElement.classList.add('repapex-prog-calgrid');
-  }
-
-  overlay.querySelectorAll('button').forEach((b) => {
-    const t = (b.textContent || '').trim();
-    if (/^[x×✕]$/i.test(t)) {
-      b.classList.add('repapex-btn-close');
-    } else if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test(t)) {
-      b.classList.add('repapex-btn-primary');
-    }
-  });
-}
-
 function syncAllCards() {
+  syncBuiltinPdfRoutinesIntoNativeStore();
   const pairs = findExerciseCards();
   syncSessionSummaryBar(pairs);
   for (const { card, heading } of pairs) {
     syncCardHud(card, heading);
   }
-  unifyProgramsUi();
-  ensureSmartSplitTriggers();
+  unifyAllExternalOverlays();
+  ensureSmartSplitFab();
 }
 
 function scheduleSync() {
@@ -1049,6 +1169,49 @@ function scheduleSync() {
   });
 }
 
+// Zachyceni "Zahajit trenink" / "Ulozit do sestav" v PDF okne -> ulozi jako validni nativni sestavu a otevre vyber sestav (0 padu Reactu)
+window.addEventListener(
+  'click',
+  (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    const label = (btn.textContent || '').trim();
+    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
+
+    const pageText = document.body.innerText || '';
+    if (!/Back-off váha|Pokyny pro tento týden|Pokyny k tréninku|Nejprve načtěte plán/i.test(pageText)) return;
+
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(document.body);
+    if (!entries.length) return;
+
+    const ok = savePdfWorkoutAsNativeRoutine(workoutTitle, entries);
+    if (ok) {
+      try {
+        navigator.vibrate?.([30, 40, 70]);
+      } catch {}
+      btn.textContent = 'Uloženo v Sestavách ✓';
+      btn.style.background = '#10b981';
+      btn.style.borderColor = '#10b981';
+      btn.style.color = '#ffffff';
+
+      if (/^Zahájit trénink$/i.test(label)) {
+        setTimeout(() => {
+          const closeBtn = Array.from(document.querySelectorAll('button')).find(
+            (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim())
+          );
+          closeBtn?.click();
+          location.hash = '#/plan';
+        }, 450);
+      }
+    }
+  },
+  true
+);
+
+// Automaticky casovac pauzy po odskrtnuti serie
 document.addEventListener(
   'click',
   (ev) => {
@@ -1081,6 +1244,7 @@ async function initRepApexHud() {
   syncAllCards();
   observer.observe(document.body, { childList: true, subtree: true });
   setInterval(() => {
+    unifyAllExternalOverlays();
     document.querySelectorAll('.repapex-rest-footer').forEach((footer) => {
       if (!footer.hidden && footer.parentElement) {
         updateRestFooterVisual(footer.parentElement, footer);
@@ -1094,558 +1258,3 @@ if (document.readyState === 'loading') {
 } else {
   initRepApexHud();
 }
-// ============================================================================
-// 1-Click spusteni tréninku z "Tréninkové plány z PDF" bez chyby "Nejprve načtěte plán"
-// ============================================================================
-function parsePdfWorkoutFromScreen(container) {
-  const titleCandidates = Array.from(container.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
-    const t = (el.textContent || '').trim();
-    return t.length >= 4 && t.length <= 90 && /Týden|Upper|Lower|Push|Pull|Fullbody|Trénink/i.test(t) && el.children.length === 0;
-  });
-  const workoutTitle = titleCandidates[0] ? titleCandidates[0].textContent.trim() : 'PDF Trénink';
-
-  // Najdeme karty cviku (obsahuji nadpis s poradovym cislem napr. "1. Incline dumbbell press")
-  const exHeaders = Array.from(container.querySelectorAll('h1, h2, h3, h4, div, span, strong')).filter((el) => {
-    const t = (el.textContent || '').trim();
-    return /^\d+\.\s+[A-Za-zÁ-Žá-ž]/.test(t) && !/Zahřívací|Pracovní|SÉRIE/i.test(t) && el.children.length === 0;
-  });
-
-  const entries = [];
-  for (const h of exHeaders) {
-    const rawName = h.textContent.trim().replace(/^\d+\.\s*/, '').trim();
-    const card = h.closest('div, section, article') || h.parentElement;
-    const cardText = card ? card.innerText || card.textContent || '' : '';
-    const lines = cardText.split('\n').map((l) => l.trim()).filter(Boolean);
-
-    const sets = [];
-    for (const line of lines) {
-      const m = line.match(/^\d+\.\s*(Zahřívací|Pracovní)\s+(\d+)(?:\s*[-–]\s*(\d+))?/i);
-      if (m) {
-        const isWarmup = /zahřívací/i.test(m[1]);
-        const targetReps = Number(m[3] || m[2]) || 8;
-        sets.push({
-          w: '',
-          r: targetReps,
-          done: false,
-          ...(isWarmup ? { warmup: true, phase: 'warmup' } : {})
-        });
-      }
-    }
-
-    if (!sets.length) {
-      sets.push({ w: '', r: 8, done: false }, { w: '', r: 10, done: false });
-    }
-
-    const noteLines = lines.filter((l) => /SÉRIE|RPE|Sklon|kontrolovan|pauza/i.test(l));
-    entries.push({
-      id: `pdf-ex-${Date.now()}-${entries.length}-${Math.random().toString(36).slice(2, 6)}`,
-      name: rawName,
-      note: noteLines.join(' · '),
-      sets
-    });
-  }
-
-  return { workoutTitle, entries };
-}
-
-function launchParsedPdfWorkout(workoutTitle, entries, saveAsRoutineOnly = false) {
-  if (!entries.length) return false;
-  const now = Date.now();
-  const todayStr = new Date().toISOString().slice(0, 10);
-
-  const newRoutine = {
-    id: `pdf-routine-${now}`,
-    name: workoutTitle,
-    entries: JSON.parse(JSON.stringify(entries))
-  };
-
-  const activeSession = {
-    id: `pdf-active-${now}`,
-    d: todayStr,
-    start: now,
-    cur: 0,
-    routineId: newRoutine.id,
-    routineIds: [newRoutine.id],
-    name: workoutTitle,
-    entries: JSON.parse(JSON.stringify(entries))
-  };
-
-  let applied = false;
-  try {
-    const store = window.__repapexStoreRef;
-    if (store && typeof store.getState === 'function') {
-      store.getState().update((draft) => {
-        if (!Array.isArray(draft.routines)) draft.routines = [];
-        if (!draft.routines.some((r) => r && r.name === workoutTitle)) {
-          draft.routines.push(newRoutine);
-        }
-        if (!saveAsRoutineOnly) {
-          draft.active = activeSession;
-        }
-      });
-      applied = true;
-    }
-  } catch {}
-
-  if (!applied) {
-    try {
-      const raw = localStorage.getItem('gym_state_v1');
-      if (raw) {
-        const st = JSON.parse(raw);
-        if (!Array.isArray(st.routines)) st.routines = [];
-        if (!st.routines.some((r) => r && r.name === workoutTitle)) {
-          st.routines.push(newRoutine);
-        }
-        if (!saveAsRoutineOnly) {
-          st.active = activeSession;
-        }
-        st._ts = now;
-        localStorage.setItem('gym_state_v1', JSON.stringify(st));
-        applied = true;
-      }
-    } catch {}
-  }
-
-  if (applied && !saveAsRoutineOnly) {
-    location.hash = '#/workout';
-    setTimeout(() => {
-      if (!/workout/i.test(location.hash || '')) location.reload();
-    }, 150);
-  }
-  return applied;
-}
-
-// Zachyceni tlacitek "Zahajit trenink" / "Ulozit do sestav" v PDF okne a safe-area oprava
-document.addEventListener(
-  'click',
-  (ev) => {
-    const btn = ev.target.closest('button');
-    if (!btn) return;
-    const label = (btn.textContent || '').trim();
-    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
-
-    const overlay = btn.closest('div[style*="position: fixed"], div[style*="inset: 0"]') || document.body;
-    const isPdfView = /Back-off váha|Pokyny pro tento týden|Nejprve načtěte plán/i.test(overlay.innerText || '');
-    if (!isPdfView) return;
-
-    ev.preventDefault();
-    ev.stopImmediatePropagation();
-
-    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(overlay);
-    const onlySave = /^Uložit do sestav$/i.test(label);
-    const ok = launchParsedPdfWorkout(workoutTitle, entries, onlySave);
-    if (ok) {
-      try {
-        navigator.vibrate?.([30, 40, 60]);
-      } catch {}
-      if (onlySave) {
-        btn.textContent = 'Uloženo v Sestavách ✓';
-        btn.style.background = '#10b981';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#ffffff';
-      } else {
-        // Zavreme prekryvne okno, pokud zustalo otevrene
-        const closeBtn = Array.from(overlay.querySelectorAll('button')).find((b) => /^Zavřít$/i.test((b.textContent || '').trim()));
-        closeBtn?.click();
-      }
-    }
-  },
-  true
-);
-
-setInterval(() => {
-  const pdfEl = Array.from(document.querySelectorAll('div, section')).find(
-    (el) =>
-      el.offsetParent !== null &&
-      getComputedStyle(el).position === 'fixed' &&
-      /Back-off váha|Pokyny pro tento týden/i.test(el.innerText || '')
-  );
-  if (pdfEl) pdfEl.classList.add('repapex-pdf-overlay');
-}, 400);
-// ============================================================================
-// Seznam vsech PDF programu na obrazovce "Spustit trenink" + aktivni rotace
-// ============================================================================
-const STORAGE_ACTIVE_PDF_PROG = 'repapex_active_pdf_program_id';
-const STORAGE_LAST_PDF_DAY_IDX = 'repapex_last_pdf_day_idx';
-const STORAGE_CUSTOM_PDF_PROGS = 'repapex_saved_pdf_programs_v1';
-
-const BUILTIN_PDF_PROGRAMS = [
-  {
-    id: 'blood-and-guts',
-    title: 'Blood & Guts (Dorian Yates HIT)',
-    subtitle: '4 dny (A · B · C · D) · 1× Top Set do selhání + Back-off',
-    days: [
-      {
-        code: 'A',
-        name: 'Trénink A · Prsa & Biceps',
-        focus: 'Šikmé tlaky · Rovné tlaky · Rozpažování · Biceps',
-        entries: [
-          { name: 'Tlaky na šikmé lavici (Smith / Prime)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Tlaky na hrudník (Hammer / Prime)', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Pec-Deck / Rozpažování na šikmé lavici', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Bicepsový zdvih s jednoručkami na šikmé', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Biceps na Scottově lavici (stroj)', note: '1× Top Set do selhání (8–10)', sets: [{ w: '', r: 9, done: false }] }
-        ]
-      },
-      {
-        code: 'B',
-        name: 'Trénink B · Záda & Zadní delty',
-        focus: 'Pullover · Stahování kladky · Přítahy s oporou · Zadní ramena',
-        entries: [
-          { name: 'Nautilus / Kladkový Pullover', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Stahování horní kladky podhmatem / úzko', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Přítahy s oporou hrudníku (Prime / Hammer)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Reverse Pec-Deck (zadní delty)', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Hyperextenze / Zakopávání vleže', note: '1× Top Set (8–10)', sets: [{ w: '', r: 10, done: false }] }
-        ]
-      },
-      {
-        code: 'C',
-        name: 'Trénink C · Ramena & Triceps',
-        focus: 'Tlaky na ramena · Upažování · Stahování kladky · Francouzský tlak',
-        entries: [
-          { name: 'Tlaky na ramena (Prime / Smith)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Upažování na stroji / s jednoručkami', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Upažování spodní kladkou 1 rukou', note: '1× Top Set (8–10)', sets: [{ w: '', r: 10, done: false }] },
-          { name: 'Stahování horní kladky (triceps)', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: '', r: 9, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Francouzský tlak / Dip Machine', note: '1× Top Set (8–10)', sets: [{ w: '', r: 9, done: false }] }
-        ]
-      },
-      {
-        code: 'D',
-        name: 'Trénink D · Nohy (šetrné ke kolenům a bedrům)',
-        focus: 'Předkopávání · Legpress 45° · Zakopávání · Lýtka',
-        entries: [
-          { name: 'Předkopávání na stroji (předvyčerpání)', note: '1× Top Set (10–12) + 1× Back-off', sets: [{ w: '', r: 11, done: false }, { w: '', r: 14, done: false }] },
-          { name: 'Šikmý Legpress (45°) / Pendulum', note: '1× Top Set (8–10) + 1× Back-off 85%', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Zakopávání vsedě na stroji', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Výpony na lýtka v legpressu / vestoje', note: '1× Top Set (10–12) + Rest-Pause', sets: [{ w: '', r: 12, done: false }, { w: '', r: 15, done: false }] }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'upper-lower-power',
-    title: 'Upper / Lower · Síla & Hypertrofie',
-    subtitle: '4 dny (Upper A · Lower A · Upper B · Lower B) · Top Set + Back-off',
-    days: [
-      {
-        code: 'A',
-        name: 'Upper A · Síla, Prsa, Záda & Boční delty',
-        focus: 'Incline tlak · Wide Pulldown · Row · Lateral Raise',
-        entries: [
-          { name: 'Incline dumbbell press', note: 'TOP SET 5–7 opak. · BACK-OFF 8–10 opak.', sets: [{ w: '', r: 6, done: false }, { w: '', r: 9, done: false }] },
-          { name: 'ISO-Lateral wide pulldown', note: 'TOP SET 6–8 opak. · BACK-OFF 8–10 opak.', sets: [{ w: '', r: 7, done: false }, { w: '', r: 9, done: false }] },
-          { name: 'Přítahy s oporou hrudníku (Prime)', note: 'TOP SET 6–8 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 7, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Upažování na stroji vsedě', note: '2× pracovní série (10–14 opak.)', sets: [{ w: '', r: 12, done: false }, { w: '', r: 14, done: false }] }
-        ]
-      },
-      {
-        code: 'B',
-        name: 'Lower A · Kvadricepsy & Hamstringy',
-        focus: 'Legpress · Zakopávání · Předkopávání · Lýtka',
-        entries: [
-          { name: 'Šikmý Legpress (45°)', note: 'TOP SET 6–8 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 8, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Zakopávání vsedě na stroji', note: 'TOP SET 8–10 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 9, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Předkopávání na stroji', note: '2× pracovní série + Rest-Pause', sets: [{ w: '', r: 12, done: false }, { w: '', r: 14, done: false }] }
-        ]
-      },
-      {
-        code: 'C',
-        name: 'Upper B · Ramena, Horní záda & Paže',
-        focus: 'Shoulder Press · High Row · Pec-Deck · Biceps + Triceps',
-        entries: [
-          { name: 'Tlaky na ramena (Prime / Hammer)', note: 'TOP SET 6–8 opak. · BACK-OFF 9–11 opak.', sets: [{ w: '', r: 7, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Hammer ISO-Lateral High Row', note: 'TOP SET 7–9 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 8, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Pec-Deck (stroj)', note: '2× pracovní série (10–12 opak.)', sets: [{ w: '', r: 11, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Biceps na Scottově lavici + Triceps kladka', note: 'Supersérie · 2× 8–12 opak.', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] }
-        ]
-      },
-      {
-        code: 'D',
-        name: 'Lower B · Zadní řetězec & Doplněk',
-        focus: 'Rumunský tah JČ · Pendulum Squat · Lýtka',
-        entries: [
-          { name: 'Rumunský mrtvý tah s jednoručkami', note: 'TOP SET 8–10 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 9, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Pendulum Squat / Hacken dřep', note: 'TOP SET 8–10 opak. · BACK-OFF 10–12 opak.', sets: [{ w: '', r: 9, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Výpony na lýtka vsedě / vestoje', note: '2× 12–15 opak.', sets: [{ w: '', r: 14, done: false }, { w: '', r: 15, done: false }] }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'push-pull-lvhi',
-    title: '4× Push / Pull LVHI (Priorita vršek)',
-    subtitle: '4 dny (Push A · Pull A · Push B · Pull B) · 0–1 RIR',
-    days: [
-      {
-        code: 'A',
-        name: 'Push A · Hrudník & Střední delty',
-        focus: 'Incline Press · Flat Press · Lateral Raise · Triceps',
-        entries: [
-          { name: 'Tlaky na šikmé lavici (Prime)', note: 'TOP SET 6–8 · BACK-OFF 87%', sets: [{ w: '', r: 7, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Hammer Strength Chest Press', note: 'TOP SET 7–9 · BACK-OFF 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Upažování na stroji vsedě', note: '2× 12–15 + Rest-Pause', sets: [{ w: '', r: 13, done: false }, { w: '', r: 15, done: false }] },
-          { name: 'Stahování horní kladky (triceps)', note: '2× 8–12', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] }
-        ]
-      },
-      {
-        code: 'B',
-        name: 'Pull A · Šířka & Hloubka zad',
-        focus: 'Pulldown · Chest-Supported Row · Rear Delt · Biceps',
-        entries: [
-          { name: 'Stahování horní kladky (Prime)', note: 'TOP SET 6–8 · BACK-OFF 87%', sets: [{ w: '', r: 7, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Přítahy s oporou hrudníku (Prime)', note: 'TOP SET 7–9 · BACK-OFF 87%', sets: [{ w: '', r: 8, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Reverse Pec-Deck', note: '2× 12–15', sets: [{ w: '', r: 13, done: false }, { w: '', r: 15, done: false }] },
-          { name: 'Bicepsový zdvih spodní kladka (EZ)', note: '2× 8–12 + Rest-Pause', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] }
-        ]
-      },
-      {
-        code: 'C',
-        name: 'Push B · Ramena & Horní hrudník',
-        focus: 'Shoulder Press · Incline Press · Pec-Deck · Triceps',
-        entries: [
-          { name: 'Tlaky na ramena (Prime)', note: 'TOP SET 6–8 · BACK-OFF 87%', sets: [{ w: '', r: 7, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Hammer Strength Incline Press', note: 'TOP SET 8–10 · BACK-OFF 87%', sets: [{ w: '', r: 9, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Pec-Deck (stroj)', note: '2× 10–14', sets: [{ w: '', r: 12, done: false }, { w: '', r: 14, done: false }] },
-          { name: 'Extenze nad hlavou na kladce', note: '2× 10–12', sets: [{ w: '', r: 11, done: false }, { w: '', r: 12, done: false }] }
-        ]
-      },
-      {
-        code: 'D',
-        name: 'Pull B · Záda & Zadní řetězec',
-        focus: 'Hammer Row · Jednoruční kladka · Zakopávání · Biceps',
-        entries: [
-          { name: 'Hammer ISO-Lateral Row', note: 'TOP SET 6–8 · BACK-OFF 87%', sets: [{ w: '', r: 7, done: false }, { w: '', r: 10, done: false }] },
-          { name: 'Stahování horní kladky 1 rukou', note: '2× 8–11', sets: [{ w: '', r: 9, done: false }, { w: '', r: 11, done: false }] },
-          { name: 'Zakopávání vsedě na stroji', note: '2× 8–12', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] },
-          { name: 'Kladivové zdvihy s jednoručkami', note: '2× 8–12', sets: [{ w: '', r: 10, done: false }, { w: '', r: 12, done: false }] }
-        ]
-      }
-    ]
-  }
-];
-
-function getAllAvailablePdfPrograms() {
-  let saved = [];
-  try {
-    saved = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_PDF_PROGS) || '[]');
-    if (!Array.isArray(saved)) saved = [];
-  } catch {
-    saved = [];
-  }
-  const map = new Map();
-  for (const p of [...saved, ...BUILTIN_PDF_PROGRAMS]) {
-    if (p && p.id && !map.has(p.id)) map.set(p.id, p);
-  }
-  return Array.from(map.values());
-}
-
-function startPdfProgramDay(program, dayIdx) {
-  const day = program.days[dayIdx] || program.days[0];
-  if (!day) return;
-
-  // Ulozime tento program jako aktivni, aby zustal otevreny i pri pristim spusteni aplikace
-  localStorage.setItem(STORAGE_ACTIVE_PDF_PROG, program.id);
-  localStorage.setItem(STORAGE_LAST_PDF_DAY_IDX, String(dayIdx));
-
-  const fullTitle = `${program.title.split('(')[0].trim()} · ${day.name}`;
-  const formattedEntries = day.entries.map((e, idx) => ({
-    id: `pdf-ex-${program.id}-${day.code}-${idx}-${Date.now()}`,
-    name: e.name,
-    note: e.note || '',
-    sets: (e.sets || [{ w: '', r: 8, done: false }]).map((s) => ({
-      w: s.w ?? '',
-      r: s.r ?? 8,
-      done: false
-    }))
-  }));
-
-  launchParsedPdfWorkout(fullTitle, formattedEntries, false);
-}
-
-let openPdfProgId = localStorage.getItem(STORAGE_ACTIVE_PDF_PROG) || '';
-
-function renderPdfProgramsOnStartScreen() { document.getElementById('repapex-pdf-launcher')?.remove(); return;
-  // Detekce obrazovky "Spustit trenink" (obsahuje nadpis "Spustit trenink" a tlacitko "Treninkove plany z PDF")
-  const pdfBtn = Array.from(document.querySelectorAll('button')).find(
-    (b) => b.offsetParent !== null && /^Tréninkové plány z PDF$/i.test((b.textContent || '').trim())
-  );
-  const startHeading = Array.from(document.querySelectorAll('h1, h2, h3, div')).find(
-    (el) => el.offsetParent !== null && el.children.length === 0 && /^Spustit trénink$/i.test((el.textContent || '').trim())
-  );
-
-  if (!pdfBtn || !startHeading) {
-    document.getElementById('repapex-pdf-launcher')?.remove();
-    return;
-  }
-
-  const anchorBlock = pdfBtn.closest('button')?.parentElement || pdfBtn.parentElement;
-  if (!anchorBlock || !anchorBlock.parentElement) return;
-
-  let box = document.getElementById('repapex-pdf-launcher');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'repapex-pdf-launcher';
-    box.className = 'repapex-pdf-launcher';
-  }
-  if (box.previousElementSibling !== anchorBlock) {
-    anchorBlock.insertAdjacentElement('afterend', box);
-  }
-
-  const programs = getAllAvailablePdfPrograms();
-  const activeProgId = localStorage.getItem(STORAGE_ACTIVE_PDF_PROG) || '';
-  const lastDayIdx = Number(localStorage.getItem(STORAGE_LAST_PDF_DAY_IDX));
-  const nextDayIdx = Number.isFinite(lastDayIdx) ? lastDayIdx + 1 : 0;
-
-  // Pokud uzivatel ma rozjety program, nechame ho pri otevreni aplikace rovnou rozbaleny
-  if (!openPdfProgId && activeProgId) {
-    openPdfProgId = activeProgId;
-  }
-
-  const sig = `${openPdfProgId}|${activeProgId}|${nextDayIdx}|${programs.length}`;
-  if (box.dataset.sig === sig) return;
-  box.dataset.sig = sig;
-
-  // Aktivni program posuneme na prvni misto seznamu
-  const sortedProgs = programs.slice().sort((a, b) => (a.id === activeProgId ? -1 : b.id === activeProgId ? 1 : 0));
-
-  box.innerHTML = `
-    <div class="repapex-pdf-sec-hdr">
-      <span>Tréninkové plány z PDF (výběr A / B / C / D)</span>
-      <span>${sortedProgs.length} programy</span>
-    </div>
-    ${sortedProgs
-      .map((prog) => {
-        const isActive = prog.id === activeProgId;
-        const isOpen = prog.id === openPdfProgId;
-        const targetNext = isActive ? nextDayIdx % prog.days.length : 0;
-
-        return `
-          <div class="repapex-pdf-prog-card${isActive ? ' is-active-prog' : ''}">
-            <div class="repapex-pdf-prog-head" data-toggle-prog="${prog.id}">
-              <div>
-                <div class="repapex-pdf-prog-title">
-                  <span>${prog.title}</span>
-                  ${isActive ? '<span class="repapex-pdf-active-pill">Aktivní</span>' : ''}
-                </div>
-                <div class="repapex-pdf-prog-sub">${prog.subtitle}</div>
-              </div>
-              <span style="color:#a1a1aa;font-size:12px;">${isOpen ? '▲' : '▼'}</span>
-            </div>
-            <div class="repapex-pdf-days-list"${isOpen ? '' : ' hidden'}>
-              ${prog.days
-                .map((d, dIdx) => {
-                  const isRecommendedNext = isActive && dIdx === targetNext;
-                  return `
-                    <div class="repapex-pdf-day-row${isRecommendedNext ? ' is-next-day' : ''}">
-                      <div>
-                        <div class="repapex-pdf-day-name">
-                          ${d.name} ${isRecommendedNext ? '<span style="color:#fca5a5;font-size:11px;">· Další na řadě</span>' : ''}
-                        </div>
-                        <div class="repapex-pdf-day-meta">${d.focus} · ${d.entries.length} cviků</div>
-                      </div>
-                      <button type="button" class="repapex-pdf-start-btn" data-run-prog="${prog.id}" data-day-idx="${dIdx}">
-                        Spustit ${d.code}
-                      </button>
-                    </div>`;
-                })
-                .join('')}
-            </div>
-          </div>`;
-      })
-      .join('')}
-  `;
-
-  box.querySelectorAll('[data-toggle-prog]').forEach((head) => {
-    head.addEventListener('click', () => {
-      const id = head.getAttribute('data-toggle-prog') || '';
-      openPdfProgId = openPdfProgId === id ? '' : id;
-      box.dataset.sig = '';
-      renderPdfProgramsOnStartScreen();
-    });
-  });
-
-  box.querySelectorAll('[data-run-prog]').forEach((btn) => {
-    btn.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      const progId = btn.getAttribute('data-run-prog');
-      const dIdx = Number(btn.getAttribute('data-day-idx')) || 0;
-      const prog = programs.find((p) => p.id === progId);
-      if (prog) {
-        try {
-          navigator.vibrate?.([25, 40, 60]);
-        } catch {}
-        startPdfProgramDay(prog, dIdx);
-      }
-    });
-  });
-}
-
-setInterval(renderPdfProgramsOnStartScreen, 350);
-// ============================================================================
-// Opravena detekce PDF okna (bez ohledu na position: fixed) + safe-area topbar
-// ============================================================================
-function fixPdfTopBarAndOverlay() {
-  const backBtn = Array.from(document.querySelectorAll('button')).find(
-    (b) => b.offsetParent !== null && /^Zpět$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 90
-  );
-  const closeBtn = Array.from(document.querySelectorAll('button')).find(
-    (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 90
-  );
-
-  if (backBtn && closeBtn) {
-    let headerRow = backBtn.parentElement;
-    while (headerRow && headerRow !== document.body && !headerRow.contains(closeBtn)) {
-      headerRow = headerRow.parentElement;
-    }
-    if (headerRow && headerRow !== document.body) {
-      headerRow.classList.add('repapex-pdf-topbar-fix');
-    }
-  }
-}
-
-setInterval(fixPdfTopBarAndOverlay, 300);
-
-document.addEventListener(
-  'click',
-  (ev) => {
-    const btn = ev.target.closest('button');
-    if (!btn) return;
-    const label = (btn.textContent || '').trim();
-    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
-
-    // Kontrolujeme celou obrazovku na pritomnost PDF rozhrani
-    const pageText = document.body.innerText || '';
-    if (!/Back-off váha|Pokyny pro tento týden|Pokyny k tréninku|Nejprve načtěte plán/i.test(pageText)) return;
-
-    ev.preventDefault();
-    ev.stopImmediatePropagation();
-
-    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(document.body);
-    if (!entries.length) {
-      alert('Na obrazovce nebyly nalezeny žádné cviky k načtení.');
-      return;
-    }
-
-    const onlySave = /^Uložit do sestav$/i.test(label);
-    const ok = launchParsedPdfWorkout(workoutTitle, entries, onlySave);
-    if (ok) {
-      try {
-        navigator.vibrate?.([30, 40, 70]);
-      } catch {}
-      if (onlySave) {
-        btn.textContent = 'Uloženo v Sestavách ✓';
-        btn.style.background = '#10b981';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#ffffff';
-      } else {
-        const closeBtn = Array.from(document.querySelectorAll('button')).find(
-          (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim())
-        );
-        closeBtn?.click();
-      }
-    }
-  },
-  true
-);
