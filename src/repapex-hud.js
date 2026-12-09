@@ -13,6 +13,7 @@
 import { r as store } from '../assets/useStore-DndfNqgN.js';
 import { r as exerciseLibrary, G as displayName } from '../assets/exercises-CVUJgN8u.js';
 import { c as startRoutine } from '../assets/sheets-DObTDx8L.js';
+import { generateSplit, SLOTS, MUSCLES } from './repapex-split-engine.js';
 
 const BACKOFF_DEFAULT = 0.87;
 // Sdílené nastavení „Back-off váha“ z okna PDF plánů (80/85/87/90 % nebo vlastní).
@@ -131,11 +132,12 @@ function createNativeRoutine(draft, { name, emoji = 'barbell', entries, tag }) {
     ex: entries.map((e) => {
       const id = ensureExercise(draft, e);
       addCzechAlias(draft, id, e.name);
-      return { id, sets: Math.max(1, Number(e.sets) || 2), reps: Math.max(1, Number(e.reps) || 8), weight: 0 };
+      return { id, sets: Math.max(1, Number(e.sets) || 2), reps: Math.max(1, Number(e.reps) || 8), weight: 0, ...(e.native || {}) };
     }),
     _ts: Date.now()
   };
   if (tag) routine.repapex = tag;
+  if (tag?.split) routine.prog = 'double';
   draft.routines.push(routine);
   return routine.id;
 }
@@ -153,6 +155,38 @@ const LEGACY_ID = /^(pdf|smart)-ex-/;
 // Staré záznamy mají vždy textový název a žádný nativní cíl. Samotné id „pdf-ex-…“ nestačí –
 // takové id legitimně vytváří i nativní import PDF/JSON plánů (opengym-programs-core.js).
 const isLegacyEntry = (e) => !!e && typeof e === 'object' && typeof e.name === 'string' && !e.target;
+
+// v2.5: sestavy z plánů dřív měly u všech týdnů příznak „deload“ (excludeFromProgression), takže se
+// výkon z plánu nepočítal do progrese. Ponecháme ho jen deload/regeneračním týdnům; u ostatních
+// ho smažeme i z odcvičených tréninků, aby navazovaly vlastní sestavy se stejnými cviky.
+function migratePlanProgression() {
+  const core = globalThis.OpenGymProgramsCore;
+  const state = S();
+  if (!core?.isDeloadWeek || !Array.isArray(state.routines)) return 0;
+  const label = (r) => String(r.name || '').split(' · ').find((x) => /^Týden/i.test(x)) || '';
+  const ids = new Set(state.routines
+    .filter((r) => r?.pdf?.planId && r.excludeFromProgression === true && r.pdf.nativeRoutineSignature === 'off|true' && !core.isDeloadWeek(label(r), r.pdf.weekNotes))
+    .map((r) => r.id));
+  if (!ids.size) return 0;
+  store.getState().update((draft) => {
+    for (const r of draft.routines || []) {
+      if (!ids.has(r.id)) continue;
+      delete r.excludeFromProgression;
+      r.pdf.nativeRoutineSignature = 'off|undefined';
+    }
+    for (const w of draft.workouts || []) {
+      const rids = [...(w.routineIds || []), w.routineId, ...(w.entries || []).map((e) => e?.rid)].filter(Boolean);
+      if (!rids.some((x) => ids.has(x))) continue;
+      delete w.excludeFromProgression;
+      for (const e of w.entries || []) if (e && (!e.rid || ids.has(e.rid))) delete e.noProg;
+    }
+    if (draft.active) {
+      for (const e of draft.active.entries || []) if (e?.rid && ids.has(e.rid)) delete e.noProg;
+    }
+  });
+  store.getState().saveNow?.();
+  return ids.size;
+}
 
 function repairLegacyData() {
   const state = S();
@@ -403,94 +437,19 @@ function renderHud() {
 // Najdi split – kvíz, výběr cviků, uložení v nativním formátu + týdenní rozvrh
 // ---------------------------------------------------------------------------
 const QUIZ = [
-  { key: 'freq', title: 'Kolikrát týdně zvládneš reálně trénovat?', sub: 'Stabilní frekvence porazí přepálený start.', options: [[2, '2× týdně'], [3, '3× týdně'], [4, '4× týdně'], [5, '5× týdně']] },
-  { key: 'upperPrio', title: 'Hlavní priorita na horní části těla?', sub: 'Tahle partie dostane cvik navíc v prvním tréninku týdne.', options: [['chest', 'Hrudník'], ['backWidth', 'Záda – šířka'], ['backThick', 'Záda – tloušťka'], ['shoulders', 'Ramena'], ['arms', 'Ruce (biceps + triceps)'], ['balancedUpper', 'Vyvážená horní část']] },
-  { key: 'lowerPrio', title: 'Kterou partii nohou chceš zlepšit nejvíc?', sub: 'Do dnů s nohama přidáme cvik pro tuto partii.', options: [['quads', 'Přední stehna'], ['hams', 'Zadní stehna'], ['glutes', 'Hýždě'], ['calves', 'Lýtka'], ['balancedLegs', 'Vyvážené nohy']] },
-  { key: 'legFocus', title: 'Jak moc chceš zlepšit nohy?', sub: 'Podle toho rozložíme dny.', options: [['maintain', 'Stačí je udržet'], ['moderate', 'Zlepšit, ale bez samostatného leg day'], ['high', 'Výrazně – klidně samostatný leg day']] },
-  { key: 'level', title: 'Jak jsi pokročilý?', sub: 'Pokročilým přidáme intenzifikaci (rest-pause).', options: [['beginner', 'Začínám, učím se techniku'], ['intermediate', 'Techniku zvládám, buduji sílu'], ['advanced', 'Pokročilý (0–2 RIR, Top Set + Back-off)']] }
+  { key: 'freq', title: 'Kolikrát týdně zvládneš reálně trénovat?', sub: 'Podle toho zvolíme rozdělení tak, aby každá partie dostala aspoň 2 tréninky týdně.', options: [[2, '2× týdně'], [3, '3× týdně'], [4, '4× týdně'], [5, '5× týdně']] },
+  { key: 'time', title: 'Kolik času máš na jeden trénink?', sub: 'Počet sérií v tréninku přizpůsobíme času včetně pauz.', options: [[45, 'Zhruba 45 minut'], [60, 'Zhruba hodinu'], [75, 'Hodinu a čtvrt a víc']] },
+  { key: 'upperPrio', title: 'Hlavní priorita na horní části těla?', sub: 'Prioritní partie dostane víc týdenních sérií a její cvik půjde na začátek tréninku.', options: [['chest', 'Hrudník'], ['backWidth', 'Záda – šířka'], ['backThick', 'Záda – tloušťka'], ['shoulders', 'Ramena (boční a zadní delty)'], ['arms', 'Ruce (biceps + triceps)'], ['balancedUpper', 'Vyvážená horní část']] },
+  { key: 'legFocus', title: 'Jak moc chceš zlepšit nohy?', sub: 'Určuje objem na nohy i rozdělení dnů.', options: [['maintain', 'Stačí je udržet (méně objemu, víc času na vršek)'], ['moderate', 'Zlepšit vyváženě'], ['high', 'Výrazně – nohy jsou priorita']] },
+  { key: 'lowerPrio', title: 'Kterou partii nohou chceš zlepšit nejvíc?', sub: 'Dostane víc sérií. Když nohy jen udržuješ, tahle volba se nepoužije.', options: [['quads', 'Přední stehna'], ['hams', 'Zadní stehna'], ['glutes', 'Hýždě'], ['calves', 'Lýtka'], ['balancedLegs', 'Vyvážené nohy']] },
+  { key: 'level', title: 'Jak jsi pokročilý?', sub: 'Mění objem, rozsah opakování, blízkost k selhání i techniky.', options: [['beginner', 'Začínám – učím se techniku (do 1 roku)'], ['intermediate', 'Techniku zvládám, buduji sílu (1–3 roky)'], ['advanced', 'Pokročilý – top set + back-off, rest-pause (3+ roky)']] }
 ];
 
-// en = přesný název v katalogu RepAPEX (obrázky, svaly, historie), name = český název.
-const SLOTS = {
-  inclinePress: { pattern: 'Horní hrudník · tlak 30°', muscle: 'Prsa', sets: 2, reps: 8, label: '6–8 + back-off', options: [['Šikmé tlaky na stroji', 'lever incline chest press'], ['Šikmé tlaky na multipressu', 'smith incline bench press'], ['Šikmé tlaky s jednoručkami', 'dumbbell incline bench press'], ['Šikmý bench press', 'barbell incline bench press']] },
-  flatPress: { pattern: 'Střední hrudník · horizontální tlak', muscle: 'Prsa', sets: 2, reps: 8, label: '6–8 + back-off', options: [['Tlaky na hrudník na stroji', 'lever chest press'], ['Tlaky s jednoručkami', 'dumbbell bench press'], ['Bench press na multipressu', 'smith bench press']] },
-  chestFly: { pattern: 'Hrudník · addukce', muscle: 'Prsa', sets: 2, reps: 12, label: '10–14', options: [['Pec-deck', 'lever seated fly'], ['Kladky vsedě', 'cable seated chest fly'], ['Rozpažování s JČ na šikmé', 'dumbbell incline fly']] },
-  latPulldown: { pattern: 'Šířka zad · vertikální tah', muscle: 'Záda', sets: 2, reps: 9, label: '7–9 + back-off', options: [['Stahování horní kladky', 'cable bar lateral pulldown'], ['Stahování na stroji', 'lever front pulldown'], ['Jednoruční kladka', 'cable one arm lat pulldown']] },
-  supportedRow: { pattern: 'Hloubka zad · horizontální tah', muscle: 'Záda', sets: 2, reps: 9, label: '7–9 + back-off', options: [['Přítahy vsedě na stroji', 'lever narrow grip seated row'], ['T-bar s oporou hrudníku', 'lever lying t bar row'], ['Spodní kladka vsedě', 'cable front seated row'], ['Přítah JČ s oporou', 'dumbbell one arm row (rack support)']] },
-  shoulderPress: { pattern: 'Delty · vertikální tlak', muscle: 'Ramena', sets: 2, reps: 8, label: '6–9 + back-off', options: [['Tlaky na ramena na stroji', 'lever shoulder press'], ['Tlaky na multipressu vsedě', 'smith seated shoulder press'], ['Tlaky s jednoručkami vsedě', 'dumbbell seated shoulder press']] },
-  lateralRaise: { pattern: 'Střední delty · abdukce', muscle: 'Ramena', sets: 3, reps: 14, label: '12–15', options: [['Upažování na stroji', 'lever lateral raise'], ['Upažování kladkou jednoruč', 'cable one arm lateral raise'], ['Upažování s jednoručkami', 'dumbbell lateral raise']] },
-  rearDelt: { pattern: 'Zadní delty', muscle: 'Ramena', sets: 2, reps: 14, label: '12–15', options: [['Reverse pec-deck', 'lever seated reverse fly'], ['Kladka – přítah na zadní delty', 'cable rear delt row'], ['Rozpažování v předklonu', 'dumbbell rear delt fly']] },
-  bicepsCurl: { pattern: 'Biceps · flexe lokte', muscle: 'Biceps', sets: 2, reps: 10, label: '8–12', options: [['Scottova lavice na stroji', 'lever preacher curl'], ['Bicepsový zdvih na kladce', 'cable biceps curl (sz bar)'], ['Zdvihy JČ na šikmé lavici', 'dumbbell incline biceps curl'], ['Kladivové zdvihy', 'dumbbell hammer curl']] },
-  tricepsExt: { pattern: 'Triceps · extenze lokte', muscle: 'Triceps', sets: 2, reps: 10, label: '8–12', options: [['Stahování kladky s lanem', 'cable pushdown (with rope attachment)'], ['Dip na stroji', 'lever overhand triceps dip'], ['Extenze nad hlavou na kladce', 'cable overhead triceps extension (rope attachment)'], ['Francouzský tlak s JČ', 'dumbbell lying triceps extension']] },
-  quadsPress: { pattern: 'Přední stehna · tlak nohama', muscle: 'Nohy', sets: 2, reps: 10, label: '8–10 + back-off', options: [['Legpress 45°', 'sled 45 degrees leg press'], ['Pendulum dřep', 'lever pendulum squat (plate loaded)'], ['Hacken dřep', 'barbell hack squat'], ['Bulharský dřep', 'dumbbell bulgarian split squat']] },
-  legExt: { pattern: 'Přední stehna · extenze kolene', muscle: 'Nohy', sets: 2, reps: 12, label: '10–14', options: [['Předkopávání na stroji', 'lever leg extension']] },
-  hamsCurl: { pattern: 'Zadní stehna · flexe kolene', muscle: 'Nohy', sets: 2, reps: 10, label: '8–12', options: [['Zakopávání vsedě', 'lever seated leg curl'], ['Zakopávání vleže', 'lever lying leg curl'], ['Rumunský mrtvý tah s JČ', 'dumbbell romanian deadlift']] },
-  hipThrust: { pattern: 'Hýždě · extenze kyčle', muscle: 'Nohy', sets: 2, reps: 10, label: '8–12', options: [['Hip thrust na stroji', 'lever hip thrust'], ['Hip thrust s velkou činkou', 'barbell hip thrust']] },
-  calfRaise: { pattern: 'Lýtka', muscle: 'Lýtka', sets: 3, reps: 12, label: '10–15', options: [['Výpony vsedě', 'lever seated calf raise'], ['Výpony v legpressu', 'sled 45° calf press'], ['Výpony vestoje s JČ', 'dumbbell standing calf raise']] }
-};
-
-const LEG_SLOTS = new Set(['quadsPress', 'legExt', 'hamsCurl', 'hipThrust', 'calfRaise']);
-
-function generateSplit(ans) {
-  const freq = Number(ans.freq) || 4;
-  const legFocus = ans.legFocus || 'moderate';
-  let name, days;
-  if (freq === 2) {
-    name = '2× Fullbody (Top Set + Back-off)';
-    days = [
-      { name: 'Fullbody A', weekday: 1, slots: ['inclinePress', 'latPulldown', 'lateralRaise', 'quadsPress', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Fullbody B', weekday: 4, slots: ['supportedRow', 'flatPress', 'shoulderPress', 'hamsCurl', 'rearDelt', 'bicepsCurl'] }
-    ];
-  } else if (freq === 3) {
-    name = legFocus === 'maintain' ? 'Push / Pull / Nohy+vršek' : 'Push / Pull / Legs';
-    days = [
-      { name: 'Push – Prsa, ramena, triceps', weekday: 1, slots: ['inclinePress', 'chestFly', 'shoulderPress', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Pull – Záda, zadní delty, biceps', weekday: 3, slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: legFocus === 'maintain' ? 'Nohy + doplněk vršku' : 'Legs – Nohy', weekday: 5, slots: legFocus === 'maintain' ? ['quadsPress', 'hamsCurl', 'flatPress', 'lateralRaise'] : ['quadsPress', 'hamsCurl', 'legExt', 'calfRaise'] }
-    ];
-  } else if (freq === 4 && legFocus === 'maintain') {
-    name = '4× Push / Pull (priorita vršek)';
-    days = [
-      { name: 'Push A – Hrudník a delty', weekday: 1, slots: ['inclinePress', 'flatPress', 'lateralRaise', 'tricepsExt', 'quadsPress'] },
-      { name: 'Pull A – Šířka a hloubka zad', weekday: 2, slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: 'Push B – Ramena a horní hrudník', weekday: 4, slots: ['shoulderPress', 'inclinePress', 'chestFly', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Pull B – Záda a zadní řetězec', weekday: 6, slots: ['supportedRow', 'latPulldown', 'hamsCurl', 'rearDelt', 'bicepsCurl'] }
-    ];
-  } else if (freq === 4) {
-    name = 'Upper / Lower';
-    days = [
-      { name: 'Upper A', weekday: 1, slots: ['inclinePress', 'latPulldown', 'supportedRow', 'lateralRaise', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Lower A', weekday: 2, slots: ['quadsPress', 'hamsCurl', 'legExt', 'calfRaise'] },
-      { name: 'Upper B', weekday: 4, slots: ['shoulderPress', 'flatPress', 'supportedRow', 'chestFly', 'rearDelt', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Lower B', weekday: 6, slots: ['hamsCurl', 'quadsPress', 'hipThrust', 'calfRaise'] }
-    ];
-  } else {
-    name = '5× Push / Pull / Legs / Upper / Lower';
-    days = [
-      { name: 'Push', weekday: 1, slots: ['inclinePress', 'flatPress', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Pull', weekday: 2, slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: 'Legs', weekday: 3, slots: ['quadsPress', 'hamsCurl', 'legExt', 'calfRaise'] },
-      { name: 'Upper', weekday: 5, slots: ['shoulderPress', 'supportedRow', 'chestFly', 'lateralRaise', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Lower', weekday: 6, slots: ['quadsPress', 'hamsCurl', 'hipThrust', 'calfRaise'] }
-    ];
-  }
-
-  const upperExtra = { chest: 'chestFly', backWidth: 'latPulldown', backThick: 'supportedRow', shoulders: 'lateralRaise', arms: 'tricepsExt' }[ans.upperPrio];
-  const upperDay = days.find((d) => d.slots.some((s) => !LEG_SLOTS.has(s)));
-  if (upperExtra && upperDay && !upperDay.slots.includes(upperExtra)) upperDay.slots.unshift(upperExtra);
-
-  const lowerExtra = { quads: 'legExt', hams: 'hamsCurl', glutes: 'hipThrust', calves: 'calfRaise' }[ans.lowerPrio];
-  if (lowerExtra) {
-    for (const d of days) {
-      if (d.slots.some((s) => LEG_SLOTS.has(s)) && !d.slots.includes(lowerExtra) && legFocus !== 'maintain') d.slots.push(lowerExtra);
-    }
-  }
-
-  const bonus = ans.level === 'advanced' ? 1 : 0;
-  const volume = { Prsa: 0, Záda: 0, Ramena: 0, Biceps: 0, Triceps: 0, Nohy: 0, Lýtka: 0 };
-  for (const d of days) for (const s of d.slots) volume[SLOTS[s].muscle] += SLOTS[s].sets + bonus;
-  return { name, freq, days, volume, bonus };
-}
+const MODE_LABEL = { straight: '', backoff: ' · top set + back-off', restpause: ' · rest-pause' };
+const itemLabel = (it) =>
+  it.mode === 'restpause'
+    ? `1× ${it.repsMin}–${it.reps} + rest-pause (+${it.rpTotal} opak. po 15 s)`
+    : `${it.sets}× ${it.repsMin}–${it.reps}${MODE_LABEL[it.mode] || ''} · RIR ${it.rir}`;
 
 const WEEKDAY = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 
@@ -498,12 +457,15 @@ function saveSplit(plan, chosen, schedule) {
   const ids = [];
   store.getState().update((draft) => {
     for (const [di, day] of plan.days.entries()) {
-      const entries = day.slots.map((key, si) => {
-        const def = SLOTS[key];
+      const entries = day.items.map((it, si) => {
+        const def = SLOTS[it.slot];
         const [name, en] = def.options[chosen[`${di}-${si}`] || 0];
-        return { name, en, sets: def.sets + plan.bonus, reps: def.reps };
+        const native = { prog: 'double', repsMin: it.repsMin };
+        if (it.mode === 'backoff') native.backoff = true;
+        if (it.mode === 'restpause') native.intensifier = { type: 'restpause', totalReps: it.rpTotal, restSec: 15 };
+        return { name, en, sets: it.mode === 'restpause' ? 1 : it.sets, reps: it.reps, native };
       });
-      ids.push(createNativeRoutine(draft, { name: day.name, entries, tag: { split: plan.name } }));
+      ids.push(createNativeRoutine(draft, { name: day.name, entries, tag: { split: plan.name, level: plan.level } }));
     }
     if (schedule) {
       draft.scheduleMode = null; // pevný týden
@@ -519,7 +481,7 @@ function saveSplit(plan, chosen, schedule) {
 function openSplitBuilder() {
   if (document.getElementById('repapex-split-modal')) return;
   let step = 0;
-  const ans = { freq: 4, upperPrio: 'balancedUpper', lowerPrio: 'balancedLegs', legFocus: 'moderate', level: 'intermediate' };
+  const ans = { freq: 4, time: 60, upperPrio: 'balancedUpper', lowerPrio: 'balancedLegs', legFocus: 'moderate', level: 'intermediate' };
   const chosen = {};
   let schedule = true;
   const prevFocus = document.activeElement;
@@ -575,7 +537,7 @@ function openSplitBuilder() {
         b.addEventListener('click', () => {
           vibrate(10);
           const raw = b.getAttribute('data-val');
-          ans[q.key] = q.key === 'freq' ? Number(raw) : raw;
+          ans[q.key] = q.key === 'freq' || q.key === 'time' ? Number(raw) : raw;
           render();
         })
       );
@@ -588,32 +550,40 @@ function openSplitBuilder() {
             <div class="repapex-split-name">${esc(plan.name)}</div>
             <div class="repapex-split-badges">
               <span class="repapex-split-tag">${plan.freq} tréninky týdně</span>
-              <span class="repapex-split-tag is-neutral">Top Set + Back-off ${Math.round(backoffRatio() * 100)} %</span>
+              <span class="repapex-split-tag is-neutral">${esc({ beginner: 'Začátečník', intermediate: 'Mírně pokročilý', advanced: 'Pokročilý' }[plan.level])}</span>
             </div>
             <div class="repapex-split-sched">${plan.days.map((d) => `${WEEKDAY[d.weekday]}: ${esc(d.name)}`).join(' · ')}</div>
           </div>
           <div class="repapex-split-card">
-            <div class="repapex-split-label">Týdenní objem (pracovní série)</div>
+            <div class="repapex-split-label">Týdenní objem · série na partii (cíl)</div>
             <div class="repapex-split-volume">
-              ${Object.entries(plan.volume)
-                .filter(([, v]) => v > 0)
-                .map(([m, v]) => `<div class="${v < 6 ? 'is-low' : v > 20 ? 'is-high' : ''}"><span>${esc(m)}</span><strong>${v}</strong></div>`)
+              ${Object.keys(MUSCLES)
+                .filter((m) => plan.targets[m] > 0 || plan.volume[m] > 0)
+                .map((m) => {
+                  const v = plan.volume[m], t = plan.targets[m];
+                  const cls = t > 0 && v < t - 1.5 ? 'is-low' : '';
+                  return `<div class="${cls}"><span>${esc(MUSCLES[m])}</span><strong>${v}${t > 0 ? `<small> / ${t}</small>` : ''}</strong></div>`;
+                })
                 .join('')}
             </div>
-            <div class="repapex-split-hint">Doporučené pásmo je zhruba 6–20 sérií na partii týdně.</div>
+            <div class="repapex-split-hint">Série se počítají frakčně: hlavní sval celá série, pomocný půl (tlak na hrudník = 1 hrudník + ½ triceps + ½ přední delty). Přední delty nemají vlastní cíl, stačí jim tlaky.</div>
+          </div>
+          <div class="repapex-split-card">
+            <div class="repapex-split-label">Proč takhle</div>
+            <ul class="repapex-split-notes">${plan.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
           </div>
           ${plan.days
             .map(
               (day, di) => `
             <div class="repapex-split-card">
-              <div class="repapex-split-dayname">${di + 1}. ${esc(day.name)} <span>${WEEKDAY[day.weekday]}</span></div>
-              ${day.slots
-                .map((key, si) => {
-                  const def = SLOTS[key];
+              <div class="repapex-split-dayname">${di + 1}. ${esc(day.name)} <span>${WEEKDAY[day.weekday]} · ~${day.minutes} min</span></div>
+              ${day.items
+                .map((it, si) => {
+                  const def = SLOTS[it.slot];
                   const sel = chosen[`${di}-${si}`] || 0;
                   return `
                   <div class="repapex-split-slot">
-                    <div class="repapex-split-slot-hdr"><span>${esc(def.pattern)}</span><span class="repapex-split-sets">${def.sets + plan.bonus}× ${esc(def.label)}</span></div>
+                    <div class="repapex-split-slot-hdr"><span>${esc(def.pattern)}</span><span class="repapex-split-sets">${esc(itemLabel(it))}</span></div>
                     <div class="repapex-split-exchips">
                       ${def.options
                         .map(([label], oi) => `<button type="button" class="repapex-split-exchip${oi === sel ? ' is-active' : ''}" aria-pressed="${oi === sel}" data-sel="${di}-${si}" data-opt="${oi}">${esc(label)}</button>`)
@@ -891,6 +861,7 @@ function tryRepair() {
   if (repaired || !store.getState().ready) return;
   repaired = true;
   try {
+    try { migratePlanProgression(); } catch (err) { console.warn('RepApex: převod progrese plánů', err); }
     const own = repairLegacyData();
     if (own < 0) {
       repaired = false; // knihovna ještě není načtená, zkusíme při další změně store
@@ -923,7 +894,7 @@ function init() {
 }
 
 // Ladicí rozhraní pro konzoli (např. RepApex.repair()).
-window.RepApex = { version: '2.4.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
+window.RepApex = { version: '2.5.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

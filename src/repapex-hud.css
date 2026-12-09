@@ -958,3 +958,8 @@ html[data-repapex-glass="on"] body {
 .repapex-pl-card, .repapex-split-opt, .repapex-split-card, .repapex-split-slot { background: #2c2c2e !important; border: 0 !important; }
 .repapex-split-opt.is-picked { box-shadow: inset 0 0 0 1.5px var(--rx-accent, #30d158) !important; }
 .repapex-pl-start:not(.is-next), .repapex-pl-day:not(.is-next) .repapex-pl-start { background: rgba(48, 209, 88, 0.16) !important; color: var(--rx-accent, #30d158) !important; border: 0 !important; }
+
+/* v2.5 · Najdi split: cíl objemu a zdůvodnění */
+.repapex-split-volume strong small { font-weight: 500; opacity: .55; font-size: .78em; }
+.repapex-split-notes { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.82); }
+.repapex-split-notes li::marker { color: rgba(255,255,255,.35); }

@@ -62,6 +62,18 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
 
+## Verze 2.5.0 – progrese z plánů a nový generátor splitu
+
+- **Tréninky z plánů se počítají do progrese.** Dřív měly všechny týdny plánu příznak odlehčovací sestavy, takže výkon z plánu nenavazoval ve vlastních sestavách se stejnými cviky. Teď ho má jen deload / regenerační týden. Váhy uvnitř plánu dál určuje plán. Už založené sestavy a odcvičené tréninky se převedou automaticky.
+- **Najdi split počítá objem, frekvenci a regeneraci.**
+  - Týdenní cíl sérií pro každý sval podle úrovně (9 / 12 / 14), velikosti svalu, priorit a důrazu na nohy.
+  - Série se počítají frakčně: hlavní sval celá série, pomocný půl.
+  - Každá partie aspoň 2× týdně, velké partie s aspoň 2 dny mezi tréninky.
+  - Strop 6–8 sérií na sval a trénink a nová otázka na délku tréninku (45 / 60 / 75+ min) s výpočtem z pauz.
+  - Pořadí: komplexní cviky prioritní partie, ostatní komplexní, izolace, lýtka.
+  - Začátečník 8–12 opak. RIR 2–3, mírně pokročilý dvojitá progrese RIR 1–2, pokročilý skutečný top set + back-off (nativní odlehčené série) a rest-pause u izolace prioritní partie.
+  - Výsledek ukazuje objem proti cíli a zdůvodnění, včetně toho, co se do zvoleného času nevejde.
+
 ## Verze 2.4.0 – další běh plánu navazuje na předchozí
 
 - Nový běh plánu (např. 2. kolo Blood and Guts) dřív začínal na 0 kg. Teď, dokud v novém běhu
