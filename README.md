@@ -1,4 +1,4 @@
-# RepApex v2.1.0
+# RepApex v2.2.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,18 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 2.2.0 – rest-pause z plánu a skupiny sestav
+
+- **Rest-pause z plánu** se převádí na nativní sérii typu rest-pause (hlavní část + bloky s vlastní
+  pauzou). Počet bloků, opakování a pauza se čtou z textu cviku („15 s pauza + 3×3 opakování“,
+  „2–3 minisére po 3 opak.“), „rest-pause na 2. sérii“ určuje sérii. „Bez rest-pause“ (deload) se ignoruje.
+- **Průvodce rest-pause** (`src/repapex-restpause.js`): po odškrtnutí série spustí nativní časovač
+  na pauzu bloku (např. 15 s), pak ukáže „Blok 1 ze 3 · 3 opak.“, po „Blok hotový“ další odpočet
+  a po posledním bloku běžnou pauzu cviku. Jde kdykoli ukončit.
+- **Skupiny v seznamu sestav** (`src/repapex-routine-groups.js`): nadpisy podle původu – plán
+  z PDF/JSON, program, Najdi split, chytrý split (Trénink A–C), Upper / Lower, vlastní – s počtem sestav.
+- Oprava: sestavy se stejným názvem (např. dvakrát „Upper A“) se v seznamu přiřazovaly k první z nich.
 
 ## Verze 2.1.0 – import tréninkových plánů a nový vzhled
 

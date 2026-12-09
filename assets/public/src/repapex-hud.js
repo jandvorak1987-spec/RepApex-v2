@@ -241,8 +241,10 @@ function historyFor(state, exId) {
       if (e?.id !== exId) continue;
       for (const s of e.sets || []) {
         const wgt = Number(s?.w) || 0;
-        const reps = Number(s?.r) || 0;
-        if (s?.done !== false && wgt > 0 && reps > 0 && !s?.warmup) sets.push({ w: wgt, r: reps });
+        // Rest-pause: r = hlavní část + bursty; pro progresi se počítá jen hlavní část.
+        const bursts = s?.type === 'restpause' && Array.isArray(s.clusters) ? s.clusters.reduce((t, c) => t + (Number(c?.r) || 0), 0) : 0;
+        const reps = Math.max(0, (Number(s?.r) || 0) - bursts);
+        if (s?.done !== false && s?.phase !== 'warmup' && wgt > 0 && reps > 0 && !s?.warmup) sets.push({ w: wgt, r: reps });
       }
     }
     if (sets.length) sessions.push({ d: w.d || '', start: w.start || 0, sets });
@@ -254,7 +256,7 @@ function historyFor(state, exId) {
 // Rozsah opakování: z plánu (PDF/JSON řádky nesou pdfRepsMin/Max), jinak cíl ±2.
 function repRange(entry) {
   const work = (entry.sets || []).filter((s) => !s.warmup && s.phase !== 'warmup');
-  const top = work[0] || {};
+  const top = work.find((s) => s.type !== 'restpause') || work[0] || {};
   const target = Number(entry.target?.reps || entry.planned?.reps) || Number(top.r) || 8;
   const min = Number(top.pdfRepsMin) || Number(entry.target?.repsMin) || Math.max(1, target - 2);
   const max = Number(top.pdfRepsMax) || target;
@@ -921,7 +923,7 @@ function init() {
 }
 
 // Ladicí rozhraní pro konzoli (např. RepApex.repair()).
-window.RepApex = { version: '2.1.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
+window.RepApex = { version: '2.2.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
