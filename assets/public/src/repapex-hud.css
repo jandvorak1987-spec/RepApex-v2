@@ -1,79 +1,59 @@
 /* ==========================================================================
-   RepApex Unified Design System & Safe Native PDF Integration (v1.4.45)
+   RepApex Core Unified Design System (v1.4.48)
+   Jednotny nativni design (#000000 / #141416 / #ef4444) bez mutaci #root
    ========================================================================== */
 :root {
   --rx-bg: #000000;
   --rx-surface: #141416;
-  --rx-surface-elevated: #1c1c20;
+  --rx-surface-2: #1c1c20;
   --rx-border: rgba(255, 255, 255, 0.08);
   --rx-border-strong: rgba(255, 255, 255, 0.14);
   --rx-text: #f4f4f5;
-  --rx-text-muted: #a1a1aa;
+  --rx-muted: #a1a1aa;
   --rx-accent: #ef4444;
   --rx-safe-top: calc(max(env(safe-area-inset-top, 0px), 36px) + 10px);
-  --rx-safe-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 14px);
+  --rx-safe-bottom: calc(max(env(safe-area-inset-bottom, 0px), 10px));
 }
 
-/* 1. Horni souhrn aktivniho treninku */
-.repapex-session-summary {
+/* Nativni spodni dock mimo #root (Coach HUD + Casovac pauzy + PDF pruvodce) */
+#repapex-core-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(64px + var(--rx-safe-bottom));
+  z-index: 60;
+  pointer-events: none;
+  padding: 0 10px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 6px;
-  height: 32px;
-  margin: 4px 0 8px;
-  padding: 0 10px;
-  border-radius: 10px;
-  background: var(--rx-surface);
-  border: 1px solid var(--rx-border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--rx-text-muted);
-  box-sizing: border-box;
 }
 
-.repapex-session-pills {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.repapex-session-pill strong {
+.rx-dock-bar {
+  pointer-events: auto;
+  background: rgba(14, 14, 17, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rx-border-strong);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: var(--rx-text);
-  font-weight: 700;
-}
-
-/* 2. Neinvazivni 36px One-Line Coach HUD uvnitr karty cviku */
-.repapex-hud-wrap {
-  margin: 6px 0 8px;
-  border-radius: var(--repapex-hud-radius, 10px);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--rx-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
-  box-sizing: border-box;
 }
 
-.repapex-hud-strip {
+.rx-hud-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  height: 36px;
-  min-height: 36px;
-  max-height: 36px;
-  padding: 0 10px;
-  font-variant-numeric: tabular-nums;
+  min-height: 40px;
+  padding: 6px 10px;
   font-size: 12.5px;
-  line-height: 1;
-  box-sizing: border-box;
-  overflow: hidden;
-  user-select: none;
-  cursor: pointer;
 }
 
-.repapex-hud-info {
+.rx-hud-left {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -83,12 +63,11 @@
   text-overflow: ellipsis;
 }
 
-.repapex-hud-badge {
+.rx-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   padding: 3px 6px;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -96,283 +75,202 @@
   flex-shrink: 0;
 }
 
-.repapex-hud-badge.is-top {
+.rx-badge.is-top {
   background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.36);
+  border: 1px solid rgba(239, 68, 68, 0.4);
   color: #fca5a5;
 }
 
-.repapex-hud-badge.is-backoff {
+.rx-badge.is-bo {
   background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.36);
+  border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fcd34d;
 }
 
-.repapex-hud-badge.is-intensifier {
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.38);
-  color: #d8b4fe;
+.rx-badge.is-pdf {
+  background: rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
 }
 
-.repapex-hud-target {
-  font-weight: 600;
-  opacity: 0.96;
-}
-
-.repapex-hud-e1rm {
-  font-size: 11.5px;
-  opacity: 0.68;
-}
-
-.repapex-hud-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.repapex-hud-chevron {
-  font-size: 10px;
-  opacity: 0.55;
-  padding: 0 2px;
-}
-
-.repapex-hud-apply {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 26px;
-  min-height: 26px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--rx-border-strong);
-  background: rgba(255, 255, 255, 0.08);
-  color: inherit;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms ease;
-}
-
-.repapex-hud-apply:active {
-  transform: scale(0.96);
-}
-
-.repapex-hud-apply.is-done {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: rgba(16, 185, 129, 0.48);
-  color: #6ee7b7;
-}
-
-.repapex-hud-drawer {
-  padding: 9px 10px 10px;
-  border-top: 1px solid var(--rx-border);
-  background: rgba(0, 0, 0, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.repapex-hud-drawer[hidden] {
-  display: none !important;
-}
-
-.repapex-hud-pattern {
-  font-size: 10.5px;
+.rx-val {
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--rx-text-muted);
+  color: #ffffff;
 }
 
-.repapex-hud-cue {
-  line-height: 1.4;
-  color: #e4e4e7;
+.rx-muted {
+  color: var(--rx-muted);
+  font-size: 11.5px;
 }
 
-.repapex-hud-swap-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-
-.repapex-hud-swap-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 7px;
-  border: 1px solid var(--rx-border);
-  background: var(--rx-surface-elevated);
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.repapex-hud-swap-chip.is-selected {
-  background: rgba(239, 68, 68, 0.18);
-  border-color: rgba(239, 68, 68, 0.42);
-  color: #fca5a5;
-}
-
-/* 3. Casovac pauzy v paticce karty cviku (38px) */
-.repapex-rest-footer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 38px;
-  min-height: 38px;
-  max-height: 38px;
-  margin-top: 8px;
-  padding: 0 10px;
-  border-radius: var(--repapex-hud-radius, 10px);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--rx-border);
-  font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
-  box-sizing: border-box;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.repapex-rest-footer[hidden] {
-  display: none !important;
-}
-
-.repapex-rest-progress {
-  position: absolute;
-  inset: 0;
-  width: var(--rest-progress, 100%);
-  background: linear-gradient(90deg, rgba(239, 68, 68, 0.18) 0%, rgba(245, 158, 11, 0.22) 100%);
-  pointer-events: none;
-  z-index: -1;
-  transition: width 220ms linear;
-}
-
-.repapex-rest-footer.is-finished .repapex-rest-progress {
-  width: 100%;
-  background: rgba(16, 185, 129, 0.22);
-}
-
-.repapex-rest-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.repapex-rest-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.repapex-rest-btn {
-  position: relative;
+.rx-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 28px;
   min-height: 28px;
-  padding: 0 8px;
-  border-radius: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid var(--rx-border-strong);
-  background: var(--rx-surface-elevated);
-  color: inherit;
+  background: var(--rx-surface-2);
+  color: #ffffff;
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 120ms ease, background 140ms ease;
 }
 
-.repapex-rest-btn::after {
-  content: "";
+.rx-btn:active {
+  transform: scale(0.95);
+}
+
+.rx-btn.is-primary {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+}
+
+.rx-btn.is-done {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
+}
+
+/* Casovac pauzy v docku */
+.rx-rest-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.rx-rest-fill {
   position: absolute;
-  inset: -6px;
+  inset: 0;
+  width: var(--rx-rest-pct, 100%);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.22) 0%, rgba(245, 158, 11, 0.24) 100%);
+  pointer-events: none;
+  z-index: -1;
+  transition: width 220ms linear;
 }
 
-/* 4. Plovouci tlacitka & Sjednoceni externich vrstev ("Moje treninky" + "PDF plany") */
-.repapex-programs-fab {
-  bottom: 84px !important;
-  right: 14px !important;
-  height: 38px !important;
-  min-height: 38px !important;
+.rx-rest-bar.is-done .rx-rest-fill {
+  width: 100%;
+  background: rgba(16, 185, 129, 0.26);
+}
+
+.rx-rest-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* PDF pruvodce v docku */
+.rx-pdf-guide {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rx-pdf-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rx-pdf-guide-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rx-pdf-guide-meta {
+  font-size: 11.5px;
+  color: var(--rx-muted);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Globalni sjednoceni externich modulu ("Moje treninky" + "PDF plany")
+   ========================================================================== */
+.rx-unified-fab {
+  bottom: 76px !important;
+  right: 12px !important;
+  height: 36px !important;
+  min-height: 36px !important;
   padding: 0 13px !important;
-  border-radius: 999px !important;
+  border-radius: 10px !important;
   background: var(--rx-surface) !important;
   border: 1px solid var(--rx-border-strong) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
   color: var(--rx-text) !important;
-  font-family: inherit !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  z-index: 40 !important;
+  z-index: 45 !important;
 }
 
-.repapex-programs-fab::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--rx-accent);
-  flex-shrink: 0;
-}
-
-.repapex-quiz-fab {
-  position: fixed;
-  bottom: 84px;
-  left: 14px;
-  height: 38px;
-  min-height: 38px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: var(--rx-surface);
-  border: 1px solid var(--rx-border-strong);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
-  color: var(--rx-text);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  z-index: 40;
-  cursor: pointer;
-}
-
-.repapex-programs-root,
-.repapex-programs-root > div {
+.rx-unified-overlay,
+.rx-unified-overlay > div {
   background: var(--rx-bg) !important;
   color: var(--rx-text) !important;
-  font-family: inherit !important;
-  font-variant-numeric: tabular-nums !important;
-  border: none !important;
-  border-radius: 0 !important;
+  border-color: var(--rx-border) !important;
   box-shadow: none !important;
 }
 
-.repapex-programs-root {
+.rx-unified-overlay {
   padding-top: var(--rx-safe-top) !important;
   box-sizing: border-box !important;
 }
 
-.repapex-prog-tabs {
+.rx-unified-overlay [class*="card"],
+.rx-unified-overlay [class*="box"],
+.rx-unified-overlay [class*="panel"],
+.rx-unified-overlay section,
+.rx-unified-overlay article,
+.rx-unified-overlay li {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+.rx-unified-overlay input,
+.rx-unified-overlay select,
+.rx-unified-overlay textarea {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border-strong) !important;
+  border-radius: 11px !important;
+  color: var(--rx-text) !important;
+}
+
+.rx-unified-overlay button {
+  background: var(--rx-surface-2) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 11px !important;
+  color: var(--rx-text) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.rx-unified-overlay button.rx-primary-btn {
+  background: var(--rx-accent) !important;
+  border-color: var(--rx-accent) !important;
+  color: #ffffff !important;
+}
+
+.rx-unified-tabs {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
   gap: 3px !important;
@@ -380,359 +278,57 @@
   background: var(--rx-surface) !important;
   border-radius: 12px !important;
   border: 1px solid var(--rx-border) !important;
-  margin-bottom: 10px !important;
 }
 
-.repapex-prog-tabs button {
+.rx-unified-tabs button {
   background: transparent !important;
   border: none !important;
   border-radius: 9px !important;
-  color: var(--rx-text-muted) !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
+  color: var(--rx-muted) !important;
   min-height: 34px !important;
   height: 34px !important;
-  padding: 0 4px !important;
-  box-shadow: none !important;
 }
 
-.repapex-prog-tabs button[aria-selected="true"],
-.repapex-prog-tabs button.active,
-.repapex-prog-tabs button.is-active {
+.rx-unified-tabs button[aria-selected="true"],
+.rx-unified-tabs button.active,
+.rx-unified-tabs button.is-active {
   background: #27272a !important;
   color: #ffffff !important;
 }
 
-.repapex-prog-calgrid {
-  gap: 4px !important;
-  padding: 8px !important;
+.rx-unified-cal {
   background: var(--rx-surface) !important;
-  border-radius: 14px !important;
   border: 1px solid var(--rx-border) !important;
+  border-radius: 14px !important;
+  padding: 8px !important;
+  gap: 4px !important;
 }
 
-.repapex-prog-calgrid button {
+.rx-unified-cal button {
   background: transparent !important;
   border: 1px solid transparent !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  color: #e4e4e7 !important;
-  font-weight: 600 !important;
-  min-height: 38px !important;
-  height: 38px !important;
+  border-radius: 9px !important;
+  min-height: 36px !important;
 }
 
-.repapex-prog-calgrid button[style*="border"],
-.repapex-prog-calgrid button.active,
-.repapex-prog-calgrid button.selected {
-  background: rgba(239, 68, 68, 0.14) !important;
-  border: 1px solid rgba(239, 68, 68, 0.55) !important;
+.rx-unified-cal button[style*="border"],
+.rx-unified-cal button.active,
+.rx-unified-cal button.selected {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(239, 68, 68, 0.55) !important;
   color: #ffffff !important;
 }
 
-.repapex-programs-root [class*="card"],
-.repapex-programs-root [class*="box"],
-.repapex-programs-root [class*="panel"],
-.repapex-programs-root li,
-.repapex-programs-root article,
-.repapex-programs-root section {
-  background: var(--rx-surface) !important;
-  border: 1px solid var(--rx-border) !important;
-  border-radius: 14px !important;
-  box-shadow: none !important;
-}
-
-.repapex-programs-root input,
-.repapex-programs-root select,
-.repapex-programs-root textarea {
-  background: var(--rx-surface) !important;
-  border: 1px solid var(--rx-border-strong) !important;
-  border-radius: 11px !important;
-  color: var(--rx-text) !important;
-  min-height: 40px !important;
-}
-
-.repapex-programs-root button:not(.repapex-prog-tabs button):not(.repapex-prog-calgrid button) {
-  background: var(--rx-surface-elevated) !important;
-  border: 1px solid var(--rx-border) !important;
-  border-radius: 12px !important;
-  color: var(--rx-text) !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-  min-height: 40px !important;
-}
-
-.repapex-programs-root button.repapex-btn-primary {
-  background: var(--rx-accent) !important;
-  border-color: var(--rx-accent) !important;
-  color: #ffffff !important;
-}
-
-.repapex-programs-root button.repapex-btn-close {
-  width: 34px !important;
-  min-width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
-  padding: 0 !important;
-  border-radius: 999px !important;
-}
-
-/* Sjednoceni horni listy a pozadi okna "Treninkove plany z PDF" */
-.repapex-pdf-unified-root {
-  background: var(--rx-bg) !important;
-  color: var(--rx-text) !important;
-  padding-top: var(--rx-safe-top) !important;
-  box-sizing: border-box !important;
-}
-
-.repapex-pdf-topbar-fix {
-  margin-top: 8px !important;
+.rx-pdf-topbar {
+  margin-top: 6px !important;
   padding: 8px 12px !important;
   background: var(--rx-bg) !important;
   border-bottom: 1px solid var(--rx-border) !important;
 }
 
-.repapex-pdf-topbar-fix button {
-  background: var(--rx-surface-elevated) !important;
-  border: 1px solid var(--rx-border-strong) !important;
-  border-radius: 10px !important;
-  color: var(--rx-text) !important;
-  min-height: 36px !important;
-  padding: 0 12px !important;
-  font-weight: 600 !important;
-}
-
-/* Smart Split Quiz Modal */
-.repapex-split-modal {
-  position: fixed;
-  inset: 0;
-  background: var(--rx-bg);
-  color: var(--rx-text);
-  z-index: 10000;
-  display: flex;
-  flex-direction: column;
-  font-variant-numeric: tabular-nums;
-  overflow: hidden;
-}
-
-.repapex-split-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: var(--rx-safe-top) 16px 12px;
-  border-bottom: 1px solid var(--rx-border);
-  flex-shrink: 0;
-}
-
-.repapex-split-progtrack {
-  flex: 1;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--rx-surface-elevated);
-  overflow: hidden;
-}
-
-.repapex-split-progfill {
-  height: 100%;
-  background: var(--rx-accent);
-  border-radius: 999px;
-  transition: width 220ms ease;
-}
-
-.repapex-split-iconbtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid var(--rx-border-strong);
-  background: var(--rx-surface);
-  color: var(--rx-text);
-  font-size: 14px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.repapex-split-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px 16px 110px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.repapex-split-qtitle {
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.repapex-split-qsub {
-  font-size: 13px;
-  color: var(--rx-text-muted);
-  margin-top: -6px;
-}
-
-.repapex-split-opt {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 54px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--rx-surface);
-  border: 1px solid var(--rx-border);
-  color: var(--rx-text);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.repapex-split-opt.is-picked {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.65);
-  color: #ffffff;
-}
-
-.repapex-split-radio {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.repapex-split-opt.is-picked .repapex-split-radio {
-  border-color: var(--rx-accent);
-}
-
-.repapex-split-opt.is-picked .repapex-split-radio::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--rx-accent);
-}
-
-.repapex-split-card {
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--rx-surface);
-  border: 1px solid var(--rx-border);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.repapex-split-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.repapex-split-tag {
-  padding: 4px 8px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
-}
-
-.repapex-split-tag.is-neutral {
-  background: var(--rx-surface-elevated);
-  border-color: var(--rx-border);
-  color: #d4d4d8;
-}
-
-.repapex-split-slot {
-  padding: 11px 12px;
-  border-radius: 12px;
-  background: #0d0d0f;
-  border: 1px solid var(--rx-border);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.repapex-split-slot-hdr {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--rx-text-muted);
-}
-
-.repapex-split-exchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.repapex-split-exchip {
-  min-height: 34px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  background: var(--rx-surface-elevated);
-  border: 1px solid var(--rx-border);
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.repapex-split-exchip.is-active {
-  background: rgba(239, 68, 68, 0.18);
-  border-color: var(--rx-accent);
-  color: #ffffff;
-}
-
-.repapex-split-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 12px 16px var(--rx-safe-bottom);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 28%);
-  display: flex;
-  gap: 8px;
-  z-index: 10001;
-}
-
-.repapex-split-cta {
-  flex: 1;
-  height: 48px;
-  border-radius: 14px;
-  border: none;
-  background: var(--rx-accent);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .repapex-hud-apply,
-  .repapex-rest-btn,
-  .repapex-rest-progress,
-  .repapex-split-progfill {
+  .rx-btn,
+  .rx-rest-fill {
     transition: none !important;
   }
 }

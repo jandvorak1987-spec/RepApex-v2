@@ -1,188 +1,61 @@
-// RepApex Unified Architecture: Crash-Proof Native Schema Cloning, Coach HUD & Rest Timer (v1.4.45)
+// RepApex Core Unified Layer (v1.4.48) - ZERO DOM mutations inside #root
 const BACKOFF_RATIO = 0.87;
 const WEIGHT_STEP = 2.5;
-const activeTimers = new WeakMap();
-const expandedCards = new WeakSet();
-const selectedSwapMap = new Map();
-let rafScheduled = false;
-let routinesSyncedOnce = false;
+const STORAGE_PDF_GUIDE = 'repapex_active_pdf_guide_v2';
 
-// 1. Automaticka oprava poskozeneho S.active v localStorage (prevence obrazovky "Neco se nepovedlo")
-function sanitizeCorruptedActiveWorkout() {
+let restState = null;
+let hudLockedUntil = 0;
+
+function sanitizeLegacyState() {
   try {
     const raw = localStorage.getItem('gym_state_v1');
     if (!raw) return;
     const st = JSON.parse(raw);
     if (!st || typeof st !== 'object') return;
-    if (st.active && typeof st.active === 'object') {
-      const id = String(st.active.id || '');
-      const hasInvalidEntries =
-        !Array.isArray(st.active.entries) ||
-        st.active.entries.some((e) => !e || !Array.isArray(e.sets) || e.sets.some((s) => !s || typeof s.w !== 'number' && s.w !== '' && s.w !== null));
-      if (id.startsWith('pdf-active-') || hasInvalidEntries) {
-        delete st.active;
-        st._ts = Date.now();
-        localStorage.setItem('gym_state_v1', JSON.stringify(st));
-      }
+    let changed = false;
+
+    if (st.active && String(st.active.id || '').startsWith('pdf-active-')) {
+      delete st.active;
+      changed = true;
     }
-  } catch {}
-}
-sanitizeCorruptedActiveWorkout();
-
-// Odvozeni presne nativni struktury cviku a serie ze skutecnych dat v useStore
-function getNativeTemplatesFromState(S) {
-  const sampleWorkout = (Array.isArray(S?.workouts) ? S.workouts : []).find(
-    (w) => w && Array.isArray(w.entries) && w.entries.length > 0
-  );
-  const sampleRoutine = (Array.isArray(S?.routines) ? S.routines : []).find(
-    (r) => r && Array.isArray(r.entries) && r.entries.length > 0 && !String(r.id || '').startsWith('pdf-')
-  );
-  const sampleEntry = sampleRoutine?.entries?.[0] || sampleWorkout?.entries?.[0] || null;
-  const sampleSet = sampleEntry?.sets?.find((s) => s && !s.sides) || sampleEntry?.sets?.[0] || null;
-  return { sampleRoutine, sampleEntry, sampleSet };
-}
-
-function buildNativeCompatibleEntry(S, rawName, note, rawSets, fallbackIdx) {
-  const { sampleEntry, sampleSet } = getNativeTemplatesFromState(S);
-  const customId = `hybrid-ex-${Math.random().toString(36).slice(2, 8)}`;
-
-  // Zaregistrujeme vlastni cvik do S.customEx, aby ho React katalog 100% znal
-  if (S && typeof S === 'object') {
-    if (!S.customEx || typeof S.customEx !== 'object') S.customEx = {};
-    if (!Array.isArray(S.customEx)) {
-      if (!S.customEx[customId]) {
-        S.customEx[customId] = { id: customId, name: rawName, muscle: 'chest', equip: 'machine' };
-      }
-    }
-  }
-
-  const normalizedSets = (rawSets && rawSets.length ? rawSets : [{ w: 0, r: 8 }]).map((rs) => {
-    const baseSet = sampleSet ? JSON.parse(JSON.stringify(sampleSet)) : { w: 0, r: 8, done: false };
-    delete baseSet.sides;
-    baseSet.w = Number(rs.w) || 0;
-    baseSet.r = Number(rs.r) || 8;
-    baseSet.done = false;
-    if (rs.warmup) {
-      baseSet.warmup = true;
-    } else {
-      delete baseSet.warmup;
-    }
-    return baseSet;
-  });
-
-  if (sampleEntry && typeof sampleEntry === 'object') {
-    const cloned = JSON.parse(JSON.stringify(sampleEntry));
-    cloned.id = customId;
-    cloned.name = rawName;
-    cloned.note = note || '';
-    cloned.sets = normalizedSets;
-    return cloned;
-  }
-
-  return {
-    id: customId,
-    name: rawName,
-    note: note || '',
-    sets: normalizedSets
-  };
-}
-
-const BUILTIN_PDF_ROUTINES = [
-  {
-    id: 'pdf-sync-bg-a',
-    name: 'Blood & Guts · A (Prsa & Biceps)',
-    entries: [
-      { name: 'Tlaky na šikmé lavici (Smith / Prime)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Tlaky na hrudník (Hammer / Prime)', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Pec-Deck / Rozpažování na šikmé lavici', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
-      { name: 'Bicepsový zdvih s jednoručkami na šikmé', note: '1× Top Set (6–8) + 1× Back-off', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Biceps na Scottově lavici (stroj)', note: '1× Top Set do selhání (8–10)', sets: [{ w: 0, r: 9 }] }
-    ]
-  },
-  {
-    id: 'pdf-sync-bg-b',
-    name: 'Blood & Guts · B (Záda & Zadní delty)',
-    entries: [
-      { name: 'Nautilus / Kladkový Pullover', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
-      { name: 'Stahování horní kladky podhmatem / úzko', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Přítahy s oporou hrudníku (Prime / Hammer)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Reverse Pec-Deck (zadní delty)', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] }
-    ]
-  },
-  {
-    id: 'pdf-sync-bg-c',
-    name: 'Blood & Guts · C (Ramena & Triceps)',
-    entries: [
-      { name: 'Tlaky na ramena (Prime / Smith)', note: '1× Top Set (6–8) + 1× Back-off 87%', sets: [{ w: 0, r: 8 }, { w: 0, r: 10 }] },
-      { name: 'Upažování na stroji / s jednoručkami', note: '1× Top Set (8–10) + Rest-Pause', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
-      { name: 'Upažování spodní kladkou 1 rukou', note: '1× Top Set (8–10)', sets: [{ w: 0, r: 10 }] },
-      { name: 'Stahování horní kladky (triceps)', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 9 }, { w: 0, r: 12 }] },
-      { name: 'Francouzský tlak / Dip Machine', note: '1× Top Set (8–10)', sets: [{ w: 0, r: 9 }] }
-    ]
-  },
-  {
-    id: 'pdf-sync-bg-d',
-    name: 'Blood & Guts · D (Nohy – šetrné)',
-    entries: [
-      { name: 'Předkopávání na stroji (předvyčerpání)', note: '1× Top Set (10–12) + 1× Back-off', sets: [{ w: 0, r: 11 }, { w: 0, r: 14 }] },
-      { name: 'Šikmý Legpress (45°) / Pendulum', note: '1× Top Set (8–10) + 1× Back-off 85%', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
-      { name: 'Zakopávání vsedě na stroji', note: '1× Top Set (8–10) + 1× Back-off', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] },
-      { name: 'Výpony na lýtka v legpressu / vestoje', note: '1× Top Set (10–12) + Rest-Pause', sets: [{ w: 0, r: 12 }, { w: 0, r: 15 }] }
-    ]
-  },
-  {
-    id: 'pdf-sync-ul-a',
-    name: 'Upper / Lower · Upper A (Síla & Hypertrofie)',
-    entries: [
-      { name: 'Incline dumbbell press', note: 'TOP SET 5–7 · BACK-OFF 8–10', sets: [{ w: 0, r: 6 }, { w: 0, r: 9 }] },
-      { name: 'ISO-Lateral wide pulldown', note: 'TOP SET 6–8 · BACK-OFF 8–10', sets: [{ w: 0, r: 7 }, { w: 0, r: 9 }] },
-      { name: 'Přítahy s oporou hrudníku (Prime)', note: 'TOP SET 6–8 · BACK-OFF 10–12', sets: [{ w: 0, r: 7 }, { w: 0, r: 11 }] },
-      { name: 'Upažování na stroji vsedě', note: '2× pracovní série (10–14)', sets: [{ w: 0, r: 12 }, { w: 0, r: 14 }] }
-    ]
-  },
-  {
-    id: 'pdf-sync-ul-b',
-    name: 'Upper / Lower · Upper B (Ramena & Paže)',
-    entries: [
-      { name: 'Tlaky na ramena (Prime / Hammer)', note: 'TOP SET 6–8 · BACK-OFF 9–11', sets: [{ w: 0, r: 7 }, { w: 0, r: 10 }] },
-      { name: 'Hammer ISO-Lateral High Row', note: 'TOP SET 7–9 · BACK-OFF 10–12', sets: [{ w: 0, r: 8 }, { w: 0, r: 11 }] },
-      { name: 'Pec-Deck (stroj)', note: '2× pracovní série (10–12)', sets: [{ w: 0, r: 11 }, { w: 0, r: 12 }] },
-      { name: 'Biceps na Scottově lavici + Triceps kladka', note: 'Supersérie · 2× 8–12', sets: [{ w: 0, r: 10 }, { w: 0, r: 12 }] }
-    ]
-  }
-];
-
-function syncBuiltinPdfRoutinesIntoNativeStore() {
-  if (routinesSyncedOnce) return;
-  try {
-    const store = window.__repapexStoreRef;
-    if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
-      const S = store.getState().S || {};
-      const curRoutines = Array.isArray(S.routines) ? S.routines : [];
-      const missing = BUILTIN_PDF_ROUTINES.filter(
-        (fr) => !curRoutines.some((cr) => cr && (cr.id === fr.id || cr.name === fr.name))
+    if (Array.isArray(st.routines)) {
+      const before = st.routines.length;
+      st.routines = st.routines.filter(
+        (r) =>
+          r &&
+          !String(r.id || '').startsWith('pdf-sync-') &&
+          !String(r.id || '').startsWith('pdf-routine-') &&
+          !String(r.id || '').startsWith('smart-routine-')
       );
-      if (missing.length > 0) {
-        store.getState().update((draft) => {
-          if (!Array.isArray(draft.routines)) draft.routines = [];
-          for (const fr of missing) {
-            if (draft.routines.some((cr) => cr && (cr.id === fr.id || cr.name === fr.name))) continue;
-            draft.routines.push({
-              id: fr.id,
-              name: fr.name,
-              entries: fr.entries.map((e, idx) => buildNativeCompatibleEntry(draft, e.name, e.note, e.sets, idx))
-            });
-          }
-        });
+      if (st.routines.length !== before) changed = true;
+    }
+    if (st.customEx && typeof st.customEx === 'object' && !Array.isArray(st.customEx)) {
+      for (const [k, v] of Object.entries(st.customEx)) {
+        if (v && v.equip === 'machine' && v.muscle === 'chest' && !v.muscles && !v.cat) {
+          delete st.customEx[k];
+          changed = true;
+        }
       }
-      routinesSyncedOnce = true;
+    }
+    if (changed) {
+      st._ts = Date.now();
+      localStorage.setItem('gym_state_v1', JSON.stringify(st));
     }
   } catch {}
 }
+sanitizeLegacyState();
 
-function calcE1RM(weight, reps) {
-  if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(reps) || reps <= 0) return 0;
-  return Math.round(weight * (1 + reps / 30) * 10) / 10;
+function keepThemeCssLastInHead() {
+  const link = document.querySelector('link[href*="repapex-hud.css"]');
+  if (link && link.parentElement === document.head && document.head.lastElementChild !== link) {
+    document.head.appendChild(link);
+  }
+}
+
+function calcE1RM(w, r) {
+  return Number.isFinite(w) && w > 0 && Number.isFinite(r) && r > 0
+    ? Math.round(w * (1 + r / 30) * 10) / 10
+    : 0;
 }
 
 function roundToStep(val, step = WEIGHT_STEP) {
@@ -193,589 +66,296 @@ function setNativeInputValue(input, value) {
   if (!input) return;
   const proto = Object.getPrototypeOf(input);
   const desc = Object.getOwnPropertyDescriptor(proto, 'value');
-  if (desc && desc.set) {
-    desc.set.call(input, String(value));
-  } else {
-    input.value = String(value);
-  }
+  if (desc && desc.set) desc.set.call(input, String(value));
+  else input.value = String(value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
   input.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-function getCardNumberInputs(card) {
+function getVisibleWorkoutInputs() {
   return Array.from(
-    card.querySelectorAll('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]')
-  ).filter((el) => !el.closest('.repapex-hud-wrap') && !el.closest('.repapex-rest-footer'));
+    document.querySelectorAll('#root input[type="number"], #root input[inputmode="decimal"], #root input[inputmode="numeric"]')
+  ).filter((el) => el.offsetParent !== null);
 }
 
-function getCardSetCheckboxes(card) {
-  return Array.from(card.querySelectorAll('input[type="checkbox"], button[role="checkbox"], [aria-checked]')).filter(
-    (el) => !el.closest('.repapex-hud-wrap') && !el.closest('.repapex-rest-footer')
-  );
+function getVisibleWorkoutCheckboxes() {
+  return Array.from(
+    document.querySelectorAll('#root input[type="checkbox"], #root button[role="checkbox"], #root [aria-checked]')
+  ).filter((el) => el.offsetParent !== null);
 }
 
-function isControlChecked(el) {
+function isChecked(el) {
   if (!el) return false;
   if (el.tagName === 'INPUT') return Boolean(el.checked);
   return el.getAttribute('aria-checked') === 'true' || el.classList.contains('checked') || el.classList.contains('done');
 }
 
-function inheritCardTypographyAndRadius(card, targetEl) {
-  try {
-    const cs = getComputedStyle(card);
-    const outerRadius = parseFloat(cs.borderTopLeftRadius) || 14;
-    const innerRadius = Math.max(4, Math.round(outerRadius - 4));
-    targetEl.style.setProperty('--repapex-hud-radius', `${innerRadius}px`);
-    if (cs.fontFamily) targetEl.style.fontFamily = cs.fontFamily;
-    if (cs.color) targetEl.style.color = cs.color;
-  } catch {}
+function isActiveWorkoutScreen() {
+  const finishBtn = Array.from(document.querySelectorAll('#root button, #root span')).some(
+    (el) => el.offsetParent !== null && /^\s*(Dokončit|Finish)\s*$/i.test(el.textContent || '')
+  );
+  return finishBtn && getVisibleWorkoutInputs().length >= 2;
 }
 
-function resolveExerciseCoaching(exName) {
-  const n = String(exName || '').toLowerCase();
-  if (/incline.*(press|bench)|šikm.*(tlak|lavic)/.test(n)) {
-    return {
-      pattern: 'Horní hrudník · Tlakový vzorec (30°)',
-      cue: 'Lopatky stažené do opěrky, lokty pod úhlem 45° a plná kontrola ve spodní pozici.',
-      swaps: ['Prime (výchozí)', 'Hammer Incline', 'Multipress 30°', 'Jednoručky 30°']
-    };
-  }
-  if (/(chest|bench|hrudník).*press|tlaky.*hrudník/.test(n)) {
-    return {
-      pattern: 'Střední hrudník · Horizontální tlak',
-      cue: 'Drž předloktí kolmo k dráze pohybu, bez odrazu ve spodní fázi (0–1 RIR).',
-      swaps: ['Prime (výchozí)', 'Hammer Chest', 'Multipress rovný', 'Jednoručky']
-    };
-  }
-  if (/fly|pec.?deck|cross.?over|střih|rozpaž/.test(n)) {
-    return {
-      pattern: 'Hrudník · Horizontální addukce (streč)',
-      cue: 'Mírně pokrčené lokty uzamkni, ve streči 1s pauza a silná kontrakce uprostřed.',
-      swaps: ['Prime / Pec-Deck', 'Protisměrné kladky', 'Rozpažování JČ']
-    };
-  }
-  if (/pulldown|stahování.*kladk|shyb/.test(n)) {
-    return {
-      pattern: 'Šířka zad · Vertikální tah',
-      cue: 'Táhni lokty dolů k bokům, hrudník proti kladce a nekrč ramena k uším.',
-      swaps: ['Prime / Kladka', 'Hammer Pulldown', 'Jednoruční kladka', 'Neutrální úchop']
-    };
-  }
-  if (/row|přítahy|t-bar/.test(n)) {
-    return {
-      pattern: 'Hloubka zad · Horizontální tah',
-      cue: 'Zpevni střed těla, táhni lokty podél trupu a na vrcholu přitáhni lopatky k sobě.',
-      swaps: ['Prime Row', 'Hammer ISO Row', 'Spodní kladka', 'Přítahy JČ s oporou']
-    };
-  }
-  if (/(shoulder|overhead|viking).*press|tlaky.*ramen/.test(n)) {
-    return {
-      pattern: 'Přední & střední delty · Vertikální tlak',
-      cue: 'Zpevni břicho bez prohýbání v bedrech, lokty mírně před osou těla.',
-      swaps: ['Prime Shoulder', 'Hammer Press', 'Multipress vsedě', 'Tlaky JČ vsedě']
-    };
-  }
-  if (/lateral.*raise|upažování/.test(n)) {
-    return {
-      pattern: 'Střední delty · Abdukce ramene',
-      cue: 'Veď pohyb lokty do stran do výšky ramen, bez švihu trupem a s pomalým spouštěním.',
-      swaps: ['Stroj upažování', 'Spodní kladka', 'Jednoručky vsedě']
-    };
-  }
-  if (/rear.*delt|reverse.*pec|face.?pull|zadní.*ramen/.test(n)) {
-    return {
-      pattern: 'Zadní delty & horní záda · Horizontální abdukce',
-      cue: 'Táhni dlaně od sebe širokým obloukem, lokty drž vysoko bez zapojení trapézů.',
-      swaps: ['Reverse Pec-Deck', 'Horní kladky', 'Předklon s JČ']
-    };
-  }
-  if (/hack|pendulum|leg.?press|squat|dřep/.test(n)) {
-    return {
-      pattern: 'Kvadricepsy & hýždě · Tlakový vzorec nohou',
-      cue: 'Kolenům dovol přirozený pohyb vpřed přes špičky, paty pevně opřené o desku.',
-      swaps: ['Hlavní stroj', 'Pendulum / Hacken', 'Legpress 45°', 'Bulharské dřepy']
-    };
-  }
-  if (/leg.*ext|předkop/.test(n)) {
-    return {
-      pattern: 'Kvadricepsy · Izolovaná extenze kolene',
-      cue: 'Zatni kvadriceps na 1 sekundu v horní propnuté pozici a kontroluj návrat.',
-      swaps: ['Stroj předkopávání', 'Jednou nohou', 'Spodní kladka']
-    };
-  }
-  if (/leg.*curl|zakopávání|rdl|romanian|rumunsk/.test(n)) {
-    return {
-      pattern: 'Hamstringy · Flexe kolene / Kyčelní ohyb',
-      cue: 'Pánev přitiskni k podložce, neprohýbej bedra a brzdi negativní fázi 2–3 s.',
-      swaps: ['Zakopávání stroj', 'Jednou nohou', 'RDL s jednoručkami']
-    };
-  }
-  if (/tricep|pushdown|dip|kliky|triceps|overhead.*ext/.test(n)) {
-    return {
-      pattern: 'Triceps · Extenze lokte',
-      cue: 'Lokty drž ukotvené na jednom místě vedle těla, v dolní pozici plně propni.',
-      swaps: ['Kladka / Stroj', 'Dip Machine', 'Lano nad hlavou', 'Francouzský tlak']
-    };
-  }
-  if (/curl|biceps|preacher|scott|hammer/.test(n)) {
-    return {
-      pattern: 'Biceps & brachialis · Flexe lokte',
-      cue: 'Bez zaklánění v zádech, plné protažení dole a pevná kontrakce nahoře.',
-      swaps: ['Scottova lavice', 'Spodní kladka', 'Jednoručky na šikmé']
-    };
-  }
-  return {
-    pattern: 'Silový & hypertrofický stimul · Kontrolované tempo',
-    cue: 'Plný rozsah pohybu bez švihu, 2–3 s kontrolovaná excentrická fáze (0–2 RIR).',
-    swaps: ['Prime (výchozí)', 'Hammer / Pákový stroj', 'Kladka / Multipress', 'Jednoručky']
-  };
-}
+function computeActiveHudState() {
+  const inputs = getVisibleWorkoutInputs();
+  const checks = getVisibleWorkoutCheckboxes();
+  const rows = Math.max(1, Math.floor(inputs.length / 2));
 
-function computeCardRecommendation(card) {
-  const inputs = getCardNumberInputs(card);
-  const checks = getCardSetCheckboxes(card);
-  const rowsCount = Math.max(1, Math.floor(inputs.length / 2));
-  const cardTxt = (card.textContent || '').toLowerCase();
-  const hasIntensifier = /rest.?pause|minisérie|cluster|shazov|drop/i.test(cardTxt);
-
-  let activeRowIdx = 0;
+  let activeRow = 0;
   if (checks.length > 0) {
-    const firstUnchecked = checks.findIndex((c) => !isControlChecked(c));
-    activeRowIdx = firstUnchecked >= 0 ? Math.min(firstUnchecked, rowsCount - 1) : rowsCount - 1;
+    const idx = checks.findIndex((c) => !isChecked(c));
+    activeRow = idx >= 0 ? Math.min(idx, rows - 1) : rows - 1;
   }
 
   const topW = parseFloat(String(inputs[0]?.value || '').replace(',', '.')) || 0;
   const topR = parseFloat(String(inputs[1]?.value || '').replace(',', '.')) || 0;
 
-  if (activeRowIdx === 0) {
-    const targetW = topW > 0 ? topW : 0;
+  if (activeRow === 0) {
     const targetR = topR > 0 ? topR : 8;
-    const e1rm = calcE1RM(targetW, targetR);
-    return {
-      role: 'top',
-      badgeText: 'TOP SET',
-      hintText: 'PR check',
-      rowIdx: 0,
-      weight: targetW,
-      reps: targetR,
-      e1rm
-    };
+    return { isTop: true, rowIdx: 0, w: topW, r: targetR, e1rm: calcE1RM(topW, targetR) };
   }
 
-  const isLastIntensifier = hasIntensifier && activeRowIdx === rowsCount - 1;
-  const boInputW = parseFloat(String(inputs[activeRowIdx * 2]?.value || '').replace(',', '.')) || 0;
-  const boInputR = parseFloat(String(inputs[activeRowIdx * 2 + 1]?.value || '').replace(',', '.')) || 0;
-  const targetW = topW > 0 ? roundToStep(topW * BACKOFF_RATIO, WEIGHT_STEP) : boInputW;
-  const targetR = boInputR > 0 ? boInputR : topR > 0 ? topR + 3 : 12;
-  const e1rm = calcE1RM(topW > 0 ? topW : targetW, topR > 0 ? topR : targetR);
+  const boW = parseFloat(String(inputs[activeRow * 2]?.value || '').replace(',', '.')) || 0;
+  const boR = parseFloat(String(inputs[activeRow * 2 + 1]?.value || '').replace(',', '.')) || 0;
+  const targetW = topW > 0 ? roundToStep(topW * BACKOFF_RATIO, WEIGHT_STEP) : boW;
+  const targetR = boR > 0 ? boR : topR > 0 ? topR + 3 : 12;
 
   return {
-    role: isLastIntensifier ? 'intensifier' : 'backoff',
-    badgeText: isLastIntensifier ? 'REST-PAUSE / DROP' : 'BACK-OFF 87%',
-    hintText: isLastIntensifier ? '2× stimul' : 'tempo & pumpa',
-    rowIdx: activeRowIdx,
-    weight: targetW,
-    reps: targetR,
-    e1rm
+    isTop: false,
+    rowIdx: activeRow,
+    w: targetW,
+    r: targetR,
+    e1rm: calcE1RM(topW > 0 ? topW : targetW, topR > 0 ? topR : targetR)
   };
 }
 
-function findExerciseCards() {
-  const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4, [class*="title"], [class*="name"]')).filter(
-    (el) => {
-      if (
-        el.closest('.repapex-hud-wrap') ||
-        el.closest('.repapex-rest-footer') ||
-        el.closest('.repapex-programs-root') ||
-        el.closest('.repapex-split-modal')
-      ) {
-        return false;
-      }
-      const txt = (el.textContent || '').trim();
-      if (txt.length < 3 || txt.length > 80) return false;
-      if (/^(Trénink|Dokončit|Spojit|Nejlepší|Best|Plán|Statistiky|Cviky|Domů|Moje tréninky)/i.test(txt)) return false;
-      const card = el.closest('article, section, [class*="card"], div');
-      if (!card) return false;
-      const inputs = getCardNumberInputs(card);
-      return inputs.length >= 2 && inputs.length <= 24;
-    }
-  );
-
-  const seenCards = new Set();
-  const pairs = [];
-  for (const heading of headings) {
-    let card = heading.parentElement;
-    while (card && card !== document.body) {
-      const inputs = getCardNumberInputs(card);
-      if (inputs.length >= 2 && card.querySelectorAll('h1, h2, h3').length <= 2) {
-        break;
-      }
-      card = card.parentElement;
-    }
-    if (card && card !== document.body && !seenCards.has(card)) {
-      seenCards.add(card);
-      pairs.push({ card, heading });
-    }
+function getPdfGuide() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_PDF_GUIDE);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
   }
-  return pairs;
 }
 
-function syncSessionSummaryBar(pairs) {
-  const existing = document.getElementById('repapex-session-summary-bar');
-  if (!pairs.length) {
-    existing?.remove();
+function setPdfGuide(guide) {
+  try {
+    if (!guide) sessionStorage.removeItem(STORAGE_PDF_GUIDE);
+    else sessionStorage.setItem(STORAGE_PDF_GUIDE, JSON.stringify(guide));
+  } catch {}
+}
+
+function ensureCoreLayer() {
+  let layer = document.getElementById('repapex-core-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'repapex-core-layer';
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+
+function renderCoreDock() {
+  const layer = ensureCoreLayer();
+  const inWorkout = isActiveWorkoutScreen();
+  const pdfGuide = getPdfGuide();
+
+  if (!inWorkout && !restState && !pdfGuide) {
+    if (layer.innerHTML !== '') layer.innerHTML = '';
     return;
   }
 
-  let totalSets = 0;
-  for (const { card } of pairs) {
-    totalSets += Math.max(1, Math.floor(getCardNumberInputs(card).length / 2));
-  }
-  const estMin = Math.max(20, Math.round(pairs.length * 4 + totalSets * 2.5));
-  const sig = `${pairs.length}|${totalSets}|${estMin}`;
+  if (Date.now() < hudLockedUntil && !restState) return;
 
-  const firstCard = pairs[0].card;
-  const container = firstCard.parentElement;
-  if (!container) return;
+  const chunks = [];
 
-  let bar = existing;
-  if (!bar) {
-    bar = document.createElement('div');
-    bar.id = 'repapex-session-summary-bar';
-    bar.className = 'repapex-session-summary';
-  }
-  if (bar.nextElementSibling !== firstCard) {
-    container.insertBefore(bar, firstCard);
-  }
-  if (bar.dataset.sig === sig) return;
-  bar.dataset.sig = sig;
-
-  bar.innerHTML = `
-    <div class="repapex-session-pills">
-      <span class="repapex-session-pill">~<strong>${estMin}</strong> min</span>
-      <span class="repapex-session-pill"><strong>${pairs.length}</strong> cviků</span>
-      <span class="repapex-session-pill"><strong>${totalSets}</strong> sérií</span>
-    </div>
-    <span>0–2 RIR</span>
-  `;
-}
-
-function ensureRestFooter(card) {
-  let footer = card.querySelector(':scope > .repapex-rest-footer');
-  if (!footer) {
-    footer = document.createElement('div');
-    footer.className = 'repapex-rest-footer';
-    footer.hidden = true;
-    inheritCardTypographyAndRadius(card, footer);
-    footer.innerHTML = `
-      <div class="repapex-rest-progress"></div>
-      <div class="repapex-rest-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
-        <span class="repapex-rest-time">0:00</span>
+  if (pdfGuide && Array.isArray(pdfGuide.entries) && pdfGuide.entries.length > 0) {
+    const idx = Math.max(0, Math.min(pdfGuide.idx || 0, pdfGuide.entries.length - 1));
+    const cur = pdfGuide.entries[idx];
+    chunks.push(`
+      <div class="rx-dock-bar rx-pdf-guide">
+        <div class="rx-pdf-guide-top">
+          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <span class="rx-badge is-pdf">PDF ${idx + 1}/${pdfGuide.entries.length}</span>
+            <span class="rx-pdf-guide-title">${cur.name}</span>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="rx-btn" data-pdf-nav="-1">‹</button>
+            <button type="button" class="rx-btn is-primary" data-pdf-nav="1">Další ›</button>
+            <button type="button" class="rx-btn" data-pdf-close="1" aria-label="Zavřít">✕</button>
+          </div>
+        </div>
+        ${cur.summary ? `<div class="rx-pdf-guide-meta">${cur.summary}</div>` : ''}
       </div>
-      <div class="repapex-rest-controls">
-        <button type="button" class="repapex-rest-btn" data-delta="-15">−15s</button>
-        <button type="button" class="repapex-rest-btn" data-delta="30">+30s</button>
-        <button type="button" class="repapex-rest-btn" data-cancel="1" aria-label="Zrušit pauzu">✕</button>
-      </div>
-    `;
-    footer.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button');
-      if (!btn) return;
-      try {
-        navigator.vibrate?.(15);
-      } catch {}
-      const state = activeTimers.get(card);
-      if (btn.dataset.cancel) {
-        activeTimers.delete(card);
-        footer.hidden = true;
-        footer.classList.remove('is-finished');
-        return;
-      }
-      const delta = Number(btn.dataset.delta);
-      if (state && Number.isFinite(delta)) {
-        state.endTs = Math.max(Date.now() + 1000, state.endTs + delta * 1000);
-        state.totalSec = Math.max(15, state.totalSec + delta);
-        state.vibrated = false;
-        footer.classList.remove('is-finished');
-        updateRestFooterVisual(card, footer);
-      }
-    });
-    card.appendChild(footer);
+    `);
   }
-  return footer;
-}
 
-function startCardRestTimer(card, seconds) {
-  const footer = ensureRestFooter(card);
-  activeTimers.set(card, {
-    endTs: Date.now() + seconds * 1000,
-    totalSec: seconds,
-    vibrated: false
-  });
-  footer.hidden = false;
-  footer.classList.remove('is-finished');
-  updateRestFooterVisual(card, footer);
-}
-
-function updateRestFooterVisual(card, footer) {
-  const state = activeTimers.get(card);
-  if (!state) {
-    footer.hidden = true;
-    return;
-  }
-  const remMs = state.endTs - Date.now();
-  const bar = footer.querySelector('.repapex-rest-progress');
-  const timeEl = footer.querySelector('.repapex-rest-time');
-
-  if (remMs > 0) {
-    const remSec = Math.ceil(remMs / 1000);
-    const min = Math.floor(remSec / 60);
-    const sec = String(remSec % 60).padStart(2, '0');
-    const pct = Math.max(0, Math.min(100, (remMs / (state.totalSec * 1000)) * 100));
-    if (bar) bar.style.setProperty('--rest-progress', `${pct.toFixed(1)}%`);
-    if (timeEl) timeEl.textContent = `${min}:${sec}`;
-  } else {
-    if (bar) bar.style.setProperty('--rest-progress', '100%');
-    if (timeEl) timeEl.textContent = 'Pauza u konce';
-    footer.classList.add('is-finished');
-    if (!state.vibrated) {
-      state.vibrated = true;
+  if (restState) {
+    const remMs = restState.endTs - Date.now();
+    const isDone = remMs <= 0;
+    let timeText = 'Pauza u konce';
+    let pct = 100;
+    if (!isDone) {
+      const remSec = Math.ceil(remMs / 1000);
+      timeText = `${Math.floor(remSec / 60)}:${String(remSec % 60).padStart(2, '0')}`;
+      pct = Math.max(0, Math.min(100, (remMs / (restState.totalSec * 1000)) * 100));
+    } else if (!restState.vibrated) {
+      restState.vibrated = true;
       try {
         navigator.vibrate?.([180, 90, 180]);
       } catch {}
     }
+
+    chunks.push(`
+      <div class="rx-dock-bar rx-rest-bar${isDone ? ' is-done' : ''}">
+        <div class="rx-rest-fill" style="--rx-rest-pct:${pct.toFixed(1)}%"></div>
+        <span>⏱ ${timeText}</span>
+        <div class="rx-rest-ctrls">
+          <button type="button" class="rx-btn" data-rest-delta="-15">−15s</button>
+          <button type="button" class="rx-btn" data-rest-delta="30">+30s</button>
+          <button type="button" class="rx-btn" data-rest-cancel="1">✕</button>
+        </div>
+      </div>
+    `);
+  }
+
+  if (inWorkout) {
+    const rec = computeActiveHudState();
+    const badgeCls = rec.isTop ? 'is-top' : 'is-bo';
+    const badgeTxt = rec.isTop ? 'TOP SET' : 'BACK-OFF 87%';
+    const valTxt = rec.w > 0 ? `${rec.w} kg × ${rec.r}` : `— × ${rec.r}`;
+    const e1Txt = rec.e1rm > 0 ? `e1RM ${rec.e1rm} kg` : '0–1 RIR';
+
+    chunks.push(`
+      <div class="rx-dock-bar rx-hud-row">
+        <div class="rx-hud-left">
+          <span class="rx-badge ${badgeCls}">${badgeTxt}</span>
+          <span class="rx-val">${valTxt}</span>
+          <span class="rx-muted">· ${e1Txt}</span>
+        </div>
+        <button type="button" class="rx-btn" data-hud-apply="1" data-row="${rec.rowIdx}" data-w="${rec.w}" data-r="${rec.r}">Použít</button>
+      </div>
+    `);
+  }
+
+  const html = chunks.join('');
+  if (layer.dataset.sig !== html) {
+    layer.dataset.sig = html;
+    layer.innerHTML = html;
   }
 }
 
-function syncCardHud(card, heading) {
-  let wrap = card.querySelector(':scope .repapex-hud-wrap');
-  if (!wrap) {
-    wrap = document.createElement('div');
-    wrap.className = 'repapex-hud-wrap';
-    inheritCardTypographyAndRadius(card, wrap);
-    heading.insertAdjacentElement('afterend', wrap);
-  }
-
-  ensureRestFooter(card);
-
-  const exName = (heading.textContent || '').trim();
-  const rec = computeCardRecommendation(card);
-  const isOpen = expandedCards.has(card);
-  const activeSwap = selectedSwapMap.get(exName) || 0;
-  const sig = `${exName}|${rec.role}|${rec.rowIdx}|${rec.weight}|${rec.reps}|${rec.e1rm}|${isOpen}|${activeSwap}`;
-
-  if (wrap.dataset.sig === sig || wrap.dataset.locked === '1') return;
-  wrap.dataset.sig = sig;
-
-  const badgeClass =
-    rec.role === 'top' ? 'is-top' : rec.role === 'intensifier' ? 'is-intensifier' : 'is-backoff';
-  const targetText = rec.weight > 0 ? `${rec.weight} kg × ${rec.reps}` : `— × ${rec.reps}`;
-  const e1Text = rec.e1rm > 0 ? `e1RM ${rec.e1rm} kg` : rec.hintText;
-  const coach = resolveExerciseCoaching(exName);
-
-  wrap.innerHTML = `
-    <div class="repapex-hud-strip">
-      <div class="repapex-hud-info">
-        <span class="repapex-hud-badge ${badgeClass}">${rec.badgeText}</span>
-        <span class="repapex-hud-target">${targetText}</span>
-        <span class="repapex-hud-e1rm">· ${e1Text}</span>
-      </div>
-      <div class="repapex-hud-actions">
-        <span class="repapex-hud-chevron">${isOpen ? '▲' : '▼'}</span>
-        <button type="button" class="repapex-hud-apply">Použít</button>
-      </div>
-    </div>
-    <div class="repapex-hud-drawer"${isOpen ? '' : ' hidden'}>
-      <div class="repapex-hud-pattern">${coach.pattern}</div>
-      <div class="repapex-hud-cue">${coach.cue}</div>
-      <div class="repapex-hud-swap-row">
-        ${coach.swaps
-          .map(
-            (label, idx) =>
-              `<button type="button" class="repapex-hud-swap-chip${idx === activeSwap ? ' is-selected' : ''}" data-swap-idx="${idx}">${label}</button>`
-          )
-          .join('')}
-      </div>
-    </div>
-  `;
-
-  const strip = wrap.querySelector('.repapex-hud-strip');
-  if (strip) {
-    strip.addEventListener('click', (ev) => {
-      if (ev.target.closest('.repapex-hud-apply')) return;
-      if (expandedCards.has(card)) {
-        expandedCards.delete(card);
-      } else {
-        expandedCards.add(card);
-      }
-      wrap.dataset.sig = '';
-      syncCardHud(card, heading);
-    });
-  }
-
-  wrap.querySelectorAll('.repapex-hud-swap-chip').forEach((chip) => {
-    chip.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      try {
-        navigator.vibrate?.(12);
-      } catch {}
-      const idx = Number(chip.getAttribute('data-swap-idx')) || 0;
-      selectedSwapMap.set(exName, idx);
-      wrap.dataset.sig = '';
-      syncCardHud(card, heading);
-    });
-  });
-
-  const applyBtn = wrap.querySelector('.repapex-hud-apply');
-  if (applyBtn) {
-    applyBtn.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      try {
-        navigator.vibrate?.(15);
-      } catch {}
-      const inputs = getCardNumberInputs(card);
-      const wInput = inputs[rec.rowIdx * 2];
-      const rInput = inputs[rec.rowIdx * 2 + 1];
-      if (wInput && rec.weight > 0) setNativeInputValue(wInput, rec.weight);
-      if (rInput && rec.reps > 0) setNativeInputValue(rInput, rec.reps);
-
-      wrap.dataset.locked = '1';
-      applyBtn.textContent = 'Hotovo ✓';
-      applyBtn.classList.add('is-done');
-      setTimeout(() => {
-        wrap.dataset.locked = '';
-        wrap.dataset.sig = '';
-        applyBtn.textContent = 'Použít';
-        applyBtn.classList.remove('is-done');
-        syncAllCards();
-      }, 1100);
-    });
-  }
-}
-
-/* ==========================================================================
-   Bezpecne ulozeni PDF planu do nativnich Sestav (S.routines) bez padu Reactu
-   ========================================================================== */
-function parsePdfWorkoutFromScreen(container) {
-  const titleCandidates = Array.from(container.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
-    const t = (el.textContent || '').trim();
-    return t.length >= 4 && t.length <= 90 && /Týden|Upper|Lower|Push|Pull|Fullbody|Blood|Den \d+|Trénink/i.test(t) && el.children.length === 0;
-  });
-  const workoutTitle = titleCandidates[0] ? titleCandidates[0].textContent.trim() : 'PDF Trénink';
-
-  const exHeaders = Array.from(container.querySelectorAll('h1, h2, h3, h4, div, span, strong')).filter((el) => {
-    const t = (el.textContent || '').trim();
-    return /^\d+\.\s+[A-Za-zÁ-Žá-ž]/.test(t) && !/Zahřívací|Pracovní|SÉRIE/i.test(t) && el.children.length === 0;
-  });
-
-  const entries = [];
-  for (const h of exHeaders) {
-    const rawName = h.textContent.trim().replace(/^\d+\.\s*/, '').trim();
-    const card = h.closest('div, section, article') || h.parentElement;
-    const cardText = card ? card.innerText || card.textContent || '' : '';
-    const lines = cardText.split('\n').map((l) => l.trim()).filter(Boolean);
-
-    const sets = [];
-    for (const line of lines) {
-      const m = line.match(/^\d+\.\s*(Zahřívací|Pracovní)\s+(\d+)(?:\s*[-–]\s*(\d+))?/i);
-      if (m) {
-        const isWarmup = /zahřívací/i.test(m[1]);
-        const targetReps = Number(m[3] || m[2]) || 8;
-        sets.push({ w: 0, r: targetReps, warmup: isWarmup });
-      }
-    }
-
-    if (!sets.length) {
-      sets.push({ w: 0, r: 8, warmup: false }, { w: 0, r: 10, warmup: false });
-    }
-
-    const noteLines = lines.filter((l) => /SÉRIE|RPE|Sklon|kontrolovan|pauza/i.test(l));
-    entries.push({
-      name: rawName,
-      note: noteLines.join(' · '),
-      sets
-    });
-  }
-
-  return { workoutTitle, entries };
-}
-
-function savePdfWorkoutAsNativeRoutine(workoutTitle, rawEntries) {
-  if (!rawEntries.length) return false;
-  const now = Date.now();
-  const routineId = `pdf-routine-${now}`;
+document.addEventListener('click', (ev) => {
+  const layer = ev.target.closest('#repapex-core-layer');
+  if (!layer) return;
+  const btn = ev.target.closest('button');
+  if (!btn) return;
 
   try {
-    const store = window.__repapexStoreRef;
-    if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
-      store.getState().update((draft) => {
-        if (!Array.isArray(draft.routines)) draft.routines = [];
-        const existingIdx = draft.routines.findIndex((r) => r && r.name === workoutTitle);
-        const builtEntries = rawEntries.map((e, idx) =>
-          buildNativeCompatibleEntry(draft, e.name, e.note, e.sets, idx)
-        );
-        if (existingIdx >= 0) {
-          draft.routines[existingIdx].entries = builtEntries;
-        } else {
-          draft.routines.push({
-            id: routineId,
-            name: workoutTitle,
-            entries: builtEntries
-          });
-        }
-      });
-      return true;
-    }
+    navigator.vibrate?.(15);
   } catch {}
-  return false;
-}
 
-/* ==========================================================================
-   Sjednoceni vzhledu externich vrstev ("Moje treninky" + "PDF plany")
-   ========================================================================== */
-function unifyAllExternalOverlays() {
+  if (btn.dataset.hudApply) {
+    const rowIdx = Number(btn.dataset.row) || 0;
+    const w = Number(btn.dataset.w) || 0;
+    const r = Number(btn.dataset.r) || 0;
+    const inputs = getVisibleWorkoutInputs();
+    if (inputs[rowIdx * 2] && w > 0) setNativeInputValue(inputs[rowIdx * 2], w);
+    if (inputs[rowIdx * 2 + 1] && r > 0) setNativeInputValue(inputs[rowIdx * 2 + 1], r);
+    btn.textContent = 'Hotovo ✓';
+    btn.classList.add('is-done');
+    hudLockedUntil = Date.now() + 1100;
+    return;
+  }
+
+  if (btn.dataset.restCancel) {
+    restState = null;
+    layer.dataset.sig = '';
+    renderCoreDock();
+    return;
+  }
+
+  if (btn.dataset.restDelta && restState) {
+    const d = Number(btn.dataset.restDelta) || 0;
+    restState.endTs = Math.max(Date.now() + 1000, restState.endTs + d * 1000);
+    restState.totalSec = Math.max(15, restState.totalSec + d);
+    restState.vibrated = false;
+    layer.dataset.sig = '';
+    renderCoreDock();
+    return;
+  }
+
+  if (btn.dataset.pdfClose) {
+    setPdfGuide(null);
+    layer.dataset.sig = '';
+    renderCoreDock();
+    return;
+  }
+
+  if (btn.dataset.pdfNav) {
+    const g = getPdfGuide();
+    if (g && Array.isArray(g.entries) && g.entries.length) {
+      const step = Number(btn.dataset.pdfNav) || 0;
+      g.idx = (g.idx + step + g.entries.length) % g.entries.length;
+      setPdfGuide(g);
+      layer.dataset.sig = '';
+      renderCoreDock();
+    }
+  }
+});
+
+document.addEventListener(
+  'click',
+  (ev) => {
+    const checkEl = ev.target.closest('#root input[type="checkbox"], #root button[role="checkbox"], #root [aria-checked]');
+    if (!checkEl) return;
+    setTimeout(() => {
+      if (!isChecked(checkEl)) return;
+      const checks = getVisibleWorkoutCheckboxes();
+      const idx = checks.indexOf(checkEl);
+      const sec = idx <= 0 ? 180 : 120;
+      restState = { endTs: Date.now() + sec * 1000, totalSec: sec, vibrated: false };
+      renderCoreDock();
+    }, 50);
+  },
+  true
+);
+
+function unifyExternalModules() {
+  keepThemeCssLastInHead();
+
   for (const btn of document.querySelectorAll('button')) {
-    if (/^Moje tréninky$/i.test((btn.textContent || '').trim())) {
-      btn.classList.add('repapex-programs-fab');
+    if (btn.closest('#repapex-core-layer')) continue;
+    const txt = (btn.textContent || '').trim();
+    if (/^Moje tréninky$/i.test(txt)) {
+      btn.classList.add('rx-unified-fab');
     }
   }
 
-  const titleEl = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
-    (el) =>
-      el.offsetParent !== null &&
-      el.tagName !== 'BUTTON' &&
-      el.children.length === 0 &&
-      /^Moje tréninky$/i.test((el.textContent || '').trim())
+  const mtTitle = Array.from(document.querySelectorAll('h1, h2, h3, div, span')).find(
+    (el) => el.offsetParent !== null && el.tagName !== 'BUTTON' && el.children.length === 0 && /^Moje tréninky$/i.test((el.textContent || '').trim())
   );
-  if (titleEl) {
-    let overlay = titleEl;
+  if (mtTitle) {
+    let overlay = mtTitle;
     while (overlay.parentElement && overlay.parentElement !== document.body && overlay.parentElement.id !== 'root') {
       overlay = overlay.parentElement;
     }
     if (overlay && overlay !== document.body) {
-      overlay.classList.add('repapex-programs-root');
-
-      const tabBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+      overlay.classList.add('rx-unified-overlay');
+      const tabs = Array.from(overlay.querySelectorAll('button')).filter((b) =>
         /^(Kalendář|Historie|Sestavy|Progrese)$/i.test((b.textContent || '').trim())
       );
-      if (tabBtns.length >= 2 && tabBtns[0].parentElement) {
-        tabBtns[0].parentElement.classList.add('repapex-prog-tabs');
-      }
+      if (tabs.length >= 2 && tabs[0].parentElement) tabs[0].parentElement.classList.add('rx-unified-tabs');
 
-      const dayBtns = Array.from(overlay.querySelectorAll('button')).filter((b) =>
+      const days = Array.from(overlay.querySelectorAll('button')).filter((b) =>
         /^(?:[1-9]|[12][0-9]|3[01])$/.test((b.textContent || '').trim())
       );
-      if (dayBtns.length >= 28 && dayBtns[0].parentElement) {
-        dayBtns[0].parentElement.classList.add('repapex-prog-calgrid');
-      }
+      if (days.length >= 28 && days[0].parentElement) days[0].parentElement.classList.add('rx-unified-cal');
 
       overlay.querySelectorAll('button').forEach((b) => {
-        const t = (b.textContent || '').trim();
-        if (/^[x×✕]$/i.test(t)) {
-          b.classList.add('repapex-btn-close');
-        } else if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test(t)) {
-          b.classList.add('repapex-btn-primary');
+        if (/^(Spustit|Aktivovat|Uložit|Vytvořit|Plánování tohoto dne)$/i.test((b.textContent || '').trim())) {
+          b.classList.add('rx-primary-btn');
         }
       });
     }
@@ -788,473 +368,80 @@ function unifyAllExternalOverlays() {
     (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 95
   );
   if (backBtn && closeBtn) {
-    let headerRow = backBtn.parentElement;
-    while (headerRow && headerRow !== document.body && !headerRow.contains(closeBtn)) {
-      headerRow = headerRow.parentElement;
-    }
-    if (headerRow && headerRow !== document.body) {
-      headerRow.classList.add('repapex-pdf-topbar-fix');
-      let pdfRoot = headerRow;
+    let row = backBtn.parentElement;
+    while (row && row !== document.body && !row.contains(closeBtn)) row = row.parentElement;
+    if (row && row !== document.body) {
+      row.classList.add('rx-pdf-topbar');
+      let pdfRoot = row;
       while (pdfRoot.parentElement && pdfRoot.parentElement !== document.body && pdfRoot.parentElement.id !== 'root') {
         pdfRoot = pdfRoot.parentElement;
       }
-      if (pdfRoot && pdfRoot !== document.body) {
-        pdfRoot.classList.add('repapex-pdf-unified-root');
-      }
+      if (pdfRoot && pdfRoot !== document.body) pdfRoot.classList.add('rx-unified-overlay');
     }
   }
 }
 
-/* ==========================================================================
-   Smart Split Quiz Builder (uklada sestavy pres buildNativeCompatibleEntry)
-   ========================================================================== */
-const QUIZ_QUESTIONS = [
-  {
-    key: 'freq',
-    title: 'Kolikrát týdně zvládneš reálně trénovat?',
-    sub: 'Buď realista – stabilní frekvence porazí přepálený start.',
-    options: [
-      { val: 2, label: '2× týdně' },
-      { val: 3, label: '3× týdně' },
-      { val: 4, label: '4× týdně' },
-      { val: 5, label: '5× týdně' }
-    ]
-  },
-  {
-    key: 'upperPrio',
-    title: 'Co je tvoje hlavní priorita na horní části těla?',
-    sub: 'Partie, které dáme nejvyšší stimul a prioritní pořadí v tréninku.',
-    options: [
-      { val: 'chest', label: 'Hrudník' },
-      { val: 'backWidth', label: 'Záda – šířka' },
-      { val: 'backThick', label: 'Záda – tloušťka' },
-      { val: 'shoulders', label: 'Ramena' },
-      { val: 'arms', label: 'Ruce (biceps + triceps)' },
-      { val: 'balancedUpper', label: 'Vyvážená horní část těla' }
-    ]
-  },
-  {
-    key: 'legFocus',
-    title: 'Jak moc chceš zlepšit nohy?',
-    sub: 'Podle toho nastavíme rozložení dnů a objem.',
-    options: [
-      { val: 'maintain', label: 'Nohy nejsou priorita – stačí udržet (šetrně ke kolenům)' },
-      { val: 'moderate', label: 'Chci je zlepšit v rámci tréninků vršku/spodku' },
-      { val: 'high', label: 'Chci samostatný Leg Day' }
-    ]
-  },
-  {
-    key: 'level',
-    title: 'Jak bys popsal svou pokročilost?',
-    sub: 'Podle toho nastavíme objem a intenzifikační techniky (Rest-Pause).',
-    options: [
-      { val: 'beginner', label: 'Začínám / učím se techniku cviků' },
-      { val: 'intermediate', label: 'Techniku zvládám, buduji sílu a objem' },
-      { val: 'advanced', label: 'Pokročilý (0–2 RIR, Top Set + Back-off)' }
-    ]
-  }
-];
-
-const PATTERN_SLOTS = {
-  inclinePress: {
-    pattern: 'Horní hrudník · Tlakový vzorec (30°)',
-    sets: 2,
-    reps: '6–8 + 10–12 BO',
-    exercises: ['Tlaky na šikmé lavici (Prime)', 'Hammer Strength Incline Press', 'Tlaky na multipressu (30°)', 'Tlaky s jednoručkami (30°)']
-  },
-  flatPress: {
-    pattern: 'Střední hrudník · Horizontální tlak',
-    sets: 2,
-    reps: '6–8 + 10–12 BO',
-    exercises: ['Tlaky na hrudník (Prime)', 'Hammer Strength Chest Press', 'Bench press na multipressu', 'Tlaky s JČ na rovné lavici']
-  },
-  chestFly: {
-    pattern: 'Hrudník · Izolovaná addukce (streč)',
-    sets: 2,
-    reps: '10–14 + Rest-Pause',
-    exercises: ['Pec-Deck (stroj)', 'Protisměrné kladky vsedě', 'Rozpažování s JČ na šikmé lavici']
-  },
-  latPulldown: {
-    pattern: 'Šířka zad · Vertikální tah',
-    sets: 2,
-    reps: '7–9 + 10–13 BO',
-    exercises: ['Stahování horní kladky (Prime)', 'Hammer ISO-Lateral Pulldown', 'Stahování kladky neutrální úchop', 'Jednoruční kladka vkleče']
-  },
-  supportedRow: {
-    pattern: 'Hloubka zad · Horizontální tah s oporou',
-    sets: 2,
-    reps: '7–9 + 10–12 BO',
-    exercises: ['Přítahy s oporou hrudníku (Prime)', 'Hammer ISO-Lateral Row', 'Střední kladka vsedě s oporou', 'Přítahy JČ s oporou o lavici']
-  },
-  shoulderPress: {
-    pattern: 'Přední & střední delty · Vertikální tlak',
-    sets: 2,
-    reps: '6–9 + 10–12 BO',
-    exercises: ['Tlaky na ramena (Prime)', 'Hammer Strength Shoulder Press', 'Tlaky na multipressu vsedě', 'Tlaky na ramena s JČ']
-  },
-  lateralRaise: {
-    pattern: 'Střední delty · Abdukce ramene',
-    sets: 3,
-    reps: '12–15 + Rest-Pause',
-    exercises: ['Upažování na stroji vsedě', 'Upažování spodní kladkou 1 rukou', 'Upažování s jednoručkami vsedě']
-  },
-  rearDelt: {
-    pattern: 'Zadní delty · Horizontální abdukce',
-    sets: 2,
-    reps: '12–15',
-    exercises: ['Reverse Pec-Deck', 'Protisměrné horní kladky', 'Upažování v předklonu s oporou čela']
-  },
-  bicepsCurl: {
-    pattern: 'Biceps & brachialis · Flexe lokte',
-    sets: 2,
-    reps: '8–12 + Rest-Pause',
-    exercises: ['Biceps na Scottově lavici (stroj)', 'Bicepsový zdvih spodní kladka (EZ)', 'Zdvihy s jednoručkami na šikmé lavici']
-  },
-  tricepsExt: {
-    pattern: 'Triceps · Extenze lokte',
-    sets: 2,
-    reps: '8–12 + Rest-Pause',
-    exercises: ['Tricepsový stroj / Dip Machine', 'Stahování horní kladky (lano / V)', 'Extenze nad hlavou na kladce']
-  },
-  quadsPress: {
-    pattern: 'Přední stehna · Tlakový vzorec (šetrný ke kolenům)',
-    sets: 2,
-    reps: '8–10 + 12–15 BO',
-    exercises: ['Šikmý Legpress (45°)', 'Pendulum Squat / Hacken dřep', 'Předkopávání na stroji']
-  },
-  hamsCurl: {
-    pattern: 'Zadní stehna · Flexe kolene / Kyčelní ohyb',
-    sets: 2,
-    reps: '8–12',
-    exercises: ['Zakopávání vsedě na stroji', 'Zakopávání vleže na stroji', 'Rumunský mrtvý tah s jednoručkami']
-  }
-};
-
-function generateSmartSplitPlan(ans) {
-  const freq = Number(ans.freq) || 4;
-  const legFocus = ans.legFocus || 'maintain';
-  let splitName = '4× Upper Push / Pull LVHI';
-  let days = [];
-
-  if (freq <= 3) {
-    splitName = '3-denní Heavy Duty / Doggcrapp A-B-C';
-    days = [
-      { name: 'Trénink A (Prsa · Ramena · Triceps)', slots: ['inclinePress', 'chestFly', 'shoulderPress', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Trénink B (Záda · Zadní delty · Biceps)', slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: 'Trénink C (Nohy + Doplněk vršku)', slots: ['quadsPress', 'hamsCurl', 'flatPress', 'lateralRaise'] }
-    ];
-  } else if (legFocus === 'maintain') {
-    splitName = '4× Upper Push / Pull LVHI (Priorita vršek)';
-    days = [
-      { name: 'Push A (Hrudník & Střední delty)', slots: ['inclinePress', 'flatPress', 'lateralRaise', 'tricepsExt', 'quadsPress'] },
-      { name: 'Pull A (Šířka & Hloubka zad)', slots: ['latPulldown', 'supportedRow', 'rearDelt', 'bicepsCurl'] },
-      { name: 'Push B (Ramena & Horní hrudník)', slots: ['shoulderPress', 'inclinePress', 'chestFly', 'lateralRaise', 'tricepsExt'] },
-      { name: 'Pull B (Záda & Zadní řetězec)', slots: ['supportedRow', 'latPulldown', 'hamsCurl', 'rearDelt', 'bicepsCurl'] }
-    ];
-  } else {
-    splitName = 'Upper / Lower + 2× Fullbody';
-    days = [
-      { name: 'Upper A (Vrch těla)', slots: ['inclinePress', 'latPulldown', 'supportedRow', 'lateralRaise', 'bicepsCurl', 'tricepsExt'] },
-      { name: 'Lower A (Nohy)', slots: ['quadsPress', 'hamsCurl', 'lateralRaise', 'rearDelt'] },
-      { name: 'Fullbody A (Víc vrchu)', slots: ['flatPress', 'latPulldown', 'shoulderPress', 'hamsCurl', 'bicepsCurl'] },
-      { name: 'Fullbody B (Víc spodku & paží)', slots: ['quadsPress', 'supportedRow', 'chestFly', 'tricepsExt', 'rearDelt'] }
-    ];
-  }
-
-  return { splitName, freq, days };
-}
-
-function openSmartSplitBuilder() {
-  if (document.getElementById('repapex-split-modal')) return;
-  let step = 0;
-  const answers = { freq: 4, upperPrio: 'chest', legFocus: 'maintain', level: 'advanced' };
-  const chosenExercises = {};
-
-  const modal = document.createElement('div');
-  modal.id = 'repapex-split-modal';
-  modal.className = 'repapex-split-modal';
-  document.body.appendChild(modal);
-
-  function renderModal() {
-    const isResult = step >= QUIZ_QUESTIONS.length;
-    const progressPct = isResult ? 100 : Math.round(((step + 1) / QUIZ_QUESTIONS.length) * 100);
-
-    if (!isResult) {
-      const q = QUIZ_QUESTIONS[step];
-      const currentVal = answers[q.key];
-
-      modal.innerHTML = `
-        <div class="repapex-split-top">
-          <button type="button" class="repapex-split-iconbtn" id="repapex-sq-back" aria-label="Zpět">‹</button>
-          <div class="repapex-split-progtrack"><div class="repapex-split-progfill" style="width:${progressPct}%"></div></div>
-          <button type="button" class="repapex-split-iconbtn" id="repapex-sq-close" aria-label="Zavřít">✕</button>
-        </div>
-        <div class="repapex-split-body">
-          <div class="repapex-split-qtitle">${q.title}</div>
-          <div class="repapex-split-qsub">${q.sub}</div>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
-            ${q.options
-              .map(
-                (opt) => `
-                <button type="button" class="repapex-split-opt${currentVal === opt.val ? ' is-picked' : ''}" data-val="${String(opt.val)}">
-                  <span class="repapex-split-radio"></span>
-                  <span>${opt.label}</span>
-                </button>`
-              )
-              .join('')}
-          </div>
-        </div>
-        <div class="repapex-split-footer">
-          <button type="button" class="repapex-split-cta" id="repapex-sq-next">Pokračovat</button>
-        </div>
-      `;
-
-      modal.querySelector('#repapex-sq-close')?.addEventListener('click', () => modal.remove());
-      modal.querySelector('#repapex-sq-back')?.addEventListener('click', () => {
-        if (step > 0) {
-          step--;
-          renderModal();
-        } else {
-          modal.remove();
-        }
-      });
-
-      modal.querySelectorAll('.repapex-split-opt').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const rawVal = btn.getAttribute('data-val');
-          answers[q.key] = q.key === 'freq' ? Number(rawVal) : rawVal;
-          renderModal();
-        });
-      });
-
-      modal.querySelector('#repapex-sq-next')?.addEventListener('click', () => {
-        step++;
-        renderModal();
-      });
-      return;
-    }
-
-    const plan = generateSmartSplitPlan(answers);
-    modal.innerHTML = `
-      <div class="repapex-split-top">
-        <button type="button" class="repapex-split-iconbtn" id="repapex-sq-back" aria-label="Zpět na kvíz">‹</button>
-        <div style="font-size:13px;font-weight:700;color:#ffffff;">Tvůj doporučený split</div>
-        <button type="button" class="repapex-split-iconbtn" id="repapex-sq-close" aria-label="Zavřít">✕</button>
-      </div>
-      <div class="repapex-split-body">
-        <div class="repapex-split-card">
-          <div style="font-size:18px;font-weight:800;color:#ffffff;">${plan.splitName}</div>
-          <div class="repapex-split-badges">
-            <span class="repapex-split-tag">${plan.freq} tréninky / týden</span>
-            <span class="repapex-split-tag is-neutral">Top Set + Back-off 87%</span>
-          </div>
-        </div>
-        ${plan.days
-          .map(
-            (day, dIdx) => `
-            <div class="repapex-split-card">
-              <div style="font-size:15px;font-weight:700;color:#ffffff;">${dIdx + 1}. ${day.name}</div>
-              ${day.slots
-                .map((slotKey, sIdx) => {
-                  const def = PATTERN_SLOTS[slotKey];
-                  const selKey = `${dIdx}-${sIdx}`;
-                  const activeEx = chosenExercises[selKey] || def.exercises[0];
-                  return `
-                    <div class="repapex-split-slot">
-                      <div class="repapex-split-slot-hdr">
-                        <span>${def.pattern}</span>
-                        <span style="color:#fca5a5;">${def.sets} série · ${def.reps}</span>
-                      </div>
-                      <div class="repapex-split-exchips">
-                        ${def.exercises
-                          .map(
-                            (exLabel) => `
-                            <button type="button" class="repapex-split-exchip${activeEx === exLabel ? ' is-active' : ''}" data-sel="${selKey}" data-ex="${exLabel.replace(/"/g, '&quot;')}">${exLabel}</button>`
-                          )
-                          .join('')}
-                      </div>
-                    </div>`;
-                })
-                .join('')}
-            </div>`
-          )
-          .join('')}
-      </div>
-      <div class="repapex-split-footer">
-        <button type="button" class="repapex-split-cta" id="repapex-sq-save">Uložit plán do Sestav (${plan.days.length} dny)</button>
-      </div>
-    `;
-
-    modal.querySelector('#repapex-sq-close')?.addEventListener('click', () => modal.remove());
-    modal.querySelector('#repapex-sq-back')?.addEventListener('click', () => {
-      step = QUIZ_QUESTIONS.length - 1;
-      renderModal();
-    });
-
-    modal.querySelectorAll('.repapex-split-exchip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const selKey = chip.getAttribute('data-sel');
-        const exLabel = chip.getAttribute('data-ex');
-        if (selKey && exLabel) {
-          chosenExercises[selKey] = exLabel;
-          renderModal();
-        }
-      });
-    });
-
-    modal.querySelector('#repapex-sq-save')?.addEventListener('click', (ev) => {
-      const btn = ev.currentTarget;
-      try {
-        const store = window.__repapexStoreRef;
-        if (store && typeof store.getState === 'function' && typeof store.getState().update === 'function') {
-          store.getState().update((draft) => {
-            if (!Array.isArray(draft.routines)) draft.routines = [];
-            plan.days.forEach((day, dIdx) => {
-              const builtEntries = day.slots.map((slotKey, sIdx) => {
-                const def = PATTERN_SLOTS[slotKey];
-                const exName = chosenExercises[`${dIdx}-${sIdx}`] || def.exercises[0];
-                const sets = Array.from({ length: def.sets }, () => ({ w: 0, r: 8, warmup: false }));
-                return buildNativeCompatibleEntry(draft, exName, `${def.pattern} · ${def.reps}`, sets, sIdx);
-              });
-              draft.routines.push({
-                id: `smart-routine-${Date.now()}-${dIdx}`,
-                name: day.name,
-                entries: builtEntries
-              });
-            });
-          });
-        }
-      } catch {}
-
-      btn.textContent = 'Uloženo v Sestavách ✓';
-      btn.style.background = '#10b981';
-      setTimeout(() => {
-        modal.remove();
-      }, 850);
-    });
-  }
-
-  renderModal();
-}
-
-function ensureSmartSplitFab() {
-  if (!document.getElementById('repapex-quiz-fab')) {
-    const fab = document.createElement('button');
-    fab.id = 'repapex-quiz-fab';
-    fab.type = 'button';
-    fab.className = 'repapex-quiz-fab';
-    fab.textContent = '✨ Najdi split';
-    fab.addEventListener('click', openSmartSplitBuilder);
-    document.body.appendChild(fab);
-  }
-}
-
-function syncAllCards() {
-  syncBuiltinPdfRoutinesIntoNativeStore();
-  const pairs = findExerciseCards();
-  syncSessionSummaryBar(pairs);
-  for (const { card, heading } of pairs) {
-    syncCardHud(card, heading);
-  }
-  unifyAllExternalOverlays();
-  ensureSmartSplitFab();
-}
-
-function scheduleSync() {
-  if (rafScheduled) return;
-  rafScheduled = true;
-  requestAnimationFrame(() => {
-    rafScheduled = false;
-    syncAllCards();
+function parsePdfExercises() {
+  const headers = Array.from(document.querySelectorAll('h1, h2, h3, h4, div, span, strong')).filter((el) => {
+    const t = (el.textContent || '').trim();
+    return /^\d+\.\s+[A-Za-zÁ-Žá-ž]/.test(t) && !/Zahřívací|Pracovní|SÉRIE/i.test(t) && el.children.length === 0;
   });
+
+  const entries = [];
+  for (const h of headers) {
+    const name = h.textContent.trim().replace(/^\d+\.\s*/, '').trim();
+    const card = h.closest('div, section, article') || h.parentElement;
+    const lines = (card?.innerText || '')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => /^\d+\.\s*(Zahřívací|Pracovní)|SÉRIE|RPE|Sklon/i.test(l));
+    entries.push({ name, summary: lines.slice(0, 3).join(' · ') });
+  }
+  return entries;
 }
 
-// Zachyceni "Zahajit trenink" / "Ulozit do sestav" v PDF okne -> ulozi jako validni nativni sestavu a otevre vyber sestav (0 padu Reactu)
 window.addEventListener(
   'click',
   (ev) => {
     const btn = ev.target.closest('button');
-    if (!btn) return;
-    const label = (btn.textContent || '').trim();
-    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
+    if (!btn || btn.closest('#repapex-core-layer')) return;
+    if (!/^Zahájit trénink$/i.test((btn.textContent || '').trim())) return;
 
-    const pageText = document.body.innerText || '';
-    if (!/Back-off váha|Pokyny pro tento týden|Pokyny k tréninku|Nejprve načtěte plán/i.test(pageText)) return;
+    const txt = document.body.innerText || '';
+    if (!/Back-off váha|Pokyny pro tento týden|Pokyny k tréninku|Nejprve načtěte plán/i.test(txt)) return;
 
     ev.preventDefault();
     ev.stopImmediatePropagation();
 
-    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(document.body);
-    if (!entries.length) return;
-
-    const ok = savePdfWorkoutAsNativeRoutine(workoutTitle, entries);
-    if (ok) {
-      try {
-        navigator.vibrate?.([30, 40, 70]);
-      } catch {}
-      btn.textContent = 'Uloženo v Sestavách ✓';
-      btn.style.background = '#10b981';
-      btn.style.borderColor = '#10b981';
-      btn.style.color = '#ffffff';
-
-      if (/^Zahájit trénink$/i.test(label)) {
-        setTimeout(() => {
-          const closeBtn = Array.from(document.querySelectorAll('button')).find(
-            (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim())
-          );
-          closeBtn?.click();
-          location.hash = '#/plan';
-        }, 450);
-      }
+    const entries = parsePdfExercises();
+    if (entries.length > 0) {
+      setPdfGuide({ entries, idx: 0 });
     }
-  },
-  true
-);
 
-// Automaticky casovac pauzy po odskrtnuti serie
-document.addEventListener(
-  'click',
-  (ev) => {
-    const checkEl = ev.target.closest('input[type="checkbox"], button[role="checkbox"], [aria-checked]');
-    if (!checkEl || checkEl.closest('.repapex-hud-wrap') || checkEl.closest('.repapex-rest-footer')) return;
-    const card = checkEl.closest('article, section, [class*="card"], div');
-    if (!card || !card.querySelector('.repapex-hud-wrap')) return;
+    const closeBtn = Array.from(document.querySelectorAll('button')).find(
+      (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim())
+    );
+    closeBtn?.click();
 
     setTimeout(() => {
-      if (!isControlChecked(checkEl)) return;
-      const checks = getCardSetCheckboxes(card);
-      const idx = checks.indexOf(checkEl);
-      const restSec = idx <= 0 ? 180 : 120;
-      startCardRestTimer(card, restSec);
-    }, 40);
+      const startTab = Array.from(document.querySelectorAll('#root button, #root a')).find(
+        (b) => b.offsetParent !== null && /^Spustit$/i.test((b.textContent || '').trim())
+      );
+      startTab?.click();
+
+      setTimeout(() => {
+        const emptyBtn = Array.from(document.querySelectorAll('#root button')).find(
+          (b) => b.offsetParent !== null && /Prázdný trénink/i.test((b.textContent || '').trim())
+        );
+        emptyBtn?.click();
+        renderCoreDock();
+      }, 220);
+    }, 180);
   },
   true
 );
 
-const observer = new MutationObserver(() => {
-  scheduleSync();
-});
-
-async function initRepApexHud() {
-  try {
-    const storeMod = await import('../assets/useStore-DndfNqgN.js');
-    if (storeMod?.r) window.__repapexStoreRef = storeMod.r;
-  } catch {}
-
-  syncAllCards();
-  observer.observe(document.body, { childList: true, subtree: true });
-  setInterval(() => {
-    unifyAllExternalOverlays();
-    document.querySelectorAll('.repapex-rest-footer').forEach((footer) => {
-      if (!footer.hidden && footer.parentElement) {
-        updateRestFooterVisual(footer.parentElement, footer);
-      }
-    });
-  }, 250);
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initRepApexHud);
-} else {
-  initRepApexHud();
-}
+setInterval(() => {
+  unifyExternalModules();
+  renderCoreDock();
+}, 300);
