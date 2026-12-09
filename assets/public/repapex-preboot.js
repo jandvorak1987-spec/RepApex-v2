@@ -38,7 +38,9 @@
       return { id: exerciseIdFor(entry && entry.name), sets: Math.max(1, sets.length || 2), reps: reps, weight: 0 };
     }
     function isLegacy(e) {
-      return !!e && typeof e === 'object' && (LEGACY_ID.test(String(e.id || '')) || (typeof e.name === 'string' && !e.target && !('rid' in e)));
+      // Staré záznamy (1.4.38–1.4.43) mají vždy textový název a žádný nativní cíl. Samotné id
+      // „pdf-ex-…“ nestačí: takové id legitimně vytváří i nativní import PDF/JSON plánů.
+      return !!e && typeof e === 'object' && typeof e.name === 'string' && !e.target;
     }
 
     if (Array.isArray(st.routines)) {

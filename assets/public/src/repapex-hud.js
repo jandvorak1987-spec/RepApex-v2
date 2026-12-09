@@ -150,7 +150,9 @@ function legacyEntryToEx(draft, entry) {
 }
 
 const LEGACY_ID = /^(pdf|smart)-ex-/;
-const isLegacyEntry = (e) => !!e && typeof e === 'object' && (LEGACY_ID.test(String(e.id || '')) || (typeof e.name === 'string' && !e.target && !('rid' in e)));
+// Staré záznamy mají vždy textový název a žádný nativní cíl. Samotné id „pdf-ex-…“ nestačí –
+// takové id legitimně vytváří i nativní import PDF/JSON plánů (opengym-programs-core.js).
+const isLegacyEntry = (e) => !!e && typeof e === 'object' && typeof e.name === 'string' && !e.target;
 
 function repairLegacyData() {
   const state = S();
@@ -249,30 +251,43 @@ function historyFor(state, exId) {
   return sessions;
 }
 
+// Rozsah opakování: z plánu (PDF/JSON řádky nesou pdfRepsMin/Max), jinak cíl ±2.
+function repRange(entry) {
+  const work = (entry.sets || []).filter((s) => !s.warmup && s.phase !== 'warmup');
+  const top = work[0] || {};
+  const target = Number(entry.target?.reps || entry.planned?.reps) || Number(top.r) || 8;
+  const min = Number(top.pdfRepsMin) || Number(entry.target?.repsMin) || Math.max(1, target - 2);
+  const max = Number(top.pdfRepsMax) || target;
+  const bo = work[1] ? Number(work[1].pdfRepsMax) || Number(work[1].r) || max + 2 : 0;
+  return { min: Math.min(min, max), max, workSets: work.length, boReps: bo };
+}
+
 function recommendation(state, entry) {
   const hist = historyFor(state, entry.id);
-  const targetReps = Number(entry.target?.reps || entry.planned?.reps) || 8;
+  const range = repRange(entry);
+  const label = range.min < range.max ? `${range.min}–${range.max}` : String(range.max);
   const step = weightStep();
   let best = 0;
   for (const s of hist) for (const x of s.sets) best = Math.max(best, calcE1RM(x.w, x.r));
   const last = hist[0];
+  const base = { best, topReps: label, boReps: range.boReps, hasBackoff: range.workSets > 1, range };
   if (!last) {
-    const w = Number(entry.sets?.[0]?.w) || 0;
-    return { hasHistory: false, best, top: w, topReps: targetReps, backoff: w > 0 ? roundToStep(w * backoffRatio(), backoffStep()) : 0, reason: 'Bez historie – první trénink nastaví výchozí váhu.' };
+    // Bez historie nic nenavrhujeme (první série může být zahřívací – nebyl by to návrh, jen opis).
+    return { ...base, hasHistory: false, top: 0, backoff: 0, reason: 'Bez historie – první trénink nastaví výchozí váhu.' };
   }
   const lastTop = last.sets.reduce((a, b) => (calcE1RM(b.w, b.r) > calcE1RM(a.w, a.r) ? b : a), last.sets[0]);
   let top = lastTop.w;
-  let reason = `Minule ${fmt(lastTop.w)} ${unit()} × ${lastTop.r}.`;
-  if (lastTop.r >= targetReps + 2) {
+  let reason = `Minule ${fmt(lastTop.w)} ${unit()} × ${lastTop.r}, rozsah ${label}.`;
+  if (lastTop.r >= range.max) {
     top = lastTop.w + step;
-    reason += ' Horní hranice opakování splněna → přidej váhu.';
-  } else if (lastTop.r < Math.max(1, targetReps - 2)) {
+    reason += ' Horní hranice splněna → přidej váhu a začni u spodní hranice.';
+  } else if (lastTop.r < range.min) {
     top = Math.max(step, roundToStep(lastTop.w * 0.95));
-    reason += ' Pod rozsahem opakování → uber 5 % a vybuduj objem.';
+    reason += ' Pod spodní hranicí → uber 5 % a vrať se do rozsahu.';
   } else {
-    reason += ' Zkus o 1 opakování víc se stejnou váhou.';
+    reason += ' Stejná váha, zkus o 1–2 opakování víc.';
   }
-  return { hasHistory: true, best, top, topReps: targetReps, backoff: roundToStep(top * backoffRatio(), backoffStep()), reason, lastDate: last.d };
+  return { ...base, hasHistory: true, top, backoff: base.hasBackoff ? roundToStep(top * backoffRatio(), backoffStep()) : 0, reason, lastDate: last.d };
 }
 
 function applyRecommendation(entryIdx, rec) {
@@ -285,7 +300,7 @@ function applyRecommendation(entryIdx, rec) {
         if (rec.top > 0) s.w = rec.top;
       } else if (rec.backoff > 0) {
         s.w = rec.backoff;
-        s.r = Math.max(Number(s.r) || 0, rec.topReps + 2);
+        if (rec.boReps > 0) s.r = rec.boReps;
       }
     });
   });
@@ -334,7 +349,6 @@ function renderHud() {
   const rec = recommendation(state, entry);
   const open = hudOpen.has(entry.id);
   const u = unit();
-  const boReps = rec.topReps + 2;
   const sig = [entry.id, idx, rec.top, rec.backoff, rec.best, open, u].join('|');
 
   let hud = card.querySelector(':scope > .repapex-hud');
@@ -355,10 +369,10 @@ function renderHud() {
   hud.innerHTML = `
     <div class="repapex-hud-row">
       <button type="button" class="repapex-hud-toggle" aria-expanded="${open}">
-        <span class="repapex-hud-label">Dnes top set</span>
-        <span class="repapex-hud-label">Back-off ${Math.round(backoffRatio() * 100)} %</span>
+        <span class="repapex-hud-label">${rec.hasBackoff ? 'Dnes top set' : 'Dnes pracovní série'}</span>
+        ${rec.hasBackoff ? `<span class="repapex-hud-label">Back-off ${Math.round(backoffRatio() * 100)} %</span>` : '<span></span>'}
         <span class="repapex-hud-val">${kg(rec.top)} × ${esc(rec.topReps)}</span>
-        <span class="repapex-hud-val">${kg(rec.backoff)} × ${esc(boReps)}</span>
+        ${rec.hasBackoff ? `<span class="repapex-hud-val">${kg(rec.backoff)} × ${esc(rec.boReps)}</span>` : '<span></span>'}
         <span class="repapex-hud-more">${open ? 'Skrýt zdůvodnění' : 'Proč tahle váha?'}</span>
       </button>
       ${rec.top > 0 ? '<button type="button" class="repapex-hud-apply">Použít</button>' : ''}
@@ -907,7 +921,7 @@ function init() {
 }
 
 // Ladicí rozhraní pro konzoli (např. RepApex.repair()).
-window.RepApex = { version: '2.0.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
+window.RepApex = { version: '2.1.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

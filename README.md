@@ -1,4 +1,4 @@
-# RepApex v2.0.0
+# RepApex v2.1.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,31 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 2.1.0 – import tréninkových plánů a nový vzhled
+
+**Import plánů (PDF / JSON) – ověřeno na plánech Blood and Guts 4w a Upper/Lower Density 8w**
+- Oprava chyby z verze 1.4.15 (`opengym-programs-core.js`, `activeRows`): nedefinovaná proměnná
+  shazovala přípravu tréninku z plánu, takže se do tréninku nepřenesly zahřívací série, rest-pause
+  minisérie ani váhy z minulého tréninku. Teď se přenáší vše.
+- Pauza z plánu (`restSeconds` u cviku) se nastaví jako pauza cviku.
+- Týdny zadané odkazem na jiný týden (`sessionTemplateIds`) se rozepíšou na vlastní tréninky:
+  4týdenní plán má 16 tréninků (ne 8), každý týden má svou hlavičku a pokyny a odcvičený den
+  v týdnu 1 se nepočítá jako hotový v týdnu 2. Platí i pro už naimportované plány (při otevření).
+- `repapex-exercise-match.js`: párování posilovnových názvů na katalog (slovník + synonyma +
+  podobnost) – všech 38 cviků obou plánů má obrázek, svaly a sdílenou historii místo vlastních cviků.
+  Plány, které už mají vytvořené sestavy, si ponechají své cviky; nové spárování se použije
+  pro nové tréninky / nový běh plánu.
+- Oprava detekce starých dat: id `pdf-ex-…` už není považováno za poškozený záznam
+  (dřív by oprava při startu přejmenovala cviky rozpracovaného tréninku z plánu).
+- Coach HUD bere rozsah opakování z plánu (např. 8–10: při 10 přidat váhu, pod 8 ubrat) a
+  u cviků s jedinou pracovní sérií neukazuje back-off.
+
+**Vzhled „Glass“** (konec `src/repapex-hud.css`, rozhodnutí popsaná v komentáři)
+- Sklo jen na ovládací vrstvě: plovoucí spodní lišta (pilulka), hlavička tréninku, plovoucí
+  tlačítka, vysouvací panely, toasty. Karty plné, zaoblení 20 px.
+- Jeden akcent – zelená aplikace s černým textem. Jemná zelená/modrá záře v pozadí.
+- Respektuje „omezit průhlednost“ a vypnutí skla v nastavení.
 
 ## Ověření
 
