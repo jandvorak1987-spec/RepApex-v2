@@ -729,3 +729,8 @@
     transition: none !important;
   }
 }
+/* Oprava horniho okraje pro okno Treninkove plany z PDF (pod stavovou listou Androidu) */
+.repapex-pdf-overlay {
+  padding-top: calc(max(env(safe-area-inset-top, 0px), 36px) + 10px) !important;
+  box-sizing: border-box !important;
+}

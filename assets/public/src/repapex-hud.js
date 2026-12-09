@@ -1094,3 +1094,171 @@ if (document.readyState === 'loading') {
 } else {
   initRepApexHud();
 }
+// ============================================================================
+// 1-Click spusteni tréninku z "Tréninkové plány z PDF" bez chyby "Nejprve načtěte plán"
+// ============================================================================
+function parsePdfWorkoutFromScreen(container) {
+  const titleCandidates = Array.from(container.querySelectorAll('h1, h2, h3, div, span')).filter((el) => {
+    const t = (el.textContent || '').trim();
+    return t.length >= 4 && t.length <= 90 && /Týden|Upper|Lower|Push|Pull|Fullbody|Trénink/i.test(t) && el.children.length === 0;
+  });
+  const workoutTitle = titleCandidates[0] ? titleCandidates[0].textContent.trim() : 'PDF Trénink';
+
+  // Najdeme karty cviku (obsahuji nadpis s poradovym cislem napr. "1. Incline dumbbell press")
+  const exHeaders = Array.from(container.querySelectorAll('h1, h2, h3, h4, div, span, strong')).filter((el) => {
+    const t = (el.textContent || '').trim();
+    return /^\d+\.\s+[A-Za-zÁ-Žá-ž]/.test(t) && !/Zahřívací|Pracovní|SÉRIE/i.test(t) && el.children.length === 0;
+  });
+
+  const entries = [];
+  for (const h of exHeaders) {
+    const rawName = h.textContent.trim().replace(/^\d+\.\s*/, '').trim();
+    const card = h.closest('div, section, article') || h.parentElement;
+    const cardText = card ? card.innerText || card.textContent || '' : '';
+    const lines = cardText.split('\n').map((l) => l.trim()).filter(Boolean);
+
+    const sets = [];
+    for (const line of lines) {
+      const m = line.match(/^\d+\.\s*(Zahřívací|Pracovní)\s+(\d+)(?:\s*[-–]\s*(\d+))?/i);
+      if (m) {
+        const isWarmup = /zahřívací/i.test(m[1]);
+        const targetReps = Number(m[3] || m[2]) || 8;
+        sets.push({
+          w: '',
+          r: targetReps,
+          done: false,
+          ...(isWarmup ? { warmup: true, phase: 'warmup' } : {})
+        });
+      }
+    }
+
+    if (!sets.length) {
+      sets.push({ w: '', r: 8, done: false }, { w: '', r: 10, done: false });
+    }
+
+    const noteLines = lines.filter((l) => /SÉRIE|RPE|Sklon|kontrolovan|pauza/i.test(l));
+    entries.push({
+      id: `pdf-ex-${Date.now()}-${entries.length}-${Math.random().toString(36).slice(2, 6)}`,
+      name: rawName,
+      note: noteLines.join(' · '),
+      sets
+    });
+  }
+
+  return { workoutTitle, entries };
+}
+
+function launchParsedPdfWorkout(workoutTitle, entries, saveAsRoutineOnly = false) {
+  if (!entries.length) return false;
+  const now = Date.now();
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const newRoutine = {
+    id: `pdf-routine-${now}`,
+    name: workoutTitle,
+    entries: JSON.parse(JSON.stringify(entries))
+  };
+
+  const activeSession = {
+    id: `pdf-active-${now}`,
+    d: todayStr,
+    start: now,
+    cur: 0,
+    routineId: newRoutine.id,
+    routineIds: [newRoutine.id],
+    name: workoutTitle,
+    entries: JSON.parse(JSON.stringify(entries))
+  };
+
+  let applied = false;
+  try {
+    const store = window.__repapexStoreRef;
+    if (store && typeof store.getState === 'function') {
+      store.getState().update((draft) => {
+        if (!Array.isArray(draft.routines)) draft.routines = [];
+        if (!draft.routines.some((r) => r && r.name === workoutTitle)) {
+          draft.routines.push(newRoutine);
+        }
+        if (!saveAsRoutineOnly) {
+          draft.active = activeSession;
+        }
+      });
+      applied = true;
+    }
+  } catch {}
+
+  if (!applied) {
+    try {
+      const raw = localStorage.getItem('gym_state_v1');
+      if (raw) {
+        const st = JSON.parse(raw);
+        if (!Array.isArray(st.routines)) st.routines = [];
+        if (!st.routines.some((r) => r && r.name === workoutTitle)) {
+          st.routines.push(newRoutine);
+        }
+        if (!saveAsRoutineOnly) {
+          st.active = activeSession;
+        }
+        st._ts = now;
+        localStorage.setItem('gym_state_v1', JSON.stringify(st));
+        applied = true;
+      }
+    } catch {}
+  }
+
+  if (applied && !saveAsRoutineOnly) {
+    location.hash = '#/workout';
+    setTimeout(() => {
+      if (!/workout/i.test(location.hash || '')) location.reload();
+    }, 150);
+  }
+  return applied;
+}
+
+// Zachyceni tlacitek "Zahajit trenink" / "Ulozit do sestav" v PDF okne a safe-area oprava
+document.addEventListener(
+  'click',
+  (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    const label = (btn.textContent || '').trim();
+    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
+
+    const overlay = btn.closest('div[style*="position: fixed"], div[style*="inset: 0"]') || document.body;
+    const isPdfView = /Back-off váha|Pokyny pro tento týden|Nejprve načtěte plán/i.test(overlay.innerText || '');
+    if (!isPdfView) return;
+
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(overlay);
+    const onlySave = /^Uložit do sestav$/i.test(label);
+    const ok = launchParsedPdfWorkout(workoutTitle, entries, onlySave);
+    if (ok) {
+      try {
+        navigator.vibrate?.([30, 40, 60]);
+      } catch {}
+      if (onlySave) {
+        btn.textContent = 'Uloženo v Sestavách ✓';
+        btn.style.background = '#10b981';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#ffffff';
+      } else {
+        // Zavreme prekryvne okno, pokud zustalo otevrene
+        const closeBtn = Array.from(overlay.querySelectorAll('button')).find((b) => /^Zavřít$/i.test((b.textContent || '').trim()));
+        closeBtn?.click();
+      }
+    }
+  },
+  true
+);
+
+setInterval(() => {
+  const pdfEl = Array.from(document.querySelectorAll('div, section')).find(
+    (el) =>
+      el.offsetParent !== null &&
+      getComputedStyle(el).position === 'fixed' &&
+      /Back-off váha|Pokyny pro tento týden/i.test(el.innerText || '')
+  );
+  if (pdfEl) pdfEl.classList.add('repapex-pdf-overlay');
+}, 400);
