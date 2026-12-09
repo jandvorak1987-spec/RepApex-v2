@@ -1466,7 +1466,7 @@ function startPdfProgramDay(program, dayIdx) {
 
 let openPdfProgId = localStorage.getItem(STORAGE_ACTIVE_PDF_PROG) || '';
 
-function renderPdfProgramsOnStartScreen() {
+function renderPdfProgramsOnStartScreen() { document.getElementById('repapex-pdf-launcher')?.remove(); return;
   // Detekce obrazovky "Spustit trenink" (obsahuje nadpis "Spustit trenink" a tlacitko "Treninkove plany z PDF")
   const pdfBtn = Array.from(document.querySelectorAll('button')).find(
     (b) => b.offsetParent !== null && /^Tréninkové plány z PDF$/i.test((b.textContent || '').trim())
