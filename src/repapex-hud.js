@@ -1583,3 +1583,69 @@ function renderPdfProgramsOnStartScreen() {
 }
 
 setInterval(renderPdfProgramsOnStartScreen, 350);
+// ============================================================================
+// Opravena detekce PDF okna (bez ohledu na position: fixed) + safe-area topbar
+// ============================================================================
+function fixPdfTopBarAndOverlay() {
+  const backBtn = Array.from(document.querySelectorAll('button')).find(
+    (b) => b.offsetParent !== null && /^Zpět$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 90
+  );
+  const closeBtn = Array.from(document.querySelectorAll('button')).find(
+    (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim()) && b.getBoundingClientRect().top < 90
+  );
+
+  if (backBtn && closeBtn) {
+    let headerRow = backBtn.parentElement;
+    while (headerRow && headerRow !== document.body && !headerRow.contains(closeBtn)) {
+      headerRow = headerRow.parentElement;
+    }
+    if (headerRow && headerRow !== document.body) {
+      headerRow.classList.add('repapex-pdf-topbar-fix');
+    }
+  }
+}
+
+setInterval(fixPdfTopBarAndOverlay, 300);
+
+document.addEventListener(
+  'click',
+  (ev) => {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    const label = (btn.textContent || '').trim();
+    if (!/^(Zahájit trénink|Uložit do sestav)$/i.test(label)) return;
+
+    // Kontrolujeme celou obrazovku na pritomnost PDF rozhrani
+    const pageText = document.body.innerText || '';
+    if (!/Back-off váha|Pokyny pro tento týden|Pokyny k tréninku|Nejprve načtěte plán/i.test(pageText)) return;
+
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const { workoutTitle, entries } = parsePdfWorkoutFromScreen(document.body);
+    if (!entries.length) {
+      alert('Na obrazovce nebyly nalezeny žádné cviky k načtení.');
+      return;
+    }
+
+    const onlySave = /^Uložit do sestav$/i.test(label);
+    const ok = launchParsedPdfWorkout(workoutTitle, entries, onlySave);
+    if (ok) {
+      try {
+        navigator.vibrate?.([30, 40, 70]);
+      } catch {}
+      if (onlySave) {
+        btn.textContent = 'Uloženo v Sestavách ✓';
+        btn.style.background = '#10b981';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#ffffff';
+      } else {
+        const closeBtn = Array.from(document.querySelectorAll('button')).find(
+          (b) => b.offsetParent !== null && /^Zavřít$/i.test((b.textContent || '').trim())
+        );
+        closeBtn?.click();
+      }
+    }
+  },
+  true
+);

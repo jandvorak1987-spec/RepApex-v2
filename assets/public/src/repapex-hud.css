@@ -864,3 +864,8 @@
 .repapex-pdf-start-btn:active {
   transform: scale(0.95);
 }
+/* Spolehlive odsazeni horni listy PDF planu pod stavovy radek Androidu */
+.repapex-pdf-topbar-fix {
+  margin-top: calc(max(env(safe-area-inset-top, 0px), 38px) + 6px) !important;
+  padding-top: 6px !important;
+}
