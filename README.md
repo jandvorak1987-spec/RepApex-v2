@@ -1,4 +1,4 @@
-# RepApex v3.2.0
+# RepApex v3.2.1
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,14 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.2.1 – všechny programy z Coach 1.4.89
+
+- Ověřeno všech 14 programů z katalogu Coach 1.4.89 (Blood and Guts, Doggcrapp, Torso/Appendage/Arms,
+  Heavy Duty, PROTITAH, Upper/Lower Density, FE Upper/Lower, Creeping Death II, Baby Groot,
+  Intermediate Warlock, Gamma Bomb, FST-7, Nubret, Korte 3×3): načtení, instalace a příprava každého tréninku.
+- **Oprava Korte 3×3:** plán nešel otevřít („České pokyny plánu nejsou úplné“), protože překladové tabulce
+  chybělo 8 poznámek k těžkým dnům. Stejná chyba je i v Coach 1.4.89.
 
 ## Verze 3.2.0 – přehlednější obrazovka tréninku
 
