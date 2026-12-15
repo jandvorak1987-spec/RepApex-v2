@@ -7538,7 +7538,8 @@
                   "url": "https://www.youtube.com/watch?v=kYZd7YLlg4E",
                   "sourcePage": 60
                 }
-              ]
+              ],
+              "restPause": false
             },
             {
               "name": "Reverse lunges",
@@ -9113,7 +9114,8 @@
                   "url": "https://www.youtube.com/watch?v=kYZd7YLlg4E",
                   "sourcePage": 60
                 }
-              ]
+              ],
+              "restPause": false
             },
             {
               "name": "Reverse lunges",
@@ -10688,7 +10690,8 @@
                   "url": "https://www.youtube.com/watch?v=kYZd7YLlg4E",
                   "sourcePage": 60
                 }
-              ]
+              ],
+              "restPause": false
             },
             {
               "name": "Reverse lunges",
@@ -12263,7 +12266,8 @@
                   "url": "https://www.youtube.com/watch?v=kYZd7YLlg4E",
                   "sourcePage": 60
                 }
-              ]
+              ],
+              "restPause": false
             },
             {
               "name": "Reverse lunges",
@@ -12504,5 +12508,6 @@
   ],
   "schemaVersion": 1,
   "progressionInstructions": "PROGRAM IDEOLOGY\nIn the novice stage, we hit everything 3 times a week. Now we need\nto step it up though and add some intensity. This means we limit our\ntraining to doing each bodypart to 2 times a week. I believe that if we\ncontinue to try to hit everything 3 times a week, with the added intensity,\nwe are setting ourselves up to fail. We won’t be able to recover, or\nmaybe even get through all the workouts. We are smarter than that\nthough! Harder training means the need for harder recovering!\n\nAt this stage it is still important though that we focus on learning\nto execute certain exercises perfectly. This means not changing out\nexercises to frequently, so we give you 4 weeks on each workout to\nnail it before changing over to new workouts.\n\nYou have 8 workouts to do. Workouts 1-4 will be done in a 4-week\nblock, and then workouts 5-8 will be done in a 4-week block as well.\n\nWe need to continue to focus on progressive overload. Now is not\nthe time to get fancy and lose track of your progress!\n\nAPPLYING PROGRESSIVE OVERLOAD\nI mentioned above the importance of progressing through\nadding weight to the bar or reps to the sets. So how do we do this\neffectively? Think about the intensity I described above. Your RPE\nwill be anywhere from 8 to 10 now! This means you will have reps\nleft in the tank on most sets, but we will be going to failure now on\nsome movements. As a beginner you were able to add weight or reps\nevery time. Now I want you to continue to strive for this, but I also\nwant you to know that you may not be able to do this every single\ntime. As a newbie you had the benefit of fresh muscles adapting, and\na nervous system that was getting better and better at coordinating\nmovement. We do not have as much of that now, so more intensity\nis in itself a progression. Put simply, if you go to failure, when you\nweren’t before, you are doing more! So, strive to improve, but the\nadded intensity guarantees you that you are working hard!\n\nOverload by:\n 1. Adding 5 to 10 lbs. on the compound lifts each week. For barbells you will likely be\n    closer to 10 lbs. For dumbells it will likely be 5 lb. jumps.\n 2. Add 1 rep on each isolation movement each time you do it from the last.\n 3. Add intensity in workouts by working some sets at a higher RPE.\n\nFor example – Let’s say you do incline barbell presses with 185 for\n8 reps during week 1 on Monday. The following Monday I would\nshoot for 190-195 for 8.\n\nLater that workout you do triceps pushdowns with 85 lbs for 12\nreps. The following Monday when you do them do 13 reps.\n\nLet’s say you can’t get your rep increase, but you still go to failure.\nBingo, you did the best you could and that is perfect.\n\nNOTE: Often you will be doing 3-4 sets of an exercise. What I really\nwant is for that 1st set to be the one where you are able to do more\nweight or reps. Again, fatigue may cause you to lose some reps as\nyou get to the later sets, and that is OK!\n\nDELOADS\nYou may need to do a deload after your 8 weeks. Deloads are simply\na period where you don’t go as hard. This can mean taking a week\noff from the gym for some. For others it can mean dialing down the\nintensity during your work sets or even decreasing the amount of sets\nyou do (reduce volume). I like to decrease the number of sets done\nby 20% overall. This means if your workout is 20 sets total, then you\ngo down to 16. I also like to ensure no sets are taken to failure. In your\ncase we aren’t doing that anyway, so a volume reduction will likely do\nthe trick for 1-2 weeks.",
-  "progressionPolicy": "source-instructions; no inferred automatic double progression"
+  "progressionPolicy": "source-instructions; no inferred automatic double progression",
+  "dataVersion": 2
 }

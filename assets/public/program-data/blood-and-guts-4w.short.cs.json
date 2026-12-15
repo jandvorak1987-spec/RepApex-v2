@@ -1,0 +1,762 @@
+{
+ "bg4-w1-d1:0": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d1|Viking press": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d1:1": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d1|Seated dumbbell lateral raise": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d1:2": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w1-d1|One-arm cable lateral raise": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w1-d1:3": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d1|Dumbbell shrug": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d1:4": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d1|SS1-A: Triceps tlaky stroj před hlavou": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d1:5": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w1-d1|SS1-B: Tricepsové stahování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w1-d1:6": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w1-d1|Zkracovačky na kladce": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w1-d2:0": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d2|Standing cable pullover": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d2:1": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d2|Přítahy s oporou hrudníku prime": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d2:2": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d2|Shyby se zátěží / Těžké stahování kladky": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d2:3": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w1-d2|One-arm dumbbell row": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w1-d2:4": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d2|zadní ramena vrchní kladka 1 ruka": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d2:5": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w1-d2|Back extension": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w1-d3:0": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w1-d3|Tlaky na šikmé lavici (JČ/VČ)": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w1-d3:1": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d3|Tlaky na stroji na hrudník  vleze": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d3:2": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d3|Střihy na kladkách": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d3:3": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d3|SS1-A: Bicepsový zdvih s EZ činkou": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d3:4": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w1-d3|SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w1-d3:5": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w1-d3|Zvedání nohou ve visu": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w1-d4:0": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4|Předkopávání na stroji": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4:1": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w1-d4|Legpress": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w1-d4:2": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w1-d4|Hacken dřep": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w1-d4:3": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4:4": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d4:5": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4|Výpony vestoje na stroji": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w1-d4:6": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w1-d4|Výpony na lýtka vsedě": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d1:0": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d1|Viking press": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d1:1": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d1|Seated dumbbell lateral raise": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d1:2": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w2-d1|One-arm cable lateral raise": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w2-d1:3": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d1|Dumbbell shrug": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d1:4": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d1|SS1-A: Triceps tlaky stroj před hlavou": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d1:5": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w2-d1|SS1-B: Tricepsové stahování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w2-d1:6": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w2-d1|Zkracovačky na kladce": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w2-d2:0": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d2|Standing cable pullover": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d2:1": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d2|Přítahy s oporou hrudníku prime": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d2:2": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d2|Shyby se zátěží / Těžké stahování kladky": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d2:3": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w2-d2|One-arm dumbbell row": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w2-d2:4": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d2|zadní ramena vrchní kladka 1 ruka": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d2:5": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w2-d2|Back extension": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w2-d3:0": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w2-d3|Tlaky na šikmé lavici (JČ/VČ)": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w2-d3:1": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d3|Tlaky na stroji na hrudník  vleze": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d3:2": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d3|Střihy na kladkách": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d3:3": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d3|SS1-A: Bicepsový zdvih s EZ činkou": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d3:4": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w2-d3|SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w2-d3:5": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w2-d3|Zvedání nohou ve visu": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w2-d4:0": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4|Předkopávání na stroji": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4:1": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w2-d4|Legpress": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w2-d4:2": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w2-d4|Hacken dřep": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w2-d4:3": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4:4": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d4:5": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4|Výpony vestoje na stroji": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w2-d4:6": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w2-d4|Výpony na lýtka vsedě": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d1:0": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d1|Viking press": {
+  "originalName": "Viking press",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d1:1": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d1|Seated dumbbell lateral raise": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d1:2": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w3-d1|One-arm cable lateral raise": {
+  "originalName": "One-arm cable lateral raise",
+  "note": "1× 10–12 · RIR 0–1 · pauza 90 s · částečná\nDo selhání, pak částečná opakování ve spodní polovině dráhy. Bez dopomoci."
+ },
+ "bg4-w3-d1:3": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d1|Dumbbell shrug": {
+  "originalName": "Dumbbell shrug",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d1:4": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d1|SS1-A: Triceps tlaky stroj před hlavou": {
+  "originalName": "SS1-A: Triceps tlaky stroj před hlavou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min · rest-pause po back-offu\nSupersérie: po top setu hned SS1-B, pauza až po kole. Pořadí kola: top A → top B → pauza → back-off A + rest-pause → back-off B. Rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d1:5": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w3-d1|SS1-B: Tricepsové stahování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stahování kladky s lanem",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nLano nebo neutrální adaptér, plné propnutí dole."
+ },
+ "bg4-w3-d1:6": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w3-d1|Zkracovačky na kladce": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 12–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w3-d2:0": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d2|Standing cable pullover": {
+  "originalName": "Standing cable pullover",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 2 min · protažení\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d2:1": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d2|Přítahy s oporou hrudníku prime": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "2× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d2:2": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d2|Shyby se zátěží / Těžké stahování kladky": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d2:3": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w3-d2|One-arm dumbbell row": {
+  "originalName": "One-arm dumbbell row",
+  "note": "1× 8–10 · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), čistá technika. Bez dopomoci.\nOpora kolene a ruky o lavici, neutrální záda, tah k boku — ne k rameni."
+ },
+ "bg4-w3-d2:4": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d2|zadní ramena vrchní kladka 1 ruka": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s · rest-pause po back-offu\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání, pak rest-pause: 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d2:5": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w3-d2|Back extension": {
+  "originalName": "Back extension",
+  "note": "2× 10–12 · RIR 1–3 · pauza 2 min\nBezpečná technika, neutrální záda. Konec 1–2 opakování před selháním."
+ },
+ "bg4-w3-d3:0": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w3-d3|Tlaky na šikmé lavici (JČ/VČ)": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "2× zahř. + top 6–8 + back-off 8–11 (−20 %) · RIR 0–1 · pauza 150 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci. S velkou činkou bez dopomoci konči na RIR 1 a nastav pojistky stojanu."
+ },
+ "bg4-w3-d3:1": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d3|Tlaky na stroji na hrudník  vleze": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 150 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d3:2": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d3|Střihy na kladkách": {
+  "originalName": "Střihy na kladkách",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d3:3": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d3|SS1-A: Bicepsový zdvih s EZ činkou": {
+  "originalName": "SS1-A: Bicepsový zdvih s EZ činkou",
+  "note": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: po top setu hned SS1-B, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d3:4": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w3-d3|SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici": {
+  "originalName": "SS1-B: Bicepsový zdvih s jednoručkami na šikmé lavici",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nSupersérie: hned po SS1-A, pauza až po kole. Top set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nPaže za tělem na šikmé lavici pro plné natažení bicepsu."
+ },
+ "bg4-w3-d3:5": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w3-d3|Zvedání nohou ve visu": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 10–15 · RIR 0–2 · pauza 90 s\nPomalé tempo, plná kontrakce. Poslední série do selhání."
+ },
+ "bg4-w3-d4:0": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4|Předkopávání na stroji": {
+  "originalName": "Předkopávání na stroji",
+  "note": "2× zahř. + 1× 10–12 · RIR 0–1 · pauza 2 min · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4:1": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w3-d4|Legpress": {
+  "originalName": "Legpress",
+  "note": "1× zahř. + top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 3 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci.\nNepropínat kolena nahoře, bedra pevně v sedačce."
+ },
+ "bg4-w3-d4:2": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w3-d4|Hacken dřep": {
+  "originalName": "Hacken dřep",
+  "note": "1× 8–10 · RIR 0–1 · pauza 3 min\nJediná pracovní série do technického selhání (RIR 0–1) — druhý kvadricepsový cvik dne po legpressu, proto bez back-offu. Bez dopomoci.\nHluboký kontrolovaný rozsah bez zátěže páteře."
+ },
+ "bg4-w3-d4:3": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "1× zahř. + 1× 8–10 · RIR 0–1 · pauza 2 min · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4:4": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "top 8–10 + back-off 10–13 (−20 %) · RIR 0–1 · pauza 2 min\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d4:5": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4|Výpony vestoje na stroji": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "1× zahř. + 1× 10–12 · RIR 0–1 · pauza 90 s · rest-pause: 3 minisérie\nDo selhání, 15 s pauza, 2–3 opakování, znovu pauza, 1–2 opakování, znovu pauza a poslední opakování. Bez dopomoci. Váhu v minisériích nesnižuj."
+ },
+ "bg4-w3-d4:6": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w3-d4|Výpony na lýtka vsedě": {
+  "originalName": "Výpony na lýtka vsedě",
+  "note": "top 10–12 + back-off 12–15 (−20 %) · RIR 0–1 · pauza 90 s\nTop set do technického selhání (RIR 0–1), back-off −20 % do selhání. Bez dopomoci."
+ },
+ "bg4-w4-d1:0": {
+  "originalName": "Viking press",
+  "note": "1× zahř. + 2× 8–10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1|Viking press": {
+  "originalName": "Viking press",
+  "note": "1× zahř. + 2× 8–10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1:1": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1|Seated dumbbell lateral raise": {
+  "originalName": "Seated dumbbell lateral raise",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1:2": {
+  "originalName": "Dumbbell shrug",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1|Dumbbell shrug": {
+  "originalName": "Dumbbell shrug",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1:3": {
+  "originalName": "Triceps tlaky stroj před hlavou",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1|Triceps tlaky stroj před hlavou": {
+  "originalName": "Triceps tlaky stroj před hlavou",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1:4": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 15 · RIR 2–3 · pauza 1 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d1|Zkracovačky na kladce": {
+  "originalName": "Zkracovačky na kladce",
+  "note": "2× 15 · RIR 2–3 · pauza 1 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2:0": {
+  "originalName": "Standing cable pullover",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2|Standing cable pullover": {
+  "originalName": "Standing cable pullover",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2:1": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "1× zahř. + 2× 10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2|Přítahy s oporou hrudníku prime": {
+  "originalName": "Přítahy s oporou hrudníku prime",
+  "note": "1× zahř. + 2× 10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2:2": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2|Shyby se zátěží / Těžké stahování kladky": {
+  "originalName": "Shyby se zátěží / Těžké stahování kladky",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2:3": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d2|zadní ramena vrchní kladka 1 ruka": {
+  "originalName": "zadní ramena vrchní kladka 1 ruka",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3:0": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "1× zahř. + 2× 8 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3|Tlaky na šikmé lavici (JČ/VČ)": {
+  "originalName": "Tlaky na šikmé lavici (JČ/VČ)",
+  "note": "1× zahř. + 2× 8 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3:1": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "2× 10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3|Tlaky na stroji na hrudník  vleze": {
+  "originalName": "Tlaky na stroji na hrudník  vleze",
+  "note": "2× 10 · RIR 2–3 · pauza 2 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3:2": {
+  "originalName": "Bicepsový zdvih s EZ činkou",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3|Bicepsový zdvih s EZ činkou": {
+  "originalName": "Bicepsový zdvih s EZ činkou",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3:3": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 12 · RIR 2–3 · pauza 1 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d3|Zvedání nohou ve visu": {
+  "originalName": "Zvedání nohou ve visu",
+  "note": "2× 12 · RIR 2–3 · pauza 1 min\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4:0": {
+  "originalName": "Předkopávání na stroji",
+  "note": "1× zahř. + 2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4|Předkopávání na stroji": {
+  "originalName": "Předkopávání na stroji",
+  "note": "1× zahř. + 2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4:1": {
+  "originalName": "Hacken dřep / Legpress",
+  "note": "1× zahř. + 2× 10 · RIR 2–3 · pauza 150 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4|Hacken dřep / Legpress": {
+  "originalName": "Hacken dřep / Legpress",
+  "note": "1× zahř. + 2× 10 · RIR 2–3 · pauza 150 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4:2": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× 10 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4:3": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ },
+ "bg4-w4-d4|Výpony vestoje na stroji": {
+  "originalName": "Výpony vestoje na stroji",
+  "note": "2× 12 · RIR 2–3 · pauza 90 s\nDeload: lehká váha, čistá technika, 2–3 opakování před selháním. Žádné techniky za selhání."
+ }
+}

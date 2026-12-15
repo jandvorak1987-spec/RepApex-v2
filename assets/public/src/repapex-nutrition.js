@@ -32,6 +32,33 @@ function save(p) {
 }
 let rev = 0;
 
+// RepApex 3: obrazovka Výživa z Coach (RepApexIron) má vlastní cíle pro tréninkový a volný den
+// v S.repapexCoach.nutrition.targets. Spočítaný cíl do ní propíšeme, aby obě místa ukazovala totéž.
+// Ručně zadané cíle v Iron nepřepisujeme: měníme je jen když jsou prázdné nebo je tam náš poslední zápis.
+function syncIron(t) {
+  if (!t) return;
+  const want = { kcal: t.kcal, protein: t.protein, carbs: t.carbs, fat: t.fat };
+  const p = load();
+  const last = JSON.stringify(p.ironSync || null);
+  const same = (x) => !x || ['kcal', 'protein', 'carbs', 'fat'].every((k) => x[k] == null)
+    || JSON.stringify({ kcal: x.kcal, protein: x.protein, carbs: x.carbs, fat: x.fat }) === last;
+  const cur = store.getState().S?.repapexCoach?.nutrition?.targets || {};
+  if (!same(cur.training) || !same(cur.rest)) return;
+  if (JSON.stringify(want) === last) return;
+  store.getState().update((d) => {
+    d.repapexCoach = d.repapexCoach || {};
+    d.repapexCoach.nutrition = d.repapexCoach.nutrition || {};
+    d.repapexCoach.nutrition.targets = { training: { ...want }, rest: { ...want } };
+  });
+  store.getState().saveNow?.();
+  p.ironSync = want;
+  localStorage.setItem(LS, JSON.stringify(p));
+}
+function openIron() {
+  closeSheet();
+  setTimeout(() => window.RepApexIron?.openNutrition?.(), 260);
+}
+
 function toast(msg) {
   let el = document.getElementById('repapex-toast');
   if (!el) {
@@ -214,7 +241,9 @@ function renderOverview(body, s) {
         </div>` : `<p class="nu-small">${checks.length ? 'Další' : 'První'} kontrola za ${daysLeft(checks[0]?.at || s.p.startAt)}. Do té doby se važ, ideálně ráno, a jez zhruba podle cíle.</p>`}
       ${checks.map((c) => `<div class="nu-check"><span>${esc(new Date(c.at).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' }))}</span><span>${esc(c.message)}</span></div>`).join('')}
     </div>
+    ${window.RepApexIron?.openNutrition ? '<button type="button" class="nu-link" data-iron>Denní záznam jídla a doplňků</button>' : ''}
     <p class="nu-foot">Výpočty jsou odhad (Mifflin-St Jeor nebo Katch-McArdle) a týdenní kontroly je zpřesňují podle skutečného trendu váhy. Nejde o lékařské doporučení.</p>`;
+  body.querySelector('[data-iron]')?.addEventListener('click', openIron);
   body.querySelectorAll('[data-adh]').forEach((b) => b.addEventListener('click', () => {
     vibrate(12);
     const p = load();
@@ -222,6 +251,7 @@ function renderOverview(body, s) {
     p.adjust = (Number(p.adjust) || 0) + r.adjust;
     p.checks = [...(p.checks || []), { at: Date.now(), adherence: b.dataset.adh, off: r.off, adjusted: !!r.adjust, adjust: r.adjust, message: r.message }];
     save(p);
+    syncIron(state().t);
     toast(r.adjust ? `Nový cíl: ${state().t.kcal} kcal denně.` : 'Kontrola zapsána.');
     renderSheet();
   }));
@@ -294,6 +324,7 @@ function renderSettings(body, s) {
     store.getState().update((d) => { d.rateGoal = nativeRateGoal(p2.goal, p2.rate); });
     store.getState().saveNow?.();
     vibrate([20, 30, 20]);
+    syncIron(state().t);
     toast(`Cíl: ${state().t.kcal} kcal denně.`);
     tab = 'overview';
     renderSheet();

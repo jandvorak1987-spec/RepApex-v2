@@ -1,3 +1,174 @@
-.training-hub-ready #hybrid-import-launch,.training-hub-ready #double-custom-launch,.training-hub-ready .og-double-trigger{display:none!important}.th-launch[hidden]{display:none!important}.th-launch{position:fixed;z-index:90;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));border:1px solid #a9e547;border-radius:24px;background:#16200f;color:#d4ffa2;padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006}.th-overlay{position:fixed;inset:0;background:#000b;z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px;color:#f3f5f8}.th-panel{box-sizing:border-box;display:flex;flex-direction:column;width:min(720px,100%);max-height:calc(100dvh - 24px);background:#10161e;border:1px solid #35434c;border-radius:20px;box-shadow:0 20px 80px #0009;overflow:hidden}.th-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;flex-shrink:0}.th-header h1{font-size:21px;margin:0}.th-close{background:#26303b;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:24px}.th-tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0 12px 12px;gap:4px;flex-shrink:0}.th-tab{background:#202a35;color:#bac4d2;border:0;border-radius:9px;padding:10px 3px;font-size:13px;font-weight:700}.th-tab[aria-selected=true]{background:#b5ef68;color:#17230b}.th-notice{padding:0 16px;color:#cce9b2;margin:0;flex-shrink:0;line-height:1.45}.th-notice:not(:empty){padding-bottom:12px}.th-error{color:#ffb5aa}.th-content{padding:0 16px 20px;overflow:auto;min-height:0;overscroll-behavior:contain}.th-content h2{font-size:18px;margin:18px 0 12px}.th-content h3{font-size:16px;margin:0 0 8px}.th-content p{line-height:1.45}.th-muted{font-size:13px;color:#a7b5c5}.th-button{background:#25303c;border:1px solid #425264;color:#f1f5fb;border-radius:9px;padding:10px 12px;font-size:13px;font-weight:600;cursor:pointer}.th-button:disabled{opacity:.4}.th-primary{background:#b5ef68;color:#142009;border-color:#b5ef68}.th-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.th-content input{box-sizing:border-box;max-width:100%;background:#091018;color:#fff;border:1px solid #4c5b6b;border-radius:9px;padding:10px 12px;min-width:0;min-height:40px}.th-history-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}.th-workout{background:#19222d;border:1px solid #344352;border-radius:13px;padding:14px;margin-bottom:12px}.th-set-summary{font-size:13px;overflow-wrap:anywhere;color:#dce4ed}.th-month-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;text-transform:capitalize;margin:10px 0}.th-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:16px}.th-weekday{font-size:12px;text-align:center;color:#9caec2;padding:6px}.th-day{position:relative;aspect-ratio:1.08;border:1px solid #2d3a49;border-radius:9px;background:#1b2531;color:#e8eef5;font-size:14px;min-height:36px}.th-day.th-selected{background:#b5ef68;color:#102005;border-color:#b5ef68;font-weight:800}.th-today{outline:1px solid #9dd653;outline-offset:1px}.th-has-workout:after{content:'';width:4px;height:4px;background:#70ef82;border-radius:50%;position:absolute;bottom:4px;left:calc(50% - 2px)}.th-selected.th-has-workout:after{background:#1b4612}.th-content> .th-button{display:block;margin:10px 0;width:100%}@media(min-width:680px){.th-day{max-height:65px}.th-panel{max-height:90dvh}}
+.training-hub-ready #hybrid-import-launch,.training-hub-ready #double-custom-launch,.training-hub-ready .og-double-trigger{display:none !important}
+.th-launch[hidden]{display:none !important}
+.th-launch{position:fixed;z-index:var(--z-fab, 70);right:12px;bottom:calc(76px + var(--sab));border:1px solid var(--acc);border-radius:var(--r-xl);background:var(--surface);color:var(--acc);padding:10px 16px;font-size:var(--fs-subhead);font-weight:700;box-shadow:0 4px 18px rgba(0, 0, 0, 0.40)}
+.th-overlay{position:fixed;inset:0;background:var(--bg);z-index:var(--z-page, 10000);display:flex;align-items:stretch;justify-content:center;padding:0;color:var(--label)}
+.th-panel{box-sizing:border-box;display:flex;flex-direction:column;width:min(960px,100%);height:100%;max-height:100dvh;background:var(--bg);border:0;border-radius:0;overflow:hidden}
+.th-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;flex-shrink:0}
+.th-header h1{font-size:var(--fs-title2);margin:0}
+.th-close{background:var(--surface);color:var(--label);border:0;border-radius:50%;width:44px;height:44px;font-size:var(--fs-large)}
+.th-tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:0 12px 12px;gap:4px;flex-shrink:0}
+.th-tab{background:var(--surface);color:var(--label-2);border:0;border-radius:var(--r);padding:10px 3px;font-size:var(--fs-footnote);font-weight:700}
+.th-tab[aria-selected=true]{background:var(--acc);color:var(--on-acc)}
+.th-notice{padding:0 16px;color:var(--rx-accent-ink);margin:0;flex-shrink:0;line-height:1.45}
+.th-notice:not(:empty){padding-bottom:12px}
+.th-error{color:var(--rx-danger-ink)}
+.th-content{padding:0 16px 20px;overflow:auto;min-height:0;overscroll-behavior:contain}
+.th-content h2{font-size:var(--fs-body);margin:18px 0 12px}
+.th-content h3{font-size:var(--fs-callout);margin:0 0 8px}
+.th-content p{line-height:1.45}
+.th-muted{font-size:var(--fs-footnote);color:var(--label-2)}
+.th-button{background:var(--surface);border:1px solid var(--sep);color:var(--label);border-radius:var(--r);padding:10px 12px;font-size:var(--fs-footnote);font-weight:600;cursor:pointer}
+.th-button:disabled{opacity:.4}
+.th-primary{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.th-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.th-content input{box-sizing:border-box;max-width:100%;background:var(--surface);color:var(--label);border:1px solid var(--sep);border-radius:var(--r);padding:10px 12px;min-width:0;min-height:44px}
+.th-history-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.th-workout{background:var(--surface);border:1px solid var(--sep);border-radius:var(--r-card);padding:14px;margin-bottom:12px}
+.th-set-summary{font-size:var(--fs-footnote);overflow-wrap:anywhere;color:var(--label)}
+.th-month-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;text-transform:capitalize;margin:10px 0}
+.th-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:16px}
+.th-weekday{font-size:var(--fs-caption);text-align:center;color:var(--rx-muted);padding:6px}
+.th-day{position:relative;aspect-ratio:1.08;border:1px solid var(--sep);border-radius:var(--r);background:var(--surface);color:var(--label);font-size:var(--fs-subhead);min-height:44px}
+.th-day.th-selected{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:800}
+.th-today{outline:1px solid var(--acc);outline-offset:1px}
+.th-has-workout:after{content:'';width:4px;height:4px;background:var(--acc);border-radius:50%;position:absolute;bottom:4px;left:calc(50% - 2px)}
+.th-selected.th-has-workout:after{background:var(--surface)}
+.th-content> .th-button{display:block;margin:10px 0;width:100%}
+@media(min-width:680px){.th-day{max-height:65px}
+.th-panel{max-height:90dvh}}
+.th-has-plan:before{content:'';position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:transparent;border:2px solid var(--rx-accent-ink);box-sizing:border-box}
+.th-calendar+ .th-actions{margin-bottom:12px}
+.th-workout summary{cursor:pointer;font-weight:700;font-size:var(--fs-subhead);min-height:44px;display:flex;align-items:center}
 
-.th-has-plan:before{content:'';position:absolute;right:5px;top:5px;width:4px;height:4px;border-radius:50%;background:#75b9ff}.th-calendar+ .th-actions{margin-bottom:12px}.th-workout summary{cursor:pointer;font-weight:700;font-size:14px}
+/* Balíček C: rozcestník Kouč v záložce Progrese */
+.th-coach-group{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.th-coach-group h3{margin:6px 0 0;font-size:var(--fs-subhead)}
+.th-coach-group .th-button{min-height:44px}
+
+/* Balíčky F+G (v1.4.68) */
+:focus-visible { outline: 3px solid var(--rx-accent, var(--acc)); outline-offset: 2px; }
+.th-panel, .th-workout, .th-set-summary { font-variant-numeric: tabular-nums; }
+.th-empty-state {
+  display: grid; gap: 8px; justify-items: start;
+  padding: 16px; margin: 10px 0;
+  border: 1px dashed var(--rx-border-strong, var(--sep));
+  border-radius: var(--rx-r-card, 16px);
+  color: var(--rx-text, var(--label));
+}
+.th-empty-state p { margin: 0; }
+.th-empty-state button { min-height: 44px; }
+.th-day { min-width: 44px; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .th-panel, .th-launch { transition: none !important; animation: none !important; }
+}
+
+/* v1.4.70: „Moje tréninky“ je plnohodnotná neprůhledná obrazovka
+   zakomponovaná do aplikace (jako katalog), ne průhledný panel přes
+   domov. Selektory body> přebijí src/repapex-hud.css, které se
+   načítá později a vracelo z-index i průsvitný povrch. */
+body>.th-overlay{position:fixed;inset:0;z-index:var(--z-page,10000);background:var(--bg);padding:0;isolation:isolate;pointer-events:auto;overscroll-behavior:contain}
+body>.th-overlay>.th-panel{width:min(960px,100%);height:100%;max-height:100dvh;background:var(--bg);border:0;border-radius:0;box-shadow:none}
+.th-header{padding:calc(max(env(safe-area-inset-top, 0px), var(--sat, 0px), 28px) + 12px) 16px 12px;gap:12px;background:var(--bg);border-bottom:1px solid var(--sep)}
+.th-header h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-close{flex:none;min-width:44px;min-height:44px}
+.th-tabs{grid-template-columns:repeat(5,1fr);margin:12px 16px 0}
+.th-tab{min-height:44px}
+.th-content{padding:4px 16px calc(24px + env(safe-area-inset-bottom, 0px))}
+.th-button{min-height:44px}
+.th-section{background:var(--surface);border:1px solid var(--sep);border-radius:var(--r-card);padding:16px;margin:14px 0}
+.th-section h2{margin:0 0 8px}
+.th-section>p{margin:0 0 12px}
+.th-section>.th-button{display:block;width:100%}
+.th-today-card{display:grid;gap:8px}
+.th-today-card strong{font-size:var(--fs-title3)}
+.th-today-card p{margin:0}
+.th-today-card .th-button{min-height:52px}
+
+/* ==========================================================================
+   Balíček L „Iron“ (v1.4.72): „Moje tréninky“ bez vnořených okrajů,
+   záložky jako pilulkový segment (5 záložek — HUD vrstva je přepisovala
+   na 4 sloupce, proto vyšší specificita body …), prázdné stavy,
+   FAB nad plovoucí navigací. Neprůhledná obrazovka a hlavička pod
+   stavovým řádkem z v1.4.70 zůstávají.
+   ========================================================================== */
+body .th-tabs {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px; padding: 3px; margin: 12px 16px 0;
+  background: var(--rx-surface-2); border: 0;
+  border-radius: var(--rx-nav-radius, 99px);
+}
+body .th-tab {
+  min-height: var(--rx-touch, 44px); border: 0;
+  border-radius: var(--rx-nav-radius, 99px);
+  background: transparent; color: var(--rx-muted);
+  font-size: var(--rx-fs-small, 13px); font-weight: 700; padding: 10px 2px;
+}
+body .th-tab[aria-selected="true"] {
+  background: var(--rx-nav-active-bg); color: var(--rx-nav-active-text); font-weight: 800;
+}
+body .th-section {
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad-lg, 20px);
+}
+body .th-section h2, body .th-content h2 {
+  font-family: var(--rx-font-display); text-transform: uppercase;
+  letter-spacing: .02em; font-size: var(--rx-fs-title, 20px);
+}
+body .th-muted { font-size: var(--rx-fs-decision, 15px); line-height: 1.5; color: var(--rx-muted); }
+body .th-button {
+  min-height: var(--rx-touch, 44px); border: 0;
+  border-radius: var(--rx-r-control, 12px);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-size: var(--rx-fs-decision, 15px); font-weight: 700; padding: 10px 16px;
+}
+body .th-section .th-button { background: var(--rx-surface-2); }
+body .th-primary, body .th-section .th-primary { background: var(--rx-accent); color: var(--rx-on-accent); }
+body .th-today-card {
+  display: grid; gap: 8px; padding: 16px;
+  background: var(--rx-surface-2); border-radius: var(--rx-r-card, 16px);
+}
+body .th-today-card strong {
+  font-family: var(--rx-font-display); text-transform: uppercase;
+  letter-spacing: .02em; font-size: var(--rx-fs-headline, 24px); line-height: 1.1;
+}
+body .th-start-btn { min-height: 56px; font-size: var(--rx-fs-body, 17px); font-weight: 800; }
+body .th-workout {
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad, 16px);
+}
+body .th-calendar { background: var(--rx-surface); border: 0; border-radius: var(--rx-r-card, 16px); padding: 8px; }
+body .th-day {
+  border: 0; background: var(--rx-surface-2); color: var(--rx-text);
+  border-radius: var(--rx-r-control, 12px); min-width: 44px; min-height: 44px;
+}
+body .th-day.th-selected { background: var(--rx-accent); color: var(--rx-on-accent); font-weight: 800; }
+body .th-day.th-today { outline: 2px solid var(--rx-accent); outline-offset: -2px; }
+body .th-content input {
+  background: var(--rx-surface-2); border: 0;
+  border-radius: var(--rx-r-control, 12px); color: var(--rx-text);
+  min-height: var(--rx-touch, 44px); font-size: var(--rx-fs-decision, 15px); padding: 11px 14px;
+}
+/* FAB nad plovoucí pilulkou (HUD má bottom 76px !important) */
+body .th-launch {
+  bottom: calc(104px + var(--sab, 0px)) !important;
+  min-height: var(--rx-touch, 44px);
+  background: var(--rx-accent); color: var(--rx-on-accent); border: 0;
+  border-radius: var(--rx-r-chip, 99px); box-shadow: var(--rx-shadow-float);
+  font-size: var(--rx-fs-decision, 15px); font-weight: 800;
+}
+/* prázdný stav */
+body .th-empty-state {
+  display: grid; justify-items: center; gap: 10px; text-align: center;
+  padding: 28px 20px; margin: 10px 0;
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); color: var(--rx-text);
+}
+.th-empty-icon {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--rx-accent-soft); color: var(--rx-accent-ink);
+}
+.th-empty-text { margin: 0; max-width: 44ch; font-size: var(--rx-fs-decision, 15px); line-height: 1.5; }
+body .th-empty-state .th-button { min-height: 52px; }
+@media (prefers-reduced-motion: reduce) {
+  body .th-panel, body .th-launch, body .th-tab { transition: none !important; animation: none !important; }
+}

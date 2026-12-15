@@ -108,7 +108,7 @@ async function compute(force = false) {
   const st = S();
   const ws = st.workouts || [];
   const last = ws[ws.length - 1];
-  const key = [ws.length, last?.id, last?.end, memRev, (st.routines || []).length, st._ts && 0].join('|');
+  const key = [ws.length, last?.id, last?.end, memRev, (st.routines || []).length, JSON.stringify(st.repapexCoach?.deload || null), new Date().toDateString()].join('|');
   if (!force && key === resultKey && result) return result;
   const core = await loadCore();
   const mem = loadMem();
@@ -124,12 +124,39 @@ async function compute(force = false) {
     musclesOf,
     checkins: mem.checkins,
     pain: mem.pain,
-    deloadWindows: [...(mem.deloads || []), ...(mem.deload ? [{ from: mem.deload.from, until: mem.deload.until }] : [])],
+    deloadWindows: [...(mem.deloads || []), ...(mem.deload ? [{ from: mem.deload.from, until: mem.deload.until }] : []), ...coachDeloadWindows(st)],
     memory: { changed: mem.changed, changedType: mem.changedType, dismissed: mem.dismissed, lastDeloadAt: mem.lastDeloadAt }
   });
   result.core = core;
+  // RepApex 3: odlehčení řídí Kouč (Coach). Hodnocení plánu vlastní deload nenavrhuje a dokud Kouč
+  // doporučuje nebo vede odlehčovací týden, nepřidává objem – aby si rady nikdy neodporovaly.
+  const coach = coachState(st);
+  result.coach = coach;
+  result.proposals = result.proposals.filter((p) => p.type !== 'deload'
+    && !((coach.recommends || coach.active) && p.apply?.kind === 'sets' && p.apply.delta > 0));
+  if (coach.active) result.proposals = result.proposals.filter((p) => p.type === 'safety');
   resultKey = key;
   return result;
+}
+
+const isoDay = (iso) => { const t = Date.parse(`${iso}T00:00:00`); return Number.isFinite(t) ? t : null; };
+function coachDeloadWindows(st) {
+  const d = st.repapexCoach?.deload;
+  const from = d && isoDay(d.from);
+  return from ? [{ from, until: from + (Number(d.weeks) || 1) * 7 * DAY }] : [];
+}
+function coachState(st) {
+  const win = coachDeloadWindows(st)[0];
+  const active = !!(win && Date.now() <= win.until);
+  let recommends = false;
+  try {
+    const core = globalThis.OpenGymCoachCore;
+    if (core?.analyzeCoach && !active) {
+      const a = core.analyzeCoach(st, { library: exerciseLibrary(st) });
+      recommends = (a?.alerts || []).some((x) => x.action?.kind === 'deload' && x.action.params?.scope === 'global');
+    }
+  } catch (e) { console.warn('RepApex: Kouč pro hodnocení plánu', e); }
+  return { active, recommends, until: win?.until };
 }
 
 // ---- Úpravy sestav s možností vrácení ---------------------------------------------------------
@@ -340,6 +367,8 @@ function renderCard(r) {
     : '';
 
   if (mem.deload) return `${head}${deload}${hist}`; // během odlehčení nic dalšího nenavrhujeme
+  if (r.coach?.active) return `${head}<p class="rv-text"><b>Odlehčovací týden podle Kouče</b> do ${esc(fmtDate(r.coach.until))} – plán teď neměním, tréninky z odlehčení se nepočítají do trendu.</p>${hist}`;
+  const coachNote = r.coach?.recommends ? '<p class="rv-note">Kouč doporučuje odlehčovací týden – objem teď nepřidávám. Odlehčení naplánuješ v kartě Kouč.</p>' : '';
 
   if (!r.ready) {
     const need = [];
@@ -357,9 +386,11 @@ function renderCard(r) {
     .filter(([, m]) => m.status !== 'data')
     .map(([k, m]) => `<span class="rv-chip is-${m.status}">${esc(r.core.MUSCLE_LABEL[k])} ${STATUS_TXT[m.status]}</span>`)
     .join('');
-  const body = r.proposals.length ? renderProposals(r) : '<p class="rv-text"><b>Pokračuj beze změn.</b> Plán funguje, data žádnou úpravu nevyžadují.</p>';
+  const body = r.proposals.length ? renderProposals(r)
+    : r.coach?.recommends ? '<p class="rv-text">Rozvrh a výběr cviků jinak úpravu nevyžadují.</p>'
+    : '<p class="rv-text"><b>Pokračuj beze změn.</b> Plán funguje, data žádnou úpravu nevyžadují.</p>';
   const note = r.importedOnly ? '<p class="rv-note">Plán z importu se během bloku nemění. Návrhy ber jako vodítko pro další běh.</p>' : '';
-  return `${head}${deload}${summary}<div class="rv-chips">${muscles}</div>${body}${note}${hist}`;
+  return `${head}${deload}${summary}<div class="rv-chips">${muscles}</div>${coachNote}${body}${note}${hist}`;
 }
 
 function renderProposals(r) {

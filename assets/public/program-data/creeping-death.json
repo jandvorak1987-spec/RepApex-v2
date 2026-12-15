@@ -517,7 +517,29 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 4,
+                "restSec": 30,
+                "blocks": [
+                  {
+                    "r": 8,
+                    "rest": 30
+                  },
+                  {
+                    "r": 5,
+                    "rest": 30
+                  },
+                  {
+                    "r": 4,
+                    "rest": 30
+                  },
+                  {
+                    "r": 3,
+                    "rest": 30
+                  }
+                ]
+              }
             },
             {
               "name": "Machine or cable flye",
@@ -2554,7 +2576,29 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 4,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 8,
+                    "rest": 45
+                  },
+                  {
+                    "r": 5,
+                    "rest": 45
+                  },
+                  {
+                    "r": 4,
+                    "rest": 45
+                  },
+                  {
+                    "r": 3,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Machine or cable flye 1.5s",
@@ -4554,7 +4598,29 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 4,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 8,
+                    "rest": 45
+                  },
+                  {
+                    "r": 5,
+                    "rest": 45
+                  },
+                  {
+                    "r": 4,
+                    "rest": 45
+                  },
+                  {
+                    "r": 3,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Machine flyes",
@@ -6621,7 +6687,29 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 4,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 8,
+                    "rest": 45
+                  },
+                  {
+                    "r": 5,
+                    "rest": 45
+                  },
+                  {
+                    "r": 4,
+                    "rest": 45
+                  },
+                  {
+                    "r": 3,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Machine flyes",
@@ -7030,7 +7118,25 @@
               "techniques": [
                 "protažení / délková pozice",
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 3,
+                "restSec": 30,
+                "blocks": [
+                  {
+                    "r": 10,
+                    "rest": 30
+                  },
+                  {
+                    "r": 6,
+                    "rest": 30
+                  },
+                  {
+                    "r": 5,
+                    "rest": 30
+                  }
+                ]
+              }
             },
             {
               "name": "Barbell stiff legged deadlift",
@@ -8234,8 +8340,9 @@
                 "8-9"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Straight arm pushdowns",
@@ -10350,8 +10457,9 @@
                 "8-9"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Straight arm pushdowns",
@@ -12415,8 +12523,9 @@
                 "9"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Dumbell pullovers",
@@ -18260,8 +18369,9 @@
                 "9-10"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Smith lunge",
@@ -24371,5 +24481,6 @@
     }
   ],
   "importPolicy": "Původní instrukce zachovány. Nejednoznačné/komplexní rep cíle se neodhadují; příklady zátěže nejsou cílové váhy. Zdrojové RPE nad 10 se nepřevádí na běžné RPE.",
-  "sourcePageCount": 174
+  "sourcePageCount": 174,
+  "dataVersion": 2
 }

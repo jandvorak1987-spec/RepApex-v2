@@ -1,0 +1,346 @@
+/* RepApex Coach (v1.4.85): stylizovaná postava svalů podle vzoru FitAI.
+ * Velká vygenerovaná anatomická ilustrace vlevo na tmavé scéně —
+ * neutrální hlava bez obličeje, svaly výrazně oddělené obrysy
+ * a fasciemi, v přirozených tónech; zatížený/unavený sval plně
+ * červený přesně v tvaru masky z bundlu (hard-light prolnutí,
+ * stínování ilustrace prosvítá). Vpravo seznam svalů: miniatura
+ * je ořez ilustrace na daný sval, název, velké procento (nízká regenerace
+ * výrazně červená, 100 % bílá), šipka. Na úzkém displeji postava
+ * nahoře a seznam pod ní. Scéna je záměrně vždy tmavá jako ve vzoru,
+ * proto má vlastní barvy nezávislé na tématu aplikace; akcent
+ * limetkový, žádná tyrkysová. Texty na tmavém pozadí mají kontrast
+ * nad 4,5:1. Průhlednost červené nastavuje JS jako --rx-sil-i. */
+
+.rx-sil {
+  --rx-sil-bg: #0e1116;
+  --rx-sil-panel: #171a20;
+  --rx-sil-row: #1d2129;
+  --rx-sil-border: #2c333f;
+  --rx-sil-text: #f5f7fa;
+  --rx-sil-muted: #aeb8c4;
+  --rx-sil-accent: #c6f135;
+  --rx-sil-on-accent: #161c05;
+  --rx-sil-hot: #e5322d;
+  --rx-sil-danger-ink: #ff8a7a;
+  --rx-sil-amber-ink: #f0c05a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 16px 14px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(120% 70% at 28% 0%, #232833 0%, var(--rx-sil-bg) 62%);
+  border: 1px solid var(--rx-sil-border);
+  border-radius: var(--rx-r-card, 16px);
+  color: var(--rx-sil-text);
+  container-type: inline-size;
+}
+
+/* Postava vlevo (větší), seznam vpravo; úzký displej: pod sebe. */
+.rx-sil-main {
+  display: grid;
+  grid-template-columns: minmax(132px, 38%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .rx-sil-main { grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); gap: 20px; }
+}
+@container (max-width: 359px) {
+  .rx-sil-main { grid-template-columns: minmax(0, 1fr); }
+  .rx-sil-flip { max-width: 300px; }
+}
+
+/* --- velká postava --------------------------------------------------- */
+.rx-sil-stage {
+  position: sticky;
+  /* pod sticky hlavičkami statistik/kouče, ne pod stavovým řádkem */
+  top: calc(max(env(safe-area-inset-top, 0px), var(--sat, 0px), 28px) + 64px);
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  padding: 2px 0;
+  perspective: 900px;
+}
+@container (max-width: 359px) {
+  .rx-sil-stage { position: static; }
+}
+.rx-sil-flip {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.rx-sil-stage.is-back .rx-sil-flip { transform: rotateY(180deg); }
+.rx-sil-figure {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--rx-sil-bg);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.5);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rx-sil-figure--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+.rx-sil-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Ilustrace postavy vyplňuje viewBox; masky svalů nad ní. */
+.rx-sil-photo { pointer-events: none; }
+
+/* Červená maska přesně v tvaru svalu: hard-light prolnutí přes
+ * ilustraci, aby stínování a obrysy svalu prosvítaly; průhlednost
+ * podle intenzity (JS --rx-sil-i po easingu), připravený sval (0)
+ * zůstává v přirozeném tónu ilustrace. */
+.rx-sil-shape {
+  fill-opacity: var(--rx-sil-i, 0);
+  mix-blend-mode: hard-light;
+  stroke: none;
+  cursor: pointer;
+  transition: fill-opacity 0.6s ease;
+}
+/* Silné zatížení: světlá hrana jako jemná záře kolem masky. */
+.rx-sil-shape.is-hot {
+  stroke: rgba(255, 110, 85, 0.55);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* Sval bez záznamu zatížení: jen přerušovaný obrys, bez červené. */
+.rx-sil-shape.is-missing {
+  fill-opacity: 0;
+  mix-blend-mode: normal;
+  stroke: rgba(245, 247, 250, 0.6);
+  stroke-width: 2.4px;
+  stroke-dasharray: 8 7;
+}
+/* Vybraný sval: limetkový obrys; prolnutí se vypne, aby barva
+ * obrysu zůstala přesně limetková i nad červenou maskou. */
+.rx-sil-shape.is-selected {
+  mix-blend-mode: normal;
+  stroke: var(--rx-sil-accent);
+  stroke-width: 7px;
+  stroke-dasharray: none;
+}
+
+/* Otočení zepředu/zezadu pod postavou. */
+.rx-sil-rotate {
+  margin-top: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 1px solid var(--rx-sil-border);
+  background: var(--rx-sil-row);
+  color: var(--rx-sil-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rx-sil-rotate-icon { font-size: 18px; color: var(--rx-sil-accent); }
+.rx-sil-rotate:focus-visible {
+  outline: 3px solid var(--rx-sil-accent);
+  outline-offset: 2px;
+}
+
+/* --- seznam svalů ---------------------------------------------------- */
+.rx-sil-list { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.rx-sil-list-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rx-sil-muted);
+}
+.rx-sil-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 12px 8px 8px;
+  box-sizing: border-box;
+  background: var(--rx-sil-row);
+  border: 1px solid var(--rx-sil-border);
+  border-radius: var(--rx-r-control, 12px);
+  color: var(--rx-sil-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rx-sil-row-main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.rx-sil-row-name {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rx-sil-row-detail {
+  font-size: 13px;
+  color: var(--rx-sil-muted);
+  overflow-wrap: anywhere;
+}
+@container (max-width: 519px) {
+  /* Vedle postavy je na řádek málo místa: detail ukáže řádek pod
+   * seznamem po klepnutí, hodnota a název zůstávají. */
+  .rx-sil-row { gap: 8px; padding: 6px 10px 6px 6px; min-height: 56px; }
+  .rx-sil-row-detail { display: none; }
+  .rx-sil-row-name { font-size: 14px; }
+  .rx-sil-row-value { font-size: 19px; }
+  .rx-sil-row-arrow { display: none; }
+  .rx-sil-thumb { width: 40px; height: 40px; }
+}
+.rx-sil-row-value {
+  flex: none;
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--rx-sil-text);
+}
+.rx-sil-row.is-low .rx-sil-row-value,
+.rx-sil-row.is-high .rx-sil-row-value { color: var(--rx-sil-danger-ink); }
+.rx-sil-row.is-mid .rx-sil-row-value { color: var(--rx-sil-amber-ink); }
+.rx-sil-row.is-ready .rx-sil-row-value { color: var(--rx-sil-text); }
+.rx-sil-row.is-missing .rx-sil-row-value { color: var(--rx-sil-muted); }
+.rx-sil-row-arrow { flex: none; font-size: 18px; color: var(--rx-sil-muted); }
+.rx-sil-row.is-selected {
+  border-color: var(--rx-sil-accent);
+  box-shadow: inset 3px 0 0 var(--rx-sil-accent);
+}
+.rx-sil-row.is-selected .rx-sil-row-arrow { color: var(--rx-sil-accent); }
+.rx-sil-row:focus-visible {
+  outline: 3px solid var(--rx-sil-accent);
+  outline-offset: 2px;
+}
+
+/* Miniatura: ořez ilustrace postavy na sval (viewBox výřez v JS),
+ * sval červený v tvaru masky, zbytek v přirozených tónech. */
+.rx-sil-thumb {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--rx-sil-bg);
+  border: 1px solid var(--rx-sil-border);
+}
+.rx-sil-thumb-svg { display: block; width: 100%; height: 100%; }
+.rx-sil-thumb-hot {
+  fill-opacity: 0.88;
+  mix-blend-mode: hard-light;
+  stroke: none;
+}
+.rx-sil-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Detail vybraného svalu pod seznamem. */
+.rx-sil-detail {
+  margin: 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--rx-sil-muted);
+}
+
+/* --- legenda ---------------------------------------------------------- */
+.rx-sil-legend { width: 100%; }
+.rx-sil-legend-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #b06a58, var(--rx-sil-hot));
+}
+.rx-sil-legend-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--rx-sil-muted);
+}
+.rx-sil-legend-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rx-sil-muted);
+}
+
+/* --- chip tlačítka (klávesnicový výběr, kde je používá volající) ----- */
+.rx-sil-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.rx-sil-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--rx-r-chip, 99px);
+  border: 1px solid var(--rx-sil-border);
+  background: var(--rx-sil-row);
+  color: var(--rx-sil-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rx-sil-chip.is-selected {
+  background: var(--rx-sil-accent);
+  border-color: var(--rx-sil-accent);
+  color: var(--rx-sil-on-accent);
+}
+.rx-sil-chip:focus-visible {
+  outline: 3px solid var(--rx-sil-accent);
+  outline-offset: 2px;
+}
+
+/* Zvýrazněný řádek jinde v aplikaci (statistiky / regenerace). */
+.rx-sil-highlight {
+  outline: 2px solid var(--rx-sil-accent, #c6f135);
+  outline-offset: 2px;
+  border-radius: var(--rx-r-sm, 10px);
+}
+
+/* --- kompaktní postava v kartě cviku ---------------------------------- */
+.rx-sil--compact { padding: 10px; margin: 8px 0; }
+.rx-sil--compact .rx-sil-main { grid-template-columns: minmax(0, 1fr); }
+.rx-sil-compact-figure { display: grid; justify-items: center; }
+.rx-sil-compact-figure .rx-sil-thumb--full {
+  width: 104px;
+  height: 184px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rx-sil-bg);
+}
+.rx-sil-compact-figure .rx-sil-thumb--full {
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Omezený pohyb: žádné otáčení ani naplňování, rovnou cílový stav. */
+@media (prefers-reduced-motion: reduce) {
+  .rx-sil-flip, .rx-sil-shape, .rx-sil-rotate, .rx-sil-row, .rx-sil-chip {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html[data-repapex-motion="reduced"] .rx-sil-flip,
+html[data-repapex-motion="reduced"] .rx-sil-shape {
+  transition: none !important;
+}

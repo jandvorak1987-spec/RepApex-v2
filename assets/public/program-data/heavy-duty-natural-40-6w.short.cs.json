@@ -1,0 +1,1250 @@
+{
+ "hd40-w1-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w1-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w1-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w1-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w1-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w1-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w1-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w1-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w1-d2:2": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w1-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w1-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w1-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w1-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w1-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w1-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w1-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w1-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w1-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w1-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w1-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w1-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w1-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w1-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w1-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w1-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w1-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w1-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w1-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w1-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w2-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w2-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w2-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w2-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w2-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w2-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w2-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w2-d2:2": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w2-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w2-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w2-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w2-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w2-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w2-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w2-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w2-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w2-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w2-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w2-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w2-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w2-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w2-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w2-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w2-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w2-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w2-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w2-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w2-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w3-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w3-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w3-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w3-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w3-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w3-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w3-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w3-d2:2": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w3-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w3-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w3-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w3-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w3-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w3-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w3-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w3-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w3-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w3-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w3-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w3-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w3-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w3-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w3-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w3-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w3-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w3-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w3-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w3-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w4-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w4-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w4-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w4-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w4-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w4-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w4-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w4-d2:2": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w4-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w4-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w4-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w4-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w4-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w4-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w4-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w4-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w4-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w4-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w4-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w4-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w4-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w4-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w4-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w4-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w4-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w4-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w4-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w4-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w5-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop šetří ramena a lokty; top set 0–1 RIR, back-off 1–2 RIR a bez rest-pause navíc."
+ },
+ "hd40-w5-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w5-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nOpora hrudníku šetří bedra; trhačky, aby úchop nelimitoval záda."
+ },
+ "hd40-w5-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w5-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop, plný rozsah a kontrolovaná excentrika; trhačky podle potřeby."
+ },
+ "hd40-w5-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "1× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nIzolace hrudníku; rest-pause až na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nBoční delty; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15† · RIR 1 / 1 / 0 · pauza 75 s · rest-pause † · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; rest-pause jen na poslední sérii posledního kola.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; lokty u těla, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první, dokud jsou čerstvé; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w5-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "2× zahř. + top 7–10 + back-off 11–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nVždy 1–2 RIR a bez rest-pause; konec série dřív, než se technika rozpadne."
+ },
+ "hd40-w5-d2:2": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w5-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "2× zahř. + top 9–12 + back-off 13–17 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nBez podsazení pánve, vždy 1–2 RIR a bez rest-pause."
+ },
+ "hd40-w5-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 15–20† · RIR 1 / 0 · pauza 120 s · rest-pause †\nRest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w5-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "1× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální pánev, nahoře krátká výdrž hýždí."
+ },
+ "hd40-w5-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "1× zahř. + 8–16 + 8–16 + 8–16† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "2× zahř. + 10–13 + 14–18† · RIR 1 / 0 · pauza 120 s · rest-pause †\nLatissimy v protažení; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w5-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 6–9 + back-off 10–13 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 180/120 s\nNeutrální úchop; top set 0–1 RIR, back-off 1–2 RIR."
+ },
+ "hd40-w5-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w5-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "1× zahř. + top 8–11 + back-off 12–15 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 150/120 s\nNa stranu; volná váha s oporou, konec na technickém selhání, trhačky podle potřeby."
+ },
+ "hd40-w5-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w5-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "2× zahř. + top 7–10 + back-off 11–14 (−18 %, rozmezí −15 až −20 %) · RIR 0–1 / 1–2 · pauza 150/120 s\nNeutrální úchop šetří ramena a lokty."
+ },
+ "hd40-w5-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "1× zahř. + 12–18 + 12–18† · RIR 1 / 0 · pauza 90 s · rest-pause †\nZadní delty; rest-pause na poslední sérii. Při zaostávání zadních deltů přidej sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 1 / 1 / 0 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-B; brachialis a předloktí, bez rest-pause.\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "1× zahř. + 10–15 + 10–15 + 10–15 · RIR 2 / 2 / 2 · pauza 75 s · superset paží, 3 kola\nSuperset paží, 3 kola s SS1-A; vždy RIR 2 kvůli loktům a bez rest-pause (cvik zatěžuje loket v protažení).\nSuperset: bez pauzy mezi cviky, pauza 60–90 s až po celém kole."
+ },
+ "hd40-w5-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "2× zahř. + 9–12 + 13–17† · RIR 1 / 0 · pauza 120 s · rest-pause †\nHamstringy první; rest-pause na druhé sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w5-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "2× zahř. + top 8–11 + back-off 12–16 (−18 %, rozmezí −15 až −20 %) · RIR 1–2 / 1–2 · pauza 180/120 s\nJiný postoj než v Lower A; vždy 1–2 RIR a bez rest-pause, bedra bez axiální zátěže."
+ },
+ "hd40-w5-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w5-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "1× zahř. + 11–15 + 11–15 · RIR 1 / 0–1 · pauza 120 s\nLehčí druhý zásah kvadricepsů v týdnu, bez rest-pause."
+ },
+ "hd40-w5-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w5-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na hýždě, vždy RIR 1–2; neutrální páteř, pohyb z kyčlí."
+ },
+ "hd40-w5-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w5-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0 · pauza 90 s\nPoslední série do selhání, bez rest-pause."
+ },
+ "hd40-w5-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w5-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "1× zahř. + 10–20 + 10–20 + 10–20† · RIR 1 / 1 / 0 · pauza 90 s · rest-pause †\n2 s pauza dole v protažení; rest-pause na poslední sérii.\nRest-pause jen na poslední sérii (†): do selhání, 15 s pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, stejná váha, bez dopomoci. Celkem maximálně 4–6 dodatečných opakování; když první minisérie dá míň než 2, konec. Počítá se jako jedna prodloužená série a progresuje se podle celkového součtu."
+ },
+ "hd40-w6-d1:0": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "Deload: 2× 6–9 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|Tlak na šikmé lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na šikmé lavici na stroji (neutrální úchop)",
+  "note": "Deload: 2× 6–9 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:1": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|Přítahy s oporou hrudníku na stroji": {
+  "originalName": "Přítahy s oporou hrudníku na stroji",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:2": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|Stahování kladky neutrálním úchopem": {
+  "originalName": "Stahování kladky neutrálním úchopem",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:3": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "Deload: 1× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|Pec deck / rozpažování na kladkách": {
+  "originalName": "Pec deck / rozpažování na kladkách",
+  "note": "Deload: 1× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:4": {
+  "originalName": "Upážení na kladce",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|Upážení na kladce": {
+  "originalName": "Upážení na kladce",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:5": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|SS1-A: Bayesian cable curl": {
+  "originalName": "SS1-A: Bayesian cable curl",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1:6": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d1|SS1-B: Tricepsové stlačování kladky s lanem": {
+  "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:0": {
+  "originalName": "Zakopávání vsedě",
+  "note": "Deload: 2× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Zakopávání vsedě": {
+  "originalName": "Zakopávání vsedě",
+  "note": "Deload: 2× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:1": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Hack squat / pendulum squat": {
+  "originalName": "Hack squat / pendulum squat",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:2": {
+  "originalName": "Legpress",
+  "note": "Deload: 1× 9–12 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Legpress": {
+  "originalName": "Legpress",
+  "note": "Deload: 1× 9–12 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:3": {
+  "originalName": "Předkopávání",
+  "note": "Deload: 1× 11–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "Deload: 1× 11–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:4": {
+  "originalName": "Hip thrust na stroji",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Hip thrust na stroji": {
+  "originalName": "Hip thrust na stroji",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2:5": {
+  "originalName": "Výpony ve stoje",
+  "note": "Deload: 2× 8–16 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d2|Výpony ve stoje": {
+  "originalName": "Výpony ve stoje",
+  "note": "Deload: 2× 8–16 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:0": {
+  "originalName": "Pullover na stroji",
+  "note": "Deload: 2× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|Pullover na stroji": {
+  "originalName": "Pullover na stroji",
+  "note": "Deload: 2× 10–13 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:1": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "Deload: 1× 6–9 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|Tlak na rovné lavici na stroji (neutrální úchop)": {
+  "originalName": "Tlak na rovné lavici na stroji (neutrální úchop)",
+  "note": "Deload: 1× 6–9 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:2": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|Přítahy jednoručky s oporou hrudníku": {
+  "originalName": "Přítahy jednoručky s oporou hrudníku",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:3": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|Tlak na ramena na stroji (neutrální úchop)": {
+  "originalName": "Tlak na ramena na stroji (neutrální úchop)",
+  "note": "Deload: 1× 7–10 · RIR 3–4 · pauza 150 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:4": {
+  "originalName": "Reverse pec deck",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|Reverse pec deck": {
+  "originalName": "Reverse pec deck",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:5": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|SS1-A: Kladivové zdvihy na kladce": {
+  "originalName": "SS1-A: Kladivové zdvihy na kladce",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3:6": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d3|SS1-B: Tricepsový stroj / extenze na kladce nad hlavou": {
+  "originalName": "SS1-B: Tricepsový stroj / extenze na kladce nad hlavou",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 75 s · superset jen 1 kolo\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:0": {
+  "originalName": "Zakopávání vleže",
+  "note": "Deload: 2× 9–12 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Zakopávání vleže": {
+  "originalName": "Zakopávání vleže",
+  "note": "Deload: 2× 9–12 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:1": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Belt squat / pendulum squat": {
+  "originalName": "Belt squat / pendulum squat",
+  "note": "Deload: 1× 8–11 · RIR 3–4 · pauza 180 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:2": {
+  "originalName": "Předkopávání",
+  "note": "Deload: 1× 11–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Předkopávání": {
+  "originalName": "Předkopávání",
+  "note": "Deload: 1× 11–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:3": {
+  "originalName": "Hyperextenze 45°",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Hyperextenze 45°": {
+  "originalName": "Hyperextenze 45°",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 120 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:4": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Abdukce kyčlí na stroji": {
+  "originalName": "Abdukce kyčlí na stroji",
+  "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4:5": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "Deload: 2× 10–20 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "hd40-w6-d4|Výpony vsedě / na legpressu": {
+  "originalName": "Výpony vsedě / na legpressu",
+  "note": "Deload: 2× 10–20 · RIR 3–4 · pauza 90 s\nObjem −45 %, váhy 60–70 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ }
+}

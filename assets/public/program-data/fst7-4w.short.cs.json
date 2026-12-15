@@ -1,0 +1,642 @@
+{
+ "fst7-w1-d1:0": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1|Incline dumbbell press": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1:1": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1|Machine chest press": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1:2": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1|Triceps pushdown": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d1:3": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d1|Cable fly": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d2:0": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2|Lat pulldown": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2:1": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2|Barbell row": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2:2": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2|Seated cable row": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d2:3": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d2|Straight-arm pulldown": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d3:0": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w1-d3|Squat": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w1-d3:1": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d3|Leg press": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d3:2": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d3|Romanian deadlift": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d3:3": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d3|Leg extension": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d4:0": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4|Overhead press": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4:1": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4|Lateral raise": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4:2": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4|Standing calf raise": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d4:3": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d4|Cable lateral raise": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d5:0": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5|Barbell curl": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5:1": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5|Close-grip bench press": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5:2": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5|Hammer curl": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w1-d5:3": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w1-d5|Rope pushdown": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d1:0": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1|Incline dumbbell press": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1:1": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1|Machine chest press": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1:2": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1|Triceps pushdown": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d1:3": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d1|Cable fly": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d2:0": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2|Lat pulldown": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2:1": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2|Barbell row": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2:2": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2|Seated cable row": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d2:3": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d2|Straight-arm pulldown": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d3:0": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w2-d3|Squat": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w2-d3:1": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d3|Leg press": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d3:2": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d3|Romanian deadlift": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d3:3": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d3|Leg extension": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d4:0": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4|Overhead press": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4:1": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4|Lateral raise": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4:2": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4|Standing calf raise": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d4:3": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d4|Cable lateral raise": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d5:0": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5|Barbell curl": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5:1": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5|Close-grip bench press": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5:2": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5|Hammer curl": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w2-d5:3": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w2-d5|Rope pushdown": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d1:0": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1|Incline dumbbell press": {
+  "originalName": "Incline dumbbell press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1:1": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1|Machine chest press": {
+  "originalName": "Machine chest press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1:2": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1|Triceps pushdown": {
+  "originalName": "Triceps pushdown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d1:3": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d1|Cable fly": {
+  "originalName": "Cable fly",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d2:0": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2|Lat pulldown": {
+  "originalName": "Lat pulldown",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2:1": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2|Barbell row": {
+  "originalName": "Barbell row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2:2": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2|Seated cable row": {
+  "originalName": "Seated cable row",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d2:3": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d2|Straight-arm pulldown": {
+  "originalName": "Straight-arm pulldown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d3:0": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w3-d3|Squat": {
+  "originalName": "Squat",
+  "note": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+ },
+ "fst7-w3-d3:1": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d3|Leg press": {
+  "originalName": "Leg press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d3:2": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d3|Romanian deadlift": {
+  "originalName": "Romanian deadlift",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d3:3": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d3|Leg extension": {
+  "originalName": "Leg extension",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d4:0": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4|Overhead press": {
+  "originalName": "Overhead press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4:1": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4|Lateral raise": {
+  "originalName": "Lateral raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4:2": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4|Standing calf raise": {
+  "originalName": "Standing calf raise",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d4:3": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d4|Cable lateral raise": {
+  "originalName": "Cable lateral raise",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d5:0": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5|Barbell curl": {
+  "originalName": "Barbell curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5:1": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5|Close-grip bench press": {
+  "originalName": "Close-grip bench press",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5:2": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5|Hammer curl": {
+  "originalName": "Hammer curl",
+  "note": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+ },
+ "fst7-w3-d5:3": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w3-d5|Rope pushdown": {
+  "originalName": "Rope pushdown",
+  "note": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+ },
+ "fst7-w4-d1:0": {
+  "originalName": "Incline dumbbell press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1|Incline dumbbell press": {
+  "originalName": "Incline dumbbell press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1:1": {
+  "originalName": "Machine chest press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1|Machine chest press": {
+  "originalName": "Machine chest press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1:2": {
+  "originalName": "Triceps pushdown",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1|Triceps pushdown": {
+  "originalName": "Triceps pushdown",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1:3": {
+  "originalName": "Cable fly",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d1|Cable fly": {
+  "originalName": "Cable fly",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2:0": {
+  "originalName": "Lat pulldown",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2|Lat pulldown": {
+  "originalName": "Lat pulldown",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2:1": {
+  "originalName": "Barbell row",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2|Barbell row": {
+  "originalName": "Barbell row",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2:2": {
+  "originalName": "Seated cable row",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2|Seated cable row": {
+  "originalName": "Seated cable row",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2:3": {
+  "originalName": "Straight-arm pulldown",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d2|Straight-arm pulldown": {
+  "originalName": "Straight-arm pulldown",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3:0": {
+  "originalName": "Squat",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3|Squat": {
+  "originalName": "Squat",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3:1": {
+  "originalName": "Leg press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3|Leg press": {
+  "originalName": "Leg press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3:2": {
+  "originalName": "Romanian deadlift",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3|Romanian deadlift": {
+  "originalName": "Romanian deadlift",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3:3": {
+  "originalName": "Leg extension",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d3|Leg extension": {
+  "originalName": "Leg extension",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4:0": {
+  "originalName": "Overhead press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4|Overhead press": {
+  "originalName": "Overhead press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4:1": {
+  "originalName": "Lateral raise",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4|Lateral raise": {
+  "originalName": "Lateral raise",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4:2": {
+  "originalName": "Standing calf raise",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4|Standing calf raise": {
+  "originalName": "Standing calf raise",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4:3": {
+  "originalName": "Cable lateral raise",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d4|Cable lateral raise": {
+  "originalName": "Cable lateral raise",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5:0": {
+  "originalName": "Barbell curl",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5|Barbell curl": {
+  "originalName": "Barbell curl",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5:1": {
+  "originalName": "Close-grip bench press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5|Close-grip bench press": {
+  "originalName": "Close-grip bench press",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5:2": {
+  "originalName": "Hammer curl",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5|Hammer curl": {
+  "originalName": "Hammer curl",
+  "note": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5:3": {
+  "originalName": "Rope pushdown",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ },
+ "fst7-w4-d5|Rope pushdown": {
+  "originalName": "Rope pushdown",
+  "note": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání."
+ }
+}

@@ -112,8 +112,9 @@
                 "8-10"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "One arm barbell row",
@@ -442,7 +443,25 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 3,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 15,
+                    "rest": 45
+                  },
+                  {
+                    "r": 11,
+                    "rest": 45
+                  },
+                  {
+                    "r": 7,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Machine flye",
@@ -730,7 +749,25 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 3,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 20,
+                    "rest": 45
+                  },
+                  {
+                    "r": 12,
+                    "rest": 45
+                  },
+                  {
+                    "r": 8,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Barbell stiff legged deadlift",
@@ -1184,7 +1221,25 @@
               "sourceRpe": [
                 "8-9"
               ],
-              "techniques": []
+              "techniques": [],
+              "cluster": {
+                "count": 3,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 15,
+                    "rest": 45
+                  },
+                  {
+                    "r": 11,
+                    "rest": 45
+                  },
+                  {
+                    "r": 7,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Flat dumbell press",
@@ -1604,7 +1659,10 @@
               "sourceRpe": [
                 "8-10"
               ],
-              "techniques": []
+              "techniques": [
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Dumbell row",
@@ -1918,7 +1976,29 @@
               ],
               "techniques": [
                 "cluster"
-              ]
+              ],
+              "cluster": {
+                "count": 4,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 15,
+                    "rest": 45
+                  },
+                  {
+                    "r": 11,
+                    "rest": 45
+                  },
+                  {
+                    "r": 7,
+                    "rest": 45
+                  },
+                  {
+                    "r": 6,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Incline pronated dumbell flye",
@@ -2715,7 +2795,29 @@
               "sourceRpe": [
                 "8-9"
               ],
-              "techniques": []
+              "techniques": [],
+              "cluster": {
+                "count": 4,
+                "restSec": 45,
+                "blocks": [
+                  {
+                    "r": 15,
+                    "rest": 45
+                  },
+                  {
+                    "r": 11,
+                    "rest": 45
+                  },
+                  {
+                    "r": 7,
+                    "rest": 45
+                  },
+                  {
+                    "r": 6,
+                    "rest": 45
+                  }
+                ]
+              }
             },
             {
               "name": "Flat dumbell press",
@@ -13122,7 +13224,10 @@
               "sourceRpe": [
                 "9"
               ],
-              "techniques": []
+              "techniques": [
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Deadlift and shrug",
@@ -14747,8 +14852,9 @@
                 "8-9"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Chins",
@@ -15713,8 +15819,9 @@
                 "9"
               ],
               "techniques": [
-                "rest-pause"
-              ]
+                "pauza mezi opakováními"
+              ],
+              "restPause": false
             },
             {
               "name": "Leg extension",
@@ -21043,9 +21150,10 @@
                 "9"
               ],
               "techniques": [
-                "rest-pause",
+                "pauza mezi opakováními",
                 "protažení / délková pozice"
-              ]
+              ],
+              "restPause": false
             },
             {
               "name": "Seated calve raises",
@@ -23032,5 +23140,6 @@
     }
   ],
   "importPolicy": "Původní instrukce zachovány. Nejednoznačné/komplexní rep cíle se neodhadují; příklady zátěže nejsou cílové váhy. Zdrojové RPE nad 10 se nepřevádí na běžné RPE.",
-  "sourcePageCount": 179
+  "sourcePageCount": 179,
+  "dataVersion": 2
 }

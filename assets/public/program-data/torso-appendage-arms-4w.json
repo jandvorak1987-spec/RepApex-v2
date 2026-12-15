@@ -1,0 +1,4652 @@
+{
+ "id": "torso-appendage-arms-4w",
+ "title": "Torso / Appendage / Arms · Natural 40+",
+ "style": "heavy-duty",
+ "styleConfidence": 90,
+ "styleReasons": [
+  "top set + back-off −20 %",
+  "nízký objem: 2 pracovní série na cvik",
+  "rest-pause jen na bezpečných strojích a kladkách"
+ ],
+ "dataVersion": 1,
+ "introduction": "Torso / Appendage / Arms inspirovaný splitem Joe Bennetta (Hypertrophy Coach), sestavený pro naturála kolem 40: Den 1 Torso A, Den 2 Appendage, Den 3 Torso B, Den 4 Arms — každá partie 2× týdně, trénink do hodiny, prioritní partie na začátku. Pracovní série: top set 6–10 opakování + back-off −20 % na 10–13, dvě pracovní série na cvik, žádný junk volume. Většina sérií RIR 1, až poslední série cviku do selhání; velké únavné cviky nechávají 1 opakování v rezervě a po pauze od tréninku nechávej první týdny RIR 2–3. Rest-pause jen na bezpečných strojích a kladkách (15 s mikro-pauza, 2 minisérie), volné váhy končí na technickém selhání, žádné forced reps s dopomocí a bez klasických dřepů a mrtvých tahů kvůli bedrům a loktům. Progrese: po dosažení vrchního počtu opakování +2,5 kg příště (top i back-off samostatně, u rest-pause včetně minisérií). Před tréninkem 1–2 minuty lehká plyometrie, po tréninku cca 5 minut mobility. Blok 4 týdny: kalibrace, progrese, vrchol, deload (objem −40 %, RIR 2–3, bez rest-pause). Týdenní objem: hrudník 8, záda 8, boční delty 4 + tlaky, zadní delty 2, biceps 8, triceps 8, kvadricepsy 4, zadní stehna 2 + legpress, lýtka 6, břicho 2 pracovní série.",
+ "weeks": [
+  {
+   "number": 1,
+   "label": "Týden 1 · Kalibrace",
+   "notes": "Kalibrace vah: najdi váhu, se kterou top set skončí na RIR 1 a poslední série na selhání (velké únavné cviky RIR 1). Po pauze od tréninku nechávej RIR 2–3. Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky.",
+   "sessions": [
+    {
+     "id": "taa-w1-d1",
+     "title": "Den 1 · Torso A (hrudník, záda, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Boční delty jdou první (prioritní partie, malá únava). Rest-pause jen na back-offu tlaku na stroji.",
+     "exercises": [
+      {
+       "name": "Upažení na kladce s manžetou",
+       "originalName": "Upažení na kladce s manžetou",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nBoční delty první, malá únava. Manžeta na zápěstí, loket mírně pokrčený.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje",
+        "Upažování na spodní kladce jednou rukou"
+       ]
+      },
+      {
+       "name": "Tlak na stroji na hrudník",
+       "originalName": "Tlak na stroji na hrudník",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause až na back-off sérii (bezpečný stroj).\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby neutrálním úchopem / stahování kladky",
+       "originalName": "Shyby neutrálním úchopem / stahování kladky",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolné váhy končí na technickém selhání; proto RIR 1 i v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji",
+        "Stahování horní kladky širokým úchopem"
+       ]
+      },
+      {
+       "name": "Rozpažování na kladkách",
+       "originalName": "Rozpažování na kladkách",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování na stroji (pec deck)",
+        "Střihy na kladkách",
+        "Rozpažování s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy s oporou hrudníku",
+       "originalName": "Přítahy s oporou hrudníku",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku prime",
+        "Přítahy T-bar",
+        "Přítahy jednoručky s oporou"
+       ]
+      },
+      {
+       "name": "Reverse pec deck",
+       "originalName": "Reverse pec deck",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování v předklonu na kladkách",
+        "Face pull na kladce",
+        "Rozpažování v předklonu s jednoručkami"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w1-d2",
+     "title": "Den 2 · Appendage (nohy + paže)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Paže jdou před nohama (prioritní partie čerstvá). Rest-pause u zakopávání vsedě a na druhé sérii předkopávání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na kladce na šikmé lavici",
+       "originalName": "Bicepsový zdvih na kladce na šikmé lavici",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih s EZ činkou"
+       ]
+      },
+      {
+       "name": "Tricepsové stlačování kladky křížem",
+       "originalName": "Tricepsové stlačování kladky křížem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nKladky křížem přes tělo, lokty u těla.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Triceps tlaky stroj před hlavou",
+        "Kliky na stroji vsedě (dip machine)"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání ve stoje na stroji",
+        "Rumunský mrtvý tah s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 180 s\nBez klasických dřepů kvůli bedrům; chodidla výš pro zadní stehna a hýždě.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Výpady na multipressu",
+        "Předkopávání na stroji"
+       ]
+      },
+      {
+       "name": "Předkopávání",
+       "originalName": "Předkopávání",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause\nRest-pause na druhé (poslední) sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Předkopávání na stroji",
+        "Sissy dřep s oporou",
+        "Výpady s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Výpony ve stoje",
+       "originalName": "Výpony ve stoje",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu",
+        "Výpony na lýtka vsedě"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w1-d3",
+     "title": "Den 3 · Torso B (záda, hrudník, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Záda mají přednost před hrudníkem. Rest-pause jen na Viking pressu (bezpečný stroj).",
+     "exercises": [
+      {
+       "name": "Upažení za zády na kladce",
+       "originalName": "Upažení za zády na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nKladka za zády pro větší protažení bočních deltů.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažení na kladce s manžetou",
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje"
+       ]
+      },
+      {
+       "name": "Stahování kladky širokým úchopem",
+       "originalName": "Stahování kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby neutrálním úchopem / stahování kladky",
+        "Stahování kladky Hammer (machine pulldown)"
+       ]
+      },
+      {
+       "name": "Tlak na šikmé lavici na stroji/Smithu",
+       "originalName": "Tlak na šikmé lavici na stroji/Smithu",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlak na stroji na hrudník",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy jednoručky s oporou",
+       "originalName": "Přítahy jednoručky s oporou",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolná váha: konec na technickém selhání, RIR 1 v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku",
+        "Přítahy T-bar",
+        "One-arm dumbbell row"
+       ]
+      },
+      {
+       "name": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "originalName": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Viking press",
+       "originalName": "Viking press",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hammer Strength Shoulder Press",
+        "Tlaky na multipressu vsedě s oporou zad",
+        "Tlaky na ramena s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "taa-w1-d4",
+     "title": "Den 4 · Arms (paže + lýtka + břicho)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Supersérie SS1 a SS2: bez pauzy mezi cviky, pauza až po celém kole. Rest-pause v SS2 (stroje).",
+     "exercises": [
+      {
+       "name": "SS1-A: EZ zdvih",
+       "originalName": "SS1-A: EZ zdvih",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nVolná váha: poslední série na technické selhání, bez dopomoci.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Tricepsové stlačování kladky křížem",
+        "Triceps tlaky stroj před hlavou"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS2-A: Scottova lavice na stroji",
+       "originalName": "SS2-A: Scottova lavice na stroji",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih s EZ činkou"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2",
+       "muscleLabel": "Biceps"
+      },
+      {
+       "name": "SS2-B: Tricepsový stroj nad hlavou",
+       "originalName": "SS2-B: Tricepsový stroj nad hlavou",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Triceps tlaky stroj před hlavou",
+        "Tricepsové stahování kladky s lanem",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2"
+      },
+      {
+       "name": "Kladivové zdvihy",
+       "originalName": "Kladivové zdvihy",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony vsedě",
+       "originalName": "Výpony vsedě",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu",
+        "Výpony ve stoje"
+       ]
+      },
+      {
+       "name": "Zkracovačky na kladce",
+       "originalName": "Zkracovačky na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Zkracovačky na stroji",
+        "Zvedání nohou ve visu",
+        "Zkracovačky na míči"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Týden 2 · Progrese",
+   "notes": "Progrese: stejné váhy, přidej 1–2 opakování. Po dosažení vrchního počtu opakování série (u rest-pause včetně minisérií) přidej příště +2,5 kg; top a back-off se zvyšují samostatně. Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky.",
+   "sessions": [
+    {
+     "id": "taa-w2-d1",
+     "title": "Den 1 · Torso A (hrudník, záda, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Boční delty jdou první (prioritní partie, malá únava). Rest-pause jen na back-offu tlaku na stroji.",
+     "exercises": [
+      {
+       "name": "Upažení na kladce s manžetou",
+       "originalName": "Upažení na kladce s manžetou",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nBoční delty první, malá únava. Manžeta na zápěstí, loket mírně pokrčený.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje",
+        "Upažování na spodní kladce jednou rukou"
+       ]
+      },
+      {
+       "name": "Tlak na stroji na hrudník",
+       "originalName": "Tlak na stroji na hrudník",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause až na back-off sérii (bezpečný stroj).\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby neutrálním úchopem / stahování kladky",
+       "originalName": "Shyby neutrálním úchopem / stahování kladky",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolné váhy končí na technickém selhání; proto RIR 1 i v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji",
+        "Stahování horní kladky širokým úchopem"
+       ]
+      },
+      {
+       "name": "Rozpažování na kladkách",
+       "originalName": "Rozpažování na kladkách",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování na stroji (pec deck)",
+        "Střihy na kladkách",
+        "Rozpažování s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy s oporou hrudníku",
+       "originalName": "Přítahy s oporou hrudníku",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku prime",
+        "Přítahy T-bar",
+        "Přítahy jednoručky s oporou"
+       ]
+      },
+      {
+       "name": "Reverse pec deck",
+       "originalName": "Reverse pec deck",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování v předklonu na kladkách",
+        "Face pull na kladce",
+        "Rozpažování v předklonu s jednoručkami"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w2-d2",
+     "title": "Den 2 · Appendage (nohy + paže)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Paže jdou před nohama (prioritní partie čerstvá). Rest-pause u zakopávání vsedě a na druhé sérii předkopávání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na kladce na šikmé lavici",
+       "originalName": "Bicepsový zdvih na kladce na šikmé lavici",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih s EZ činkou"
+       ]
+      },
+      {
+       "name": "Tricepsové stlačování kladky křížem",
+       "originalName": "Tricepsové stlačování kladky křížem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nKladky křížem přes tělo, lokty u těla.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Triceps tlaky stroj před hlavou",
+        "Kliky na stroji vsedě (dip machine)"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání ve stoje na stroji",
+        "Rumunský mrtvý tah s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 180 s\nBez klasických dřepů kvůli bedrům; chodidla výš pro zadní stehna a hýždě.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Výpady na multipressu",
+        "Předkopávání na stroji"
+       ]
+      },
+      {
+       "name": "Předkopávání",
+       "originalName": "Předkopávání",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause\nRest-pause na druhé (poslední) sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Předkopávání na stroji",
+        "Sissy dřep s oporou",
+        "Výpady s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Výpony ve stoje",
+       "originalName": "Výpony ve stoje",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu",
+        "Výpony na lýtka vsedě"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w2-d3",
+     "title": "Den 3 · Torso B (záda, hrudník, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Záda mají přednost před hrudníkem. Rest-pause jen na Viking pressu (bezpečný stroj).",
+     "exercises": [
+      {
+       "name": "Upažení za zády na kladce",
+       "originalName": "Upažení za zády na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nKladka za zády pro větší protažení bočních deltů.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažení na kladce s manžetou",
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje"
+       ]
+      },
+      {
+       "name": "Stahování kladky širokým úchopem",
+       "originalName": "Stahování kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby neutrálním úchopem / stahování kladky",
+        "Stahování kladky Hammer (machine pulldown)"
+       ]
+      },
+      {
+       "name": "Tlak na šikmé lavici na stroji/Smithu",
+       "originalName": "Tlak na šikmé lavici na stroji/Smithu",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlak na stroji na hrudník",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy jednoručky s oporou",
+       "originalName": "Přítahy jednoručky s oporou",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolná váha: konec na technickém selhání, RIR 1 v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku",
+        "Přítahy T-bar",
+        "One-arm dumbbell row"
+       ]
+      },
+      {
+       "name": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "originalName": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Viking press",
+       "originalName": "Viking press",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hammer Strength Shoulder Press",
+        "Tlaky na multipressu vsedě s oporou zad",
+        "Tlaky na ramena s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "taa-w2-d4",
+     "title": "Den 4 · Arms (paže + lýtka + břicho)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Supersérie SS1 a SS2: bez pauzy mezi cviky, pauza až po celém kole. Rest-pause v SS2 (stroje).",
+     "exercises": [
+      {
+       "name": "SS1-A: EZ zdvih",
+       "originalName": "SS1-A: EZ zdvih",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nVolná váha: poslední série na technické selhání, bez dopomoci.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Tricepsové stlačování kladky křížem",
+        "Triceps tlaky stroj před hlavou"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS2-A: Scottova lavice na stroji",
+       "originalName": "SS2-A: Scottova lavice na stroji",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih s EZ činkou"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2",
+       "muscleLabel": "Biceps"
+      },
+      {
+       "name": "SS2-B: Tricepsový stroj nad hlavou",
+       "originalName": "SS2-B: Tricepsový stroj nad hlavou",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Triceps tlaky stroj před hlavou",
+        "Tricepsové stahování kladky s lanem",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2"
+      },
+      {
+       "name": "Kladivové zdvihy",
+       "originalName": "Kladivové zdvihy",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony vsedě",
+       "originalName": "Výpony vsedě",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu",
+        "Výpony ve stoje"
+       ]
+      },
+      {
+       "name": "Zkracovačky na kladce",
+       "originalName": "Zkracovačky na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Zkracovačky na stroji",
+        "Zvedání nohou ve visu",
+        "Zkracovačky na míči"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "Týden 3 · Vrchol",
+   "notes": "Vrchol bloku: kde jsi v týdnu 2 dosáhl vrchního počtu opakování, přidej +2,5 kg. Rest-pause zůstává 15 s a 2 minisérie, žádné forced reps. Po tomto týdnu následuje deload. Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky.",
+   "sessions": [
+    {
+     "id": "taa-w3-d1",
+     "title": "Den 1 · Torso A (hrudník, záda, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Boční delty jdou první (prioritní partie, malá únava). Rest-pause jen na back-offu tlaku na stroji.",
+     "exercises": [
+      {
+       "name": "Upažení na kladce s manžetou",
+       "originalName": "Upažení na kladce s manžetou",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nBoční delty první, malá únava. Manžeta na zápěstí, loket mírně pokrčený.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje",
+        "Upažování na spodní kladce jednou rukou"
+       ]
+      },
+      {
+       "name": "Tlak na stroji na hrudník",
+       "originalName": "Tlak na stroji na hrudník",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause až na back-off sérii (bezpečný stroj).\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby neutrálním úchopem / stahování kladky",
+       "originalName": "Shyby neutrálním úchopem / stahování kladky",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolné váhy končí na technickém selhání; proto RIR 1 i v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji",
+        "Stahování horní kladky širokým úchopem"
+       ]
+      },
+      {
+       "name": "Rozpažování na kladkách",
+       "originalName": "Rozpažování na kladkách",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování na stroji (pec deck)",
+        "Střihy na kladkách",
+        "Rozpažování s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy s oporou hrudníku",
+       "originalName": "Přítahy s oporou hrudníku",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku prime",
+        "Přítahy T-bar",
+        "Přítahy jednoručky s oporou"
+       ]
+      },
+      {
+       "name": "Reverse pec deck",
+       "originalName": "Reverse pec deck",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování v předklonu na kladkách",
+        "Face pull na kladce",
+        "Rozpažování v předklonu s jednoručkami"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w3-d2",
+     "title": "Den 2 · Appendage (nohy + paže)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Paže jdou před nohama (prioritní partie čerstvá). Rest-pause u zakopávání vsedě a na druhé sérii předkopávání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na kladce na šikmé lavici",
+       "originalName": "Bicepsový zdvih na kladce na šikmé lavici",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih s EZ činkou"
+       ]
+      },
+      {
+       "name": "Tricepsové stlačování kladky křížem",
+       "originalName": "Tricepsové stlačování kladky křížem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nKladky křížem přes tělo, lokty u těla.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Triceps tlaky stroj před hlavou",
+        "Kliky na stroji vsedě (dip machine)"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání ve stoje na stroji",
+        "Rumunský mrtvý tah s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 180 s\nBez klasických dřepů kvůli bedrům; chodidla výš pro zadní stehna a hýždě.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 180,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Výpady na multipressu",
+        "Předkopávání na stroji"
+       ]
+      },
+      {
+       "name": "Předkopávání",
+       "originalName": "Předkopávání",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause\nRest-pause na druhé (poslední) sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Předkopávání na stroji",
+        "Sissy dřep s oporou",
+        "Výpady s jednoručkami"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Výpony ve stoje",
+       "originalName": "Výpony ve stoje",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu",
+        "Výpony na lýtka vsedě"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w3-d3",
+     "title": "Den 3 · Torso B (záda, hrudník, ramena)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Záda mají přednost před hrudníkem. Rest-pause jen na Viking pressu (bezpečný stroj).",
+     "exercises": [
+      {
+       "name": "Upažení za zády na kladce",
+       "originalName": "Upažení za zády na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nKladka za zády pro větší protažení bočních deltů.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažení na kladce s manžetou",
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje"
+       ]
+      },
+      {
+       "name": "Stahování kladky širokým úchopem",
+       "originalName": "Stahování kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby neutrálním úchopem / stahování kladky",
+        "Stahování kladky Hammer (machine pulldown)"
+       ]
+      },
+      {
+       "name": "Tlak na šikmé lavici na stroji/Smithu",
+       "originalName": "Tlak na šikmé lavici na stroji/Smithu",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlak na stroji na hrudník",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy jednoručky s oporou",
+       "originalName": "Přítahy jednoručky s oporou",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · RIR 1 i v poslední sérii (velký únavný cvik) · pauza 150 s\nVolná váha: konec na technickém selhání, RIR 1 v poslední sérii.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku",
+        "Přítahy T-bar",
+        "One-arm dumbbell row"
+       ]
+      },
+      {
+       "name": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "originalName": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 8–12 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Viking press",
+       "originalName": "Viking press",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + top 6–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 150 s · rest-pause\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 150,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Hammer Strength Shoulder Press",
+        "Tlaky na multipressu vsedě s oporou zad",
+        "Tlaky na ramena s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "taa-w3-d4",
+     "title": "Den 4 · Arms (paže + lýtka + břicho)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Supersérie SS1 a SS2: bez pauzy mezi cviky, pauza až po celém kole. Rest-pause v SS2 (stroje).",
+     "exercises": [
+      {
+       "name": "SS1-A: EZ zdvih",
+       "originalName": "SS1-A: EZ zdvih",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nVolná váha: poslední série na technické selhání, bez dopomoci.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + top 8–10 + back-off 10–13 (−20 %) · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · supersérie\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Tricepsové stlačování kladky křížem",
+        "Triceps tlaky stroj před hlavou"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS2-A: Scottova lavice na stroji",
+       "originalName": "SS2-A: Scottova lavice na stroji",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih s EZ činkou"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2",
+       "muscleLabel": "Biceps"
+      },
+      {
+       "name": "SS2-B: Tricepsový stroj nad hlavou",
+       "originalName": "SS2-B: Tricepsový stroj nad hlavou",
+       "restSeconds": 120,
+       "techniques": [
+        "rest-pause",
+        "supersérie"
+       ],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 120 s · rest-pause · supersérie\nRest-pause na poslední sérii.\nRest-pause po poslední pracovní sérii: do selhání, 15 s mikro-pauza, 2–3 opakování, znovu 15 s pauza a 1–2 opakování, vše se stejnou váhou a bez dopomoci. Váhu v minisériích nesnižuj.\nSupersérie: bez pauzy mezi cviky, pauza až po celém kole.\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 120
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Triceps tlaky stroj před hlavou",
+        "Tricepsové stahování kladky s lanem",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 15,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       },
+       "supersetGroup": "SS2"
+      },
+      {
+       "name": "Kladivové zdvihy",
+       "originalName": "Kladivové zdvihy",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–13 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony vsedě",
+       "originalName": "Výpony vsedě",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 3× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu",
+        "Výpony ve stoje"
+       ]
+      },
+      {
+       "name": "Zkracovačky na kladce",
+       "originalName": "Zkracovačky na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "1× zahř. + 2× 10–15 · většina sérií RIR 1, poslední do selhání (RIR 0) · pauza 90 s\nPo pauze od tréninku nechávej první týdny RIR 2–3. Bez forced reps s dopomocí.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 9,
+         "rir": [
+          1,
+          1
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          0
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Zkracovačky na stroji",
+        "Zvedání nohou ve visu",
+        "Zkracovačky na míči"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Týden 4 · Deload",
+   "notes": "Deload: objem −40 % (52 → 31 pracovních sérií), RIR 2–3, bez rest-pause, váhy −15 až −20 %. Po deloadu blok opakuj s o něco vyššími vahami. Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky.",
+   "sessions": [
+    {
+     "id": "taa-w4-d1",
+     "title": "Den 1 · Torso A (hrudník, záda, ramena) (Deload)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Deload: objem −40 %, RIR 2–3, bez rest-pause, váhy −15 až −20 %.",
+     "exercises": [
+      {
+       "name": "Upažení na kladce s manžetou",
+       "originalName": "Upažení na kladce s manžetou",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 2× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje",
+        "Upažování na spodní kladce jednou rukou"
+       ]
+      },
+      {
+       "name": "Tlak na stroji na hrudník",
+       "originalName": "Tlak na stroji na hrudník",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Shyby neutrálním úchopem / stahování kladky",
+       "originalName": "Shyby neutrálním úchopem / stahování kladky",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji",
+        "Stahování horní kladky širokým úchopem"
+       ]
+      },
+      {
+       "name": "Rozpažování na kladkách",
+       "originalName": "Rozpažování na kladkách",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 1× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování na stroji (pec deck)",
+        "Střihy na kladkách",
+        "Rozpažování s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy s oporou hrudníku",
+       "originalName": "Přítahy s oporou hrudníku",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku prime",
+        "Přítahy T-bar",
+        "Přítahy jednoručky s oporou"
+       ]
+      },
+      {
+       "name": "Reverse pec deck",
+       "originalName": "Reverse pec deck",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 1× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Rozpažování v předklonu na kladkách",
+        "Face pull na kladce",
+        "Rozpažování v předklonu s jednoručkami"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w4-d2",
+     "title": "Den 2 · Appendage (nohy + paže) (Deload)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Deload: objem −40 %, RIR 2–3, bez rest-pause, váhy −15 až −20 %.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na kladce na šikmé lavici",
+       "originalName": "Bicepsový zdvih na kladce na šikmé lavici",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "Deload: 2× 8–10 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih s EZ činkou"
+       ]
+      },
+      {
+       "name": "Tricepsové stlačování kladky křížem",
+       "originalName": "Tricepsové stlačování kladky křížem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "Deload: 1× 8–10 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Triceps tlaky stroj před hlavou",
+        "Kliky na stroji vsedě (dip machine)"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání ve stoje na stroji",
+        "Rumunský mrtvý tah s jednoručkami"
+       ]
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 180 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Výpady na multipressu",
+        "Předkopávání na stroji"
+       ]
+      },
+      {
+       "name": "Předkopávání",
+       "originalName": "Předkopávání",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "Deload: 1× 10–15 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Předkopávání na stroji",
+        "Sissy dřep s oporou",
+        "Výpady s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony ve stoje",
+       "originalName": "Výpony ve stoje",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 2× 8–12 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu",
+        "Výpony na lýtka vsedě"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w4-d3",
+     "title": "Den 3 · Torso B (záda, hrudník, ramena) (Deload)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Deload: objem −40 %, RIR 2–3, bez rest-pause, váhy −15 až −20 %.",
+     "exercises": [
+      {
+       "name": "Upažení za zády na kladce",
+       "originalName": "Upažení za zády na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 2× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Upažení na kladce s manžetou",
+        "Upažování na stroji (lateral raise machine)",
+        "Upažování s jednoručkami vestoje"
+       ]
+      },
+      {
+       "name": "Stahování kladky širokým úchopem",
+       "originalName": "Stahování kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby neutrálním úchopem / stahování kladky",
+        "Stahování kladky Hammer (machine pulldown)"
+       ]
+      },
+      {
+       "name": "Tlak na šikmé lavici na stroji/Smithu",
+       "originalName": "Tlak na šikmé lavici na stroji/Smithu",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlak na stroji na hrudník",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Přítahy jednoručky s oporou",
+       "originalName": "Přítahy jednoručky s oporou",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 8–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Přítahy s oporou hrudníku",
+        "Přítahy T-bar",
+        "One-arm dumbbell row"
+       ]
+      },
+      {
+       "name": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "originalName": "Kliky na bradlech na stroji / tlak úzkým úchopem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "Deload: 1× 8–12 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Viking press",
+       "originalName": "Viking press",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Deload: 1× 6–10 · RIR 2–3 · pauza 150 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Hammer Strength Shoulder Press",
+        "Tlaky na multipressu vsedě s oporou zad",
+        "Tlaky na ramena s jednoručkami vsedě"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "taa-w4-d4",
+     "title": "Den 4 · Arms (paže + lýtka + břicho) (Deload)",
+     "notes": "Před tréninkem 1–2 minuty lehká plyometrie bez únavy: nízké výskoky na bednu, hody medicinbalem nebo poskoky. Po tréninku cca 5 minut mobility: hrudní páteř, ramena, kyčle a kotníky. Deload: objem −40 %, RIR 2–3, bez rest-pause, váhy −15 až −20 %.",
+     "exercises": [
+      {
+       "name": "SS1-A: EZ zdvih",
+       "originalName": "SS1-A: EZ zdvih",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "Deload: 2× 8–10 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.8
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "originalName": "SS1-B: Tricepsové stlačování kladky s lanem",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "Deload: 1× 8–10 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tricepsové stahování kladky s lanem",
+        "Tricepsové stlačování kladky křížem",
+        "Triceps tlaky stroj před hlavou"
+       ],
+       "supersetGroup": "SS1"
+      },
+      {
+       "name": "SS2-A: Scottova lavice na stroji",
+       "originalName": "SS2-A: Scottova lavice na stroji",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "Deload: 1× 10–13 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih na stroji (preacher machine)",
+        "Bicepsový zdvih na kladce na šikmé lavici",
+        "Bicepsový zdvih s EZ činkou"
+       ],
+       "supersetGroup": "SS2",
+       "muscleLabel": "Biceps"
+      },
+      {
+       "name": "SS2-B: Tricepsový stroj nad hlavou",
+       "originalName": "SS2-B: Tricepsový stroj nad hlavou",
+       "restSeconds": 120,
+       "techniques": [
+        "supersérie"
+       ],
+       "shortNote": "Deload: 1× 10–13 · RIR 2–3 · pauza 120 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120
+        }
+       ],
+       "substitutes": [
+        "Triceps tlaky stroj před hlavou",
+        "Tricepsové stahování kladky s lanem",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "supersetGroup": "SS2"
+      },
+      {
+       "name": "Kladivové zdvihy",
+       "originalName": "Kladivové zdvihy",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 1× 10–13 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 13,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony vsedě",
+       "originalName": "Výpony vsedě",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 2× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu",
+        "Výpony ve stoje"
+       ]
+      },
+      {
+       "name": "Zkracovačky na kladce",
+       "originalName": "Zkracovačky na kladce",
+       "restSeconds": 90,
+       "techniques": [],
+       "shortNote": "Deload: 1× 10–15 · RIR 2–3 · pauza 90 s\nObjem −40 %, váha −15 až −20 %, žádný rest-pause ani selhání. Čistá technika a prokrvení.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 90
+        }
+       ],
+       "substitutes": [
+        "Zkracovačky na stroji",
+        "Zvedání nohou ve visu",
+        "Zkracovačky na míči"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

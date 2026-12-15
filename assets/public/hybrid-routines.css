@@ -1,1 +1,34 @@
-.hybrid-routines{color:inherit;max-width:880px;margin:auto;padding:8px}.hybrid-routines h2{margin:0 0 8px}.hybrid-routines button,.hybrid-routines input,.hybrid-routines textarea{font:inherit}.hybrid-routines button{border:1px solid #334443;background:#172b29;color:#e8f3ed;border-radius:12px;padding:10px 13px;cursor:pointer;min-height:44px}.hybrid-routines button:hover{border-color:#b6ea65}.hybrid-routines button:disabled{opacity:.35;cursor:default}.hybrid-routines button[aria-pressed=true]{background:#b6ea65;color:#10201a}.hr-plan-list{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.hr-detail{border-top:1px solid #34433d;padding-top:12px}.hr-detail>input{margin:0 8px 12px 0}.hr-exercise{border:1px solid #34433d;border-radius:16px;padding:16px;margin:14px 0;background:#10201c}.hr-exercise h4{margin:0 0 8px}.hr-muted{color:#adbbb2;line-height:1.5}.hr-controls{display:flex;gap:7px;flex-wrap:wrap}.hybrid-routines input,.hybrid-routines textarea{box-sizing:border-box;background:#0b1915;color:#edf6ee;border:1px solid #53645b;border-radius:8px;padding:10px;max-width:100%;min-height:44px}.hr-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.hr-edit label{display:flex;flex-direction:column;gap:6px}.hr-edit textarea{min-height:76px}.hr-results{display:grid;gap:6px;max-height:320px;overflow:auto;margin-top:10px}.hr-results button{text-align:left}.hr-error{padding:12px;color:#ffd9cf;background:#47251f;border-radius:10px}@media(max-width:500px){.hr-edit{grid-template-columns:1fr}.hr-exercise{padding:12px}.hr-controls button{flex:1 0 40%}}
+/* Sestavy (v1.4.76): řádky na ploše karty jako zbytek aplikace —
+   žádná barevná pilulka přes šířku, žádná tyrkysová plocha.
+   Barvy jen přes tokeny --rx-* (grafit + limetková). */
+.hybrid-routines{color:var(--rx-text);max-width:880px;margin:auto;padding:8px 0}
+.hybrid-routines h2{margin:0 0 8px}
+.hybrid-routines button,.hybrid-routines input,.hybrid-routines textarea{font:inherit}
+.hybrid-routines button{border:0;background:var(--rx-surface-2);color:var(--rx-text);border-radius:var(--rx-r-control,12px);padding:10px 14px;cursor:pointer;min-height:44px;font-weight:700}
+.hybrid-routines button:disabled{opacity:.35;cursor:default}
+.hybrid-routines button:focus-visible{outline:3px solid var(--rx-accent);outline-offset:2px}
+.hr-actions,.hr-plan-list{display:grid;gap:10px;margin:16px 0}
+.hr-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--rx-surface);border:1px solid var(--rx-border);border-radius:var(--rx-r-card,16px);padding:14px 16px;min-height:56px;box-sizing:border-box}
+.hr-row-main{flex:1;min-width:0;display:grid;gap:2px}
+.hr-row-name{font-size:15px;font-weight:700;color:var(--rx-text);overflow-wrap:anywhere}
+.hr-row-meta{font-size:13px;color:var(--rx-muted);overflow-wrap:anywhere}
+.hr-row-arrow{flex:none;font-size:22px;line-height:1;color:var(--rx-muted)}
+.hr-row[aria-pressed=true]{border-color:var(--rx-accent);box-shadow:inset 3px 0 0 var(--rx-accent)}
+.hr-row[aria-pressed=true] .hr-row-arrow{color:var(--rx-accent-ink)}
+.hr-detail{border-top:1px solid var(--rx-border);padding-top:12px}
+.hr-detail>input{margin:0 8px 12px 0}
+.hr-exercise{border:1px solid var(--rx-border);border-radius:var(--rx-r-card,16px);padding:16px;margin:14px 0;background:var(--rx-surface)}
+.hr-exercise h4{margin:0 0 8px}
+.hr-muted{color:var(--rx-muted);line-height:1.5}
+.hr-controls{display:flex;gap:7px;flex-wrap:wrap}
+.hybrid-routines input,.hybrid-routines textarea{box-sizing:border-box;background:var(--rx-surface-2);color:var(--rx-text);border:1px solid var(--rx-border);border-radius:var(--rx-r-sm,10px);padding:10px;max-width:100%;min-height:44px}
+.hr-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.hr-edit label{display:flex;flex-direction:column;gap:6px}
+.hr-edit textarea{min-height:76px}
+.hr-results{display:grid;gap:6px;max-height:320px;overflow:auto;margin-top:10px}
+.hr-results button{text-align:left;background:var(--rx-surface);border:1px solid var(--rx-border)}
+.hr-error{padding:12px;color:var(--rx-danger-ink);background:color-mix(in srgb,var(--rx-danger) 14%,transparent);border-radius:var(--rx-r-control,12px)}
+@media(max-width:500px){.hr-edit{grid-template-columns:1fr}
+.hr-exercise{padding:12px}
+.hr-controls button{flex:1 0 40%}}
+@media(prefers-reduced-motion:reduce){.hybrid-routines button{transition:none;animation:none}}

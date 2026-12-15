@@ -1,0 +1,39 @@
+/* Iron balíčky 3 a 4 (v1.4.86): obrazovka Výživa a toast exportů.
+ * Jen tokeny --rx-* (grafit + limetková), žádné pevné barvy.
+ * Ovládací prvky min. 44 px, přepínače vypadají jako tlačítka. */
+.rx-iron-overlay{position:fixed;inset:0;z-index:calc(var(--z-page,10000) + 10);background:var(--rx-bg);display:flex;align-items:flex-end;justify-content:center;isolation:isolate;pointer-events:auto;overscroll-behavior:contain}
+.rx-iron-panel{background:var(--rx-surface);color:var(--rx-text);border:1px solid var(--rx-border);border-radius:var(--r-xl,20px) var(--r-xl,20px) 0 0;width:min(680px,100%);max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 18px 48px color-mix(in srgb,var(--rx-text) 24%,transparent)}
+@media(min-width:720px){.rx-iron-overlay{align-items:center}.rx-iron-panel{border-radius:var(--r-xl,20px)}}
+.rx-iron-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 8px}
+.rx-iron-header h1{font-size:var(--fs-title2,22px);margin:2px 0 0}
+.rx-iron-eyebrow{font-size:var(--fs-caption,12px);letter-spacing:.08em;color:var(--rx-accent-ink);margin:0;font-weight:700}
+.rx-iron-notice{margin:0 16px;min-height:1.2em;font-size:var(--fs-footnote,13px);color:var(--rx-accent-ink)}
+.rx-iron-notice[role="alert"]{color:var(--rx-danger-ink)}
+.rx-iron-body{overflow-y:auto;padding:8px 16px calc(16px + var(--sab,0px));display:flex;flex-direction:column;gap:14px}
+.rx-iron-section{background:var(--rx-surface-2);border:1px solid var(--rx-border);border-radius:var(--r-card,16px);padding:14px}
+.rx-iron-section h2{font-size:var(--fs-body,17px);margin:0 0 8px}
+.rx-iron-subhead{font-size:var(--fs-subhead,15px);margin:12px 0 8px}
+.rx-iron-muted{color:var(--rx-muted);font-size:var(--fs-footnote,13px)}
+.rx-iron-btn{min-height:44px;border-radius:var(--r,12px);border:1px solid var(--rx-border-strong);background:var(--rx-surface);color:var(--rx-text);padding:8px 14px;font-size:var(--fs-footnote,13px);font-weight:600;cursor:pointer}
+.rx-iron-btn.rx-iron-primary{background:var(--rx-brand);border-color:var(--rx-brand);color:var(--rx-on-brand)}
+.rx-iron-btn.rx-iron-ghost{background:transparent}
+.rx-iron-btn.rx-iron-small{min-height:44px;padding:6px 10px}
+.rx-iron-btn:focus-visible,.rx-iron-field input:focus-visible{outline:2px solid var(--rx-accent);outline-offset:2px}
+.rx-iron-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.rx-iron-toggle{display:flex;gap:8px;margin-top:12px}
+.rx-iron-toggle-btn{flex:1}
+.rx-iron-toggle-btn.is-on{background:var(--rx-brand);border-color:var(--rx-brand);color:var(--rx-on-brand)}
+.rx-iron-targets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.rx-iron-target{background:var(--rx-surface);border:1px solid var(--rx-border);border-radius:var(--r-card,16px);padding:10px 6px;text-align:center}
+.rx-iron-target strong{display:block;font-size:var(--fs-title2,22px);color:var(--rx-accent-ink)}
+.rx-iron-target span{font-size:var(--fs-caption,12px);color:var(--rx-muted)}
+.rx-iron-goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rx-iron-field{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-footnote,13px);color:var(--rx-muted)}
+.rx-iron-field input{min-height:44px;border-radius:var(--r,12px);border:1px solid var(--rx-border-strong);background:var(--rx-surface);color:var(--rx-text);padding:8px 12px;font-size:var(--fs-body,17px)}
+.rx-iron-sup-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rx-border)}
+.rx-iron-sup-texts{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rx-iron-sup-check{text-align:left;justify-content:flex-start}
+.rx-iron-sup-row.is-taken .rx-iron-sup-check{background:var(--rx-accent-soft);border-color:var(--rx-accent);color:var(--rx-accent-ink)}
+.rx-iron-sup-form{margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rx-iron-toast{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--sab,0px));z-index:calc(var(--z-page,10000) + 50);background:var(--rx-surface-2);color:var(--rx-text);border:1px solid var(--rx-accent);border-radius:var(--r-card,16px);padding:14px 16px;font-size:var(--fs-footnote,13px);box-shadow:0 12px 32px color-mix(in srgb,var(--rx-bg) 55%,transparent)}
+.rx-iron-toast.is-error{border-color:var(--rx-danger);color:var(--rx-danger-ink)}

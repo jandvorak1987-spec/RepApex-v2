@@ -1,0 +1,246 @@
+/* RepApex Coach UI — token-based, no fixed hex colors. */
+.rc-overlay{position:fixed;inset:0;z-index:var(--z-page,10000);background:var(--bg);display:flex;align-items:flex-end;justify-content:center;isolation:isolate;pointer-events:auto;overscroll-behavior:contain}
+.rc-panel{background:var(--surface);color:var(--label);border:1px solid var(--sep);border-radius:var(--r-xl) var(--r-xl) 0 0;width:min(680px,100%);max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 18px 48px color-mix(in srgb,var(--label) 24%,transparent)}
+@media(min-width:720px){.rc-overlay{align-items:center}.rc-panel{border-radius:var(--r-xl)}}
+.rc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 8px}
+.rc-header h1{font-size:var(--fs-title2);margin:2px 0 0}
+.rc-eyebrow{font-size:var(--fs-caption);letter-spacing:.08em;color:var(--label-2);margin:0}
+.rc-notice{margin:0 16px;min-height:1.2em;font-size:var(--fs-footnote);color:var(--rx-accent-ink)}
+.rc-notice[role="alert"]{color:var(--rx-danger-ink)}
+.rc-body{overflow-y:auto;padding:8px 16px calc(16px + var(--sab,0px));display:flex;flex-direction:column;gap:14px}
+.rc-section{background:var(--surface-2,var(--surface));border:1px solid var(--sep);border-radius:var(--r-card,16px);padding:14px}
+.rc-section h2{font-size:var(--fs-body);margin:0 0 8px}
+.rc-muted{color:var(--label-2);font-size:var(--fs-footnote)}
+.rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rc-stat{background:var(--surface);border:1px solid var(--sep);border-radius:var(--r-card,16px);padding:10px;text-align:center}
+.rc-stat strong{display:block;font-size:var(--fs-title2);color:var(--label)}
+.rc-stat span{font-size:var(--fs-footnote);color:var(--label-2)}
+.rc-deload-note{margin-top:12px;border:1px solid var(--sep);border-radius:var(--r-card,16px);padding:12px;background:var(--surface)}
+.rc-deload-note p{font-size:var(--fs-footnote);color:var(--label-2)}
+.rc-alert{background:var(--surface);border:1px solid var(--sep);border-left:4px solid var(--acc);border-radius:var(--r-card,16px);padding:12px;margin-top:10px}
+.rc-alert.rc-sev-high{border-left-color:var(--orange,var(--acc))}
+.rc-alert.rc-sev-med{border-left-color:var(--acc)}
+.rc-alert.rc-sev-low{border-left-color:var(--rx-faint)}
+.rc-alert-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-alert-head h3{font-size:var(--fs-subhead);margin:0}
+.rc-chip{font-size:var(--fs-footnote);border:1px solid var(--sep);border-radius:999px;padding:2px 8px;color:var(--label-2)}
+.rc-sev-high .rc-chip{color:var(--orange,var(--acc));border-color:var(--orange,var(--sep))}
+.rc-alert-ex{font-weight:600;margin:6px 0 0}
+.rc-alert p{font-size:var(--fs-footnote);margin:6px 0 0}
+.rc-facts{color:var(--label-2)}
+.rc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.rc-actions select{min-height:44px;border-radius:var(--r);border:1px solid var(--sep);background:var(--surface-2,var(--surface));color:var(--label);padding:0 8px}
+.rc-btn{min-height:44px;border-radius:var(--r);border:1px solid var(--sep);background:var(--surface-2,var(--surface));color:var(--label);padding:8px 14px;font-size:var(--fs-footnote);cursor:pointer}
+.rc-btn.rc-primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc,var(--surface))}
+.rc-btn.rc-ghost{background:transparent}
+.rc-btn:focus-visible,.rc-text-button:focus-visible,.rc-actions select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rc-alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.rc-alts p{flex-basis:100%}
+.rc-home-card{background:var(--surface);border:1px solid var(--sep);border-radius:var(--r-card,16px);padding:14px;color:var(--label)}
+.rc-home-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-home-heading h2{font-size:var(--fs-body);margin:0}
+.rc-home-alert{font-size:var(--fs-footnote);margin:6px 0 0;border-left:3px solid var(--orange,var(--acc));padding-left:8px}
+.rc-text-button{background:none;border:none;color:var(--acc);font-size:var(--fs-footnote);min-height:44px;padding:6px 8px;cursor:pointer}
+.rc-hub-launch{margin:0 12px 8px}
+.rc-hint{background:var(--surface);color:var(--label);border:1px solid var(--sep);border-left:4px solid var(--orange,var(--acc));border-radius:var(--r-card,16px);padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:8px;font-size:var(--fs-footnote)}
+.rc-hint span{flex:1}
+.rc-trend-row{padding:10px 0;border-top:1px solid var(--sep)}
+.rc-trend-row:first-of-type{border-top:none}
+.rc-trend-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-trend-head strong{font-size:var(--fs-subhead)}
+.rc-spark-wrap{display:flex;align-items:center;gap:10px;margin-top:6px}
+.rc-spark{width:120px;height:36px;flex:none}
+.rc-spark polyline{stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rc-spark circle{fill:var(--orange,var(--acc))}
+.rc-spark-meta{font-size:var(--fs-footnote);color:var(--label-2)}
+.rc-backup-stale{color:var(--rx-warn-ink);font-size:var(--fs-footnote);font-weight:600}
+/* Balíček B: regenerace, landmarky, predikce (jen tokeny) */
+.rc-subhead{font-size:var(--fs-subhead);margin:14px 0 4px;color:var(--label)}
+.rc-bar{position:relative;height:10px;border:1px solid var(--sep);border-radius:999px;background:var(--surface);overflow:hidden;margin-top:6px}
+.rc-bar-fill{height:100%;background:var(--acc);border-radius:999px}
+.rc-bar-low .rc-bar-fill{background:var(--orange,var(--acc))}
+.rc-bar-over .rc-bar-fill{background:var(--orange,var(--acc))}
+.rc-bar-tick{position:absolute;top:0;bottom:0;width:2px;background:var(--label-2);opacity:.75}
+.rc-bar-tick.rc-tick-opt{background:var(--label)}
+.rc-rec-row,.rc-lm-row{padding:10px 0;border-top:1px solid var(--sep)}
+.rc-rec-row:first-of-type,.rc-lm-row:first-of-type{border-top:none}
+.rc-rec-head,.rc-lm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-rec-head strong,.rc-lm-head strong{font-size:var(--fs-subhead)}
+.rc-rec-pct,.rc-lm-sets{font-weight:700;color:var(--label)}
+.rc-rec-meta,.rc-lm-meta{margin:4px 0 0}
+.rc-chip-ok{color:var(--rx-ok-ink);border-color:var(--rx-border)}
+.rc-chip-low{color:var(--rx-warn-ink);border-color:var(--rx-border)}
+.rc-chip-high{color:var(--rx-warn-ink);border-color:var(--rx-border)}
+.rc-chip-mid{color:var(--rx-accent-ink);border-color:var(--rx-border)}
+.rc-predict{font-size:var(--fs-footnote);color:var(--label-2);margin:6px 0 0}
+.rc-predict-risk{font-size:var(--fs-footnote);color:var(--rx-warn-ink);margin:4px 0 0;font-weight:600}
+.rc-hint-rec{border-left-color:var(--acc)}
+/* Balíček A: připravenost (jen tokeny) */
+.rc-ready-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc-ready-score{font-size:var(--fs-title2);font-weight:800;color:var(--label);font-variant-numeric:tabular-nums}
+.rc-ready-score.rc-ready-full{color:var(--rx-ready-full)}
+.rc-ready-score.rc-ready-normal{color:var(--rx-ready-normal)}
+.rc-ready-score.rc-ready-light{color:var(--rx-ready-light)}
+.rc-ready-chip-full{color:var(--rx-ready-full);border-color:var(--rx-ready-full)}
+.rc-ready-chip-normal{color:var(--rx-ready-normal);border-color:var(--rx-ready-normal)}
+.rc-ready-chip-light{color:var(--rx-ready-light);border-color:var(--rx-ready-light)}
+.rc-bar-fill.rc-ready-fill-full{background:var(--rx-ready-full)}
+.rc-bar-fill.rc-ready-fill-normal{background:var(--rx-ready-normal)}
+.rc-bar-fill.rc-ready-fill-light{background:var(--rx-ready-light)}
+.rc-ready-text{font-size:var(--fs-footnote);margin:8px 0 0;color:var(--label)}
+.rc-home-ready{font-size:var(--fs-footnote);margin:6px 0 0;border-left:3px solid var(--acc);padding-left:8px;color:var(--label)}
+.rc-home-ready.rc-ready-full{border-left-color:var(--rx-ready-full)}
+.rc-home-ready.rc-ready-normal{border-left-color:var(--rx-ready-normal)}
+.rc-home-ready.rc-ready-light{border-left-color:var(--rx-ready-light)}
+
+/* Hlavička kouče pod stavovým řádkem (1.4.66): panel je spodní sheet,
+   ale při vysokém obsahu sahá až nahoru; max-height proto nechává
+   místo na safe-area a hlavička má stejné horní odsazení jako katalog. */
+.rc-panel{max-height:calc(100dvh - max(env(safe-area-inset-top, 0px), var(--sat, 0px), 28px) - 24px)}
+/* panel je spodní sheet a max-height už nechává místo na safe-area,
+   hlavička ji proto nepřidává podruhé (dřív velká prázdná mezera) */
+.rc-header{padding:16px 16px 8px;align-items:center;position:relative;z-index:5}
+.rc-header>div{min-width:0;flex:1}
+.rc-header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-header .rc-btn{flex:none;min-width:44px;min-height:44px}
+
+/* Balíček B (v1.4.67): nastavení kouče — jen tokeny, cíl min. 44 px */
+.rc-setting{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-top:1px solid var(--sep);cursor:pointer}
+.rc-setting:first-of-type{border-top:none}
+.rc-setting input[type="checkbox"]{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+.rc-setting span{display:flex;flex-direction:column;gap:2px}
+.rc-setting strong{font-size:var(--fs-subhead);color:var(--label)}
+.rc-setting small{font-size:var(--fs-footnote)}
+.rc-setting:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  .rc-panel,.rc-alert,.rc-bar-fill{transition:none;animation:none}
+}
+
+/* Balíček E: tvrdé série, typy sérií v trendech, import náhled — jen tokeny, cíl min. 44 px */
+.rc-toggle{display:flex;gap:8px;margin:8px 0}
+.rc-toggle-btn{min-width:44px;min-height:44px}
+.rc-toggle-btn.is-on{background:var(--acc);border-color:var(--acc);color:var(--on-acc,var(--surface));font-weight:700}
+.rc-hard-row{padding:10px 0;border-top:1px solid var(--sep)}
+.rc-hard-row:first-of-type{border-top:none}
+.rc-hard-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rc-hard-head strong{font-size:var(--fs-subhead)}
+.rc-hard-sets{font-weight:700;color:var(--label)}
+.rc-hard-meta{margin:4px 0 0}
+.rc-type-line{font-size:var(--fs-footnote);color:var(--label-2);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.rc-import-preview{margin-top:12px;border:1px solid var(--sep);border-left:4px solid var(--acc);border-radius:var(--r-card,16px);padding:12px;background:var(--surface)}
+.rc-import-preview p{font-size:var(--fs-footnote);margin:6px 0 0}
+.rc-import-errors{color:var(--rx-warn-ink)}
+@media (prefers-reduced-motion: reduce){
+  .rc-toggle-btn,.rc-hard-row,.rc-import-preview{transition:none;animation:none}
+}
+
+/* Balíček I: nástroje kouče, priority svalů, snapshoty */
+.rc-tools-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.rc-tools-row label{display:flex;flex-direction:column;gap:4px;color:var(--rx-muted,inherit)}
+.rc-tools-row input,.rc-priority-row select{min-height:44px;padding:10px 12px;border:1px solid var(--sep);border-radius:10px;background:var(--bg);color:var(--rx-text,inherit);font:inherit}
+.rc-tools-row button{min-height:44px}
+.rc-tools-row input:focus-visible,.rc-priority-row select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rc-priority-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0}
+
+/* ==========================================================================
+   Balíček L „Iron“ (v1.4.72): kouč jako obrazovka bez vnořených okrajů,
+   upozornění s důvodem min. 15 px, navržené prázdné stavy, domovská
+   karta připravenosti a návrhu. Specificita body … přebíjí HUD vrstvu,
+   která se načítá později.
+   ========================================================================== */
+body .rc-overlay { background: var(--rx-bg); }
+body .rc-panel {
+  background: var(--rx-bg); color: var(--rx-text); border: 0;
+  border-radius: var(--rx-r-panel, 20px) var(--rx-r-panel, 20px) 0 0;
+  box-shadow: var(--rx-shadow-sheet);
+}
+body .rc-section {
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad-lg, 20px);
+}
+body .rc-section h2 {
+  font-family: var(--rx-font-display); text-transform: uppercase;
+  letter-spacing: .02em; font-size: var(--rx-fs-title, 20px); margin: 0 0 8px;
+}
+body .rc-alert {
+  background: var(--rx-surface-2); border: 0;
+  border-left: 4px solid var(--rx-accent);
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad, 16px);
+}
+body .rc-alert.rc-sev-high { border-left-color: var(--rx-danger); }
+body .rc-alert.rc-sev-med { border-left-color: var(--rx-amber); }
+body .rc-alert.rc-sev-low { border-left-color: var(--rx-faint); }
+body .rc-alert-head h3 { font-size: var(--rx-fs-body, 17px); }
+body .rc-alert-detail, body .rc-why, body .rc-ready-text {
+  font-size: var(--rx-fs-decision, 15px); line-height: 1.5;
+}
+body .rc-why { color: var(--rx-muted); }
+body .rc-chip {
+  border: 0; border-radius: var(--rx-r-chip, 99px);
+  background: var(--rx-surface-3); color: var(--rx-muted);
+  font-size: var(--rx-fs-small, 13px); font-weight: 700; padding: 4px 10px;
+}
+body .rc-stat { background: var(--rx-surface-2); border: 0; border-radius: var(--rx-r-card, 16px); padding: 14px 10px; }
+body .rc-stat strong { font-size: var(--rx-fs-headline, 24px); }
+body .rc-bar { border: 0; background: var(--rx-surface-3); height: 8px; }
+body .rc-btn {
+  min-height: var(--rx-touch, 44px); border: 0;
+  border-radius: var(--rx-r-control, 12px);
+  background: var(--rx-surface-3); color: var(--rx-text);
+  font-size: var(--rx-fs-decision, 15px); font-weight: 700; padding: 10px 16px;
+}
+body .rc-btn.rc-primary { background: var(--rx-accent); color: var(--rx-on-accent); }
+body .rc-btn.rc-ghost { background: transparent; color: var(--rx-muted); }
+body .rc-toggle-btn.is-on { background: var(--rx-accent); color: var(--rx-on-accent); }
+body .rc-ready-score { font-size: var(--rx-fs-display, 32px); font-weight: 800; }
+/* prázdný stav: znak v kruhu + věta + jedno tlačítko */
+body .rc-empty {
+  display: grid; justify-items: center; gap: 10px; text-align: center;
+  padding: 24px 16px; margin-top: 8px;
+  background: var(--rx-surface-2); border-radius: var(--rx-r-card, 16px);
+}
+.rc-empty-icon {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--rx-accent-soft); color: var(--rx-accent-ink);
+}
+.rc-empty-text { margin: 0; max-width: 42ch; color: var(--rx-text); }
+body .rc-empty .rc-btn { min-height: 48px; }
+/* domovská karta kouče */
+body .rc-home-card {
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad-lg, 20px);
+  color: var(--rx-text);
+}
+.rc-home-heading h2 {
+  font-family: var(--rx-font-display); text-transform: uppercase;
+  letter-spacing: .02em; font-size: var(--rx-fs-title, 20px);
+}
+body .rc-home-ready-block { margin-top: 8px; }
+body .rc-home-ready {
+  border-left: 3px solid var(--rx-accent); padding-left: 10px; margin: 10px 0 0;
+  font-size: var(--rx-fs-decision, 15px); line-height: 1.5; color: var(--rx-text);
+}
+body .rc-home-ready.rc-ready-full { border-left-color: var(--rx-ready-full); }
+body .rc-home-ready.rc-ready-normal { border-left-color: var(--rx-ready-normal); }
+body .rc-home-ready.rc-ready-light { border-left-color: var(--rx-ready-light); }
+body .rc-home-tip {
+  margin-top: 14px; padding: 14px;
+  background: var(--rx-surface-2); border-radius: var(--rx-r-card, 16px);
+}
+body .rc-home-alert {
+  border-left: 3px solid var(--rx-amber); padding-left: 10px; margin: 0;
+  font-size: var(--rx-fs-decision, 15px); font-weight: 700; line-height: 1.45;
+}
+body .rc-home-why { margin: 8px 0 0; color: var(--rx-muted); font-size: var(--rx-fs-decision, 15px); line-height: 1.5; }
+body .rc-home-ok { margin: 10px 0 0; font-size: var(--rx-fs-decision, 15px); }
+body .rc-home-open { width: 100%; min-height: 52px; margin-top: 12px; }
+body .rc-text-button { color: var(--rx-accent-ink); font-size: var(--rx-fs-decision, 15px); font-weight: 700; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  body .rc-panel, body .rc-alert, body .rc-bar-fill, body .rc-empty { transition: none !important; animation: none !important; }
+}
+
+/* Balíček 5: přepínač klidnějšího kouče vypadá jako tlačítko. */
+.rc-setting-calm{cursor:default;justify-content:space-between}
+.rc-setting-calm>span{flex:1}
+.rc-btn.rc-calm-toggle{flex:none;min-height:44px}
+.rc-btn.rc-calm-toggle.is-on{background:var(--acc);border-color:var(--acc);color:var(--on-acc,var(--surface))}

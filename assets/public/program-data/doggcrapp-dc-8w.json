@@ -1,0 +1,4968 @@
+{
+ "id": "doggcrapp-dc-8w",
+ "title": "Doggcrapp (DC Training) · Natural 40+",
+ "dataVersion": 2,
+ "introduction": "Doggcrapp (DC Training) Danteho Trudela, upravený pro naturála 40+: dvoudílný split A/B třikrát týdně, jedna pracovní série na sval, většinou rest-pause (do selhání, 15 hlubokých nádechů, znovu do selhání, znovu nádechy a poslední mini-série; cílem je součet 11–15 opakování, u tricepsu, bicepsu a hamstringů 15–20). Rest-pause jen u cviků, které lze bezpečně odložit (stroje, multipress, kladky, jednoručky) — bez vynucených opakování s dopomocí. Stehna: těžký top set 4–8 + widowmaker 20 opakování; tloušťka zad: rovné série bez rest-pause; lýtka pomalým protokolem s protažením. Každý sval má rotaci tří cviků, cvik se vrací jednou za 2 týdny a cílem je pokaždé porazit logbook (více opakování nebo vyšší váha; dosažení horní hranice znamená přidat váhu). Po každé pracovní sérii následuje extrémní protažení 60–90 s. Blast trvá 6 týdnů, pak 2 týdny cruise bez selhání (RIR 2–3).",
+ "weeks": [
+  {
+   "number": 1,
+   "label": "Blast – týden 1",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w1-a1",
+     "title": "A1 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na multipressu šikmé (Smith incline press)",
+       "originalName": "Tlaky na multipressu šikmé (Smith incline press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na ramena na stroji",
+       "originalName": "Tlaky na ramena na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu vsedě (Smith overhead press)",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Úzký bench-press na multipressu",
+       "originalName": "Úzký bench-press na multipressu",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování horní kladky širokým úchopem",
+       "originalName": "Stahování horní kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy velké činky v předklonu",
+       "originalName": "Přítahy velké činky v předklonu",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy T-bar",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w1-b1",
+     "title": "B1 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s EZ činkou",
+       "originalName": "Bicepsový zdvih s EZ činkou",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kladivový zdvih s jednoručkami",
+       "originalName": "Kladivový zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zdvih kladky nadhmatem",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka ve stoje",
+       "originalName": "Výpony na lýtka ve stoje",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vleže",
+       "originalName": "Zakopávání vleže",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vsedě",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Dřep s velkou činkou",
+       "originalName": "Dřep s velkou činkou",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu). Widowmaker jen s pojistkami stojanu; při ztrátě techniky sérii ukonči, i když chybí opakování.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w1-a2",
+     "title": "A2 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na stroji Hammer (machine chest press)",
+       "originalName": "Tlaky na stroji Hammer (machine chest press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "originalName": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kliky na stroji vsedě (dip machine)",
+       "originalName": "Kliky na stroji vsedě (dip machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování kladky Hammer (machine pulldown)",
+       "originalName": "Stahování kladky Hammer (machine pulldown)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy T-bar",
+       "originalName": "Přítahy T-bar",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Blast – týden 2",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w2-b2",
+     "title": "B2 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "originalName": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Zdvih kladky nadhmatem",
+       "originalName": "Zdvih kladky nadhmatem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka vsedě",
+       "originalName": "Výpony na lýtka vsedě",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Hacken dřep",
+       "originalName": "Hacken dřep",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w2-a3",
+     "title": "A3 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky s jednoručkami na šikmé lavici",
+       "originalName": "Tlaky s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky na stroji Hammer (machine chest press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky s jednoručkami vsedě",
+       "originalName": "Tlaky s jednoručkami vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky na multipressu vsedě (Smith overhead press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tricepsové stahování kladky s lanem",
+       "originalName": "Tricepsové stahování kladky s lanem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby s dopomocí na stroji",
+       "originalName": "Shyby s dopomocí na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Stahování kladky Hammer (machine pulldown)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Mrtvý tah",
+       "originalName": "Mrtvý tah",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Přítahy T-bar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w2-b3",
+     "title": "B3 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na stroji (preacher machine)",
+       "originalName": "Bicepsový zdvih na stroji (preacher machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Pinwheel zdvih s jednoručkami",
+       "originalName": "Pinwheel zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony na legpressu",
+       "originalName": "Výpony na legpressu",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na lýtka vsedě"
+       ]
+      },
+      {
+       "name": "Mrtvý tah s napnutýma nohama",
+       "originalName": "Mrtvý tah s napnutýma nohama",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + 1× 8–12 · s rezervou RIR 1–2 (bedra) · pauza 150 s\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vsedě"
+       ]
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Hacken dřep"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "Blast – týden 3",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w3-a1",
+     "title": "A1 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na multipressu šikmé (Smith incline press)",
+       "originalName": "Tlaky na multipressu šikmé (Smith incline press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na ramena na stroji",
+       "originalName": "Tlaky na ramena na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu vsedě (Smith overhead press)",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Úzký bench-press na multipressu",
+       "originalName": "Úzký bench-press na multipressu",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování horní kladky širokým úchopem",
+       "originalName": "Stahování horní kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy velké činky v předklonu",
+       "originalName": "Přítahy velké činky v předklonu",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy T-bar",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w3-b1",
+     "title": "B1 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s EZ činkou",
+       "originalName": "Bicepsový zdvih s EZ činkou",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kladivový zdvih s jednoručkami",
+       "originalName": "Kladivový zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zdvih kladky nadhmatem",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka ve stoje",
+       "originalName": "Výpony na lýtka ve stoje",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vleže",
+       "originalName": "Zakopávání vleže",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vsedě",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Dřep s velkou činkou",
+       "originalName": "Dřep s velkou činkou",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu). Widowmaker jen s pojistkami stojanu; při ztrátě techniky sérii ukonči, i když chybí opakování.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w3-a2",
+     "title": "A2 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na stroji Hammer (machine chest press)",
+       "originalName": "Tlaky na stroji Hammer (machine chest press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "originalName": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kliky na stroji vsedě (dip machine)",
+       "originalName": "Kliky na stroji vsedě (dip machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování kladky Hammer (machine pulldown)",
+       "originalName": "Stahování kladky Hammer (machine pulldown)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy T-bar",
+       "originalName": "Přítahy T-bar",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Blast – týden 4",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w4-b2",
+     "title": "B2 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "originalName": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Zdvih kladky nadhmatem",
+       "originalName": "Zdvih kladky nadhmatem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka vsedě",
+       "originalName": "Výpony na lýtka vsedě",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Hacken dřep",
+       "originalName": "Hacken dřep",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w4-a3",
+     "title": "A3 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky s jednoručkami na šikmé lavici",
+       "originalName": "Tlaky s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky na stroji Hammer (machine chest press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky s jednoručkami vsedě",
+       "originalName": "Tlaky s jednoručkami vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky na multipressu vsedě (Smith overhead press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tricepsové stahování kladky s lanem",
+       "originalName": "Tricepsové stahování kladky s lanem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby s dopomocí na stroji",
+       "originalName": "Shyby s dopomocí na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Stahování kladky Hammer (machine pulldown)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Mrtvý tah",
+       "originalName": "Mrtvý tah",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Přítahy T-bar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w4-b3",
+     "title": "B3 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na stroji (preacher machine)",
+       "originalName": "Bicepsový zdvih na stroji (preacher machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Pinwheel zdvih s jednoručkami",
+       "originalName": "Pinwheel zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony na legpressu",
+       "originalName": "Výpony na legpressu",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na lýtka vsedě"
+       ]
+      },
+      {
+       "name": "Mrtvý tah s napnutýma nohama",
+       "originalName": "Mrtvý tah s napnutýma nohama",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + 1× 8–12 · s rezervou RIR 1–2 (bedra) · pauza 150 s\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vsedě"
+       ]
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Hacken dřep"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "label": "Blast – týden 5",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w5-a1",
+     "title": "A1 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na multipressu šikmé (Smith incline press)",
+       "originalName": "Tlaky na multipressu šikmé (Smith incline press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na ramena na stroji",
+       "originalName": "Tlaky na ramena na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu vsedě (Smith overhead press)",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Úzký bench-press na multipressu",
+       "originalName": "Úzký bench-press na multipressu",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování horní kladky širokým úchopem",
+       "originalName": "Stahování horní kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy velké činky v předklonu",
+       "originalName": "Přítahy velké činky v předklonu",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy T-bar",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w5-b1",
+     "title": "B1 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s EZ činkou",
+       "originalName": "Bicepsový zdvih s EZ činkou",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kladivový zdvih s jednoručkami",
+       "originalName": "Kladivový zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zdvih kladky nadhmatem",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka ve stoje",
+       "originalName": "Výpony na lýtka ve stoje",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vleže",
+       "originalName": "Zakopávání vleže",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vsedě",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Dřep s velkou činkou",
+       "originalName": "Dřep s velkou činkou",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu). Widowmaker jen s pojistkami stojanu; při ztrátě techniky sérii ukonči, i když chybí opakování.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w5-a2",
+     "title": "A2 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky na stroji Hammer (machine chest press)",
+       "originalName": "Tlaky na stroji Hammer (machine chest press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "originalName": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky s jednoručkami vsedě"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Kliky na stroji vsedě (dip machine)",
+       "originalName": "Kliky na stroji vsedě (dip machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Stahování kladky Hammer (machine pulldown)",
+       "originalName": "Stahování kladky Hammer (machine pulldown)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby s dopomocí na stroji"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Přítahy T-bar",
+       "originalName": "Přítahy T-bar",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "label": "Blast – týden 6",
+   "notes": "Blast: 3 tréninky týdně (Po/St/Pá), střídání A/B. Každý sval 3× za 14 dní, každý cvik z rotace jednou za 2 týdny.",
+   "sessions": [
+    {
+     "id": "dc-w6-b2",
+     "title": "B2 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "originalName": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Zdvih kladky nadhmatem",
+       "originalName": "Zdvih kladky nadhmatem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka vsedě",
+       "originalName": "Výpony na lýtka vsedě",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vestoje (jednou nohou)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Hacken dřep",
+       "originalName": "Hacken dřep",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w6-a3",
+     "title": "A3 · Prsa, ramena, triceps, záda",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Tlaky s jednoručkami na šikmé lavici",
+       "originalName": "Tlaky s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky na stroji Hammer (machine chest press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tlaky s jednoručkami vsedě",
+       "originalName": "Tlaky s jednoručkami vsedě",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky na multipressu vsedě (Smith overhead press)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Tricepsové stahování kladky s lanem",
+       "originalName": "Tricepsové stahování kladky s lanem",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Kliky na stroji vsedě (dip machine)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Shyby s dopomocí na stroji",
+       "originalName": "Shyby s dopomocí na stroji",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "1× zahř. + 1× 11–15 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 11,
+         "repsMax": 15,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Stahování kladky Hammer (machine pulldown)"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Mrtvý tah",
+       "originalName": "Mrtvý tah",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 6–9 + back-off 9–12 (−15 %) · rovné série s rezervou RIR 1–2 (bedra), bez rest-pause (bezpečnost) · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 6,
+         "repsMax": 9,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 9,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Přítahy T-bar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w6-b3",
+     "title": "B3 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Poraz logbook: pracovní sérii zlepši oproti minulému výskytu téhož cviku (více opakování nebo vyšší váha). Když cvik dvakrát po sobě neporazíš, vyměň ho za alternativu z rotace.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na stroji (preacher machine)",
+       "originalName": "Bicepsový zdvih na stroji (preacher machine)",
+       "restSeconds": 150,
+       "techniques": [
+        "rest-pause"
+       ],
+       "shortNote": "2× zahř. + 1× 15–20 celkem · rest-pause · pauza 150 s\nJedna pracovní série rest-pause: do selhání, 15 hlubokých nádechů (cca 30 s), znovu do selhání, znovu nádechy a poslední mini-série. Počítá se součet opakování všech tří částí. Bez dopomoci, váhu v mini-sériích nesnižuj. Po sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih s jednoručkami na šikmé lavici"
+       ],
+       "restPause": {
+        "count": 2,
+        "microRestSec": 30,
+        "repsPerBlock": [
+         3,
+         2
+        ]
+       }
+      },
+      {
+       "name": "Pinwheel zdvih s jednoručkami",
+       "originalName": "Pinwheel zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · do technického selhání (RIR 0–1) · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony na legpressu",
+       "originalName": "Výpony na legpressu",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · do technického selhání (RIR 0–1) · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na lýtka vsedě"
+       ]
+      },
+      {
+       "name": "Mrtvý tah s napnutýma nohama",
+       "originalName": "Mrtvý tah s napnutýma nohama",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + 1× 8–12 · s rezervou RIR 1–2 (bedra) · pauza 150 s\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 9,
+         "rir": [
+          1,
+          2
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vsedě"
+       ]
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 240,
+       "techniques": [
+        "widowmaker"
+       ],
+       "shortNote": "2× zahř. + top 4–8 + widowmaker 20 (−30 %) · pauza 4 min před widowmakerem\nWidowmaker: 20 opakování bez položení váhy; krátké pauzy v horní pozici jsou dovolené, váhu nesnižuj. Po sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 8,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 240,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 20,
+         "repsMax": 20,
+         "rpe": 10,
+         "rir": [
+          0,
+          1
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Hacken dřep"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "label": "Cruise – týden 7",
+   "notes": "Cruise 10–14 dní: lehčí udržovací trénink, žádná selhání. Po cruise začni nový blast s o něco lehčími vahami.",
+   "sessions": [
+    {
+     "id": "dc-w7-a1",
+     "title": "A1 · Prsa, ramena, triceps, záda",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Tlaky na multipressu šikmé (Smith incline press)",
+       "originalName": "Tlaky na multipressu šikmé (Smith incline press)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na stroji Hammer (machine chest press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Tlaky na ramena na stroji",
+       "originalName": "Tlaky na ramena na stroji",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu vsedě (Smith overhead press)",
+        "Tlaky s jednoručkami vsedě"
+       ]
+      },
+      {
+       "name": "Úzký bench-press na multipressu",
+       "originalName": "Úzký bench-press na multipressu",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kliky na stroji vsedě (dip machine)",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Stahování horní kladky širokým úchopem",
+       "originalName": "Stahování horní kladky širokým úchopem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování kladky Hammer (machine pulldown)",
+        "Shyby s dopomocí na stroji"
+       ]
+      },
+      {
+       "name": "Přítahy velké činky v předklonu",
+       "originalName": "Přítahy velké činky v předklonu",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–12 (−15 %) · RIR 2–3 · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy T-bar",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w7-b1",
+     "title": "B1 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s EZ činkou",
+       "originalName": "Bicepsový zdvih s EZ činkou",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s jednoručkami na šikmé lavici",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ]
+      },
+      {
+       "name": "Kladivový zdvih s jednoručkami",
+       "originalName": "Kladivový zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · RIR 2–3, bez selhání · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zdvih kladky nadhmatem",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka ve stoje",
+       "originalName": "Výpony na lýtka ve stoje",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · RIR 2–3, bez selhání · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka vsedě",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vleže",
+       "originalName": "Zakopávání vleže",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vsedě",
+        "Zakopávání vestoje (jednou nohou)"
+       ]
+      },
+      {
+       "name": "Dřep s velkou činkou",
+       "originalName": "Dřep s velkou činkou",
+       "restSeconds": 240,
+       "techniques": [],
+       "shortNote": "Cruise: top 8–10 + 15 opakování (−30 %) · RIR 2–3, bez selhání.\nPo sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Hacken dřep",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w7-a2",
+     "title": "A2 · Prsa, ramena, triceps, záda",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Tlaky na stroji Hammer (machine chest press)",
+       "originalName": "Tlaky na stroji Hammer (machine chest press)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "originalName": "Tlaky na multipressu vsedě (Smith overhead press)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky s jednoručkami vsedě"
+       ]
+      },
+      {
+       "name": "Kliky na stroji vsedě (dip machine)",
+       "originalName": "Kliky na stroji vsedě (dip machine)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Tricepsové stahování kladky s lanem"
+       ]
+      },
+      {
+       "name": "Stahování kladky Hammer (machine pulldown)",
+       "originalName": "Stahování kladky Hammer (machine pulldown)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Shyby s dopomocí na stroji"
+       ]
+      },
+      {
+       "name": "Přítahy T-bar",
+       "originalName": "Přítahy T-bar",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–12 (−15 %) · RIR 2–3 · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Mrtvý tah"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "label": "Cruise – týden 8",
+   "notes": "Cruise 10–14 dní: lehčí udržovací trénink, žádná selhání. Po cruise začni nový blast s o něco lehčími vahami.",
+   "sessions": [
+    {
+     "id": "dc-w8-b2",
+     "title": "B2 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "originalName": "Bicepsový zdvih s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih na stroji (preacher machine)"
+       ]
+      },
+      {
+       "name": "Zdvih kladky nadhmatem",
+       "originalName": "Zdvih kladky nadhmatem",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · RIR 2–3, bez selhání · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Pinwheel zdvih s jednoručkami"
+       ]
+      },
+      {
+       "name": "Výpony na lýtka vsedě",
+       "originalName": "Výpony na lýtka vsedě",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · RIR 2–3, bez selhání · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na legpressu"
+       ]
+      },
+      {
+       "name": "Zakopávání vsedě",
+       "originalName": "Zakopávání vsedě",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vestoje (jednou nohou)"
+       ]
+      },
+      {
+       "name": "Hacken dřep",
+       "originalName": "Hacken dřep",
+       "restSeconds": 240,
+       "techniques": [],
+       "shortNote": "Cruise: top 8–10 + 15 opakování (−30 %) · RIR 2–3, bez selhání.\nPo sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Legpress"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w8-a3",
+     "title": "A3 · Prsa, ramena, triceps, záda",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Tlaky s jednoručkami na šikmé lavici",
+       "originalName": "Tlaky s jednoručkami na šikmé lavici",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení prsou 60–90 s (s jednoručkami v dolní poloze tlaku).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na multipressu šikmé (Smith incline press)",
+        "Tlaky na stroji Hammer (machine chest press)"
+       ]
+      },
+      {
+       "name": "Tlaky s jednoručkami vsedě",
+       "originalName": "Tlaky s jednoručkami vsedě",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení ramen 60–90 s (paže za tělem na kladce).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Tlaky na ramena na stroji",
+        "Tlaky na multipressu vsedě (Smith overhead press)"
+       ]
+      },
+      {
+       "name": "Tricepsové stahování kladky s lanem",
+       "originalName": "Tricepsové stahování kladky s lanem",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení tricepsu 60–90 s (jednoručka za hlavou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Úzký bench-press na multipressu",
+        "Kliky na stroji vsedě (dip machine)"
+       ]
+      },
+      {
+       "name": "Shyby s dopomocí na stroji",
+       "originalName": "Shyby s dopomocí na stroji",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii vis na hrazdě s protažením zad 60–90 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Stahování horní kladky širokým úchopem",
+        "Stahování kladky Hammer (machine pulldown)"
+       ]
+      },
+      {
+       "name": "Mrtvý tah",
+       "originalName": "Mrtvý tah",
+       "restSeconds": 180,
+       "techniques": [],
+       "shortNote": "2× zahř. + top 8–10 + back-off 10–12 (−15 %) · RIR 2–3 · pauza 3 min\nPo sérii protažení zad 60 s (předklon s oporou).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.85
+        }
+       ],
+       "substitutes": [
+        "Přítahy velké činky v předklonu",
+        "Přítahy T-bar"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dc-w8-b3",
+     "title": "B3 · Biceps, předloktí, lýtka, hamstringy, stehna",
+     "notes": "Cruise: udržovací trénink bez selhání, RIR 2–3. Žádný rest-pause ani widowmaker do selhání.",
+     "exercises": [
+      {
+       "name": "Bicepsový zdvih na stroji (preacher machine)",
+       "originalName": "Bicepsový zdvih na stroji (preacher machine)",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "Cruise: 1× 10–12 · RIR 2–3, bez selhání. Udržovací trénink, žádný rest-pause.\nPo sérii extrémní protažení bicepsu 60–90 s (paže za tělem, dlaně vzhůru).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Bicepsový zdvih s EZ činkou",
+        "Bicepsový zdvih s jednoručkami na šikmé lavici"
+       ]
+      },
+      {
+       "name": "Pinwheel zdvih s jednoručkami",
+       "originalName": "Pinwheel zdvih s jednoručkami",
+       "restSeconds": 120,
+       "techniques": [],
+       "shortNote": "1× zahř. + 1× 12–20 · RIR 2–3, bez selhání · pauza 120 s\nPo sérii protažení předloktí 30–60 s.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 20,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Kladivový zdvih s jednoručkami",
+        "Zdvih kladky nadhmatem"
+       ]
+      },
+      {
+       "name": "Výpony na legpressu",
+       "originalName": "Výpony na legpressu",
+       "restSeconds": 120,
+       "techniques": [
+        "tempo"
+       ],
+       "shortNote": "1× zahř. + 1× 10–12 · RIR 2–3, bez selhání · pauza 120 s · tempo 5-10-1\nLýtkový protokol: 5 s dolů, 10 s protažení dole, výbušně nahoru.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 10,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "top",
+         "tempo": "5-10-1"
+        }
+       ],
+       "substitutes": [
+        "Výpony na lýtka ve stoje",
+        "Výpony na lýtka vsedě"
+       ]
+      },
+      {
+       "name": "Mrtvý tah s napnutýma nohama",
+       "originalName": "Mrtvý tah s napnutýma nohama",
+       "restSeconds": 150,
+       "techniques": [],
+       "shortNote": "2× zahř. + 1× 8–12 · RIR 2–3, bez selhání · pauza 150 s\nPo sérii extrémní protažení hamstringů 60–90 s (předklon s rovnými zády).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 150,
+         "role": "top"
+        }
+       ],
+       "substitutes": [
+        "Zakopávání vleže",
+        "Zakopávání vsedě"
+       ]
+      },
+      {
+       "name": "Legpress",
+       "originalName": "Legpress",
+       "restSeconds": 240,
+       "techniques": [],
+       "shortNote": "Cruise: top 8–10 + 15 opakování (−30 %) · RIR 2–3, bez selhání.\nPo sérii extrémní protažení stehen 60–90 s (klečící protažení čtyřhlavého svalu).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 15
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 6,
+         "repsMax": 8
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 10,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 180,
+         "role": "top"
+        },
+        {
+         "kind": "working",
+         "repsMin": 15,
+         "repsMax": 15,
+         "rpe": 7,
+         "rir": [
+          2,
+          3
+         ],
+         "restSeconds": 120,
+         "role": "backoff",
+         "weightFromTopSetFactor": 0.7
+        }
+       ],
+       "substitutes": [
+        "Dřep s velkou činkou",
+        "Hacken dřep"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

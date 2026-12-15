@@ -1,0 +1,232 @@
+/* RepApex Coach — balíček M (v1.4.72): funkce z konkurence.
+ * Jen tokeny Iron (--rx-* z balíčku J), žádné vlastní barvy.
+ * Karty bez okrajů, hierarchie kontrastem ploch, dotykové cíle
+ * min. 44 px, rozhodovací text min. 15 px. */
+.rx-m-card {
+  background: var(--rx-surface);
+  color: var(--rx-text);
+  border-radius: var(--rx-r-card);
+  padding: var(--rx-pad);
+  font-family: var(--rx-font);
+  box-sizing: border-box;
+}
+.rx-m-card *, .rx-m-dock *, .rx-m-sheet *, .rx-m-photo * { box-sizing: border-box; }
+.rx-m-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; margin-bottom: 8px;
+}
+.rx-m-title {
+  font-family: var(--rx-font-display);
+  font-size: var(--rx-fs-title); font-weight: 700;
+  letter-spacing: .02em; text-transform: uppercase; margin: 2px 0 0;
+}
+.rx-m-eyebrow {
+  font-size: var(--rx-fs-small); font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--rx-muted); margin: 0;
+}
+.rx-m-sub { font-size: var(--rx-fs-decision); color: var(--rx-muted); margin: 0 0 12px; line-height: 1.45; }
+.rx-m-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 12px;
+}
+@media (min-width: 560px) { .rx-m-stats { grid-template-columns: repeat(4, 1fr); } }
+.rx-m-stat {
+  background: var(--rx-surface-2); border-radius: var(--rx-r-control);
+  padding: 10px 12px; min-height: 64px;
+}
+.rx-m-stat strong {
+  display: block; font-size: var(--rx-fs-title); font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.rx-m-stat span { font-size: var(--rx-fs-small); color: var(--rx-muted); }
+.rx-m-stat.is-pr strong { color: var(--rx-pr-ink); }
+.rx-m-line { font-size: var(--rx-fs-decision); line-height: 1.45; margin: 0 0 8px; }
+.rx-m-line .rx-m-pr { color: var(--rx-pr-ink); font-weight: 700; }
+.rx-m-muted { color: var(--rx-muted); font-size: var(--rx-fs-small); line-height: 1.45; }
+.rx-m-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rx-m-btn {
+  min-height: var(--rx-touch); min-width: var(--rx-touch);
+  padding: 10px 16px; border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-family: var(--rx-font); font-size: var(--rx-fs-decision); font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.rx-m-btn.is-primary { background: var(--rx-brand); color: var(--rx-on-brand); }
+.rx-m-btn.is-danger { color: var(--rx-danger-ink); }
+.rx-m-btn[disabled] { opacity: .45; cursor: default; }
+.rx-m-btn:focus-visible, .rx-m-chip:focus-visible, .rx-m-thumb:focus-visible,
+.rx-m-input:focus-visible {
+  outline: 3px solid var(--rx-accent-ink); outline-offset: 2px;
+}
+.rx-m-monthnav { display: flex; align-items: center; gap: 4px; flex: none; }
+.rx-m-monthnav .rx-m-btn { padding: 10px 12px; font-size: var(--rx-fs-body); }
+.rx-m-notice { min-height: 1.4em; font-size: var(--rx-fs-decision); color: var(--rx-accent-ink); margin: 8px 0 0; }
+.rx-m-notice[role="alert"] { color: var(--rx-danger-ink); }
+
+/* Radar svalů */
+.rx-m-radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rx-m-radar { width: min(320px, 100%); height: auto; display: block; overflow: visible; }
+.rx-m-radar .rx-m-grid { fill: none; stroke: var(--rx-border-strong); stroke-width: .35; }
+.rx-m-radar .rx-m-axis { stroke: var(--rx-border-strong); stroke-width: .35; }
+.rx-m-radar .rx-m-target { fill: none; stroke: var(--rx-muted); stroke-width: .7; stroke-dasharray: 2 1.6; }
+.rx-m-radar .rx-m-value {
+  fill: var(--rx-accent-soft); stroke: var(--rx-accent-ink); stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.rx-m-radar text {
+  fill: var(--rx-muted); font-family: var(--rx-font);
+  font-size: 4.6px; font-weight: 600; text-anchor: middle;
+}
+.rx-m-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center;
+  font-size: var(--rx-fs-small); color: var(--rx-muted);
+}
+.rx-m-legend b { color: var(--rx-text); font-variant-numeric: tabular-nums; }
+.rx-m-legend .rx-m-sw {
+  display: inline-block; width: 14px; height: 0; margin-right: 6px;
+  vertical-align: middle; border-top: 3px solid var(--rx-accent-ink);
+}
+.rx-m-legend .rx-m-sw.is-target { border-top: 2px dashed var(--rx-muted); }
+
+/* Foto nastavení stroje u cviku */
+.rx-m-photo {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--rx-surface); color: var(--rx-text);
+  border-radius: var(--rx-r-card); padding: 10px var(--rx-pad);
+  margin: 8px 0; font-family: var(--rx-font);
+}
+.rx-m-thumb {
+  flex: none; width: 64px; height: 64px; padding: 0; border: 0;
+  border-radius: var(--rx-r-control); overflow: hidden; cursor: pointer;
+  background: var(--rx-surface-2); color: var(--rx-muted);
+  font-size: var(--rx-fs-small); font-weight: 700;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.rx-m-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rx-m-photo-body { flex: 1; min-width: 0; }
+.rx-m-photo-body strong { display: block; font-size: var(--rx-fs-decision); }
+.rx-m-photo-body span { font-size: var(--rx-fs-small); color: var(--rx-muted); }
+.rx-m-photo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.rx-m-photo-actions .rx-m-btn { padding: 10px 12px; }
+.rx-m-trend-thumb {
+  width: 56px; height: 56px; object-fit: cover; display: block;
+  border-radius: var(--rx-r-control); margin: 6px 0;
+}
+
+/* Sekundární časovač — dock pilulka + sheet */
+.rx-m-dock {
+  position: fixed; right: 12px;
+  bottom: calc(148px + var(--sab, 0px));
+  z-index: var(--z-fab, 70);
+  font-family: var(--rx-font);
+}
+.rx-m-dock-btn {
+  min-height: var(--rx-touch); min-width: var(--rx-touch);
+  padding: 10px 16px; border: 0; border-radius: 99px;
+  background: var(--rx-surface-2); color: var(--rx-text);
+  box-shadow: var(--rx-shadow-float);
+  font-size: var(--rx-fs-decision); font-weight: 700;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.rx-m-dock-btn.is-running { background: var(--rx-brand); color: var(--rx-on-brand); }
+.rx-m-dock-btn.is-done { background: var(--rx-pr); color: var(--rx-on-brand); }
+.rx-m-sheet-backdrop {
+  position: fixed; inset: 0; z-index: var(--z-page-top, 10010);
+  background: rgba(0, 0, 0, .55);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.rx-m-sheet {
+  background: var(--rx-bg); color: var(--rx-text);
+  width: min(560px, 100%); max-height: 92dvh; overflow-y: auto;
+  border-radius: var(--rx-r-panel) var(--rx-r-panel) 0 0;
+  padding: var(--rx-pad) var(--rx-pad) calc(var(--rx-pad) + var(--sab, 0px));
+  font-family: var(--rx-font); box-shadow: var(--rx-shadow-sheet);
+}
+@media (min-width: 720px) {
+  .rx-m-sheet-backdrop { align-items: center; }
+  .rx-m-sheet { border-radius: var(--rx-r-panel); }
+}
+.rx-m-clock {
+  font-family: var(--rx-font-display);
+  font-size: 56px; font-weight: 700; line-height: 1.05;
+  font-variant-numeric: tabular-nums; text-align: center; margin: 8px 0;
+}
+.rx-m-clock.is-done { color: var(--rx-pr-ink); }
+.rx-m-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.rx-m-chip {
+  min-height: var(--rx-touch); padding: 10px 14px; border: 0;
+  border-radius: 99px; background: var(--rx-surface-2); color: var(--rx-text);
+  font-size: var(--rx-fs-decision); font-weight: 600; cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.rx-m-chip[aria-pressed="true"] { background: var(--rx-brand); color: var(--rx-on-brand); }
+.rx-m-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.rx-m-row .rx-m-btn { flex: 1; }
+.rx-m-input {
+  min-height: var(--rx-touch); width: 96px; padding: 10px 12px;
+  border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-size: var(--rx-fs-body); font-variant-numeric: tabular-nums;
+}
+.rx-m-setting {
+  display: flex; align-items: center; gap: 12px; min-height: var(--rx-touch);
+  padding: 10px 0; cursor: pointer; font-size: var(--rx-fs-decision);
+}
+.rx-m-setting input { width: 24px; height: 24px; flex: none; accent-color: var(--rx-accent); }
+.rx-m-setting small { display: block; color: var(--rx-muted); font-size: var(--rx-fs-small); }
+.rx-m-photo-big { width: 100%; height: auto; border-radius: var(--rx-r-card); display: block; }
+
+/* Toast auto-přechodu */
+.rx-m-toast {
+  position: fixed; left: 12px; right: 12px;
+  bottom: calc(96px + var(--sab, 0px));
+  z-index: var(--z-toast, 10100);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  border-radius: var(--rx-r-card); box-shadow: var(--rx-shadow-float);
+  padding: 8px 8px 8px 16px; font-family: var(--rx-font);
+  display: flex; align-items: center; gap: 12px;
+  font-size: var(--rx-fs-decision);
+}
+.rx-m-toast span { flex: 1; }
+.rx-m-toast .rx-m-btn { background: var(--rx-brand); color: var(--rx-on-brand); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-m-card *, .rx-m-dock *, .rx-m-sheet *, .rx-m-toast * {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* v1.4.73: sekundární časovač mimo text, rezerva v sheetu */
+.rx-m-dock{bottom:calc(168px + var(--sab, 0px))}
+.rx-m-sheet{padding-bottom:calc(24px + var(--sab, 0px))}
+.rx-m-toast{bottom:calc(168px + var(--sab, 0px))}
+
+/* v1.4.81: foto nastavení stroje jako sbalitelný blok. Hlavička
+ * min. 44 px se šipkou, tělo s akcemi Vyfotit a Vybrat z galerie
+ * je výchozí sbalené a po rozbalení hned dostupné. Jen tokeny Iron. */
+.rx-m-photo { display: block; padding: 4px var(--rx-pad); }
+.rx-m-photo-head {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: var(--rx-touch);
+  padding: 6px 2px; margin: 0;
+  background: transparent; border: 0; border-radius: var(--rx-r-sm);
+  color: var(--rx-text); font-family: var(--rx-font);
+  font-size: var(--rx-fs-decision); font-weight: 700;
+  text-align: left; cursor: pointer;
+}
+.rx-m-photo-head-label {
+  flex: 1; min-width: 0;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
+}
+.rx-m-photo-status { color: var(--rx-muted); font-size: var(--rx-fs-small); font-weight: 600; }
+.rx-m-collapse-arrow {
+  flex: none; margin-left: auto;
+  color: var(--rx-accent-ink); font-size: 18px; line-height: 1;
+}
+.rx-m-photo-head:focus-visible {
+  outline: 3px solid var(--rx-accent); outline-offset: 2px;
+}
+.rx-m-photo-collapse-body[hidden] { display: none !important; }
+.rx-m-photo-row {
+  display: flex; align-items: center; gap: 12px; padding: 4px 0 8px;
+}

@@ -1,13 +1,13 @@
 {
-  "name": "RepAPEX",
-  "short_name": "RepAPEX",
+  "name": "RepApex Coach",
+  "short_name": "RepApex Coach",
   "description": "Personal gym & body weight tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c0e12",
-  "theme_color": "#0c0e12",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
   "icons": [
     {
       "src": "icon-180.png",

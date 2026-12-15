@@ -1,0 +1,693 @@
+/* RepApex 3 – styly převzatých funkcí v2 (Najdi split, Programy, rest-pause, skupiny sestav, list Plány,
+   hodnocení plánu, výživa). Vzhled aplikace a HUD jsou z Coach 1.4.89 (src/repapex-hud.css). */
+/* ==========================================================================
+   Smart Split Quiz & Exercise Pattern Builder Overlay
+   ========================================================================== */
+.repapex-split-modal {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  color: #f4f4f5;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+.repapex-split-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(max(env(safe-area-inset-top, 0px), 36px) + 12px) 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.repapex-split-progtrack {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #18181b;
+  overflow: hidden;
+}
+
+.repapex-split-progfill {
+  height: 100%;
+  background: #30d158;
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.repapex-split-iconbtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141416;
+  color: #f4f4f5;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.repapex-split-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.repapex-split-qtitle {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.repapex-split-qsub {
+  font-size: 13px;
+  color: #a1a1aa;
+  margin-top: -6px;
+}
+
+.repapex-split-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background 140ms ease;
+}
+
+.repapex-split-opt:active {
+  transform: scale(0.98);
+}
+
+.repapex-split-opt.is-picked {
+  background: rgba(48, 209, 88, 0.16);
+  border-color: rgba(48, 209, 88, 0.65);
+  color: #ffffff;
+}
+
+.repapex-split-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.repapex-split-opt.is-picked .repapex-split-radio {
+  border-color: #30d158;
+}
+
+.repapex-split-opt.is-picked .repapex-split-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30d158;
+}
+
+.repapex-split-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.repapex-split-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.repapex-split-tag {
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(48, 209, 88, 0.16);
+  border: 1px solid rgba(48, 209, 88, 0.35);
+  color: #7ee2a0;
+}
+
+.repapex-split-tag.is-neutral {
+  background: #1f1f23;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+}
+
+.repapex-split-slot {
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.repapex-split-slot-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.repapex-split-exchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.repapex-split-exchip {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.repapex-split-exchip.is-active {
+  background: rgba(48, 209, 88, 0.18);
+  border-color: #30d158;
+  color: #ffffff;
+}
+
+.repapex-split-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(max(env(safe-area-inset-bottom, 0px), 16px) + 14px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 28%);
+  display: flex;
+  gap: 8px;
+  z-index: 10001;
+}
+
+.repapex-split-cta {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: #30d158;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 130ms ease, opacity 140ms ease;
+}
+
+.repapex-split-cta:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.repapex-split-cta:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+
+/* ---- v2: Rychlý start programu na obrazovce Spustit trénink ---- */
+.repapex-pl { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; font-variant-numeric: tabular-nums; }
+.repapex-pl-hdr { font-size: 12px; font-weight: 700; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 4px; }
+.repapex-pl-card { border-radius: 14px; background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+.repapex-pl-card.is-active { border-color: rgba(48, 209, 88, 0.45); }
+.repapex-pl-head {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: #f4f4f5;
+}
+.repapex-pl-head:focus-visible { outline: 2px solid #30d158; outline-offset: -2px; }
+.repapex-pl-head span:first-child, .repapex-pl-day span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.repapex-pl-head strong { font-size: 14.5px; }
+.repapex-pl-card small { font-size: 12px; color: #a1a1aa; font-weight: 400; }
+.repapex-pl-days { display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.repapex-pl-days[hidden] { display: none; }
+.repapex-pl-day { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; color: #f4f4f5; font-size: 13.5px; }
+.repapex-pl-day + .repapex-pl-day { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.repapex-pl-day.is-next { background: rgba(48, 209, 88, 0.07); }
+.repapex-pl-start {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(48, 209, 88, 0.4);
+  background: rgba(48, 209, 88, 0.12);
+  color: #7ee2a0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.repapex-pl-day.is-next .repapex-pl-start { background: #30d158; color: #fff; border-color: #30d158; }
+
+/* ---- v2: Najdi split – doplňky ---- */
+.repapex-split-step { font-size: 12px; color: #a1a1aa; font-weight: 600; }
+.repapex-split-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.repapex-split-title { font-size: 13px; font-weight: 700; color: #fff; }
+.repapex-split-name { font-size: 19px; font-weight: 800; color: #fff; }
+.repapex-split-sched { font-size: 12.5px; color: #d4d4d8; line-height: 1.4; }
+.repapex-split-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #a1a1aa; }
+.repapex-split-volume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.repapex-split-volume > div { padding: 8px; border-radius: 10px; background: #111113; border: 1px solid rgba(255, 255, 255, 0.07); display: flex; justify-content: space-between; font-size: 12px; color: #a1a1aa; }
+.repapex-split-volume strong { color: #fff; }
+.repapex-split-volume > .is-low strong { color: #fbbf24; }
+.repapex-split-volume > .is-high strong { color: #f87171; }
+.repapex-split-hint { font-size: 11.5px; color: #71717a; }
+.repapex-split-dayname { font-size: 15px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; }
+.repapex-split-dayname span { color: #a1a1aa; font-weight: 600; font-size: 12px; }
+.repapex-split-sets { color: #7ee2a0; white-space: nowrap; }
+.repapex-split-check { display: flex; gap: 10px; align-items: flex-start; padding: 4px 2px 8px; font-size: 13px; color: #d4d4d8; line-height: 1.4; }
+.repapex-split-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: #30d158; flex-shrink: 0; }
+.repapex-split-opt:focus-visible, .repapex-split-exchip:focus-visible, .repapex-split-cta:focus-visible, .repapex-split-iconbtn:focus-visible { outline: 2px solid #30d158; outline-offset: 2px; }
+body.repapex-modal-open { overflow: hidden; }
+
+/* ---- v2: Toast ---- */
+.repapex-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px);
+  max-width: min(92vw, 420px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2147483001;
+}
+.repapex-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.repapex-toast.is-error { background: #7f1d1d; }
+
+/* ---- v2: plovoucí tlačítka nepřekrývají trénink, onboarding ani dialogy ---- */
+.repapex-quiz-fab[hidden] { display: none !important; }
+body.repapex-not-ready .th-launch,
+body.repapex-route-workout .th-launch,
+body.repapex-modal-open .th-launch,
+body.repapex-modal-open .repapex-quiz-fab { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .repapex-toast, .repapex-hud-apply, .repapex-pl-start { transition: none !important; }
+}
+
+.repapex-pl-head > span:last-child { font-size: 11px; color: #a1a1aa; flex-shrink: 0; }
+
+/* Místo pod obsahem, aby plovoucí tlačítka nezakrývala poslední kartu stránky. */
+body.repapex-fab-visible #root [data-path="/home"],
+body.repapex-fab-visible #root [data-path="/plan"] { padding-bottom: 60px; }
+.repapex-hud-empty { font-size: 13px; line-height: 1.4; color: rgba(235, 235, 245, 0.6); padding: 2px 4px 2px 0; }
+
+
+/* Průvodce rest-pause: ovládací vrstva nad časovačem pauzy → sklo, pilulková tlačítka, jeden zelený akcent. */
+.repapex-rp {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 24px;
+  background: #1c1c1e;
+  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  max-width: 520px;
+  margin: 0 auto;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-repapex-glass="on"] .repapex-rp {
+    background: var(--rx-glass-bg, rgba(30, 30, 34, 0.58));
+    -webkit-backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
+    backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
+    box-shadow: inset 0 1px 0 var(--rx-glass-hi, rgba(255, 255, 255, 0.1)), 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+.repapex-rp-main { display: flex; align-items: center; gap: 14px; }
+.repapex-rp-big { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 64px; }
+.repapex-rp[data-phase="go"] .repapex-rp-big { color: var(--rx-accent, #30d158); }
+.repapex-rp-txt { font-size: 14px; line-height: 1.35; }
+.repapex-rp-txt b { font-weight: 700; }
+.repapex-rp-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.repapex-rp-actions button { border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 700; border: 0; min-height: 44px; }
+.repapex-rp-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.repapex-rp-go { background: var(--rx-accent, #30d158); color: #000; flex: 1; }
+@media (prefers-reduced-transparency: reduce) { .repapex-rp { background: #1c1c1e !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+
+/* Oddělovače skupin sestav: obsahová vrstva → bez skla. Název tučně, počet tlumeně, vlasová linka. */
+.routine-list > .repapex-group-h, .narrow > .list > .repapex-group-h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 4px 2px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  margin-top: 6px;
+}
+.routine-list > .repapex-group-h:first-child, .narrow > .list > .repapex-group-h:first-child { border-top: 0; margin-top: 0; padding-top: 2px; }
+.repapex-group-t { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.25; min-width: 0; }
+.repapex-group-m { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); white-space: nowrap; margin-left: auto; }
+.routine-list > .repapex-group-h { grid-column: 1 / -1; flex-basis: 100%; width: 100%; box-sizing: border-box; }
+
+/* ==========================================================================
+   Nabídka „Plány“ – jediný vstup k plánům.
+   Rozhodnutí: bublina a panel jsou ovládací vrstva → sklo; obsah panelu (karta pokračování,
+   seznamy) je plný povrch. Seznamy ve stylu nastavení iOS: skupina se zaoblením 18 px,
+   řádky oddělené vlasovou linkou, ikona v zeleném čtverečku. Jeden akcent (zelená, černý text).
+   Staré roztroušené vstupy skryté, aby existovala jen jedna cesta.
+   ========================================================================== */
+#opengym-programs-entry,
+#ogp-plan-check-entry,
+#training-hub-launch,
+#repapex-quiz-fab,
+#repapex-prog-fab { display: none !important; }
+
+.repapex-plans-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
+  background: #1c1c1e;
+  color: #fff;
+  font: 700 16px/1 inherit;
+  font-family: inherit;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+.repapex-plans-fab[hidden] { display: none; }
+.repapex-plans-fab svg { width: 22px; height: 22px; fill: none; stroke: var(--rx-accent, #30d158); stroke-width: 2; stroke-linecap: round; }
+.repapex-plans-fab:active { transform: scale(0.97); }
+.repapex-plans-fab:focus-visible, .repapex-ph button:focus-visible { outline: 2px solid var(--rx-accent, #30d158); outline-offset: 2px; }
+
+.repapex-ph {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.22s ease;
+}
+.repapex-ph.is-open { background: rgba(0, 0, 0, 0.55); }
+.repapex-ph-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+  border-radius: 28px 28px 0 0;
+  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
+  border-bottom: 0;
+  color: #fff;
+  transform: translateY(100%);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.repapex-ph.is-open .repapex-ph-panel { transform: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-repapex-glass="on"] .repapex-plans-fab,
+  html[data-repapex-glass="on"] .repapex-ph-panel {
+    background: var(--rx-glass-bg, rgba(30, 30, 34, 0.58));
+    -webkit-backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
+    backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
+  }
+  html[data-repapex-glass="on"] .repapex-ph-panel { background: rgba(28, 28, 30, 0.82); }
+}
+.repapex-ph-grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 8px auto 0; }
+.repapex-ph-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 4px 20px; }
+.repapex-ph-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.repapex-ph-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.repapex-ph-x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.repapex-ph-body { overflow-y: auto; padding: 8px 16px 24px; -webkit-overflow-scrolling: touch; }
+.repapex-ph-loading { color: var(--label-dim, rgba(235, 235, 245, 0.6)); padding: 20px 4px; }
+
+.repapex-ph-hero {
+  background: linear-gradient(160deg, rgba(48, 209, 88, 0.16), rgba(48, 209, 88, 0.04) 55%), #2c2c2e;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+.repapex-ph-hero-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.repapex-ph-kicker { color: var(--rx-accent, #30d158); font-weight: 700; }
+.repapex-ph-count { color: var(--label-dim, rgba(235, 235, 245, 0.6)); font-variant-numeric: tabular-nums; }
+.repapex-ph-hero h3 { margin: 6px 0 10px; font-size: 20px; line-height: 1.25; font-weight: 800; }
+.repapex-ph-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.repapex-ph-bar i { display: block; height: 100%; border-radius: 3px; background: var(--rx-accent, #30d158); }
+.repapex-ph-next { margin: 14px 0 16px; display: flex; flex-direction: column; gap: 3px; }
+.repapex-ph-next small { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
+.repapex-ph-next b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.repapex-ph-actions { display: flex; gap: 10px; }
+.repapex-ph-actions button { min-height: 50px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.repapex-ph-primary { flex: 1; background: var(--rx-accent, #30d158); color: #000; }
+.repapex-ph-secondary { padding: 0 18px; background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.repapex-ph-sec { margin: 22px 4px 8px; font-size: 15px; font-weight: 700; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
+.repapex-ph-group { background: #2c2c2e; border-radius: 18px; overflow: hidden; }
+.repapex-ph-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  min-height: 60px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.repapex-ph-row + .repapex-ph-row { border-top: 0.5px solid rgba(255, 255, 255, 0.1); }
+.repapex-ph-row:active { background: rgba(255, 255, 255, 0.06); }
+.repapex-ph-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(48, 209, 88, 0.16); display: grid; place-items: center; }
+.repapex-ph-ic svg { width: 20px; height: 20px; fill: none; stroke: var(--rx-accent, #30d158); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.repapex-ph-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.repapex-ph-rt b { font-size: 16px; font-weight: 600; }
+.repapex-ph-rt small { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
+.repapex-ph-chev { color: rgba(235, 235, 245, 0.35); font-size: 24px; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) { .repapex-ph, .repapex-ph-panel { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .repapex-plans-fab, .repapex-ph-panel { background: #1c1c1e !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+.rx-unified-overlay > .ogp-panel > header h1 { font-size: 17px !important; }
+
+/* Programy A/B/C/D a Najdi split: stejný vysouvací panel jako ostatní okna. */
+.repapex-split-modal {
+  top: calc(env(safe-area-inset-top, 0px) + 18px) !important;
+  background: #1c1c1e !important;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 28px 28px 0 0 !important;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repapex-split-modal { animation: rx-sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+.repapex-split-top {
+  position: relative;
+  padding: 22px 16px 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+.repapex-split-top::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 38px;
+  height: 5px;
+  margin-left: -19px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.repapex-split-title { font-size: 20px !important; font-weight: 800 !important; text-align: left !important; flex: 1; color: #fff !important; }
+.repapex-split-top > span:empty { display: none !important; }
+.repapex-split-iconbtn { width: 36px !important; height: 36px !important; min-height: 36px !important; border-radius: 50% !important; background: rgba(255, 255, 255, 0.12) !important; border: 0 !important; color: #fff !important; }
+.repapex-pl-card, .repapex-split-opt, .repapex-split-card, .repapex-split-slot { background: #2c2c2e !important; border: 0 !important; }
+.repapex-split-opt.is-picked { box-shadow: inset 0 0 0 1.5px var(--rx-accent, #30d158) !important; }
+.repapex-pl-start:not(.is-next), .repapex-pl-day:not(.is-next) .repapex-pl-start { background: rgba(48, 209, 88, 0.16) !important; color: var(--rx-accent, #30d158) !important; border: 0 !important; }
+
+/* v2.5 · Najdi split: cíl objemu a zdůvodnění */
+.repapex-split-volume strong small { font-weight: 500; opacity: .55; font-size: .78em; }
+.repapex-split-notes { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.82); }
+.repapex-split-notes li::marker { color: rgba(255,255,255,.35); }
+
+/* v2.6 · Hodnocení plánu (karta na Domů), check-in únavy a bolest kloubu.
+   Stejný jazyk jako zbytek: tmavé karty #2c2c2e, pilulková tlačítka, akcent aplikace, žádné gradienty. */
+.repapex-review { display: grid; gap: 12px; }
+.repapex-review .rv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.repapex-review .rv-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.repapex-review .rv-sub { font-size: 12.5px; color: rgba(255,255,255,.5); }
+.repapex-review .rv-text { margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); }
+.repapex-review .rv-note { margin: 0; font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,.55); }
+.repapex-review .rv-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.repapex-review .rv-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent, #30d158); }
+.repapex-review .rv-sum { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: rgba(255,255,255,.7); }
+.repapex-review .rv-sum b { color: #fff; font-size: 16px; margin-right: 2px; }
+.repapex-review .rv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.repapex-review .rv-chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); }
+.repapex-review .rv-chip.is-progress { background: rgba(48,209,88,.14); color: #6fe08f; }
+.repapex-review .rv-chip.is-stall { background: rgba(255,159,10,.14); color: #ffbf5c; }
+.repapex-review .rv-props { display: grid; gap: 10px; }
+.repapex-review .rv-prop { padding: 12px 12px 10px; border-radius: 18px; background: #2c2c2e; display: grid; gap: 6px; }
+.repapex-review .rv-prop.is-safety { box-shadow: inset 0 0 0 1px rgba(255,69,58,.45); }
+.repapex-review .rv-prop-top { display: flex; justify-content: space-between; align-items: center; }
+.repapex-review .rv-tag { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55); }
+.repapex-review .rv-prop.is-safety .rv-tag { color: #ff6961; }
+.repapex-review .rv-prop-title { font-weight: 650; font-size: 15px; line-height: 1.3; }
+.repapex-review .rv-ex { font-size: 13px; color: rgba(255,255,255,.7); }
+.repapex-review .rv-prop-text, .repapex-review .rv-why { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.75); }
+.repapex-review .rv-why { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.05); color: rgba(255,255,255,.85); }
+.repapex-review .rv-actions, .repapex-checkin .ci-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 2px; }
+.rv-btn { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.rv-btn.is-primary { background: var(--accent, #30d158); color: #000; }
+.rv-btn:disabled { opacity: .4; }
+.rv-btn:focus-visible, .rv-link:focus-visible, .rv-alt:focus-visible, .ci-seg button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.rv-link { appearance: none; border: 0; background: none; padding: 6px 2px; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent, #30d158); cursor: pointer; }
+.repapex-review .rv-swap { display: grid; gap: 6px; }
+.repapex-review .rv-alt { appearance: none; text-align: left; border: 0; border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 14px; background: rgba(255,255,255,.07); color: #fff; cursor: pointer; }
+.repapex-review .rv-alt.is-range { color: rgba(255,255,255,.8); }
+.repapex-review .rv-deload { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 16px; background: rgba(100,210,255,.1); font-size: 13.5px; line-height: 1.4; }
+.repapex-review .rv-hist { display: grid; gap: 2px; border-top: .5px solid rgba(255,255,255,.1); padding-top: 6px; }
+.repapex-review .rv-hist > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.6); }
+
+.repapex-checkin {
+  position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); z-index: 61;
+  display: grid; gap: 10px; padding: 16px 14px 12px; border-radius: 24px; background: #1c1c1e;
+  border: .5px solid var(--rx-glass-edge, rgba(255,255,255,.14)); box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-repapex-glass="on"] .repapex-checkin { background: var(--rx-glass-bg, rgba(30,30,34,.58)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
+}
+.repapex-checkin .ci-title { font-weight: 700; font-size: 16px; }
+.repapex-checkin .ci-sub { font-size: 13px; color: rgba(255,255,255,.6); margin-top: -6px; }
+.repapex-checkin .ci-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.repapex-checkin .ci-seg { display: flex; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.08); }
+.repapex-checkin .ci-seg button { appearance: none; border: 0; background: none; color: rgba(255,255,255,.8); font: inherit; font-size: 13px; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+.repapex-checkin .ci-seg button.is-on { background: #fff; color: #000; font-weight: 600; }
+.repapex-pain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 6px; font-size: 13px; color: rgba(255,255,255,.65); }
+.repapex-pain .rv-btn { padding: 6px 12px; font-size: 13px; }
+.repapex-pain .rv-link { color: rgba(255,255,255,.6); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .repapex-review *, .repapex-checkin * { transition: none !important; } }
+
+/* ---- v2.7 Výživa: karta na Domů a list (sdílí vzhled listu Plány a tlačítka .rv-btn) ---- */
+.repapex-nutri { padding: 14px 16px; }
+.repapex-nutri .nu-open { all: unset; display: block; width: 100%; cursor: pointer; }
+.repapex-nutri .nu-open:focus-visible { outline: 2px solid var(--accent, #30d158); outline-offset: 4px; border-radius: 10px; }
+.nu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.nu-title { font-size: 17px; font-weight: 700; }
+.nu-sub { font-size: 13px; color: rgba(255,255,255,.62); }
+.nu-kcal { font-size: 15px; color: rgba(255,255,255,.8); }
+.nu-kcal b { font-size: 28px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.nu-macros { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.7); }
+.nu-macros b { color: #fff; font-variant-numeric: tabular-nums; }
+.nu-trend { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.62); }
+.nu-text { margin: 4px 0 10px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); }
+.nu-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.nu-actions.nu-left { justify-content: flex-start; }
+.nu-due { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: .5px solid rgba(255,255,255,.12); font-size: 14px; }
+.nu-tabs { display: flex; gap: 4px; margin: 4px 16px 8px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.08); }
+.nu-tabs button { flex: 1; appearance: none; border: 0; border-radius: 9px; padding: 8px 6px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: rgba(255,255,255,.75); cursor: pointer; }
+.nu-tabs button.is-on { background: rgba(255,255,255,.18); color: #fff; }
+.nu-tabs button:disabled { opacity: .4; cursor: default; }
+.nu-body { padding: 4px 16px 20px; overflow-y: auto; }
+.nu-block { margin: 0 0 12px; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(255,255,255,.06); min-width: 0; }
+.nu-label { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.7); margin-bottom: 8px; padding: 0; }
+.nu-mt { margin-top: 12px; }
+.nu-macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
+.nu-macro-grid div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.nu-macro-grid b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.nu-macro-grid span { font-size: 12px; color: rgba(255,255,255,.62); }
+.nu-small { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.66); }
+.nu-warn { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: rgba(255,159,10,.14); color: #ffd28a; }
+.nu-error { margin: 0 0 8px; font-size: 14px; color: #ff6961; }
+.nu-foot { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.5); margin: 4px 2px 0; }
+.nu-spark { display: block; width: 100%; height: 56px; }
+.nu-spark path { fill: none; stroke: var(--accent, #30d158); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nu-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.nu-seg button { flex: 1; min-width: 64px; appearance: none; border: 0; border-radius: 10px; padding: 10px 8px; font: inherit; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.nu-seg button.is-on { background: var(--accent, #30d158); color: #000; }
+.nu-seg button:focus-visible, .nu-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nu-check { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.75); }
+.nu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nu-grid .nu-label, .nu-span { grid-column: 1 / -1; }
+.nu-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
+.nu-grid label small { color: rgba(255,255,255,.5); }
+.nu-grid input, .nu-grid select { font: inherit; font-size: 16px; padding: 9px 10px; border-radius: 10px; border: .5px solid rgba(255,255,255,.18); background: rgba(0,0,0,.25); color: #fff; min-width: 0; }
+.nu-grid input:disabled { opacity: .6; }
+.nu-radios { display: flex; flex-direction: column; gap: 6px; }
+.nu-radio { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.nu-radio input { margin-top: 2px; accent-color: var(--accent, #30d158); }
+.nu-supp { padding: 10px 0; border-top: .5px solid rgba(255,255,255,.1); }
+.nu-supp:first-of-type { border-top: 0; padding-top: 0; }
+.nu-supp-name { font-size: 15px; font-weight: 700; }
+.nu-supp-dose { margin-top: 2px; font-size: 13px; color: var(--accent, #30d158); }
+.nu-note { color: rgba(255,255,255,.55); }
+
+
+/* RepApex 3 · Domů: karta „Co dnes?“ z Coach (týdenní pás + dnešní trénink) nahrazuje nativní kartu
+   „Tento týden / Dnes / Vybrat jiný trénink“. Bez tohoto pravidla byly na Domů dva týdenní pásy.
+   Nativní karta zůstává, když se karta Coach nevykreslí (např. bez plánu). */
+#root .narrow:has(> .oga-today-card) > .card:has(.week .wday) { display: none; }
+
+/* Výživa → odkaz na denní záznam (obrazovka Výživa z Coach) */
+.repapex-nu-sheet .nu-link { display: block; width: 100%; margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: inherit; font: inherit; font-weight: 600; text-align: left; }
+.repapex-nu-sheet .nu-link::after { content: '›'; float: right; opacity: .6; }
+.repapex-nu-sheet .nu-link:focus-visible { outline: 2px solid var(--accent, #c8f53c); outline-offset: 2px; }

@@ -206,7 +206,7 @@ async function openSheet() {
 
   body.append(el('h4', 'repapex-ph-sec', 'Přehled'));
   const misc = el('div', 'repapex-ph-group');
-  misc.append(row(ICON.cal, 'Kalendář a historie', 'Odcvičené a naplánované tréninky, progrese', () => go(() => window.OpenGymTrainingHub?.open?.())));
+  misc.append(row(ICON.cal, 'Moje tréninky', 'Dnešek, kalendář, historie, sestavy, kouč, cíle a záloha', () => go(() => window.OpenGymTrainingHub?.open?.())));
   if (window.RepApexNutrition?.open) misc.append(row(ICON.food, 'Výživa', 'Kalorie, makra, trend váhy a doplňky', () => go(() => window.RepApexNutrition.open('overview'))));
   if (window.OpenGymPlanCheck?.open) misc.append(row(ICON.check, 'Kontrola týdne', 'Objem na partie a vyváženost rozpisu', () => go(() => window.OpenGymPlanCheck.open())));
   body.append(misc);

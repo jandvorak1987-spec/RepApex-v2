@@ -1,0 +1,578 @@
+{
+ "korte-w1-d1:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d1|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d1:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w1-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w2-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w3-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3:0": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3|Squat": {
+  "originalName": "Squat",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3:2": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w4-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d1:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d1|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d1:2": {
+  "originalName": "Deadlift",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d2:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d2|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d2:1": {
+  "originalName": "Bench press",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d2:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d3:0": {
+  "originalName": "Squat",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d3|Squat": {
+  "originalName": "Squat",
+  "note": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w5-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d3:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w5-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d1:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d1|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d1:2": {
+  "originalName": "Deadlift",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d2:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d2|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d2:1": {
+  "originalName": "Bench press",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d2:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d3:0": {
+  "originalName": "Squat",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d3|Squat": {
+  "originalName": "Squat",
+  "note": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w6-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d3:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w6-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d1:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d1|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d1:2": {
+  "originalName": "Deadlift",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d2:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d2|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d2:1": {
+  "originalName": "Bench press",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d2:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d3:0": {
+  "originalName": "Squat",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d3|Squat": {
+  "originalName": "Squat",
+  "note": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w7-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d3:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w7-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d1:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d1|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d1:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d1|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d1:2": {
+  "originalName": "Deadlift",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d1|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d2:0": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d2|Squat": {
+  "originalName": "Squat",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d2:1": {
+  "originalName": "Bench press",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d2|Bench press": {
+  "originalName": "Bench press",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d2:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d2|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d3:0": {
+  "originalName": "Squat",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d3|Squat": {
+  "originalName": "Squat",
+  "note": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+ },
+ "korte-w8-d3:1": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d3|Bench press": {
+  "originalName": "Bench press",
+  "note": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d3:2": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ },
+ "korte-w8-d3|Deadlift": {
+  "originalName": "Deadlift",
+  "note": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+ }
+}

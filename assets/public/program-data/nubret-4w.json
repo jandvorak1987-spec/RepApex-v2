@@ -1,0 +1,4121 @@
+{
+ "id": "nubret-4w",
+ "title": "Nubret · Vysokoobjemový split (4 týdny)",
+ "style": "nubret",
+ "styleConfidence": 100,
+ "styleReasons": [
+  "šablona stylu Nubret"
+ ],
+ "introduction": "Serge Nubret: 6×12 na každý cvik s pauzou 45 s a váhou kolem 60–70 % maxima. Krátké pauzy, plný rozsah a pumpa místo těžkých vah a selhání. Progrese podle Nubret pravidla: celkem aspoň 60 opakování a poslední série aspoň 10 znamená příště +2,5 kg; poslední série pod 10 znamená váhu snížit. Čtvrtý týden uber na 4 série. U dřepu a bench-pressu bez dopomoci používej pojistky stojanu a sérii ukonči při ztrátě techniky, i když chybí opakování do 12.",
+ "weeks": [
+  {
+   "number": 1,
+   "label": "Týden 1 · Kalibrace vah",
+   "notes": "Pauza 45 s mezi sériemi. Váha taková, aby poslední série dala aspoň 10 opakování.",
+   "sessions": [
+    {
+     "id": "nubret-w1-d1",
+     "title": "Den 1 · Hrudník a záda",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w1-d2",
+     "title": "Den 2 · Nohy",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w1-d3",
+     "title": "Den 3 · Ramena a paže",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w1-d4",
+     "title": "Den 4 · Hrudník a záda B",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Týden 2 · Přidávej opakování",
+   "notes": "Pauza 45 s mezi sériemi. Váha taková, aby poslední série dala aspoň 10 opakování.",
+   "sessions": [
+    {
+     "id": "nubret-w2-d1",
+     "title": "Den 1 · Hrudník a záda",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w2-d2",
+     "title": "Den 2 · Nohy",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w2-d3",
+     "title": "Den 3 · Ramena a paže",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w2-d4",
+     "title": "Den 4 · Hrudník a záda B",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "Týden 3 · Přidávej opakování",
+   "notes": "Pauza 45 s mezi sériemi. Váha taková, aby poslední série dala aspoň 10 opakování.",
+   "sessions": [
+    {
+     "id": "nubret-w3-d1",
+     "title": "Den 1 · Hrudník a záda",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w3-d2",
+     "title": "Den 2 · Nohy",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w3-d3",
+     "title": "Den 3 · Ramena a paže",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w3-d4",
+     "title": "Den 4 · Hrudník a záda B",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 45,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "6× 12 · pauza 45 s · Nubret 6×12\nNubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 45
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Týden 4 · Deload",
+   "notes": "Deload: 4 série místo 6, pauza 60 s, žádná série do selhání.",
+   "sessions": [
+    {
+     "id": "nubret-w4-d1",
+     "title": "Den 1 · Hrudník a záda",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w4-d2",
+     "title": "Den 2 · Nohy",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w4-d3",
+     "title": "Den 3 · Ramena a paže",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "nubret-w4-d4",
+     "title": "Den 4 · Hrudník a záda B",
+     "notes": "Všechny cviky 6×12, pauza 45 s. Technika a pumpa před váhou.",
+     "exercises": [
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 60,
+       "techniques": [
+        "vysoký objem"
+       ],
+       "shortNote": "4× 12 · pauza 60 s · deload\nDeload: 4 série místo 6, pauza 60 s, žádná série do selhání (RIR 2–3).",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 12,
+         "repsMax": 12
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 12,
+         "repsMax": 12,
+         "restSeconds": 60,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "nubret",
+       "progression": {
+        "style": "nubret",
+        "mode": "NUBRET",
+        "rule": "Celkem ≥60 opakování a poslední série ≥10 → příště +2,5 kg; poslední série <10 → váhu sniž; jinak drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Nubret: 6×12, pauza 45 s, váha ~60–70 % maxima. Pumpa a technika před váhou. Celkem ≥60 a poslední ≥10 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dataVersion": 2
+}

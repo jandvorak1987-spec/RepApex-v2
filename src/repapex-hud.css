@@ -1,1077 +1,3052 @@
-/* RepApex v2.0 – sloučení s 1.4.48: jednotný design (#000 / #141416 / #30d158), dock mimo #root, Najdi split, programy */
+/* ==========================================================================
+   RepApex Coach — designový směr A „Iron“ (balíček J, v1.4.72)
+
+   Paleta (v1.4.76, potvrzená uživatelem): grafit a limetková
+   #C6F135 jako jediný akcent/značka (záložky, primární tlačítka,
+   start, aktivní prvky) s tmavým textem. Žádná tyrkysová plocha:
+   back-off je tlumená břidlicově modrá jen jako malý štítek
+   techniky. Grafitové plochy #0B0D10 / #16191F / #1F242C, karty
+   viditelně odlišené plochou a jemným okrajem. Techniky mají pevnou
+   sémantiku barva+tvar+štítek: top oranžová ▲, back-off břidlicová
+   −20 %, rest-pause fialová ●‖●‖●, PR zlatá ★.
+
+   Tento soubor se načítá staticky jako poslední CSS v index.html
+   (před repapex-anim.css) a přebíjí tokeny hlavního bundlu, takže
+   stejná paleta platí pro nativní obrazovky i všechny vlastní
+   vrstvy a aplikace působí jako jedna. Akcent bundlu je uzamčený
+   na limetkovou pro všechny varianty nastavení, aby se tyrkysová
+   ani jiná barva nemohla vrátit přes volbu akcentu. Světlý režim
+   je odvozený; kontrast textu i čipů ≥ 4,5:1 ověřují testy.
+   ========================================================================== */
+
 :root {
-  --rx-bg: #000000;
-  --rx-surface: #141416;
-  --rx-surface-2: #1c1c20;
-  --rx-border: rgba(255, 255, 255, 0.08);
-  --rx-border-strong: rgba(255, 255, 255, 0.14);
-  --rx-text: #f4f4f5;
-  --rx-muted: #a1a1aa;
-  --rx-accent: #30d158;
-  --rx-safe-top: calc(max(env(safe-area-inset-top, 0px), 36px) + 10px);
-  --rx-safe-bottom: calc(max(env(safe-area-inset-bottom, 0px), 10px));
+  /* --- Iron paleta (tmavý režim, hlavní) --- */
+  --rx-bg: #0b0d10;
+  --rx-surface: #16191f;
+  --rx-surface-2: #1f242c;
+  --rx-surface-3: #2a3038;
+  --rx-text: #f5f7fa;
+  --rx-muted: #a7b0bc;
+  --rx-faint: #98a2ae;
+  --rx-brand: #c6f135;
+  --rx-on-brand: #161c05;
+  --rx-accent: #c6f135;
+  --rx-accent-ink: #c6f135;
+  --rx-accent-soft: color-mix(in srgb, var(--rx-accent) 14%, transparent);
+  --rx-accent-line: color-mix(in srgb, var(--rx-accent) 38%, transparent);
+  --rx-on-accent: #161c05;
+  /* okraj už nenese hierarchii karet; zůstává jen hairline v seznamu
+     a obrys vstupů */
+  --rx-border: #262c35;
+  --rx-border-strong: #39414c;
+  /* sémantika technik (pevná, nezávislá na zvoleném akcentu) */
+  --rx-top: #f59e5c;
+  --rx-backoff: #8fb4d9;
+  --rx-rp: #d98fe8;
+  --rx-pr: #d4af37;
+  --rx-drop: #f0937a;
+  --rx-superset: #9aa8e8;
+  --rx-danger: #f0766a;
+  --rx-ok: #7fae7a;
+  --rx-warn: var(--red);
+  --rx-amber: #e8b34b;
+  /* Ink varianty pro text čipů (tmavý režim; světlý níže). Surová
+     barva techniky zůstává jen na pozadí/rail/tvar. */
+  --rx-top-ink: #ffb340;
+  --rx-backoff-ink: #a9c8e8;
+  --rx-rp-ink: #dca6f2;
+  --rx-pr-ink: #e8cc7a;
+  --rx-drop-ink: #ffb59f;
+  --rx-superset-ink: #b3bdf0;
+  --rx-warn-ink: #ff9a8a;
+  --rx-danger-ink: #ff9a8a;
+  --rx-ok-ink: #97c48f;
+  --rx-amber-ink: #f0c05a;
+  --rx-on-pr: #201806;
+  /* připravenost: zelená → jantar → červená, vždy s textovým štítkem
+     (mimo barvy technik; dřív normální = oranžová top setu) */
+  --rx-ready-full: var(--rx-ok);
+  --rx-ready-normal: var(--rx-amber);
+  --rx-ready-light: var(--rx-danger);
+  --rx-ready-unknown: var(--rx-faint);
+  /* tvar a rytmus: karta 16 / sheet 20 / řádek série 12 / čip 99 */
+  --rx-r-card: 16px;
+  --rx-r-panel: 20px;
+  --rx-r-control: 12px;
+  --rx-r-sm: 10px;
+  --rx-r-chip: 99px;
+  --rx-pad: 16px;
+  --rx-pad-lg: 20px;
+  --rx-gap: 8px;
+  --rx-gap-card: 16px;
+  --rx-space-1: 4px;
+  --rx-space-2: 8px;
+  --rx-space-3: 12px;
+  --rx-space-4: 16px;
+  --rx-space-5: 24px;
+  --rx-space-6: 32px;
+  --rx-touch: 44px;
+  /* typografie: systémový sans, kondenzované display verzálky,
+     tabulární čísla. Rozhodovací text min. 15 px, malý text min. 13 px. */
+  --rx-font: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --rx-font-display: "Roboto Condensed", "Arial Narrow", Roboto, system-ui, sans-serif;
+  --rx-fs-small: 13px;
+  --rx-fs-decision: 15px;
+  --rx-fs-body: 17px;
+  --rx-fs-title: 20px;
+  --rx-fs-headline: 24px;
+  --rx-fs-display: 32px;
+  --rx-fs-hero: 44px;
+  /* plovoucí pilulková navigace (implementuje balíček L, tokeny zde) */
+  --rx-nav-bg: color-mix(in srgb, var(--rx-surface) 92%, transparent);
+  --rx-nav-radius: 99px;
+  --rx-nav-active-bg: var(--rx-brand);
+  --rx-nav-active-text: var(--rx-on-brand);
+  --rx-nav-text: var(--rx-muted);
+  --rx-glass: color-mix(in srgb, var(--rx-surface) 88%, transparent);
+  --rx-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --rx-shadow-sheet: 0 24px 80px rgba(0, 0, 0, 0.55);
+  /* z-index škála (balíček C): dock < FAB < sheet < overlay <
+     celoobrazovkové vrstvy (katalog/kouč/import) < dialog nad nimi < toast. */
+  --z-dock: 60;
+  --z-fab: 70;
+  --z-sheet: 1000;
+  --z-overlay: 1100;
+  --z-page: 10000;
+  --z-page-top: 10010;
+  --z-toast: 10100;
+  --rx-safe-top: calc(var(--sat) + 10px);
+  --rx-safe-bottom: var(--sab);
+
+  /* --- přemapování tokenů hlavního bundlu na Iron --- */
+  --bg: var(--rx-bg);
+  --bg-el: var(--rx-surface);
+  --surface: var(--rx-surface);
+  --surface-2: var(--rx-surface-2);
+  --surface-3: var(--rx-surface-3);
+  --surface-raised: var(--rx-surface-2);
+  --raised-line: rgba(242, 245, 248, 0.08);
+  --label: var(--rx-text);
+  --label-2: var(--rx-muted);
+  --label-3: var(--rx-faint);
+  --label-4: #87919e;
+  --label-dim: var(--rx-muted);
+  --sep: var(--rx-border);
+  --sep-op: #1c2129;
+  --orange: var(--rx-top);
+  --teal: var(--rx-backoff);
+  --purple: var(--rx-rp);
+  --red: var(--rx-danger);
+  --green: var(--rx-ok);
+  --yellow: var(--rx-pr);
+  --blue: #8fb4d9;
+  --grey: var(--rx-muted);
+  /* zbývající bundlové tokeny: bez přemapování by v nativních
+     obrazovkách zůstala tyrkysová (mint/teal) a cizí paleta */
+  --mint: var(--rx-ok);
+  --indigo: var(--rx-superset);
+  --pink: var(--rx-drop);
+  --brown: var(--rx-amber);
+  --frost: var(--rx-backoff);
+  --frost-soft: color-mix(in srgb, var(--rx-backoff) 16%, transparent);
+  --streak-ink: var(--rx-amber-ink);
+  --win-ink: var(--rx-ok-ink);
+  --gold-ink: var(--rx-pr-ink);
+  --green-ink: var(--rx-ok-ink);
+  --orange-ink: var(--rx-top-ink);
+  --red-ink: var(--rx-danger-ink);
+  --acc: var(--rx-brand);
+  --acc-2: #a8d62e;
+  --on-acc: var(--rx-on-brand);
+  --acc-soft: var(--rx-accent-soft);
+  --acc-line: var(--rx-accent-line);
+  --acc-ink: var(--rx-accent-ink);
+  --r-sm: var(--rx-r-sm);
+  --r: var(--rx-r-control);
+  --r-lg: var(--rx-r-card);
+  --r-xl: var(--rx-r-panel);
+  --r-card: var(--rx-r-card);
+  --pad: var(--rx-pad);
+  /* škála písma bundlu: footnote = rozhodovací text 15 px,
+     caption/caption2 = malý text 13 px (nikdy míň) */
+  --fs-caption2: 0.8125rem;
+  --fs-caption: 0.8125rem;
+  --fs-footnote: 0.9375rem;
+  --fs-subhead: 0.9375rem;
+  --fs-callout: 1rem;
+  --fs-body: 1.0625rem;
+  --fs-title3: 1.25rem;
+  --fs-title2: 1.5rem;
+  --fs-large: 2rem;
 }
 
-.repapex-quiz-fab {
-  position: fixed;
-  bottom: 84px;
-  left: 14px;
-  height: 40px;
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #f4f4f5;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  z-index: 40;
-  cursor: pointer;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Akcent uzamčený na limetkovou pro všechny varianty nastavení
+   bundlu (sky/teal/orange/…), jinak by se tyrkysová vrátila přes
+   volbu akcentu a aplikace by působila jako dvě. */
+:root[data-accent] {
+  --acc: var(--rx-brand);
+  --acc-2: #a8d62e;
+  --on-acc: var(--rx-on-brand);
+  --acc-ink: var(--rx-accent-ink);
 }
 
-.repapex-quiz-fab:active {
-  transform: scale(0.96);
+/* Světlý režim odvozený z téže palety. Limetková značka #C6F135
+   zůstává na primárních výplních s tmavým textem; akcent jako text
+   je tmavší limetková #4D7C0F a ink varianta ještě tmavší, aby
+   text čipů na tónovaném pozadí držel kontrast ≥ 4,5:1. */
+:root[data-theme="light"] {
+  --rx-bg: #f4f6f3;
+  --rx-surface: #ffffff;
+  --rx-surface-2: #eef1ea;
+  --rx-surface-3: #e0e6da;
+  --rx-text: #171d12;
+  --rx-muted: #47523f;
+  --rx-faint: #52604a;
+  --rx-accent: #4d7c0f;
+  --rx-accent-ink: #3f660b;
+  --rx-on-accent: #ffffff;
+  --rx-border: #d8ded2;
+  --rx-border-strong: #aebba4;
+  --rx-top: #a85200;
+  --rx-backoff: #2f5d85;
+  --rx-rp: #7d2ba8;
+  --rx-pr: #b8912a;
+  --rx-drop: #a8321f;
+  --rx-superset: #4338ca;
+  --rx-danger: #b3261e;
+  --rx-ok: #2e6b34;
+  --rx-amber: #8a5a00;
+  --rx-top-ink: #8f4500;
+  --rx-backoff-ink: #264e70;
+  --rx-rp-ink: #7d2ba8;
+  --rx-pr-ink: #6e5200;
+  --rx-drop-ink: #93290f;
+  --rx-superset-ink: #3730a3;
+  --rx-warn-ink: #9e1b14;
+  --rx-danger-ink: #9e1b14;
+  --rx-ok-ink: #275c2c;
+  --rx-amber-ink: #7a4e00;
+  --rx-shadow-float: 0 12px 32px rgba(22, 32, 43, 0.18);
+  --rx-shadow-sheet: 0 24px 80px rgba(22, 32, 43, 0.25);
+  --bg: var(--rx-bg);
+  --bg-el: var(--rx-bg);
+  --surface: var(--rx-surface);
+  --surface-2: var(--rx-surface-2);
+  --surface-3: var(--rx-surface-3);
+  --surface-raised: var(--rx-surface);
+  --raised-line: rgba(22, 32, 43, 0.08);
+  --label: var(--rx-text);
+  --label-2: var(--rx-muted);
+  --label-3: var(--rx-faint);
+  --label-4: #5f6d55;
+  --label-dim: var(--rx-muted);
+  --sep: var(--rx-border);
+  --sep-op: #e6eae1;
+  --orange: var(--rx-top);
+  --teal: var(--rx-backoff);
+  --purple: var(--rx-rp);
+  --red: var(--rx-danger);
+  --mint: var(--rx-ok);
+  --indigo: var(--rx-superset);
+  --pink: var(--rx-drop);
+  --brown: var(--rx-amber);
+  --grey: var(--rx-muted);
+  --frost: var(--rx-backoff);
+  --frost-soft: color-mix(in srgb, var(--rx-backoff) 14%, transparent);
+  --streak-ink: var(--rx-amber-ink);
+  --win-ink: var(--rx-ok-ink);
+  --gold-ink: var(--rx-pr-ink);
+  --green-ink: var(--rx-ok-ink);
+  --orange-ink: var(--rx-top-ink);
+  --red-ink: var(--rx-danger-ink);
+  --blue: #2f5d85;
+  --green: var(--rx-ok);
+  --yellow: #6e5200;
+  --acc-2: #3f660b;
+  --acc: var(--rx-accent);
+  --on-acc: var(--rx-on-accent);
+  --acc-ink: var(--rx-accent-ink);
+}
+:root[data-theme="light"][data-accent] {
+  --acc: var(--rx-accent);
+  --acc-2: #3f660b;
+  --on-acc: var(--rx-on-accent);
+  --acc-ink: var(--rx-accent-ink);
 }
 
 /* ==========================================================================
-   Globalni sjednoceni externich modulu ("Moje treninky" + "PDF plany")
+   Komponenty
    ========================================================================== */
-.rx-unified-fab {
-  bottom: 76px !important;
-  right: 12px !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  padding: 0 13px !important;
-  border-radius: 10px !important;
-  background: var(--rx-surface) !important;
-  border: 1px solid var(--rx-border-strong) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
-  color: var(--rx-text) !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  z-index: 45 !important;
+
+/* --- Sheet / panel: jediný overlay vzor --- */
+.rx-sheet,
+.rx-panel {
+  background: var(--rx-bg);
+  color: var(--rx-text);
+  border: 0;
+  border-radius: var(--rx-r-panel);
+  box-shadow: var(--rx-shadow-sheet);
+  font-family: inherit;
+  font-size: var(--fs-subhead);
+}
+.rx-sheet > header,
+.rx-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--rx-border);
+}
+.rx-sheet h1,
+.rx-panel h1 {
+  font-size: var(--fs-title3);
+  line-height: var(--lh-title);
+  margin: 0;
+}
+.rx-close {
+  width: var(--rx-touch);
+  height: var(--rx-touch);
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
+  border-radius: var(--rx-r-chip);
+  border: 0;
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font-size: var(--fs-callout);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-/* Okna doplňků (plány, Moje tréninky) ve stejném jazyce jako panel „Plány“:
-   vysouvací panel se zaoblením 28 px, hlavička bez lišty, pilulková tlačítka, karty #2c2c2e / 18 px,
-   segmentový přepínač, jeden zelený akcent s černým textem. */
-.rx-unified-overlay {
-  background: rgba(0, 0, 0, 0.55) !important;
-  padding: calc(var(--rx-safe-top, env(safe-area-inset-top, 0px)) + 18px) 0 0 !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: flex-end !important;
-  justify-content: center !important;
-  color: #fff !important;
+/* --- Tlačítka --- */
+.rx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--rx-touch);
+  padding: 0 14px;
+  border-radius: var(--rx-r-control);
+  border: 0;
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font-family: inherit;
+  font-size: var(--fs-subhead);
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
 }
-.rx-unified-overlay > section {
-  width: 100% !important;
-  max-width: 560px !important;
-  height: 100% !important;
-  max-height: none !important;
-  margin: 0 !important;
-  background: #1c1c1e !important;
-  border: 0 !important;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 28px 28px 0 0 !important;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5) !important;
-  color: #fff !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
+.rx-btn:active { transform: scale(var(--press-scale)); }
+.rx-btn--primary,
+.rx-btn.is-primary {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
+  font-weight: 700;
 }
-.rx-unified-overlay > section > header,
-.rx-pdf-topbar {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin: 0 !important;
-  padding: 22px 16px 10px !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+.rx-btn--ghost { background: transparent; border-color: transparent; color: var(--rx-accent-ink); }
+.rx-btn--danger { background: color-mix(in srgb, var(--rx-danger) 16%, transparent); border-color: color-mix(in srgb, var(--rx-danger) 45%, transparent); color: var(--rx-danger-ink); }
+.rx-btn.is-done {
+  background: color-mix(in srgb, var(--rx-ok) 20%, transparent);
+  border-color: color-mix(in srgb, var(--rx-ok) 45%, transparent);
+  color: var(--rx-ok-ink);
 }
-.rx-unified-overlay > section > header::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  width: 38px;
-  height: 5px;
-  margin-left: -19px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.25);
-}
-.rx-unified-overlay > section > header h1 {
-  flex: 1 !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  font-size: 20px !important;
-  line-height: 1.25 !important;
-  font-weight: 800 !important;
-  color: #fff !important;
-  text-align: left !important;
-}
-.rx-unified-overlay > section > header button {
-  min-height: 36px !important;
-  height: auto !important;
-  padding: 0 14px !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  font-size: 15px !important;
-}
-.rx-unified-overlay > section > header .th-close { width: 36px !important; padding: 0 !important; font-size: 20px !important; }
+.rx-btn--sm { min-height: 44px; padding: 0 10px; font-size: var(--fs-footnote); border-radius: var(--rx-r-sm); }
 
-.rx-unified-overlay article,
-.rx-unified-overlay li,
-.rx-unified-overlay .ogp-preview-exercise,
-.rx-unified-overlay [class*="card"]:not(button),
-.rx-unified-overlay section section {
-  background: #2c2c2e !important;
-  border: 0 !important;
-  border-radius: 18px !important;
-  box-shadow: none !important;
-  color: #fff !important;
+/* --- Karta a karta cviku --- */
+.rx-card {
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-border);
+  border-radius: var(--rx-r-card);
+  padding: var(--rx-pad);
 }
-.rx-unified-overlay li li,
-.rx-unified-overlay article li { background: rgba(255, 255, 255, 0.06) !important; border-radius: 12px !important; }
+.rx-exercise { display: flex; flex-direction: column; gap: 4px; }
+.rx-exercise__name { font-size: var(--fs-subhead); font-weight: 600; color: var(--rx-text); }
+.rx-exercise__info { font-size: var(--fs-footnote); color: var(--rx-muted); }
+.rx-exercise__muscle { font-size: var(--fs-footnote); color: var(--rx-muted); }
+.rx-exercise__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
-.rx-unified-overlay input,
-.rx-unified-overlay select,
-.rx-unified-overlay textarea {
-  background: #2c2c2e !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 12px !important;
-  color: #fff !important;
-  min-height: 44px !important;
+/* --- Štítky technik: jedna geometrie, sémantické barvy --- */
+.rx-chip,
+.rx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--rx-r-chip);
+  border: 0;
+  background: var(--rx-surface-2);
+  color: var(--rx-muted);
+  font-size: var(--fs-footnote);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rx-chip--top, .rx-badge.is-top {
+  background: color-mix(in srgb, var(--rx-top) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-top-ink);
+}
+.rx-chip--backoff, .rx-badge.is-bo {
+  background: color-mix(in srgb, var(--rx-backoff) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-backoff-ink);
+}
+.rx-chip--rp, .rx-badge.is-rp {
+  background: color-mix(in srgb, var(--rx-rp) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-rp-ink);
+}
+.rx-chip--dp, .rx-badge.is-straight {
+  background: var(--rx-accent-soft);
+  border-color: var(--rx-accent-line);
+  color: var(--rx-accent-ink);
+}
+.rx-chip--pr, .rx-badge.is-pr {
+  background: var(--rx-pr);
+  border-color: var(--rx-pr);
+  color: var(--rx-on-pr);
+}
+.rx-chip--warn {
+  background: color-mix(in srgb, var(--rx-warn) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-warn-ink);
 }
 
-.rx-unified-overlay button {
-  min-height: 44px !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
+/* --- Řádek série: minule vedle dnes, PR zlatý stav --- */
+.rx-setrow {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr auto var(--rx-touch);
+  align-items: center;
+  gap: var(--rx-gap);
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--rx-r-control);
+  font-variant-numeric: tabular-nums;
 }
-.rx-unified-overlay button.rx-primary-btn,
-.rx-unified-overlay button.ogp-primary {
-  background: var(--rx-accent, #30d158) !important;
-  color: #000 !important;
-  font-weight: 700 !important;
+.rx-setrow__n {
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--rx-r-chip);
+  background: var(--rx-surface-2);
+  color: var(--rx-muted);
+  font-size: var(--fs-caption);
+  font-weight: 700;
 }
-.rx-unified-overlay details > summary { cursor: pointer; color: #fff; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.rx-setrow__prev { color: var(--rx-muted); font-size: var(--fs-footnote); white-space: nowrap; }
+.rx-setrow__today { color: var(--rx-text); font-size: var(--fs-body); font-weight: 600; white-space: nowrap; }
+.rx-setrow__rir { color: var(--rx-muted); font-size: var(--fs-footnote); white-space: nowrap; }
+.rx-setrow__done {
+  width: var(--rx-touch); height: var(--rx-touch);
+  border-radius: var(--rx-r-chip);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface-2);
+  color: var(--rx-accent);
+  cursor: pointer;
+}
+.rx-setrow.is-done { opacity: 0.55; }
+.rx-setrow.is-done .rx-setrow__n { background: var(--rx-accent); color: var(--rx-on-accent); }
+.rx-setrow.is-pr {
+  border-color: var(--rx-pr);
+  background: color-mix(in srgb, var(--rx-pr) 10%, transparent);
+  opacity: 1;
+}
+.rx-setrow.is-pr .rx-setrow__today { color: var(--rx-pr-ink); }
 
-/* Back-off volba jako segmentový přepínač. */
-.rx-unified-overlay .ogp-backoff-bar {
-  margin: 0 16px 8px !important;
-  padding: 10px 12px !important;
-  background: #2c2c2e !important;
-  border: 0 !important;
-  border-radius: 18px !important;
-  gap: 6px !important;
+/* Nativní řádky sérií hlavního bundlu: stejný jazyk (tabulková čísla,
+   dostatečné dotykové cíle, PR stav přes .is-pr, pokud ho vrstva přidá). */
+.setrow { font-variant-numeric: tabular-nums; }
+.setrow .stp .num,
+.setrow .effcell-stp .val { font-variant-numeric: tabular-nums; }
+.setrow.is-pr {
+  outline: 1.5px solid var(--rx-pr);
+  outline-offset: 2px;
+  border-radius: var(--rx-r-control);
+  background: color-mix(in srgb, var(--rx-pr) 8%, transparent);
 }
-.rx-unified-overlay .ogp-backoff-bar button { min-height: 36px !important; padding: 0 12px !important; }
+.setrow.is-pr .stp .num { color: var(--rx-pr-ink); }
+.setrow .setgo { width: 44px; height: 44px; }
 
-.rx-unified-tabs {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 2px !important;
-  margin: 0 16px 8px !important;
-  padding: 2px !important;
-  background: rgba(118, 118, 128, 0.24) !important;
-  border: 0 !important;
-  border-radius: 10px !important;
+/* --- Doporučení série: inline panel pod názvem cviku (ne plovoucí) --- */
+#repapex-core-layer { display: none; }
+.rx-inline-coach {
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-border-strong);
+  border-left: 3px solid var(--rx-accent);
+  border-radius: var(--rx-r-card);
+  color: var(--rx-text);
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
 }
-.rx-unified-tabs button {
-  min-height: 32px !important;
-  height: 32px !important;
-  background: transparent !important;
-  border-radius: 8px !important;
-  color: #fff !important;
-  font-size: 14px !important;
+.rx-inline-coach.is-top { border-left-color: var(--rx-top-ink); }
+.rx-inline-coach.is-bo { border-left-color: var(--rx-backoff-ink); }
+.rx-inline-coach.is-rp { border-left-color: var(--rx-rp-ink); }
+.rx-inline-coach.is-straight { border-left-color: var(--rx-accent); }
+.rx-inline-coach-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rx-inline-coach-row .rx-val {
+  font-size: var(--fs-title3);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.rx-inline-coach-row .rx-btn { margin-left: auto; }
+.rx-inline-coach-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.rx-chip.is-top {
+  background: color-mix(in srgb, var(--rx-top) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-top-ink);
+}
+.rx-chip.is-bo {
+  background: color-mix(in srgb, var(--rx-backoff) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-backoff-ink);
+}
+.rx-chip.is-rp {
+  background: color-mix(in srgb, var(--rx-rp) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-rp-ink);
+}
+.rx-chip.is-straight {
+  background: var(--rx-accent-soft);
+  border-color: var(--rx-accent-line);
+  color: var(--rx-accent-ink);
+}
+.rx-chip.is-warm {
+  background: var(--rx-surface-2);
+  border-color: var(--rx-border);
+  color: var(--rx-muted);
+}
+.rx-inline-coach-hint {
+  margin-top: 8px;
+  font-size: var(--fs-footnote);
+  line-height: 1.45;
+  color: var(--rx-muted);
+}
+
+/* --- Mikro-pauza / pauza po rest-pause (odpočet v kartě cviku) --- */
+.rx-micro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--rx-rp) 45%, transparent);
+  border-radius: var(--rx-r-control);
+  background: color-mix(in srgb, var(--rx-rp) 10%, transparent);
+  color: var(--rx-text);
+}
+.rx-micro-label {
+  font-size: var(--fs-footnote);
+  font-weight: 700;
+  color: var(--rx-rp-ink);
+  white-space: nowrap;
+}
+.rx-micro-time {
+  font-size: var(--fs-body, 15px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+}
+.rx-micro-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--rx-r-chip);
+  background: color-mix(in srgb, var(--rx-rp) 18%, transparent);
+  overflow: hidden;
+}
+.rx-micro-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--rx-rp);
+  transition: width 0.25s linear;
+}
+.rx-micro.is-done {
+  border-color: color-mix(in srgb, var(--rx-ok) 55%, transparent);
+  background: color-mix(in srgb, var(--rx-ok) 12%, transparent);
+}
+.rx-micro.is-done .rx-micro-label { color: var(--rx-ok-ink); }
+.rx-micro.is-done .rx-micro-bar-fill { background: var(--rx-ok); }
+
+/* --- Balíček A: připravenost, autoregulace, chytrá pauza --- */
+.rx-ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.rx-chip.is-ready-full {
+  background: color-mix(in srgb, var(--rx-ready-full) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-ready-full);
+}
+.rx-chip.is-ready-normal {
+  background: color-mix(in srgb, var(--rx-ready-normal) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-ready-normal);
+}
+.rx-chip.is-ready-light {
+  background: color-mix(in srgb, var(--rx-ready-light) 16%, transparent);
+  border-color: transparent;
+  color: var(--rx-ready-light);
+}
+.rx-chip.is-ready-unknown {
+  background: var(--rx-surface-2);
+  border-color: var(--rx-border);
+  color: var(--rx-muted);
+}
+.rx-ready-reason {
+  font-size: var(--fs-footnote);
+  color: var(--rx-muted);
+}
+.rx-autoreg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--rx-accent-line);
+  border-radius: var(--rx-r-control);
+  background: var(--rx-accent-soft);
+}
+.rx-autoreg-txt {
+  font-size: var(--fs-footnote);
+  font-weight: 700;
+  color: var(--rx-text);
+}
+.rx-micro.is-smart {
+  border-color: color-mix(in srgb, var(--rx-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--rx-accent) 10%, transparent);
+}
+.rx-micro.is-smart .rx-micro-label {
+  color: var(--rx-accent-ink);
+  white-space: normal;
+}
+.rx-micro.is-smart .rx-micro-bar { background: color-mix(in srgb, var(--rx-accent) 18%, transparent); }
+.rx-micro.is-smart .rx-micro-bar-fill { background: var(--rx-accent); }
+
+/* --- Silnější rozdělovač mezi zahřívacími a pracovními sériemi --- */
+.setrow.rx-work-start {
+  border-top: 3px solid var(--rx-accent);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+/* --- Rest-pause mini-řádky v kartě sérií --- */
+.setrow.rx-rp-row,
+.rx-rp-row {
+  position: relative;
+  border-left: 3px solid var(--rx-rp);
+  background: color-mix(in srgb, var(--rx-rp) 7%, transparent);
+}
+.rx-rp-row::before {
+  content: attr(data-rp-label);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-right: 6px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid color-mix(in srgb, var(--rx-rp) 45%, transparent);
+  background: color-mix(in srgb, var(--rx-rp) 16%, transparent);
+  color: var(--rx-rp-ink);
+  font-size: var(--fs-caption2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.rx-dock-bar,
+.rx-restbar {
+  pointer-events: auto;
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-border-strong);
+  border-radius: var(--rx-r-card);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  color: var(--rx-text);
+  overflow: hidden;
+}
+html[data-repapex-glass="on"] .rx-dock-bar,
+html[data-repapex-glass="on"] .rx-restbar {
+  background: var(--rx-glass);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+.rx-hud-row,
+.rx-restbar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: var(--fs-footnote);
+}
+.rx-hud-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rx-val { font-weight: 700; color: var(--rx-text); font-variant-numeric: tabular-nums; }
+.rx-muted { color: var(--rx-muted); font-size: var(--fs-footnote); }
+.rx-restbar__timer { font-size: var(--fs-callout); font-weight: 700; color: var(--rx-accent-ink); font-variant-numeric: tabular-nums; }
+.rx-restbar__rp { color: var(--rx-rp-ink); font-weight: 700; }
+.rx-hint { font-size: var(--fs-footnote); color: var(--rx-muted); }
+.rx-hint b { color: var(--rx-accent-ink); }
+
+/* Coach HUD z opengym-programs: stejný pruh, stejné pilulky */
+#ogp-coach-hud,
+.ogp-coach-hud {
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-border-strong);
+  border-radius: var(--rx-r-card);
+  color: var(--rx-text);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.ogp-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface-2);
+  color: var(--rx-muted);
+  font-size: var(--fs-footnote);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Sjednocení existujících vrstev (mapování na komponenty výše)
+   ========================================================================== */
+
+/* Panely všech vrstev = sheet */
+.th-panel, .ai-panel, .ogp-panel, .oga-panel, .rg-panel, .ox-panel,
+.og-double-dialog, .ogp-appearance-panel {
+  background: var(--rx-bg);
+  color: var(--rx-text);
+  border: 1px solid var(--rx-border);
+  border-radius: var(--rx-r-panel);
+  font-family: inherit;
+}
+.th-close, .ai-panel header button, .ogp-panel > header button,
+.oga-panel .oga-close, .rg-panel .rg-close, .ox-panel > header > button {
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
+}
+
+/* Primární tlačítka všech vrstev = rx-btn--primary */
+.th-primary, .oga-primary, .ogp-primary, .rg-primary, .rx-primary-btn,
+.ogp-panel .ogp-primary, .rg-panel .rg-primary {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
+  font-weight: 700;
+  min-height: var(--rx-touch);
+  border-radius: var(--rx-r-control);
+}
+.th-button, .oga-actions button, .rg-text-button {
+  min-height: var(--rx-touch);
+  border-radius: var(--rx-r-control);
+  font-family: inherit;
+}
+
+/* Vstupy ve vlastních vrstvách */
+.th-panel input, .th-panel select, .th-panel textarea,
+.ai-panel input, .ai-panel select, .ai-panel textarea,
+.ogp-panel input, .ogp-panel select, .ogp-panel textarea,
+.oga-panel input, .oga-panel select, .oga-panel textarea,
+.rg-panel input, .rg-panel select, .rg-panel textarea,
+.ox-panel input, .ox-panel select, .ox-panel textarea {
+  background: var(--rx-surface-2);
+  border: 1px solid var(--rx-border-strong);
+  border-radius: var(--rx-r-control);
+  color: var(--rx-text);
+  font-family: inherit;
+  font-size: var(--fs-subhead);
+  min-height: var(--rx-touch);
+}
+
+/* Overlaye na společné škále */
+.th-overlay, .ai-overlay, .oga-overlay, .rg-overlay, .ox-overlay,
+.og-double-overlay { z-index: var(--z-overlay); }
+.ogp-overlay { z-index: var(--z-page); }
+.ogp-appearance-overlay { z-index: var(--z-page-top); }
+
+/* Segmentované taby a kalendář (hub + sjednocené třídy z hud.js) */
+.rx-unified-tabs, .th-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 3px;
+  background: var(--rx-surface-2);
+  border: 1px solid var(--rx-border);
+  border-radius: var(--rx-r-control);
+}
+.rx-unified-tabs button, .th-tab {
+  background: transparent;
+  border: none;
+  border-radius: var(--rx-r-sm);
+  color: var(--rx-muted);
+  min-height: var(--rx-touch);
+  font-family: inherit;
+  font-size: var(--fs-footnote);
+  font-weight: 600;
+  cursor: pointer;
 }
 .rx-unified-tabs button[aria-selected="true"],
 .rx-unified-tabs button.active,
-.rx-unified-tabs button.is-active { background: #636366 !important; }
-
-.rx-unified-cal { background: #2c2c2e !important; border: 0 !important; border-radius: 18px !important; padding: 8px !important; gap: 4px !important; }
-.rx-unified-cal button { min-height: 36px !important; background: transparent !important; border: 1px solid transparent !important; border-radius: 999px !important; }
-.rx-unified-cal button[style*="border"],
-.rx-unified-cal button.active,
-.rx-unified-cal button.selected { background: rgba(48, 209, 88, 0.18) !important; border-color: rgba(48, 209, 88, 0.6) !important; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .rx-unified-overlay > section { animation: rx-sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  @keyframes rx-sheet-in { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+.rx-unified-tabs button.is-active,
+.th-tab[aria-selected="true"] {
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
 }
-
-/* ==========================================================================
-   Smart Split Quiz & Exercise Pattern Builder Overlay
-   ========================================================================== */
-.repapex-split-modal {
-  position: fixed;
-  inset: 0;
-  background: #000000;
-  color: #f4f4f5;
-  z-index: 10000;
-  display: flex;
-  flex-direction: column;
+.rx-unified-cal, .th-calendar {
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-border);
+  border-radius: var(--rx-r-card);
+  padding: 8px;
+}
+.rx-unified-cal button, .th-day {
+  border-radius: var(--rx-r-sm);
+  min-height: var(--rx-touch);
+  font-family: inherit;
   font-variant-numeric: tabular-nums;
-  overflow: hidden;
 }
-
-.repapex-split-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: calc(max(env(safe-area-inset-top, 0px), 36px) + 12px) 16px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  flex-shrink: 0;
-}
-
-.repapex-split-progtrack {
-  flex: 1;
-  height: 5px;
-  border-radius: 999px;
-  background: #18181b;
-  overflow: hidden;
-}
-
-.repapex-split-progfill {
-  height: 100%;
-  background: #30d158;
-  border-radius: 999px;
-  transition: width 220ms ease;
-}
-
-.repapex-split-iconbtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #141416;
-  color: #f4f4f5;
-  font-size: 14px;
+.rx-unified-cal button.active, .rx-unified-cal button.selected,
+.th-day.th-selected {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
   font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
 }
+.th-day.th-has-workout::after, .th-day.th-has-plan::after { background: var(--rx-accent); }
 
-.repapex-split-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 18px 16px 104px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.repapex-split-qtitle {
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.repapex-split-qsub {
-  font-size: 13px;
-  color: #a1a1aa;
-  margin-top: -6px;
-}
-
-.repapex-split-opt {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 54px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #f4f4f5;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background 140ms ease;
-}
-
-.repapex-split-opt:active {
-  transform: scale(0.98);
-}
-
-.repapex-split-opt.is-picked {
-  background: rgba(48, 209, 88, 0.16);
-  border-color: rgba(48, 209, 88, 0.65);
-  color: #ffffff;
-}
-
-.repapex-split-radio {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.repapex-split-opt.is-picked .repapex-split-radio {
-  border-color: #30d158;
-}
-
-.repapex-split-opt.is-picked .repapex-split-radio::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #30d158;
-}
-
-.repapex-split-card {
-  padding: 14px;
-  border-radius: 16px;
-  background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.repapex-split-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.repapex-split-tag {
-  padding: 4px 8px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  background: rgba(48, 209, 88, 0.16);
-  border: 1px solid rgba(48, 209, 88, 0.35);
-  color: #7ee2a0;
-}
-
-.repapex-split-tag.is-neutral {
-  background: #1f1f23;
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #d4d4d8;
-}
-
-.repapex-split-slot {
-  padding: 11px 12px;
-  border-radius: 13px;
-  background: #111113;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.repapex-split-slot-hdr {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #a1a1aa;
-}
-
-.repapex-split-exchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.repapex-split-exchip {
-  min-height: 34px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  background: #18181b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.repapex-split-exchip.is-active {
-  background: rgba(48, 209, 88, 0.18);
-  border-color: #30d158;
-  color: #ffffff;
-}
-
-.repapex-split-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 12px 16px calc(max(env(safe-area-inset-bottom, 0px), 16px) + 14px);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 28%);
-  display: flex;
-  gap: 8px;
-  z-index: 10001;
-}
-
-.repapex-split-cta {
-  flex: 1;
-  height: 48px;
-  border-radius: 14px;
-  border: none;
-  background: #30d158;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 130ms ease, opacity 140ms ease;
-}
-
-.repapex-split-cta:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.repapex-split-cta:not(:disabled):active {
-  transform: scale(0.98);
-}
-
-/* ---- Coach HUD uvnitř karty cviku ----
-   Rozhodnutí (design): HUD je součást nativní karty, ne plovoucí panel. Sedí mezi „Plán: …“
-   a řádkem s žárovkou, protože čte stejná data (plán, minulý výkon) a odpovídá na otázku
-   „kolik dnes naložit“. Přebírá typografii a barvy aplikace (systémové písmo, #1c1c1e karty,
-   zelená #30d158 jako tlačítko „Přidat sérii“) – žádné štítky s proloženými verzálkami,
-   žádné přechody ani záře. Čísla tabulárně, popisky tlumeně, jediná akce = „Použít“. */
-.repapex-hud {
-  margin: 8px 0 2px;
-  border-radius: 12px;
-  background: rgba(118, 118, 128, 0.12);
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-}
-.repapex-hud-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 8px 8px 12px;
-}
-.repapex-hud-toggle {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 14px;
-  row-gap: 1px;
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  justify-content: start;
-}
-.repapex-hud-label { font-size: 12px; color: rgba(235, 235, 245, 0.6); }
-.repapex-hud-val { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
-.repapex-hud-val small { font-size: 13px; font-weight: 500; color: rgba(235, 235, 245, 0.6); }
-.repapex-hud-more { grid-column: 1 / -1; font-size: 12px; color: rgba(235, 235, 245, 0.45); margin-top: 3px; }
-.repapex-hud-apply {
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 10px;
-  background: rgba(48, 209, 88, 0.16);
-  color: #30d158;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.repapex-hud-apply:active { transform: scale(0.97); }
-.repapex-hud-apply.is-done { background: rgba(118, 118, 128, 0.24); color: rgba(235, 235, 245, 0.6); }
-.repapex-hud-toggle:focus-visible, .repapex-hud-apply:focus-visible { outline: 2px solid #30d158; outline-offset: 2px; border-radius: 8px; }
-.repapex-hud-drawer {
-  padding: 0 12px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: rgba(235, 235, 245, 0.8);
-}
-.repapex-hud-drawer[hidden] { display: none; }
-.repapex-hud-drawer b { color: #fff; font-weight: 600; }
-.repapex-hud-cue { color: rgba(235, 235, 245, 0.6); }
-@media (prefers-reduced-motion: reduce) { .repapex-hud-apply:active { transform: none; } }
-
-/* ---- v2: Rychlý start programu na obrazovce Spustit trénink ---- */
-.repapex-pl { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; font-variant-numeric: tabular-nums; }
-.repapex-pl-hdr { font-size: 12px; font-weight: 700; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 4px; }
-.repapex-pl-card { border-radius: 14px; background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
-.repapex-pl-card.is-active { border-color: rgba(48, 209, 88, 0.45); }
-.repapex-pl-head {
-  all: unset;
+/* Overlaye z hud.js heuristiky: jen bezpečný horní okraj, žádné přebarvování.
+   Vzhled si nesou tokenizované vrstvy samy. */
+.rx-unified-overlay {
+  padding-top: var(--rx-safe-top);
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 12px 14px;
-  cursor: pointer;
-  color: #f4f4f5;
 }
-.repapex-pl-head:focus-visible { outline: 2px solid #30d158; outline-offset: -2px; }
-.repapex-pl-head span:first-child, .repapex-pl-day span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.repapex-pl-head strong { font-size: 14.5px; }
-.repapex-pl-card small { font-size: 12px; color: #a1a1aa; font-weight: 400; }
-.repapex-pl-days { display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-.repapex-pl-days[hidden] { display: none; }
-.repapex-pl-day { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; color: #f4f4f5; font-size: 13.5px; }
-.repapex-pl-day + .repapex-pl-day { border-top: 1px solid rgba(255, 255, 255, 0.05); }
-.repapex-pl-day.is-next { background: rgba(48, 209, 88, 0.07); }
-.repapex-pl-start {
-  flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(48, 209, 88, 0.4);
-  background: rgba(48, 209, 88, 0.12);
-  color: #7ee2a0;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.repapex-pl-day.is-next .repapex-pl-start { background: #30d158; color: #fff; border-color: #30d158; }
-
-/* ---- v2: Najdi split – doplňky ---- */
-.repapex-split-step { font-size: 12px; color: #a1a1aa; font-weight: 600; }
-.repapex-split-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.repapex-split-title { font-size: 13px; font-weight: 700; color: #fff; }
-.repapex-split-name { font-size: 19px; font-weight: 800; color: #fff; }
-.repapex-split-sched { font-size: 12.5px; color: #d4d4d8; line-height: 1.4; }
-.repapex-split-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #a1a1aa; }
-.repapex-split-volume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.repapex-split-volume > div { padding: 8px; border-radius: 10px; background: #111113; border: 1px solid rgba(255, 255, 255, 0.07); display: flex; justify-content: space-between; font-size: 12px; color: #a1a1aa; }
-.repapex-split-volume strong { color: #fff; }
-.repapex-split-volume > .is-low strong { color: #fbbf24; }
-.repapex-split-volume > .is-high strong { color: #f87171; }
-.repapex-split-hint { font-size: 11.5px; color: #71717a; }
-.repapex-split-dayname { font-size: 15px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; }
-.repapex-split-dayname span { color: #a1a1aa; font-weight: 600; font-size: 12px; }
-.repapex-split-sets { color: #7ee2a0; white-space: nowrap; }
-.repapex-split-check { display: flex; gap: 10px; align-items: flex-start; padding: 4px 2px 8px; font-size: 13px; color: #d4d4d8; line-height: 1.4; }
-.repapex-split-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: #30d158; flex-shrink: 0; }
-.repapex-split-opt:focus-visible, .repapex-split-exchip:focus-visible, .repapex-split-cta:focus-visible, .repapex-split-iconbtn:focus-visible { outline: 2px solid #30d158; outline-offset: 2px; }
-body.repapex-modal-open { overflow: hidden; }
-
-/* ---- v2: Toast ---- */
-.repapex-toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  transform: translate(-50%, 12px);
-  max-width: min(92vw, 420px);
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: #1f2937;
-  color: #f9fafb;
-  font-size: 13.5px;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 2147483001;
-}
-.repapex-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.repapex-toast.is-error { background: #7f1d1d; }
-
-/* ---- v2: plovoucí tlačítka nepřekrývají trénink, onboarding ani dialogy ---- */
-.repapex-quiz-fab[hidden] { display: none !important; }
-body.repapex-not-ready .th-launch,
-body.repapex-route-workout .th-launch,
-body.repapex-modal-open .th-launch,
-body.repapex-modal-open .repapex-quiz-fab { display: none !important; }
-
-@media (prefers-reduced-motion: reduce) {
-  .repapex-toast, .repapex-hud-apply, .repapex-pl-start { transition: none !important; }
-}
-
-.repapex-pl-head > span:last-child { font-size: 11px; color: #a1a1aa; flex-shrink: 0; }
-
-/* Místo pod obsahem, aby plovoucí tlačítka nezakrývala poslední kartu stránky. */
-body.repapex-fab-visible #root [data-path="/home"],
-body.repapex-fab-visible #root [data-path="/plan"] { padding-bottom: 60px; }
-.repapex-hud-empty { font-size: 13px; line-height: 1.4; color: rgba(235, 235, 245, 0.6); padding: 2px 4px 2px 0; }
-
-/* ==========================================================================
-   RepApex v2 · Vzhled „Glass“
-   Rozhodnutí:
-   - Sklo (rozmazání + sytost + světlá hrana) JEN na ovládací vrstvě, která plave nad obsahem:
-     spodní lišta, hlavička tréninku, plovoucí tlačítka, vysouvací panely, toasty.
-     Obsah (karty, seznamy, série) zůstává plný – sklo na skle a sklo na kartách nepoužíváme.
-   - Zaoblení: ovládání = pilulky (999px), karty 20px, tlačítka 14px, panely 28px nahoře.
-   - Jeden akcent: zelená aplikace #30d158, text na ní černý (kontrast 11:1; bílý by měl ~2:1).
-   - Pozadí: jemná zelená/modrá záře, ať má sklo co lámat; nic dalšího se nepřidává.
-   - Text na skle vždy plně bílý; hierarchie velikostí a tloušťkou písma.
-   - Omezená průhlednost / vypnuté sklo v nastavení → plné plochy.
-   ========================================================================== */
-:root {
-  --rx-accent: #30d158;
-  --rx-on-accent: #000;
-  --rx-glass-bg: rgba(30, 30, 34, 0.58);
-  --rx-glass-edge: rgba(255, 255, 255, 0.14);
-  --rx-glass-hi: rgba(255, 255, 255, 0.10);
-  --rx-glass-blur: blur(22px) saturate(170%);
-  --rx-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --r-card: 20px;
-  --r: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
-}
-
-/* Pozadí s jemnou září (obsahová vrstva, pevná – neroluje). */
-html[data-repapex-glass="on"] body {
-  background:
-    radial-gradient(60vmax 45vmax at 100% -5%, rgba(48, 209, 88, 0.10), transparent 60%),
-    radial-gradient(55vmax 45vmax at -10% 105%, rgba(10, 132, 255, 0.09), transparent 60%),
-    #000;
-  background-attachment: fixed;
-}
-
-/* Karty: plné, zaoblenější, vlasová linka místo stínu. */
-#root .card { border-radius: var(--r-card); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.07); }
-#root .btn { border-radius: var(--r); }
-.repapex-hud { border-radius: 16px; }
-
-/* --- Ovládací vrstva: sklo --- */
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-repapex-glass="on"] #tabbar,
-  html[data-repapex-glass="on"] .narrow > .hdr,
-  html[data-repapex-glass="on"] .sheet,
-  html[data-repapex-glass="on"] .rx-unified-fab,
-  html[data-repapex-glass="on"] .repapex-quiz-fab,
-  html[data-repapex-glass="on"] .repapex-toast {
-    background: var(--rx-glass-bg) !important;
-    -webkit-backdrop-filter: var(--rx-glass-blur);
-    backdrop-filter: var(--rx-glass-blur);
-    border: 0.5px solid var(--rx-glass-edge) !important;
-    box-shadow: inset 0 1px 0 var(--rx-glass-hi), var(--rx-glass-shadow) !important;
-  }
-
-  /* Spodní lišta jako plovoucí pilulka. */
-  html[data-repapex-glass="on"] #tabbar {
-    left: 12px !important;
-    right: 12px !important;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
-    border-radius: 999px;
-    padding: 6px 6px 6px !important;
-  }
-  html[data-repapex-glass="on"] #tabbar button.on { color: #fff; }
-  html[data-repapex-glass="on"] #tabbar button.start > :first-child {
-    box-shadow: 0 6px 18px rgba(48, 209, 88, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-  /* Místo pod obsahem kvůli odsazené liště. */
-  html[data-repapex-glass="on"] body:not(.no-tabbar) #root .narrow { padding-bottom: 18px; }
-
-  html[data-repapex-glass="on"] .narrow > .hdr { border-radius: 22px; }
-
-  html[data-repapex-glass="on"] .sheet { border-radius: 28px 28px 0 0 !important; border-bottom: 0 !important; }
-
-  /* Plovoucí tlačítka: pilulky nad lištou. */
-  html[data-repapex-glass="on"] .rx-unified-fab,
-  html[data-repapex-glass="on"] .repapex-quiz-fab {
-    border-radius: 999px !important;
-    color: #fff !important;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 86px) !important;
-  }
-  html[data-repapex-glass="on"] .repapex-toast { border-radius: 999px; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }
-}
-
-/* Akcent v oknech doplňků: zelená s černým textem. */
-.rx-unified-overlay button.rx-primary-btn,
-.repapex-split-cta,
-.repapex-pl-day.is-next .repapex-pl-start { background: var(--rx-accent) !important; border-color: var(--rx-accent) !important; color: var(--rx-on-accent) !important; }
-.repapex-split-opt.is-picked { border-color: var(--rx-accent) !important; }
-.repapex-split-progfill { background: var(--rx-accent) !important; }
-.repapex-split-modal { border-radius: 0 !important; }
-.repapex-split-opt, .repapex-pl-card, .repapex-split-card, .repapex-split-slot { border-radius: 18px !important; }
-.repapex-split-cta, .repapex-pl-start, .repapex-split-exchip { border-radius: 999px !important; }
-
-/* Omezená průhlednost nebo vypnuté sklo: plné plochy. */
-@media (prefers-reduced-transparency: reduce) {
-  #tabbar, .narrow > .hdr, .sheet, .rx-unified-fab, .repapex-quiz-fab, .repapex-toast {
-    background: #1c1c1e !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-/* Okno plánů: hlavní akce zeleně, katalogové názvy cviků s velkými písmeny jako v aplikaci. */
-.ogp-overlay button.ogp-primary {
-  background: var(--rx-accent) !important;
-  border-color: var(--rx-accent) !important;
-  color: var(--rx-on-accent) !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-}
-.ogp-overlay .ogp-preview-exercise h2 { text-transform: capitalize; }
-
-/* Průvodce rest-pause: ovládací vrstva nad časovačem pauzy → sklo, pilulková tlačítka, jeden zelený akcent. */
-.repapex-rp {
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 14px 12px;
-  border-radius: 24px;
-  background: #1c1c1e;
-  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  color: #fff;
-  max-width: 520px;
-  margin: 0 auto;
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-repapex-glass="on"] .repapex-rp {
-    background: var(--rx-glass-bg, rgba(30, 30, 34, 0.58));
-    -webkit-backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
-    backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
-    box-shadow: inset 0 1px 0 var(--rx-glass-hi, rgba(255, 255, 255, 0.1)), 0 10px 30px rgba(0, 0, 0, 0.45);
-  }
-}
-.repapex-rp-main { display: flex; align-items: center; gap: 14px; }
-.repapex-rp-big { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 64px; }
-.repapex-rp[data-phase="go"] .repapex-rp-big { color: var(--rx-accent, #30d158); }
-.repapex-rp-txt { font-size: 14px; line-height: 1.35; }
-.repapex-rp-txt b { font-weight: 700; }
-.repapex-rp-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.repapex-rp-actions button { border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 700; border: 0; min-height: 44px; }
-.repapex-rp-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.repapex-rp-go { background: var(--rx-accent, #30d158); color: #000; flex: 1; }
-@media (prefers-reduced-transparency: reduce) { .repapex-rp { background: #1c1c1e !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
-
-/* Oddělovače skupin sestav: obsahová vrstva → bez skla. Název tučně, počet tlumeně, vlasová linka. */
-.routine-list > .repapex-group-h, .narrow > .list > .repapex-group-h {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 14px 4px 2px;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+.rx-pdf-topbar {
   margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--rx-bg);
+  border-bottom: 1px solid var(--rx-border);
+  color: var(--rx-text);
 }
-.routine-list > .repapex-group-h:first-child, .narrow > .list > .repapex-group-h:first-child { border-top: 0; margin-top: 0; padding-top: 2px; }
-.repapex-group-t { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.25; min-width: 0; }
-.repapex-group-m { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); white-space: nowrap; margin-left: auto; }
-.routine-list > .repapex-group-h { grid-column: 1 / -1; flex-basis: 100%; width: 100%; box-sizing: border-box; }
+
+/* Mapa svalů: přímý stimul akcent, nepřímý teal */
+.ox-direct, .ox-direct-key::before { background: var(--rx-accent); }
+.ox-indirect, .ox-indirect-key::before { background: var(--rx-backoff); }
 
 /* ==========================================================================
-   Nabídka „Plány“ – jediný vstup k plánům.
-   Rozhodnutí: bublina a panel jsou ovládací vrstva → sklo; obsah panelu (karta pokračování,
-   seznamy) je plný povrch. Seznamy ve stylu nastavení iOS: skupina se zaoblením 18 px,
-   řádky oddělené vlasovou linkou, ikona v zeleném čtverečku. Jeden akcent (zelená, černý text).
-   Staré roztroušené vstupy skryté, aby existovala jen jedna cesta.
+   Fáze 3: jediný viditelný FAB (hub) a jedna pozice
    ========================================================================== */
-#opengym-programs-entry,
-#ogp-plan-check-entry,
-#training-hub-launch,
-#repapex-quiz-fab,
-#repapex-prog-fab { display: none !important; }
-
-.repapex-plans-fab {
+.th-launch {
   position: fixed;
-  right: 16px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
-  z-index: 40;
+  right: 12px !important;
+  bottom: calc(76px + var(--sab)) !important;
+  z-index: var(--z-fab) !important;
+  min-height: var(--rx-touch);
+  border-radius: var(--rx-r-chip);
+  background: var(--rx-accent);
+  border: 1px solid var(--rx-accent);
+  color: var(--rx-on-accent);
+  font-family: inherit;
+  font-size: var(--fs-subhead);
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+/* Duplicitní spouštěče skrýt — jejich akce jsou dostupné přes hub.
+   JS se nemění, skrývají se jen tlačítka. */
+.og-double-trigger,
+.rx-unified-fab,
+#hybrid-import-launch,
+#double-custom-launch {
+  display: none !important;
+}
+
+/* Pohyb: respektovat reduced motion všude stejně */
+@media (prefers-reduced-motion: reduce) {
+  .rx-btn, .rx-setrow, .rx-dock-bar, .th-launch { transition: none; }
+}
+html[data-repapex-motion="reduced"] .rx-btn,
+html[data-repapex-motion="reduced"] .rx-setrow,
+html[data-repapex-motion="reduced"] .th-launch { transition: none; }
+
+/* ==========================================================================
+   Balíček C: RP štítky, hotové série, steppery, toast, inline panel
+   ========================================================================== */
+
+/* Štítky RP1/RP2: nativní separátor .setrow+.setrow:before (specificita
+   0,2,1) přebíjel .rx-rp-row::before (0,1,1), takže content se vůbec
+   nevykreslil a zbyl jen fialový pruh. Selektor s oběma třídami (0,3,1)
+   vyhrává a resetuje všechny vlastnosti separátoru. */
+.setrow.rx-rp-row::before {
+  content: attr(data-rp-label);
+  position: static;
+  inset-inline: auto;
+  top: auto;
+  height: auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 18px 0 14px;
-  border-radius: 999px;
-  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
-  background: #1c1c1e;
-  color: #fff;
-  font: 700 16px/1 inherit;
-  font-family: inherit;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
+  align-self: center;
+  padding: 3px 8px;
+  margin-right: 6px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid color-mix(in srgb, var(--rx-rp) 55%, transparent);
+  background: color-mix(in srgb, var(--rx-rp) 18%, transparent);
+  color: var(--rx-rp-ink);
+  font-size: var(--fs-footnote);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.repapex-plans-fab[hidden] { display: none; }
-.repapex-plans-fab svg { width: 22px; height: 22px; fill: none; stroke: var(--rx-accent, #30d158); stroke-width: 2; stroke-linecap: round; }
-.repapex-plans-fab:active { transform: scale(0.97); }
-.repapex-plans-fab:focus-visible, .repapex-ph button:focus-visible { outline: 2px solid var(--rx-accent, #30d158); outline-offset: 2px; }
 
-.repapex-ph {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  transition: background 0.22s ease;
+/* Hotová série: hodnoty můžou být tlumené, ale fajfka, PR odznak a číslo
+   série musí být na plné průhlednosti (byly na 45 % a v posilovně
+   nečitelné). U jednostranných řádků nativní CSS tlumí celý řádek,
+   proto se tlumení přesouvá na děti. */
+body .setrow.done > .rxa-check,
+body .setrow.done > .rxa-pr-badge,
+body .setrow.done > .n,
+body .setrow.done .pr {
+  opacity: 1;
 }
-.repapex-ph.is-open { background: rgba(0, 0, 0, 0.55); }
-.repapex-ph-panel {
-  width: 100%;
-  max-width: 560px;
-  max-height: 88vh;
-  display: flex;
-  flex-direction: column;
-  background: #1c1c1e;
-  border-radius: 28px 28px 0 0;
-  border: 0.5px solid var(--rx-glass-edge, rgba(255, 255, 255, 0.14));
-  border-bottom: 0;
-  color: #fff;
-  transform: translateY(100%);
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.repapex-ph.is-open .repapex-ph-panel { transform: none; }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-repapex-glass="on"] .repapex-plans-fab,
-  html[data-repapex-glass="on"] .repapex-ph-panel {
-    background: var(--rx-glass-bg, rgba(30, 30, 34, 0.58));
-    -webkit-backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
-    backdrop-filter: var(--rx-glass-blur, blur(22px) saturate(170%));
-  }
-  html[data-repapex-glass="on"] .repapex-ph-panel { background: rgba(28, 28, 30, 0.82); }
-}
-.repapex-ph-grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 8px auto 0; }
-.repapex-ph-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 4px 20px; }
-.repapex-ph-head h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
-.repapex-ph-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; display: grid; place-items: center; cursor: pointer; }
-.repapex-ph-x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.repapex-ph-body { overflow-y: auto; padding: 8px 16px 24px; -webkit-overflow-scrolling: touch; }
-.repapex-ph-loading { color: var(--label-dim, rgba(235, 235, 245, 0.6)); padding: 20px 4px; }
+.setrow.side.done { opacity: 1; }
+.setrow.side.done > :not(.rxa-check):not(.rxa-pr-badge):not(.n) { opacity: 0.45; }
+.rx-setrow.is-done { opacity: 1; }
+.rx-setrow.is-done > :not(.rx-setrow__n) { opacity: 0.55; }
+.rx-setrow.is-done .rx-setrow__n { opacity: 1; }
 
-.repapex-ph-hero {
-  background: linear-gradient(160deg, rgba(48, 209, 88, 0.16), rgba(48, 209, 88, 0.04) 55%), #2c2c2e;
-  border-radius: 22px;
-  padding: 16px;
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-}
-.repapex-ph-hero-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
-.repapex-ph-kicker { color: var(--rx-accent, #30d158); font-weight: 700; }
-.repapex-ph-count { color: var(--label-dim, rgba(235, 235, 245, 0.6)); font-variant-numeric: tabular-nums; }
-.repapex-ph-hero h3 { margin: 6px 0 10px; font-size: 20px; line-height: 1.25; font-weight: 800; }
-.repapex-ph-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
-.repapex-ph-bar i { display: block; height: 100%; border-radius: 3px; background: var(--rx-accent, #30d158); }
-.repapex-ph-next { margin: 14px 0 16px; display: flex; flex-direction: column; gap: 3px; }
-.repapex-ph-next small { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
-.repapex-ph-next b { font-size: 17px; font-weight: 700; line-height: 1.3; }
-.repapex-ph-actions { display: flex; gap: 10px; }
-.repapex-ph-actions button { min-height: 50px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
-.repapex-ph-primary { flex: 1; background: var(--rx-accent, #30d158); color: #000; }
-.repapex-ph-secondary { padding: 0 18px; background: rgba(255, 255, 255, 0.12); color: #fff; }
-
-.repapex-ph-sec { margin: 22px 4px 8px; font-size: 15px; font-weight: 700; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
-.repapex-ph-group { background: #2c2c2e; border-radius: 18px; overflow: hidden; }
-.repapex-ph-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  min-height: 60px;
-  background: none;
-  border: 0;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.repapex-ph-row + .repapex-ph-row { border-top: 0.5px solid rgba(255, 255, 255, 0.1); }
-.repapex-ph-row:active { background: rgba(255, 255, 255, 0.06); }
-.repapex-ph-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(48, 209, 88, 0.16); display: grid; place-items: center; }
-.repapex-ph-ic svg { width: 20px; height: 20px; fill: none; stroke: var(--rx-accent, #30d158); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.repapex-ph-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.repapex-ph-rt b { font-size: 16px; font-weight: 600; }
-.repapex-ph-rt small { font-size: 13px; color: var(--label-dim, rgba(235, 235, 245, 0.6)); }
-.repapex-ph-chev { color: rgba(235, 235, 245, 0.35); font-size: 24px; line-height: 1; }
-
-@media (prefers-reduced-motion: reduce) { .repapex-ph, .repapex-ph-panel { transition: none; } }
-@media (prefers-reduced-transparency: reduce) { .repapex-plans-fab, .repapex-ph-panel { background: #1c1c1e !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
-.rx-unified-overlay > .ogp-panel > header h1 { font-size: 17px !important; }
-
-/* Programy A/B/C/D a Najdi split: stejný vysouvací panel jako ostatní okna. */
-.repapex-split-modal {
-  top: calc(env(safe-area-inset-top, 0px) + 18px) !important;
-  background: #1c1c1e !important;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 28px 28px 0 0 !important;
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55) !important;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .repapex-split-modal { animation: rx-sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
-}
-.repapex-split-top {
+/* Steppery: dotykový cíl min. 44×44 px. Vizuálních 44 px šířky se do
+   řádku série na telefonu nevejde (4 tlačítka + číslo + RIR + fajfka),
+   proto má tlačítko výšku 44 px a neviditelná hit-area (::before)
+   rozšiřuje cíl na 44×44. Klik na hit-area patří tlačítku. */
+.setrow .stp { overflow: visible; }
+.setrow .stp button,
+.setrow .effcell-stp button,
+.subrow.stp.mini button,
+.cfgrow.stp button {
   position: relative;
-  padding: 22px 16px 10px !important;
-  background: transparent !important;
-  border: 0 !important;
+  min-height: 44px;
 }
-.repapex-split-top::before {
+.setrow .stp button::before,
+.setrow .effcell-stp button::before,
+.subrow.stp.mini button::before,
+.cfgrow.stp button::before {
   content: "";
   position: absolute;
-  top: 8px;
   left: 50%;
-  width: 38px;
-  height: 5px;
-  margin-left: -19px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.25);
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
-.repapex-split-title { font-size: 20px !important; font-weight: 800 !important; text-align: left !important; flex: 1; color: #fff !important; }
-.repapex-split-top > span:empty { display: none !important; }
-.repapex-split-iconbtn { width: 36px !important; height: 36px !important; min-height: 36px !important; border-radius: 50% !important; background: rgba(255, 255, 255, 0.12) !important; border: 0 !important; color: #fff !important; }
-.repapex-pl-card, .repapex-split-opt, .repapex-split-card, .repapex-split-slot { background: #2c2c2e !important; border: 0 !important; }
-.repapex-split-opt.is-picked { box-shadow: inset 0 0 0 1.5px var(--rx-accent, #30d158) !important; }
-.repapex-pl-start:not(.is-next), .repapex-pl-day:not(.is-next) .repapex-pl-start { background: rgba(48, 209, 88, 0.16) !important; color: var(--rx-accent, #30d158) !important; border: 0 !important; }
+.setrow .stp button { height: 44px; }
+.setrow-side.side-rows .setrow.side .stp button { height: 44px; min-width: 28px; }
+.subrow.stp.mini button { height: 44px; min-width: 32px; }
 
-/* v2.5 · Najdi split: cíl objemu a zdůvodnění */
-.repapex-split-volume strong small { font-weight: 500; opacity: .55; font-size: .78em; }
-.repapex-split-notes { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.82); }
-.repapex-split-notes li::marker { color: rgba(255,255,255,.35); }
-
-/* v2.6 · Hodnocení plánu (karta na Domů), check-in únavy a bolest kloubu.
-   Stejný jazyk jako zbytek: tmavé karty #2c2c2e, pilulková tlačítka, akcent aplikace, žádné gradienty. */
-.repapex-review { display: grid; gap: 12px; }
-.repapex-review .rv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.repapex-review .rv-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
-.repapex-review .rv-sub { font-size: 12.5px; color: rgba(255,255,255,.5); }
-.repapex-review .rv-text { margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); }
-.repapex-review .rv-note { margin: 0; font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,.55); }
-.repapex-review .rv-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
-.repapex-review .rv-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent, #30d158); }
-.repapex-review .rv-sum { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: rgba(255,255,255,.7); }
-.repapex-review .rv-sum b { color: #fff; font-size: 16px; margin-right: 2px; }
-.repapex-review .rv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.repapex-review .rv-chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); }
-.repapex-review .rv-chip.is-progress { background: rgba(48,209,88,.14); color: #6fe08f; }
-.repapex-review .rv-chip.is-stall { background: rgba(255,159,10,.14); color: #ffbf5c; }
-.repapex-review .rv-props { display: grid; gap: 10px; }
-.repapex-review .rv-prop { padding: 12px 12px 10px; border-radius: 18px; background: #2c2c2e; display: grid; gap: 6px; }
-.repapex-review .rv-prop.is-safety { box-shadow: inset 0 0 0 1px rgba(255,69,58,.45); }
-.repapex-review .rv-prop-top { display: flex; justify-content: space-between; align-items: center; }
-.repapex-review .rv-tag { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55); }
-.repapex-review .rv-prop.is-safety .rv-tag { color: #ff6961; }
-.repapex-review .rv-prop-title { font-weight: 650; font-size: 15px; line-height: 1.3; }
-.repapex-review .rv-ex { font-size: 13px; color: rgba(255,255,255,.7); }
-.repapex-review .rv-prop-text, .repapex-review .rv-why { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.75); }
-.repapex-review .rv-why { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.05); color: rgba(255,255,255,.85); }
-.repapex-review .rv-actions, .repapex-checkin .ci-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 2px; }
-.rv-btn { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
-.rv-btn.is-primary { background: var(--accent, #30d158); color: #000; }
-.rv-btn:disabled { opacity: .4; }
-.rv-btn:focus-visible, .rv-link:focus-visible, .rv-alt:focus-visible, .ci-seg button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.rv-link { appearance: none; border: 0; background: none; padding: 6px 2px; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent, #30d158); cursor: pointer; }
-.repapex-review .rv-swap { display: grid; gap: 6px; }
-.repapex-review .rv-alt { appearance: none; text-align: left; border: 0; border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 14px; background: rgba(255,255,255,.07); color: #fff; cursor: pointer; }
-.repapex-review .rv-alt.is-range { color: rgba(255,255,255,.8); }
-.repapex-review .rv-deload { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 16px; background: rgba(100,210,255,.1); font-size: 13.5px; line-height: 1.4; }
-.repapex-review .rv-hist { display: grid; gap: 2px; border-top: .5px solid rgba(255,255,255,.1); padding-top: 6px; }
-.repapex-review .rv-hist > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.6); }
-
-.repapex-checkin {
-  position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); z-index: 61;
-  display: grid; gap: 10px; padding: 16px 14px 12px; border-radius: 24px; background: #1c1c1e;
-  border: .5px solid var(--rx-glass-edge, rgba(255,255,255,.14)); box-shadow: 0 18px 40px rgba(0,0,0,.45);
+/* Toast nad celoobrazovkovými vrstvami (katalog, kouč, import) a jeho
+   akce/zavírání na 44 px. Nativní #toast měl z-index 200. */
+#toast { z-index: var(--z-toast); }
+.toast-act, .toast-x {
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-repapex-glass="on"] .repapex-checkin { background: var(--rx-glass-bg, rgba(30,30,34,.58)); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); }
-}
-.repapex-checkin .ci-title { font-weight: 700; font-size: 16px; }
-.repapex-checkin .ci-sub { font-size: 13px; color: rgba(255,255,255,.6); margin-top: -6px; }
-.repapex-checkin .ci-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
-.repapex-checkin .ci-seg { display: flex; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.08); }
-.repapex-checkin .ci-seg button { appearance: none; border: 0; background: none; color: rgba(255,255,255,.8); font: inherit; font-size: 13px; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
-.repapex-checkin .ci-seg button.is-on { background: #fff; color: #000; font-weight: 600; }
-.repapex-pain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 6px; font-size: 13px; color: rgba(255,255,255,.65); }
-.repapex-pain .rv-btn { padding: 6px 12px; font-size: 13px; }
-.repapex-pain .rv-link { color: rgba(255,255,255,.6); font-weight: 500; }
-@media (prefers-reduced-motion: reduce) { .repapex-review *, .repapex-checkin * { transition: none !important; } }
 
-/* ---- v2.7 Výživa: karta na Domů a list (sdílí vzhled listu Plány a tlačítka .rv-btn) ---- */
-.repapex-nutri { padding: 14px 16px; }
-.repapex-nutri .nu-open { all: unset; display: block; width: 100%; cursor: pointer; }
-.repapex-nutri .nu-open:focus-visible { outline: 2px solid var(--accent, #30d158); outline-offset: 4px; border-radius: 10px; }
-.nu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.nu-title { font-size: 17px; font-weight: 700; }
-.nu-sub { font-size: 13px; color: rgba(255,255,255,.62); }
-.nu-kcal { font-size: 15px; color: rgba(255,255,255,.8); }
-.nu-kcal b { font-size: 28px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; margin-right: 4px; }
-.nu-macros { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.7); }
-.nu-macros b { color: #fff; font-variant-numeric: tabular-nums; }
-.nu-trend { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.62); }
-.nu-text { margin: 4px 0 10px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); }
-.nu-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.nu-actions.nu-left { justify-content: flex-start; }
-.nu-due { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: .5px solid rgba(255,255,255,.12); font-size: 14px; }
-.nu-tabs { display: flex; gap: 4px; margin: 4px 16px 8px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.08); }
-.nu-tabs button { flex: 1; appearance: none; border: 0; border-radius: 9px; padding: 8px 6px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: rgba(255,255,255,.75); cursor: pointer; }
-.nu-tabs button.is-on { background: rgba(255,255,255,.18); color: #fff; }
-.nu-tabs button:disabled { opacity: .4; cursor: default; }
-.nu-body { padding: 4px 16px 20px; overflow-y: auto; }
-.nu-block { margin: 0 0 12px; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(255,255,255,.06); min-width: 0; }
-.nu-label { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.7); margin-bottom: 8px; padding: 0; }
-.nu-mt { margin-top: 12px; }
-.nu-macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
-.nu-macro-grid div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.06); }
-.nu-macro-grid b { font-size: 18px; font-variant-numeric: tabular-nums; }
-.nu-macro-grid span { font-size: 12px; color: rgba(255,255,255,.62); }
-.nu-small { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.66); }
-.nu-warn { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: rgba(255,159,10,.14); color: #ffd28a; }
-.nu-error { margin: 0 0 8px; font-size: 14px; color: #ff6961; }
-.nu-foot { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.5); margin: 4px 2px 0; }
-.nu-spark { display: block; width: 100%; height: 56px; }
-.nu-spark path { fill: none; stroke: var(--accent, #30d158); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.nu-seg { display: flex; gap: 6px; flex-wrap: wrap; }
-.nu-seg button { flex: 1; min-width: 64px; appearance: none; border: 0; border-radius: 10px; padding: 10px 8px; font: inherit; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
-.nu-seg button.is-on { background: var(--accent, #30d158); color: #000; }
-.nu-seg button:focus-visible, .nu-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.nu-check { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.75); }
-.nu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.nu-grid .nu-label, .nu-span { grid-column: 1 / -1; }
-.nu-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
-.nu-grid label small { color: rgba(255,255,255,.5); }
-.nu-grid input, .nu-grid select { font: inherit; font-size: 16px; padding: 9px 10px; border-radius: 10px; border: .5px solid rgba(255,255,255,.18); background: rgba(0,0,0,.25); color: #fff; min-width: 0; }
-.nu-grid input:disabled { opacity: .6; }
-.nu-radios { display: flex; flex-direction: column; gap: 6px; }
-.nu-radio { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 14px; line-height: 1.35; cursor: pointer; }
-.nu-radio input { margin-top: 2px; accent-color: var(--accent, #30d158); }
-.nu-supp { padding: 10px 0; border-top: .5px solid rgba(255,255,255,.1); }
-.nu-supp:first-of-type { border-top: 0; padding-top: 0; }
-.nu-supp-name { font-size: 15px; font-weight: 700; }
-.nu-supp-dose { margin-top: 2px; font-size: 13px; color: var(--accent, #30d158); }
-.nu-note { color: rgba(255,255,255,.55); }
+/* Inline panel cviku: jeden hlavní řádek (badge, hodnota, Použít).
+   Slot pauzy má rezervovanou výšku, takže když se čip pauzy objeví
+   nebo zmizí, série pod panelem neposkočí pod prstem. */
+.rx-inline-coach { padding: 10px 12px; }
+.rx-inline-coach-row { flex-wrap: nowrap; min-height: var(--rx-touch); }
+.rx-inline-coach-row .rx-val { white-space: nowrap; }
+.rx-inline-coach-row .rx-badge { flex-shrink: 0; }
+.rx-pause-slot {
+  min-height: 52px;
+  margin-top: 8px;
+  display: flex;
+  align-items: stretch;
+}
+.rx-pause-slot .rx-micro { flex: 1; margin-top: 0; }
+.rx-pause-slot:empty {
+  border: 1px dashed var(--rx-border);
+  border-radius: var(--rx-r-control);
+  align-items: center;
+  justify-content: center;
+}
+/* Jen jeden popisek stavu pauzy: prázdný slot ukazuje nápovědu,
+   běžící dock svůj odkaz níže. Dřív se při prázdném slotu a
+   běžícím docku vykreslily oba texty přes sebe. */
+body:not(.rx-timer-dock-on) .rx-pause-slot:empty::before {
+  content: "Pauza se ukáže po dokončení série";
+  font-size: var(--fs-footnote);
+  color: var(--rx-muted);
+}
+.rx-autoreg .rx-btn { min-height: var(--rx-touch); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-micro-bar-fill { transition: none; }
+}
+
+/* ==========================================================================
+   Balíček E: kontext série (cíl + minule + RIR) a nastavení stroje.
+   Jen tokeny --rx-*, dotykové cíle min. 44 px, žádný pohyb navíc.
+   ========================================================================== */
+.rx-set-ctx {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 2px 0 8px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--rx-accent);
+  border-radius: var(--rx-r-sm);
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font-size: var(--fs-footnote);
+  font-variant-numeric: tabular-nums;
+}
+.rx-set-ctx.is-top { border-left-color: var(--rx-top-ink); }
+.rx-set-ctx.is-backoff { border-left-color: var(--rx-backoff-ink); }
+.rx-set-ctx.is-rest-pause { border-left-color: var(--rx-rp-ink); }
+.rx-ctx-type {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--rx-muted);
+  white-space: nowrap;
+}
+.rx-set-ctx.is-top .rx-ctx-type { color: var(--rx-top-ink); }
+.rx-set-ctx.is-backoff .rx-ctx-type { color: var(--rx-backoff-ink); }
+.rx-set-ctx.is-rest-pause .rx-ctx-type { color: var(--rx-rp-ink); }
+.rx-ctx-target { font-weight: 700; white-space: nowrap; }
+.rx-ctx-last { color: var(--rx-muted); white-space: nowrap; }
+/* Volba RIR: popisek je tlačítko (zvolená hodnota, jinak cíl
+   z předpisu jako nápověda), klepnutí rozbalí hodnoty přes celou
+   šířku proužku. Zvolená hodnota i popisek limetkově, ostatní
+   tlumené; všechny cíle min. 44 px. */
+.rx-ctx-rir {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.rx-ctx-rir.is-open {
+  flex: 1 1 100%;
+  margin-left: 0;
+  justify-content: flex-start;
+}
+.rx-ctx-rir-label {
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
+  padding: 0 14px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface);
+  color: var(--rx-text);
+  font: inherit;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rx-ctx-rir-label::after {
+  content: "▾";
+  margin-left: 6px;
+  color: var(--rx-muted);
+  font-weight: 700;
+}
+.rx-ctx-rir.is-open .rx-ctx-rir-label::after { content: "▴"; }
+/* Cílová nápověda před volbou: čárkovaný limetkový rám, ne výplň,
+   aby bylo jasné, že ještě není nic zvolené. */
+.rx-ctx-rir-label.is-target { border: 1px dashed var(--rx-accent-ink); }
+.rx-ctx-rir-label.is-on {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
+}
+.rx-ctx-rir-label.is-on::after { color: var(--rx-on-accent); }
+.rx-ctx-rir-options {
+  display: inline-flex;
+  flex: 1 1 auto;
+  gap: 6px;
+}
+.rx-ctx-rir-options[hidden] { display: none; }
+.rx-rir-btn {
+  flex: 1 1 52px;
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
+  padding: 0 10px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface);
+  color: var(--rx-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rx-ctx-rir.is-open .rx-rir-btn { min-height: 48px; }
+.rx-rir-btn.is-on {
+  background: var(--rx-accent);
+  border-color: var(--rx-accent);
+  color: var(--rx-on-accent);
+  font-weight: 900;
+}
+.rx-ctx-rir-hint {
+  flex: 1 1 100%;
+  color: var(--rx-muted);
+  font-size: var(--rx-fs-small);
+  font-weight: 600;
+}
+.rx-ctx-rir:not(.is-open) .rx-ctx-rir-hint { display: none; }
+.rx-rir-btn:focus-visible,
+.rx-ctx-rir-label:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  .rx-ctx-rir { margin-left: 0; }
+  .rx-ctx-last { white-space: normal; }
+}
+
+/* Připnuté nastavení stroje v inline panelu cviku */
+.rx-setup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: var(--fs-footnote);
+  color: var(--rx-muted);
+}
+.rx-setup-txt { flex: 1 1 160px; }
+.rx-setup-txt strong { color: var(--rx-text); }
+.rx-setup-label { font-weight: 700; color: var(--rx-text); }
+.rx-setup-input {
+  flex: 1 1 160px;
+  min-height: var(--rx-touch);
+  padding: 0 10px;
+  border-radius: var(--rx-r-control);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font: inherit;
+  font-size: var(--fs-body);
+}
+.rx-setup-input:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+.rx-setup .rx-btn { min-height: var(--rx-touch); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-set-ctx, .rx-rir-btn, .rx-ctx-rir-label, .rx-setup, .rx-setup-input { transition: none; animation: none; }
+}
+html[data-repapex-motion="reduced"] .rx-set-ctx,
+html[data-repapex-motion="reduced"] .rx-rir-btn,
+html[data-repapex-motion="reduced"] .rx-ctx-rir-label { transition: none; animation: none; }
+
+/* ==========================================================================
+   Balíčky F+G (v1.4.68): palcová lišta, ztlumená pauza, Provedení,
+   techniky barva+tvar, přístupnostní základ. Barvy jen přes tokeny
+   (výjimka: definice ink/zlatých tokenů výše a text na zlaté PR).
+   ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--rx-accent);
+  outline-offset: 2px;
+}
+.rx-chip.is-ready-full { color: var(--rx-ok-ink); }
+.rx-chip.is-ready-normal { color: var(--rx-amber-ink); }
+.rx-chip.is-ready-light { color: var(--rx-danger-ink); }
+.rx-micro-label, .rx-micro-time, .rx-ctx-target, .rx-ctx-last,
+.rx-thumbbar, .rx-rest-dim-time { font-variant-numeric: tabular-nums; }
+
+/* RP sekvence ●‖●‖● + vyplňující se linka během mikro-pauzy */
+.rx-rp-seq { display: inline-flex; align-items: center; gap: 2px; color: var(--rx-rp-ink); font-weight: 800; letter-spacing: 0.08em; white-space: nowrap; }
+.rx-rp-seq .is-pending { opacity: 0.35; }
+.rx-rp-seq .is-active { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Krátká instrukce aktivní série (jeden řádek v inline panelu) */
+.rx-set-guide {
+  margin-top: 8px;
+  font-size: var(--fs-footnote);
+  line-height: 1.45;
+  color: var(--rx-text);
+}
+.rx-set-guide b { color: var(--rx-accent-ink); }
+
+/* Rozbalitelné „Provedení“ v kartě cviku */
+.rx-guide { margin-top: 8px; border-top: 1px solid var(--rx-border); }
+.rx-guide > summary {
+  min-height: var(--rx-touch);
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 700; font-size: var(--fs-subhead);
+  color: var(--rx-text); list-style: none;
+}
+.rx-guide > summary::-webkit-details-marker { display: none; }
+.rx-guide > summary::after { content: "▸"; margin-left: auto; color: var(--rx-muted); }
+.rx-guide[open] > summary::after { content: "▾"; }
+.rx-guide-body { padding: 2px 0 10px; display: grid; gap: 6px; font-size: var(--fs-footnote); line-height: 1.5; color: var(--rx-text); }
+.rx-guide-body dt { font-weight: 800; color: var(--rx-muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: var(--fs-caption); }
+.rx-guide-body dd { margin: 0; }
+.rx-guide-note { color: var(--rx-muted); }
+
+/* Palcová lišta aktivní série: nad spodní navigací. Spodní rezerva
+   obsahu se definuje jednou na konci souboru (--rx-content-reserve). */
+.rx-thumbbar {
+  position: fixed; left: 8px; right: 8px;
+  bottom: calc(8px + var(--sab));
+  z-index: var(--z-fab);
+  display: flex; align-items: stretch; gap: 8px;
+  padding: 8px;
+  background: var(--rx-glass);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid var(--rx-border-strong);
+  border-radius: var(--rx-r-panel);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+  color: var(--rx-text);
+  font-family: inherit;
+}
+.rx-thumbbar.is-left { flex-direction: row-reverse; }
+.rx-thumb-step {
+  width: 48px; min-width: 48px; height: 56px; min-height: 56px;
+  align-self: center;
+  border-radius: var(--rx-r-control);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font-family: inherit; font-size: var(--fs-subhead); font-weight: 800;
+  cursor: pointer;
+}
+.rx-thumb-done {
+  flex: 1; min-height: 64px;
+  border-radius: var(--rx-r-control);
+  border: 1px solid var(--rx-accent);
+  background: var(--rx-accent);
+  color: var(--rx-on-accent);
+  font-family: inherit; font-size: var(--fs-title3); font-weight: 800;
+  cursor: pointer;
+}
+.rx-thumb-rest {
+  flex: 1; min-height: 64px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: var(--rx-r-control);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  font-family: inherit; font-size: var(--fs-subhead); font-weight: 800;
+  cursor: pointer;
+}
+.rx-thumb-rest small { font-weight: 600; color: var(--rx-muted); font-size: var(--fs-caption); }
+.rx-thumbbar .rx-thumb-label {
+  position: absolute; top: -22px; left: 12px;
+  font-size: var(--fs-caption); font-weight: 700; color: var(--rx-muted);
+  background: var(--rx-surface); border: 1px solid var(--rx-border);
+  border-radius: var(--rx-r-chip); padding: 2px 8px;
+  max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rx-thumbbar.is-left .rx-thumb-label { left: auto; right: 12px; }
+
+/* Ztlumený režim pauzy: velký odpočet + další série, klepnutím zavřít */
+.rx-rest-dim {
+  position: fixed; inset: 0; z-index: calc(var(--z-fab) + 1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: color-mix(in srgb, var(--rx-bg) 82%, transparent);
+  color: var(--rx-text); font-family: inherit; text-align: center;
+  padding: 24px; cursor: pointer; border: 0; width: 100%;
+}
+.rx-rest-dim-time { font-size: 84px; font-weight: 800; line-height: 1; }
+.rx-rest-dim-next { font-size: var(--fs-title3); font-weight: 700; }
+.rx-rest-dim-hint { font-size: var(--fs-footnote); color: var(--rx-muted); }
+
+/* Choreografie další akce: zvýraznění další série */
+.setrow.rxa-next, .rx-setrow.rxa-next {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 2px;
+  border-radius: var(--rx-r-control);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-thumbbar, .rx-rest-dim { transition: none !important; animation: none !important; }
+}
+html[data-repapex-motion="reduced"] .rx-thumbbar,
+html[data-repapex-motion="reduced"] .rx-rest-dim { transition: none !important; animation: none !important; }
+
+/* ==========================================================================
+   Balíček J „Iron“: typografie, jeden režim karet, sémantika čipů.
+   Načítá se po ostatních vrstvách, proto zde sjednocuje jejich karty
+   (katalog, hub, kouč, editor, statistiky, domov) bez přepisování
+   každého souboru zvlášť. Vstupy si obrys nechávají (affordance),
+   karty a čipy ne — hierarchii nese kontrast ploch.
+   ========================================================================== */
+
+body { font-family: var(--rx-font); }
+::selection { background: var(--rx-brand); color: var(--rx-on-brand); }
+a { color: var(--rx-accent-ink); }
+
+/* Display prvek: kondenzované verzálky pro názvy plánů, nadpisy
+   obrazovek, PR a velké číslo časovače. Systémový stack, žádný
+   externí font v APK (bundle žádný vhodný nemá). */
+.rx-display,
+.ogp-panel h1,
+.ogp-card h2,
+.rc-header h1,
+.th-panel h1,
+.rx-sheet h1,
+.rx-panel h1 {
+  font-family: var(--rx-font-display);
+  font-stretch: condensed;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+.rx-display { font-size: var(--rx-fs-display); font-weight: 700; }
+.rx-eyebrow {
+  font-size: var(--rx-fs-small);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rx-accent-ink);
+}
+/* Rozhodovací text (panel kouče, návrhy, důvody): min. 15 px.
+   --fs-footnote je teď 15 px, takže platí i pro starší vrstvy;
+   třída je explicitní kontrakt pro balíčky K–M. */
+.rx-decision { font-size: var(--rx-fs-decision); line-height: 1.45; }
+.rx-small { font-size: var(--rx-fs-small); }
+.rx-num, .rx-val, .rc-stat strong { font-variant-numeric: tabular-nums; }
+.rx-inline-coach-hint,
+.rx-ready-reason,
+.rx-set-guide,
+.rx-guide-body,
+.rc-alert p,
+.rc-muted { font-size: var(--rx-fs-decision); line-height: 1.45; }
+
+/* Jeden režim karet: bez okrajů, zaoblení 16, padding 16–20.
+   Vnořené plochy jsou o stupeň světlejší (--rx-surface-2), ne orámované. */
+.ogp-card, .ogp-entry, .ogp-plan-entry, .ogp-workout-notes,
+.ogp-native-catalog > .routine-row, .ogp-native-catalog > .swrow,
+.th-workout, .th-section, .th-calendar,
+.rc-section, .rc-stat, .rc-deload-note, .rc-home-card, .rc-hint,
+.rg-section, .rg-home-card, .rg-weekly, .rg-reward, .rg-explain,
+.ox-card, .ox-kpis article, .ox-muscle, .ox-notice:not(:empty),
+.oga-settings, .oga-settings-entry, .oga-today-card,
+.oga-alt-choice, .oga-swap-note, .oga-alt-more, .oga-swap-undo,
+.ai-local, .og-double-dialog, .og-double-advice,
+.hybrid-workout, .hybrid-rules, .hybrid-warnings,
+.ogp-pdf-session, .ogp-pdf-exercise, .ogp-pdf-processing,
+.ogp-pdf-match, .ogp-pdf-diff, .ogp-editor-set,
+.ogx-finish, .ogx-xp, .ogx-ai-review, .rc-import-preview {
+  border: 0;
+  border-radius: var(--rx-r-card);
+}
+.ogp-card, .rc-home-card, .rg-home-card, .oga-today-card { padding: var(--rx-pad-lg); }
+.rc-section, .rg-section, .th-section { background: var(--rx-surface); }
+.rc-stat, .ox-kpis article { background: var(--rx-surface-2); }
+.rc-alert {
+  border: 0;
+  border-left: 4px solid var(--rx-accent);
+  border-radius: var(--rx-r-card);
+  background: var(--rx-surface-2);
+  padding: var(--rx-pad);
+}
+/* Závažnost kouče mimo barvy technik: vysoká červená, střední jantar,
+   nízká neutrál — vždy ikona + text, ne jen barva. */
+.rc-alert.rc-sev-high { border-left-color: var(--rx-danger); }
+.rc-alert.rc-sev-med { border-left-color: var(--rx-amber); }
+.rc-alert.rc-sev-low { border-left-color: var(--rx-faint); }
+.rc-chip { border: 0; background: var(--rx-surface-3); color: var(--rx-muted); }
+.rc-sev-high .rc-chip {
+  background: color-mix(in srgb, var(--rx-danger) 16%, transparent);
+  color: var(--rx-danger-ink);
+}
+.rc-sev-med .rc-chip {
+  background: color-mix(in srgb, var(--rx-amber) 16%, transparent);
+  color: var(--rx-amber-ink);
+}
+
+/* Inline panel kouče a mikro-pauza: vyvýšená plocha v kartě cviku,
+   rail nese techniku, okraj žádný. */
+.rx-inline-coach {
+  background: var(--rx-surface-2);
+  border: 0;
+  border-left: 3px solid var(--rx-accent);
+}
+.rx-micro { border: 0; }
+.rx-autoreg { border: 0; }
+.rx-pause-slot:empty { border: 0; background: var(--rx-surface); }
+.rx-dock-bar, .rx-restbar, #ogp-coach-hud, .ogp-coach-hud {
+  border: 0;
+  box-shadow: var(--rx-shadow-float);
+}
+.rx-thumbbar { border: 0; box-shadow: var(--rx-shadow-float); }
+.rx-unified-tabs, .th-tabs, .rx-unified-cal { border: 0; }
+.rx-guide { border-top: 1px solid var(--rx-border); }
+
+/* Čipy v katalogu: techniky v sémantických barvách, ne v akcentu.
+   Třídy is-* přidává opengym-programs.js podle druhu techniky. */
+.ogp-tech-chip, .ogp-badge, .ogp-style-badge {
+  border: 0;
+  border-radius: var(--rx-r-chip);
+  background: var(--rx-accent-soft);
+  color: var(--rx-accent-ink);
+  font-size: var(--rx-fs-small);
+}
+.ogp-tech-chip.is-rp {
+  background: color-mix(in srgb, var(--rx-rp) 16%, transparent);
+  color: var(--rx-rp-ink);
+}
+.ogp-tech-chip.is-top {
+  background: color-mix(in srgb, var(--rx-top) 16%, transparent);
+  color: var(--rx-top-ink);
+}
+.ogp-tech-chip.is-drop {
+  background: color-mix(in srgb, var(--rx-drop) 16%, transparent);
+  color: var(--rx-drop-ink);
+}
+.ogp-tech-chip.is-superset {
+  background: color-mix(in srgb, var(--rx-superset) 16%, transparent);
+  color: var(--rx-superset-ink);
+}
+.rx-chip--drop {
+  background: color-mix(in srgb, var(--rx-drop) 16%, transparent);
+  color: var(--rx-drop-ink);
+}
+.rx-chip--superset {
+  background: color-mix(in srgb, var(--rx-superset) 16%, transparent);
+  color: var(--rx-superset-ink);
+}
+
+/* Silueta: přímý stimul limetková, nepřímý neutrální grafit (teal patří
+   výhradně back-offu). Čísla/procenta nese vrstva siluety. */
+.ox-direct, .ox-direct-key::before { background: var(--rx-accent); }
+.ox-indirect, .ox-indirect-key::before {
+  background: color-mix(in srgb, var(--rx-text) 38%, var(--rx-surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-display, .ogp-tech-chip, .rc-alert { transition: none; animation: none; }
+}
+html[data-repapex-motion="reduced"] .ogp-tech-chip { transition: none; animation: none; }
+
+/* ==========================================================================
+   Balíček K „Iron“: tréninková obrazovka — tabulka sérií, dock pauzy,
+   vlastní klávesnice, panel kouče s „proč“. Jen tokeny z balíčku J,
+   dotykové cíle min. 44 px (klávesnice 56 px), rozhodovací text 15 px.
+   ========================================================================== */
+
+/* --- Tabulka sérií: stav řádku přes celou plochu (jako Hevy) --- */
+.rx-set-table-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px 2px;
+  font-size: var(--rx-fs-small); font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rx-muted);
+}
+.rx-set-table-head span:first-child { min-width: 96px; }
+.rx-set-table-head span:nth-child(2) { min-width: 104px; }
+.rx-set-table-head-rir { margin-left: auto; }
+.setrow.rx-set-table-row,
+.setrow-side.rx-set-table-row {
+  border-radius: var(--rx-r-control);
+  padding: 8px 10px;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.setrow.rx-set-table-row:not(.rx-rp-row)::before { content: none; }
+.setrow.rx-set-table-row .stp .num,
+.setrow-side.rx-set-table-row .stp .num {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--rx-fs-title); font-weight: 700;
+  min-height: var(--rx-touch);
+}
+.setrow.rx-row-active,
+.setrow-side.rx-row-active {
+  background: var(--rx-surface-2);
+  box-shadow: inset 3px 0 0 var(--rx-accent);
+}
+.setrow.rx-row-active .stp,
+.setrow-side.rx-row-active .stp { background: var(--rx-surface-3); }
+.setrow.rx-row-done,
+.setrow-side.rx-row-done {
+  background: color-mix(in srgb, var(--rx-ok) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--rx-ok);
+}
+body .setrow.rx-row-done > :not(.rxa-check):not(.rxa-pr-badge),
+body .setrow-side.rx-row-done > :not(.rxa-check):not(.rxa-pr-badge) { opacity: 1; }
+.setrow.rx-row-done .stp,
+.setrow-side.rx-row-done .stp {
+  background: color-mix(in srgb, var(--rx-ok) 10%, var(--rx-surface));
+}
+.setrow.rx-row-done .stp .num,
+.setrow-side.rx-row-done .stp .num { color: var(--rx-text); font-weight: 600; }
+.setrow.rx-row-warmup,
+.setrow-side.rx-row-warmup { color: var(--rx-muted); }
+.setrow.rx-row-warmup .stp .num,
+.setrow-side.rx-row-warmup .stp .num {
+  color: var(--rx-muted); font-size: var(--rx-fs-body); font-weight: 600;
+}
+.setrow.rx-row-warmup.rx-row-done,
+.setrow-side.rx-row-warmup.rx-row-done {
+  background: var(--rx-surface-2);
+  box-shadow: inset 3px 0 0 var(--rx-faint);
+}
+.setrow.rx-row-warmup.rx-row-active,
+.setrow-side.rx-row-warmup.rx-row-active { box-shadow: inset 3px 0 0 var(--rx-faint); }
+.setrow.rx-set-table-row.is-pr,
+.setrow-side.rx-set-table-row.is-pr {
+  background: color-mix(in srgb, var(--rx-pr) 12%, transparent);
+}
+/* Tlustší oddělovač zahřívací/pracovní zachován */
+.setrow.rx-set-table-row.rx-work-start,
+.setrow-side.rx-set-table-row.rx-work-start {
+  border-top: 3px solid var(--rx-accent);
+  margin-top: 12px; padding-top: 12px;
+}
+
+/* --- RP mini-řádky: odsazené se spojnicí k hlavní sérii --- */
+.setrow.rx-rp-parent,
+.setrow-side.rx-rp-parent { box-shadow: inset 3px 0 0 var(--rx-rp); }
+.setrow.rx-set-table-row.rx-rp-row,
+.setrow-side.rx-set-table-row.rx-rp-row {
+  margin-left: 20px;
+  border-left: 0;
+  background: color-mix(in srgb, var(--rx-rp) 8%, transparent);
+  box-shadow: inset 3px 0 0 var(--rx-rp);
+}
+.setrow.rx-rp-row.rx-row-active { background: color-mix(in srgb, var(--rx-rp) 16%, var(--rx-surface-2)); }
+.setrow.rx-rp-row.rx-row-done { background: color-mix(in srgb, var(--rx-rp) 14%, transparent); }
+.rx-set-ctx.rx-ctx-rp {
+  margin-left: 20px;
+  border-left: 3px solid var(--rx-rp);
+  position: relative;
+}
+.rx-set-ctx.rx-ctx-rp::before {
+  content: ""; position: absolute; left: -14px; top: 50%;
+  width: 11px; height: 2px; background: var(--rx-rp);
+}
+
+/* Proužek tabulky pod řádkem: typ | minule | cíl | RIR */
+.rx-set-ctx { font-size: var(--rx-fs-decision); margin: 0 0 8px; padding: 6px 10px; }
+.rx-set-ctx .rx-ctx-type { min-width: 96px; }
+.rx-set-ctx .rx-ctx-last { min-width: 104px; color: var(--rx-muted); }
+.rx-set-ctx .rx-ctx-target { color: var(--rx-text); }
+.rx-set-ctx.rx-ctx-active { background: var(--rx-surface-2); box-shadow: inset 3px 0 0 var(--rx-accent); }
+.rx-set-ctx.rx-ctx-done { background: color-mix(in srgb, var(--rx-ok) 10%, transparent); }
+.rx-set-ctx.rx-ctx-warmup { background: transparent; border-left-color: var(--rx-faint); }
+.rx-set-ctx.rx-ctx-warmup .rx-ctx-type { color: var(--rx-muted); }
+.rx-set-ctx.is-warmup { border-left-color: var(--rx-faint); }
+@media (max-width: 380px) {
+  .rx-set-table-head span:first-child, .rx-set-ctx .rx-ctx-type { min-width: 0; }
+  .rx-set-table-head span:nth-child(2), .rx-set-ctx .rx-ctx-last { min-width: 0; }
+}
+
+/* --- Panel kouče s „proč“ --- */
+.rx-coach-why {
+  margin: 8px 0 0; min-height: 66px;
+  font-size: var(--rx-fs-decision); line-height: 1.45;
+  color: var(--rx-text);
+}
+.rx-coach-why strong { display: block; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rx-coach-why span { display: block; color: var(--rx-muted); }
+
+/* --- Dock časovače pauzy (i mikro-pauzy RP) --- */
+.rx-timer-dock {
+  position: fixed; left: 8px; right: 8px;
+  bottom: calc(8px + var(--sab));
+  z-index: calc(var(--z-fab) + 2);
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--rx-surface-2);
+  border-radius: var(--rx-r-panel);
+  box-shadow: var(--rx-shadow-float);
+  color: var(--rx-text);
+  font-family: inherit;
+}
+.rx-dock-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.rx-dock-ring { width: 56px; height: 56px; flex: none; }
+.rx-dock-text { display: flex; flex-direction: column; min-width: 0; }
+.rx-dock-label {
+  font-size: var(--rx-fs-small); font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rx-accent-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rx-dock-time {
+  font-family: var(--rx-font-display);
+  font-size: 40px; font-weight: 700; line-height: 1.05;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.rx-timer-dock.is-rp .rx-dock-label, .rx-timer-dock.is-micro .rx-dock-label { color: var(--rx-rp-ink); }
+.rx-timer-dock.is-warn .rx-dock-label, .rx-timer-dock.is-warn .rx-dock-time { color: var(--rx-amber-ink); }
+.rx-timer-dock.is-danger .rx-dock-label, .rx-timer-dock.is-danger .rx-dock-time { color: var(--rx-danger-ink); }
+.rx-timer-dock.is-done .rx-dock-label, .rx-timer-dock.is-done .rx-dock-time { color: var(--rx-ok-ink); }
+.rx-timer-dock .rxa-ring-fg { stroke: var(--rx-accent); }
+.rx-timer-dock.is-rp .rxa-ring-fg, .rx-timer-dock.is-micro .rxa-ring-fg { stroke: var(--rx-rp); }
+.rx-timer-dock.is-warn .rxa-ring-fg { stroke: var(--rx-amber); }
+.rx-timer-dock.is-danger .rxa-ring-fg { stroke: var(--rx-danger); }
+.rx-timer-dock.is-done .rxa-ring-fg { stroke: var(--rx-ok); }
+.rx-timer-dock.is-final .rx-dock-ring { animation: rxa-ring-pulse 0.5s ease-in-out infinite; }
+.rx-dock-actions { display: flex; gap: 8px; }
+.rx-dock-btn {
+  min-width: 104px; min-height: 56px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 6px 12px;
+  border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-surface-3); color: var(--rx-text);
+  font-family: inherit; font-size: var(--rx-fs-decision); font-weight: 800;
+  cursor: pointer;
+}
+.rx-dock-btn small { font-size: var(--rx-fs-small); font-weight: 600; color: var(--rx-muted); }
+.rx-dock-btn--primary { background: var(--rx-brand); color: var(--rx-on-brand); }
+.rx-dock-btn--primary small { color: var(--rx-on-brand); }
+.rx-dock-bar {
+  grid-column: 1 / -1; height: 6px; border-radius: var(--rx-r-chip);
+  background: var(--rx-surface-3); overflow: hidden;
+}
+.rx-dock-bar-fill {
+  display: block; height: 100%; border-radius: inherit;
+  background: var(--rx-brand); transition: width 0.25s linear;
+}
+.rx-timer-dock.is-micro .rx-dock-bar-fill, .rx-timer-dock.is-rp .rx-dock-bar-fill { background: var(--rx-rp); }
+.rx-timer-dock.is-warn .rx-dock-bar-fill { background: var(--rx-amber); }
+.rx-timer-dock.is-danger .rx-dock-bar-fill { background: var(--rx-danger); }
+@media (max-width: 380px) {
+  .rx-timer-dock { grid-template-columns: 1fr; }
+  .rx-dock-actions .rx-dock-btn { flex: 1; }
+}
+
+/* --- Vlastní klávesnice váha/opakování --- */
+#rx-keypad {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  z-index: calc(var(--z-fab) + 3);
+  max-width: 560px; margin: 0 auto;
+  padding: 8px 12px calc(12px + var(--sab));
+  background: var(--rx-surface);
+  border-radius: var(--rx-r-panel) var(--rx-r-panel) 0 0;
+  box-shadow: var(--rx-shadow-sheet);
+  color: var(--rx-text); font-family: inherit;
+}
+.rx-keypad-head {
+  display: flex; align-items: center; gap: 12px;
+  min-height: var(--rx-touch); padding: 2px 2px 8px;
+  position: relative;
+}
+.rx-keypad-grip {
+  position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+  width: 44px; height: 5px; border-radius: var(--rx-r-chip);
+  background: var(--rx-surface-3);
+}
+.rx-keypad-title {
+  font-size: var(--rx-fs-small); font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--rx-muted);
+}
+.rx-keypad-value {
+  font-family: var(--rx-font-display);
+  font-size: var(--rx-fs-display); font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* Čerstvá (označená) hodnota po otevření/přepnutí pole: první
+   číslice ji nahradí. Limetkové podtržení to ukazuje bez změny textu. */
+.rx-keypad-value.is-fresh {
+  box-shadow: inset 0 -4px 0 var(--rx-brand);
+  border-radius: 2px;
+}
+.rx-keypad-close {
+  margin-left: auto; min-width: var(--rx-touch); min-height: var(--rx-touch);
+  padding: 0 12px; border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-family: inherit; font-size: var(--rx-fs-decision); font-weight: 700; cursor: pointer;
+}
+.rx-keypad-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+.rx-keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rx-key {
+  min-height: 56px; border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-family: inherit; font-size: var(--rx-fs-title); font-weight: 700;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.rx-key:active { background: var(--rx-surface-3); }
+.rx-key--step {
+  background: var(--rx-accent-soft); color: var(--rx-accent-ink);
+  font-size: var(--rx-fs-decision); font-weight: 800;
+}
+.rx-keypad-foot { display: flex; gap: 8px; margin-top: 8px; }
+.rx-keypad-system {
+  min-height: 56px; padding: 0 14px; border: 0; border-radius: var(--rx-r-control);
+  background: transparent; color: var(--rx-muted);
+  font-family: inherit; font-size: var(--rx-fs-decision); font-weight: 700; cursor: pointer;
+}
+.rx-keypad-confirm {
+  flex: 1; min-height: 56px; border: 0; border-radius: var(--rx-r-control);
+  background: var(--rx-brand); color: var(--rx-on-brand);
+  font-family: inherit; font-size: var(--rx-fs-body); font-weight: 800; cursor: pointer;
+}
+.rx-key:focus-visible, .rx-dock-btn:focus-visible,
+.rx-keypad-close:focus-visible, .rx-keypad-confirm:focus-visible,
+.rx-keypad-system:focus-visible {
+  outline: 3px solid var(--rx-accent); outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-timer-dock.is-final .rx-dock-ring { animation: none; }
+  .rx-dock-bar-fill, .rx-key, .rx-dock-btn { transition: none; animation: none; }
+}
+html[data-repapex-motion="reduced"] .rx-timer-dock.is-final .rx-dock-ring { animation: none; }
+html[data-repapex-motion="reduced"] .rx-dock-bar-fill,
+html[data-repapex-motion="reduced"] .rx-key,
+html[data-repapex-motion="reduced"] .rx-dock-btn { transition: none; animation: none; }
+
+/* Jeden časovač: když běží dock, čip v kartě se schová (slot si drží
+   rezervovanou výšku, takže série neposkočí) a odkáže na dock. */
+body.rx-timer-dock-on .rx-pause-slot .rx-micro { visibility: hidden; }
+body.rx-timer-dock-on .rx-pause-slot { position: relative; }
+body.rx-timer-dock-on .rx-pause-slot:not(:empty)::after {
+  content: "Pauza běží dole v docku";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--rx-fs-decision); color: var(--rx-muted);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   v1.4.73 Iron fix (video uživatele): žádné překryvy.
+   Příčiny: rezerva byla na body, ale roluje vnitřní kontejner (#app/.narrow);
+   plovoucí FAB + sekundární časovač + palcová lišta se skládaly přes text;
+   display nadpisy bez stropu přetékaly; sezónní dekorace bundlu (xm-*)
+   nebyly skryté; start tlačítko přebíjela kaskáda bundlu.
+   ========================================================================== */
+/* Sezónní dekorace bundlu pryč vždy (světýlka, baňky, vločky, advent) */
+[class*="xm-"] { display: none !important; }
+/* Spodní rezerva obsahu: jediná definice na konci souboru. Dřív se
+   sčítala na #app i .narrow a stavové hodnoty přebíjelo !important. */
+/* Během aktivního tréninku žádný plovoucí prvek přes text:
+   FAB Moje tréninky a sekundární časovač se schovají, dock/lišta stačí. */
+body.rx-thumbbar-on .th-launch,
+body.rx-timer-dock-on .th-launch,
+body.rx-keypad-on .th-launch,
+body.rx-thumbbar-on .rx-m-dock,
+body.rx-timer-dock-on .rx-m-dock,
+body.rx-keypad-on .rx-m-dock { display: none !important; }
+/* Panel kouče: výška podle obsahu, nikdy pevná přes další řádky */
+.rx-coach-why { min-height: 0; height: auto; overflow: visible; }
+.rx-inline-coach { height: auto; overflow: visible; }
+.rx-inline-coach * { max-width: 100%; overflow-wrap: anywhere; }
+/* Display typografie jen krátké nadpisy, strop velikosti + ellipsis */
+.rx-display { font-size: min(var(--rx-fs-display, 32px), 28px); }
+.ogp-panel h1, .rc-header h1, .th-panel h1, .rx-sheet h1, .rx-panel h1 {
+  font-size: min(var(--rx-fs-headline, 24px), 22px);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.ogp-card h2 {
+  font-size: min(var(--rx-fs-title, 20px), 20px);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+/* Jedna značková limetková důsledně i proti kaskádě bundlu */
+body #tabbar button.start .cir {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+}
+body #tabbar button.on { color: var(--rx-accent-ink) !important; }
+:root[data-theme="light"] body #tabbar button.on { color: var(--rx-accent-ink) !important; }
+/* Plán: karty sestav bez překryvu, text v toku, obrázek statický */
+.ogp-native-catalog > .routine-row { position: relative; overflow: hidden; }
+.ogp-native-catalog > .routine-row * { max-width: 100%; overflow-wrap: anywhere; }
+.ogp-native-catalog > .routine-row img { position: static !important; }
+.ogp-entry { position: relative; overflow: hidden; overflow-wrap: anywhere; }
+/* Overlaye našich vrstev: obsah rolujte uvnitř, rezerva dole */
+.th-panel, .rc-panel, .ogp-panel, .ogp-editor-panel {
+  padding-bottom: calc(24px + var(--sab, env(safe-area-inset-bottom, 0px)));
+  overflow-y: auto; overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   Iron věrně podle mockupu (v1.4.74). Hodnoty 1:1 z
+   repapex-design-mockup.html: pozadí var(--rx-brand), karta var(--rx-brand),
+   vyvýšená var(--rx-brand), okraj var(--rx-brand), text var(--rx-brand), tlumený var(--rx-brand),
+   limetková var(--rx-brand); karta radius 16 / padding 16, tlačítko 56/14,
+   ghost 48/14, eyebrow 11px limetková .14em, label 11px .12em,
+   nadpis 32 display, big 24, muted 15/1.45, týden buňka 12px
+   radius 12, navigace pilulka margin 14 padding 10/6 font 11.
+   Vysoká specificita + !important na plochách: na telefonu se karty
+   ztrácely (černé pozadí, holý text), takže plocha karty nesmí
+   záviset na kaskádě bundlu ani pořadí vrstev.
+   ========================================================================== */
+body, body #app, body #root { background: var(--rx-bg) !important; color: var(--rx-text); }
+
+/* Karty: vždy viditelná plocha na pozadí, padding a poloměr z mockupu.
+   Plocha je společná, margin ale ne: rodiče s gap (kouč .rc-body,
+   statistiky .ox-body, cíle .rg-body, katalog .ogp-plan-list i domov
+   .oga-home-cards) si rozestupy řídí sami a margin by se přičítal. */
+body .oga-today-card, body .rc-home-card, body .rg-home-card,
+body .ogp-card, body .th-section,
+body .rc-section, body .rg-section, body .ox-card,
+body #root .narrow > .card, body .hybrid-workout, body .hybrid-rules {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  color: var(--rx-text);
+  box-sizing: border-box;
+}
+/* Margin 14px jen přímé karty obrazovek bez gap rodiče. */
+body #root .narrow > .oga-today-card,
+body #root .narrow > .card,
+body .th-content > .th-section,
+body .ogp-body > .ogp-card {
+  margin: 14px 0 !important;
+}
+body .rc-body > .rc-section,
+body .ox-body > .ox-card,
+body .rg-body > .rg-section,
+body .ogp-plan-list > .ogp-card,
+body .oga-home-cards > * {
+  margin: 0 !important;
+}
+body .oga-today-card { background: var(--rx-surface-2) !important; }
+
+/* Hierarchie podle mockupu */
+body .oga-today-eyebrow, body .rx-eyebrow {
+  color: var(--rx-accent-ink) !important; font-size: 11px !important;
+  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;
+}
+:root[data-theme="light"] body .oga-today-eyebrow,
+:root[data-theme="light"] body .rx-eyebrow { color: var(--rx-accent-ink) !important; }
+body .oga-today-title {
+  font-family: var(--rx-font-display); text-transform: uppercase;
+  font-size: 24px !important; font-weight: 800; line-height: 1.1;
+  letter-spacing: .02em; margin: 6px 0 4px; display: block;
+}
+body .oga-today-sub { color: var(--rx-text); font-size: 15px; line-height: 1.45; margin: 0; }
+body .oga-today-meta { color: var(--rx-muted); font-size: 15px; margin: 4px 0 0; }
+body .oga-week-head, body .rc-home-card h2, body .rg-home-card h2 {
+  font-size: 11px !important; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--rx-muted); font-weight: 700; margin: 14px 0 0;
+}
+body .rc-home-card h2, body .rg-home-card h2 { margin: 0; color: var(--rx-text); font-size: 17px !important; letter-spacing: 0; text-transform: none; }
+body .oga-week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; text-align: center; }
+body .oga-week-day {
+  background: var(--rx-surface) !important; border-radius: 12px;
+  padding: 10px 0; font-size: 12px; color: var(--rx-muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+body .oga-week-day.is-done { background: rgba(127,174,122,.16) !important; color: var(--rx-ok-ink); font-weight: 800; }
+body .oga-week-day.is-today { outline: 2px solid var(--rx-accent); outline-offset: -2px; color: var(--rx-text); font-weight: 800; }
+/* Světlý režim: světlá limetková jako text/obrys na bílé nemá kontrast. Hotový den
+   i obrys dneška používají tmavý ink akcent, pozadí hotového
+   dne je tón akcentu; kontrast ověřuje tests-iron2-fix. */
+:root[data-theme="light"] body .oga-week-day.is-done {
+  background: var(--rx-accent-soft) !important; color: var(--rx-accent-ink);
+}
+:root[data-theme="light"] body .oga-week-day.is-today {
+  outline-color: var(--rx-accent-ink);
+}
+
+/* Tlačítka: primární limetková plocha, sekundární plocha karty — žádný holý text */
+body .oga-today-btn, body .oga-primary, body .th-primary,
+body .ogp-primary, body .rg-primary, body .rx-primary-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 56px; border: 0 !important; border-radius: 14px !important;
+  background: var(--rx-brand) !important; color: var(--rx-on-brand) !important;
+  font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 14px;
+}
+body .rc-text-button, body .rg-text-button,
+body .th-button, body .oga-actions button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 18px; border: 0 !important; border-radius: 14px !important;
+  background: var(--rx-surface-2) !important; color: var(--rx-text) !important;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+}
+body .rc-home-card .rc-text-button, body .rg-home-card .rg-text-button { flex: none; }
+
+/* „Moje tréninky“: řádné tlačítko s plochou nad navigací, mimo obsah */
+body #training-hub-launch, body .th-launch {
+  position: fixed; right: 14px; z-index: var(--z-fab, 70);
+  bottom: calc(96px + var(--sab, env(safe-area-inset-bottom, 0px)));
+  min-height: 52px; padding: 0 20px; border: 1px solid var(--rx-border) !important;
+  border-radius: 99px !important; background: var(--rx-surface-2) !important;
+  color: var(--rx-text) !important; font-size: 15px; font-weight: 800;
+  box-shadow: var(--rx-shadow-float); cursor: pointer;
+}
+
+/* Pilulková navigace podle mockupu: menší, start limetkový, aktivní limetková */
+body #tabbar {
+  left: 14px !important; right: 14px !important;
+  bottom: calc(10px + var(--sab, env(safe-area-inset-bottom, 0px))) !important;
+  padding: 8px 6px !important; border-radius: 99px !important;
+  background: rgba(22,25,31,.94) !important; border: 1px solid var(--rx-border) !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--rx-shadow-float);
+}
+:root[data-theme="light"] body #tabbar { background: rgba(255,255,255,.94) !important; border-color: var(--rx-border) !important; }
+body #tabbar button { min-height: 48px; padding: 6px 10px; font-size: 11px; color: var(--rx-muted); border-radius: 99px; background: transparent; }
+body #tabbar button.on { background: var(--rx-brand) !important; color: var(--rx-on-brand) !important; font-weight: 800; }
+body #tabbar button.on .icn { color: var(--rx-on-brand) !important; }
+body #tabbar button.start { margin-top: -18px; background: transparent !important; }
+body #tabbar button.start .cir {
+  background: var(--rx-brand) !important; color: var(--rx-on-brand) !important;
+  width: 52px; height: 52px; border-radius: 99px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--rx-shadow-float);
+}
+body #tabbar button.start .cir * { color: var(--rx-on-brand) !important; fill: currentColor; }
+
+/* Obsah končí nad navigací i tlačítkem Moje tréninky.
+   Jediný odsazovací prvek je #app (bundle na něm drží vlastní rezervu;
+   .narrow je jen max-width a body neroluje obsah). Stavové hodnoty
+   jdou přes jednu proměnnou; :where() drží stejnou specificitu, takže
+   rozhoduje pořadí od nejslabšího stavu po nejsilnější a hodnoty se
+   nikdy nesčítají ani nepřebíjejí podle počtu tříd. */
+body { --rx-content-reserve: 168px; }
+body:where(.totop-on) { --rx-content-reserve: 174px; }
+body:where(.resting) { --rx-content-reserve: 196px; }
+body:where(.totop-on.resting) { --rx-content-reserve: 262px; }
+body:where(.no-tabbar) { --rx-content-reserve: 24px; }
+body:where(.no-tabbar.resting) { --rx-content-reserve: 96px; }
+body:where(.rx-thumbbar-on) { --rx-content-reserve: 210px; }
+body:where(.rx-timer-dock-on) { --rx-content-reserve: 250px; }
+body:where(.rx-timer-dock-on.rx-thumbbar-on) { --rx-content-reserve: 330px; }
+body:where(.rx-keypad-on) { --rx-content-reserve: 460px; }
+body #app { padding-bottom: calc(var(--rx-content-reserve) + var(--sab, 0px)) !important; }
+body .oga-home-cards { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+
+/* ==========================================================================
+   v1.4.75 Iron diagnóza: příčinou neviditelných karet byl předčasně
+   ukončený komentář v hlavičce tohoto souboru (zápis tokenu s hvězdičkou
+   a lomítkem), který shodil celé pravidlo :root a tím všechny tokeny.
+   Tato sekce navíc srovnává hlavičku obrazovek a karty sestav podle
+   skutečného DOM bundlu (třídy ověřené v chunkách, ne odhadem).
+   ========================================================================== */
+/* Hlavička: žádná skleněná pilulka přes název a datum; text v toku,
+   datum pod názvem, akce vpravo, bezpečný odstup od stavového řádku. */
+body .narrow > .hdr {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  /* safe-area už odsazuje #app (padding-top: sat + 8px); hlavička ji
+     dřív přidávala podruhé, takže nad názvem byla dvojitá mezera */
+  padding: 6px 2px 4px;
+  margin: 0 0 14px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+body .narrow > .hdr h1 { font-size: 32px; line-height: 1.08; margin: 0; }
+body .narrow > .hdr .sub { margin-top: 4px; color: var(--rx-muted); }
+/* Karty sestav na obrazovce Plán (skutečná třída bundlu plan-routine):
+   plocha podle mockupu, text v toku, žádný překryv názvu a meta. */
+body .routine-list .item.plan-routine,
+body .plan-routines .item {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  margin: 0 0 14px;
+  color: var(--rx-text);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+body .routine-list .item.plan-routine *,
+body .plan-routines .item * { max-width: 100%; overflow-wrap: anywhere; }
+/* Statistiky a ostatní nativní karty: stejná plocha jako mockup. */
+body #root .narrow .card {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 16px !important;
+  color: var(--rx-text);
+}
+
+/* ==========================================================================
+   v1.4.76 sjednocení vzhledu: jedna aplikace, ne dvě.
+   Jedna paleta (grafit + limetková, žádná tyrkysová), jedna
+   typografie, jeden tvar karet (16), tlačítek (14), záložek (pilulka),
+   čipů (99) a hlaviček na všech obrazovkách — domov, Plán, katalog,
+   detail plánu, editor, trénink, Moje tréninky, kouč, statistiky,
+   Cviky, Nastavení, import náhled i dialogy. Nativní obrazovky
+   bundlu jedou přes přemapované bundlové tokeny v :root; tady se
+   navíc srovnává geometrie jejich prvků (.btn/.card/.tile/.chip/
+   .seg/.lrow/.item/.field) s našimi vrstvami.
+   ========================================================================== */
+body { font-family: var(--rx-font); background: var(--rx-bg); color: var(--rx-text); }
+body button, body input, body select, body textarea { font-family: inherit; }
+
+/* Karty: jeden tvar všude */
+body #root .card, body #root .tile, body #root .ss-card,
+body .ogp-card, body .th-section, body .th-workout, body .rc-section,
+body .rg-section, body .ox-card, body .hr-exercise, body .hr-row,
+body .oga-today-card, body .rc-home-card, body .rg-home-card,
+body .routine-list .item.plan-routine, body .plan-routines .item {
+  background: var(--rx-surface) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: var(--rx-r-card) !important;
+  color: var(--rx-text);
+  box-sizing: border-box;
+}
+body .oga-today-card { background: var(--rx-surface-2) !important; }
+
+/* Tlačítka: primární limetková s tmavým textem, sekundární plocha */
+body .btn.primary, body .btn-primary, body .primary-btn,
+body .oga-primary, body .ogp-primary, body .th-primary, body .rg-primary,
+body .rc-btn.rc-primary, body .rx-btn--primary, body .rx-primary-btn {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  min-height: 52px;
+  font-weight: 800;
+}
+body .btn, body .th-button, body .rc-btn, body .ogp-btn, body .oga-actions button,
+body .hybrid-routines button, body .ox-panel button {
+  border-radius: 14px;
+  min-height: 44px;
+  font-weight: 700;
+}
+body .btn:not(.primary), body .rc-btn:not(.rc-primary) {
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+  border: 0;
+}
+
+/* Záložky a segmenty: pilulka, aktivní limetková */
+body .seg, body .th-tabs, body .rx-unified-tabs, body .ogp-view-toggle,
+body .rc-toggle, body .ox-chip-row {
+  background: var(--rx-surface-2);
+  border: 0;
+  border-radius: 99px;
+  padding: 3px;
+}
+body .seg button, body .th-tab, body .ogp-view-toggle button,
+body .rc-toggle-btn, body .ox-chip {
+  border: 0; border-radius: 99px; background: transparent;
+  color: var(--rx-muted); min-height: 44px; font-weight: 700;
+}
+body .seg button.on, body .seg button[aria-selected="true"],
+body .th-tab[aria-selected="true"], body .ogp-view-toggle button[aria-pressed="true"],
+body .rc-toggle-btn.is-on, body .ox-chip[aria-pressed="true"] {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+  font-weight: 800;
+}
+
+/* Čipy: jedna geometrie, aktivní limetkový */
+body .chip, body .ogp-chip, body .rc-chip, body .rx-chip, body .ogp-tech-chip {
+  border-radius: 99px;
+  min-height: 36px;
+  font-weight: 700;
+}
+body .chip.on, body .ogp-chip[aria-pressed="true"] {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+  border-color: transparent !important;
+}
+
+/* Řádky seznamů (Nastavení, Cviky, Plán): stejná plocha a oddělovač */
+body .lrow, body .menu-item, body .mrow {
+  background: transparent;
+  color: var(--rx-text);
+  border-bottom: 1px solid var(--rx-border);
+  min-height: 52px;
+}
+body .lrow-s, body .lrow-m { color: var(--rx-muted); }
+
+/* Vstupy a hledání */
+body .field, body .search, body input[type="search"],
+body .th-panel input, body .ogp-panel input, body .oga-panel input,
+body .rc-panel input, body .ox-panel input, body .hybrid-routines input {
+  background: var(--rx-surface-2) !important;
+  color: var(--rx-text) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 12px !important;
+  min-height: 44px;
+}
+
+/* Hlavičky obrazovek a dialogů: stejný nadpis, stejné zavírání */
+body .narrow > .hdr h1, body .th-panel h1, body .ogp-panel h1,
+body .rc-header h1, body .ox-panel h1, body .oga-panel h1 {
+  font-family: var(--rx-font-display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--rx-text);
+}
+body .th-close, body .ogp-close, body .rc-close, body .iconbtn {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 0; border-radius: 99px;
+  background: var(--rx-surface-2); color: var(--rx-text);
+}
+body .th-panel, body .ogp-panel, body .rc-panel, body .ox-panel,
+body .oga-panel, body .rg-panel, body .ai-panel, body .og-double-dialog {
+  background: var(--rx-bg) !important;
+  color: var(--rx-text);
+}
+
+/* Sezónní dekorace a patička bundlu pryč (jedna aplikace) */
+[class*="xm-"] { display: none !important; }
+body .oga-bundle-footer-hidden { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body .btn, body .chip, body .th-tab, body .seg button {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   v1.4.80: aktivní pilulka bez šedého dvojitého rámu.
+   Příčina: bundle kreslí pod aktivní tlačítko segmentu posuvný šedý
+   indikátor .seg-sel (tmavý režim šedý se stínem, světlý bílý),
+   o něco větší než naše limetková pilulka (jiný padding a rádius),
+   takže kolem ní vykukoval šedý obrys; u posuvných segmentů totéž
+   dělal stín aktivního tlačítka a u spodní navigace šedý okraj
+   kontejneru. Navíc pravidlo bundlu pro pozadí segmentu mělo vyšší
+   specificitu než naše, takže stopa segmentu byla průsvitně šedá
+   místo grafitové. Aktivní stav je teď čistá limetková pilulka:
+   indikátor bundlu je vypnutý, aktivní tlačítka nemají okraj, stín
+   ani obrys a navigace nemá šedý rám. Platí pro horní záložky
+   statistik, přepínače Série/Únava/Síla i Dokončeno/Naplánováno,
+   ostatní segmenty a záložky našich vrstev i spodní navigaci.
+   ========================================================================== */
+body .seg {
+  background: var(--rx-surface-2) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .seg .seg-sel {
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body .seg button, body .th-tab, body .ogp-view-toggle button,
+body .rc-toggle-btn, body .ox-chip, body .chip,
+body #tabbar button {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .seg button.on, body .seg button[aria-selected="true"],
+body .seg.seg-scroll > button.on,
+body .th-tab[aria-selected="true"],
+body .rx-unified-tabs button[aria-selected="true"],
+body .rx-unified-tabs button.active,
+body .rx-unified-tabs button.is-active,
+body .ogp-view-toggle button[aria-pressed="true"],
+body .rc-toggle-btn.is-on, body .ox-chip[aria-pressed="true"],
+body .chip.on, body .ogp-chip[aria-pressed="true"],
+body #tabbar button.on {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  font-weight: 800;
+}
+body #tabbar {
+  border: 0 !important;
+}
+body .seg button:focus-visible, body .th-tab:focus-visible,
+body #tabbar button:focus-visible {
+  outline: 3px solid var(--rx-accent-ink);
+  outline-offset: 2px;
+}
+/* Středové Start zůstává kruh, ne pilulka přes celé tlačítko. */
+body #tabbar button.start, body #tabbar button.start.on {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   v1.4.81: sbalitelné informační bloky obrazovky cviku.
+   Kouč, připravenost, nastavení stroje a provedení mají hlavičku
+   min. 44 px se šipkou a aria-expanded; podrobnosti jsou výchozí
+   sbalené, aby série a Hotovo byly hned vidět. Řádek TOP SET
+   s tlačítkem Použít a slot pauzy zůstávají vždy viditelné.
+   Jen tokeny Iron, akcent limetkový, žádný posun přes jiný obsah:
+   bloky jsou v toku panelu, tělo sbaleného bloku je hidden.
+   ========================================================================== */
+.rx-collapse { border-top: 1px solid var(--rx-border); margin-top: 2px; }
+.rx-coach-block { border-top: 0; margin-top: 0; }
+.rx-collapse-head {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: var(--rx-touch);
+  padding: 6px 2px; margin: 0;
+  background: transparent; border: 0; border-radius: var(--rx-r-sm);
+  color: var(--rx-text); font: inherit;
+  font-size: var(--rx-fs-decision); font-weight: 700;
+  text-align: left; cursor: pointer;
+}
+.rx-collapse-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rx-collapse-label strong { color: var(--rx-text); }
+.rx-collapse-arrow {
+  flex: none; margin-left: auto;
+  color: var(--rx-accent-ink); font-size: 18px; line-height: 1;
+}
+.rx-coach-head { flex: 1; min-width: 0; width: auto; padding: 0; }
+.rx-coach-head .rx-val { white-space: nowrap; }
+.rx-collapse-body { padding: 2px 2px 8px; }
+.rx-collapse-body[hidden] { display: none !important; }
+.rx-coach-detail {
+  margin: 6px 0 0; color: var(--rx-muted);
+  font-size: var(--rx-fs-small); line-height: 1.45;
+}
+.rx-ready-reason { margin: 4px 0; line-height: 1.45; }
+.rx-setup-block .rx-setup { margin-top: 4px; }
+.rx-guide { margin-top: 2px; }
+.rx-guide > summary::after {
+  color: var(--rx-accent-ink); font-size: 18px; line-height: 1;
+}
+.rx-collapse-head:focus-visible,
+.rx-guide > summary:focus-visible {
+  outline: 3px solid var(--rx-accent); outline-offset: 2px;
+}
+
+/* ==========================================================================
+   v1.4.82 zpřehlednění obrazovky cviku (screenshoty z telefonu).
+   Proč série vypadaly jinak: proužek pod řádkem měl RIR pilulku jen
+   u pracovních sérií, zahřívací a RP řádky sloupec neměly, takže se
+   sloupce posouvaly a v nativním řádku svítilo holé RIR bundlu;
+   nad tím dvě hlavičky (nativní Zátěž/Opakování/RIR a naše
+   Série/Minule/Cíl/RIR) a velké karty popisů. Teď: jedna hlavička,
+   proužek vždy stejná 4sloupcová mřížka, řádky užší, popisy až
+   v sbaleném Provedení. Cíle min. 44 px a kontrast drží tokeny.
+   ========================================================================== */
+
+/* Jedna hlavička sloupců: nativní sethead i separátor fází pryč,
+   když je na obrazovce naše tabulka sérií (bez HUD se vrací). */
+.card:has(.rx-set-table-head) .sethead,
+.ss-card:has(.rx-set-table-head) .sethead,
+.card:has(.rx-set-table-head) .setsep,
+.ss-card:has(.rx-set-table-head) .setsep {
+  display: none !important;
+}
+/* Holé RIR bundlu v řádku pryč (třídu dává HUD jen buňce RIR,
+   režim RPE zůstává). RIR nese pilulka v proužku pod řádkem. */
+.rx-hide-native-rir .effcell,
+.rx-hide-native-rir .effcell-stp {
+  display: none !important;
+}
+/* Nativní popisy zkopírované do sbaleného Provedení. */
+.rx-native-desc { display: none !important; }
+.rx-native-desc-list .rx-guide-note { margin: 0; overflow-wrap: anywhere; }
+/* Progresní řádek bundlu je akce, zůstává, jen kompaktní. */
+body:has(#repapex-inline-coach) .progline {
+  font-size: var(--rx-fs-small);
+  line-height: 1.35;
+  margin: 2px 0;
+}
+
+/* Hlavička i proužek: totožná mřížka sloupců pro všechny typy sérií. */
+.rx-set-table-head,
+.rx-set-ctx {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: center;
+  column-gap: 6px;
+  box-sizing: border-box;
+}
+.rx-set-table-head {
+  padding: 6px 8px 2px;
+}
+.rx-set-table-head span:first-child,
+.rx-set-table-head span:nth-child(2) { min-width: 0; }
+.rx-set-table-head-rir { margin-left: 0; text-align: right; }
+.rx-set-ctx {
+  padding: 2px 8px;
+  margin: 0 0 4px;
+  font-size: var(--rx-fs-small);
+  line-height: 1.25;
+}
+.rx-set-ctx .rx-ctx-type,
+.rx-set-ctx .rx-ctx-last,
+.rx-set-ctx .rx-ctx-target {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rx-set-ctx .rx-ctx-rir { margin-left: 0; justify-content: flex-end; }
+.rx-set-ctx .rx-ctx-rir.is-open {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  padding: 4px 0;
+}
+/* Statická RIR pilulka zahřátí/RP: stejná geometrie jako tlačítko
+   volby, jen bez akce (zahřátí tlumené, RP v barvě techniky). */
+.rx-ctx-rir-static {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rx-touch);
+  min-height: var(--rx-touch);
+  padding: 0 14px;
+  border-radius: var(--rx-r-chip);
+  border: 1px solid var(--rx-border-strong);
+  background: var(--rx-surface);
+  color: var(--rx-muted);
+  font-weight: 800;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.rx-ctx-rir-static.is-rp {
+  border-color: var(--rx-rp);
+  color: var(--rx-rp-ink);
+}
+/* RP řádky už nejsou odsazené: stejné sloupce jako ostatní, liší se
+   jen štítkem RP1/RP2 a barvou railu. */
+.setrow.rx-set-table-row.rx-rp-row,
+.setrow-side.rx-set-table-row.rx-rp-row,
+.rx-set-ctx.rx-ctx-rp {
+  margin-left: 0;
+}
+.rx-set-ctx.rx-ctx-rp::before { content: none; }
+
+/* Užší nativní řádky sérií: menší padding a mezery, stejná velikost
+   čísel pro zahřátí i pracovní série (liší se jen barvou). */
+.setrow.rx-set-table-row,
+.setrow-side.rx-set-table-row {
+  padding: 4px 8px;
+  margin: 0 0 2px;
+  gap: 6px;
+}
+.setrow.rx-set-table-row .stp .num,
+.setrow-side.rx-set-table-row .stp .num,
+.setrow.rx-row-warmup .stp .num,
+.setrow-side.rx-row-warmup .stp .num {
+  font-size: 18px;
+  min-height: var(--rx-touch);
+}
+.setrow.rx-set-table-row.rx-work-start,
+.setrow-side.rx-set-table-row.rx-work-start {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+/* Zkratky +Drop/+Burst pod pracovní sérií kompaktně, cíle 44 px. */
+body:has(#repapex-inline-coach) .setextra {
+  margin: 0 0 4px 8px;
+}
+body:has(#repapex-inline-coach) .setextra .chip.add {
+  min-height: var(--rx-touch);
+  padding: 0 12px;
+}
+@media (max-width: 380px) {
+  .rx-set-table-head,
+  .rx-set-ctx {
+    grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  }
+  .rx-ctx-rir-label,
+  .rx-ctx-rir-static { padding: 0 10px; }
+}
+
+/* ==========================================================================
+   Kompletní revize grafiky: kaskádové opravy napříč obrazovkami.
+   Příčiny byly většinou v pořadí a specificitě vrstev, ne v jednotlivých
+   obrazovkách: overlaye končily na z-indexu 1100 pod celoobrazovkovými
+   vrstvami, heuristika přidávala druhé safe-area odsazení, primární
+   tlačítka měla šířku 100 % i v řádcích akcí a hlavičkách a aktivní
+   stavy se ve světlém režimu plnily tmavě zelenou místo limetkové.
+   ========================================================================== */
+
+/* Jedna z-index škála: celoobrazovkové vrstvy na --z-page (pořadí
+   v DOM rozhoduje, která je nahoře), dialogy nad nimi, toast nejvýš.
+   Dřív ai/oga/rg/ox/double končily na 1100, takže otevřené z jiné
+   celoobrazovkové vrstvy zůstaly schované pod ní. */
+body > .ai-overlay, body > .oga-overlay, body > .rg-overlay,
+body > .ox-overlay, body > .og-double-overlay, body > .rc-overlay,
+body > .hybrid-overlay, body > .ogp-pdf-overlay {
+  z-index: var(--z-page, 10000);
+}
+body > .rx-m-sheet-backdrop { z-index: var(--z-page-top, 10010); }
+
+/* Heuristika .rx-unified-overlay přidávala padding-top se safe-area
+   i vrstvám, které ji už řeší v hlavičce (hub, katalog, PDF import):
+   obrazovka se posunula dolů a nad hlavičkou byla dvojitá mezera.
+   Stejně tak .rx-pdf-topbar na hlavičce katalogu. */
+body > .th-overlay.rx-unified-overlay,
+body > .ogp-overlay.rx-unified-overlay,
+body > .ogp-pdf-overlay.rx-unified-overlay,
+body > .hybrid-overlay.rx-unified-overlay { padding-top: 0; }
+.ogp-panel > header.rx-pdf-topbar { margin-top: 0; }
+
+/* Primární tlačítko je přes celou šířku jen jako samostatná akce.
+   V řádcích akcí, hlavičkách a lištách (editor Uložit, back-off %,
+   dialogy, karty plánů) šířka 100 % a horní margin rozbíjely řádek:
+   nadpis se smrskl na ellipsis a tlačítka nebyla zarovnaná. */
+.ogp-panel > header .ogp-primary,
+.ogp-backoff-bar .ogp-primary,
+.ogp-card-actions .ogp-primary,
+.ogp-main-actions .ogp-primary,
+.ogp-secondary-actions .ogp-primary,
+.ogp-preview-actions .ogp-primary,
+.ogp-dialog-actions .ogp-primary,
+.ogp-dialog-actions .ogp-danger-btn,
+.th-actions .th-primary,
+.th-actions .rx-primary-btn,
+.oga-actions .oga-primary,
+.rc-actions .rc-primary {
+  width: auto;
+  margin-top: 0;
+  min-height: 48px;
+}
+.ogp-dialog-actions .ogp-primary,
+.ogp-dialog-actions .ogp-danger-btn { flex: 1; }
+
+/* Aktivní a primární výplň je limetková značka s tmavým textem ve
+   všech režimech (jako záložky a spodní navigace). Tmavě zelený
+   --rx-accent zůstává pro text, obrysy a grafy bez textu. */
+body .ogp-panel .ogp-chip[aria-pressed="true"],
+body .ox-panel button[aria-pressed="true"],
+body .th-day.th-selected,
+body .ogp-panel .ogp-pin-btn.is-pinned,
+body .ogp-undo-bar .ogp-undo-btn,
+body .hybrid-primary,
+body .ogp-pdf-primary,
+body .oga-picker-chip,
+.rx-ctx-rir-label.is-on,
+.rx-rir-btn.is-on {
+  background: var(--rx-brand);
+  border-color: var(--rx-brand);
+  color: var(--rx-on-brand);
+}
+body .th-day.th-selected.th-has-workout::after { background: var(--rx-on-brand); }
+body .th-day.th-selected.th-has-plan::before {
+  background: transparent;
+  border-color: var(--rx-on-brand);
+}
+
+/* Filtry statistik: čipy nesmí splývat se stopou segmentu (obojí bylo
+   --rx-surface-2, takže neaktivní čip nebyl vidět jako tlačítko). */
+body .ox-chip-row { background: transparent; padding: 0; border-radius: 0; }
+body .ox-chip-row .ox-chip {
+  background: var(--rx-surface-2);
+  color: var(--rx-text);
+}
+body .ox-chip-row .ox-chip[aria-pressed="true"] {
+  background: var(--rx-brand) !important;
+  color: var(--rx-on-brand) !important;
+}
+
+/* Grafy bez textu: limetková na světlé stopě nemá kontrast, proto
+   výplň nese --rx-accent (tmavý režim limetková, světlý tmavě zelená). */
+body .ox-chart-fill { background: var(--rx-accent); }
+.rx-dock-bar-fill { background: var(--rx-accent); }
+.rx-keypad-value.is-fresh { box-shadow: inset 0 -4px 0 var(--rx-accent); }
+
+/* Vstupy, selecty i textarey jedna plocha (selecty dřív zůstávaly
+   na --bg, takže v editoru a katalogu vypadaly jinak než inputy). */
+body .field, body input[type="search"],
+body .th-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .th-panel select, body .th-panel textarea,
+body .ogp-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .ogp-panel select, body .ogp-panel textarea,
+body .oga-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .oga-panel select, body .oga-panel textarea,
+body .rc-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .rc-panel select, body .rc-panel textarea,
+body .ox-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .ox-panel select, body .ox-panel textarea,
+body .ai-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .ai-panel select, body .ai-panel textarea,
+body .rg-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+body .rg-panel select, body .rg-panel textarea,
+body .hybrid-routines input:not([type="checkbox"]):not([type="radio"]),
+body .hybrid-routines textarea {
+  background: var(--rx-surface-2) !important;
+  color: var(--rx-text) !important;
+  border: 1px solid var(--rx-border) !important;
+  border-radius: 12px !important;
+  min-height: 44px;
+}
+
+/* Dotykové cíle min. 44 px i u nativních prvků bundlu, které naše
+   pravidla nepřebíjela (filtry, hlavičky karet, řádky sérií). */
+body button.chip, body .plan-views button, body .ss-label-btn,
+body button.wchip, body .ci-card-btn, body .seg-inline button,
+body .focus-superset-inline .btn, body .btn.intg-chip {
+  min-height: var(--rx-touch);
+}
+body .card-head > .iconbtn {
+  width: var(--rx-touch); height: var(--rx-touch);
+  min-width: var(--rx-touch); min-height: var(--rx-touch);
+}
+body .subrow .iconbtn { position: relative; }
+body .subrow .iconbtn::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--rx-touch); height: var(--rx-touch);
+  transform: translate(-50%, -50%);
+}
+
+/* Toast neprůhledný: průsvitná plocha s blur přes text byla špatně
+   čitelná, zvlášť ve světlém režimu. */
+body #toast {
+  background: var(--rx-surface-2) !important;
+  color: var(--rx-text);
+  border: 1px solid var(--rx-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Sekundární časovač plave nad obsahem: rezerva obsahu s ním musí
+   počítat, jinak kryje poslední řádky (dřív rezerva kryla jen
+   tlačítko Moje tréninky a časovač seděl přes text). */
+body:has(#rx-m-dock):where(:not(.rx-thumbbar-on):not(.rx-timer-dock-on):not(.rx-keypad-on)) {
+  --rx-content-reserve: 224px;
+}
+
+/* Undo lišta náhrady cviku nesmí krýt dock pauzy ani palcovou lištu. */
+body.rx-timer-dock-on .oga-swap-undo,
+body.rx-thumbbar-on .oga-swap-undo {
+  bottom: calc(196px + var(--sab, 0px));
+}
+
+/* Sémantika čipů kouče: musí být až za obecným body .rc-chip výše,
+   jinak stejná specificita a pozdější pořadí HUD vrstvy barvu smaže. */
+body .rc-chip-ok { background: color-mix(in srgb, var(--rx-ok) 16%, transparent); color: var(--rx-ok-ink); }
+body .rc-chip-low, body .rc-chip-high { background: color-mix(in srgb, var(--rx-warn) 16%, transparent); color: var(--rx-warn-ink); }
+body .rc-chip-mid { background: var(--rx-accent-soft); color: var(--rx-accent-ink); }
+body .rc-ready-chip-full { background: color-mix(in srgb, var(--rx-ok) 16%, transparent); color: var(--rx-ok-ink); }
+body .rc-ready-chip-normal { background: color-mix(in srgb, var(--rx-amber) 16%, transparent); color: var(--rx-amber-ink); }
+body .rc-ready-chip-light { background: color-mix(in srgb, var(--rx-danger) 16%, transparent); color: var(--rx-danger-ink); }
+
+/* ==========================================================================
+   v1.4.84: řádky sérií skutečně užší, všechny karty stejně, RP bez
+   duplicitního Bloku. Proč zúžení z v1.4.82 na telefonu nebylo vidět:
+   měnilo jen padding/margin/font, ale výšku dál držely vizuální
+   cíle 44 px (stepper tlačítka, číslo, RIR pilulka, čipy) a padding
+   karty 16 px z bundlu. Řádek série měl 52 px a proužek pod ním
+   dalších 52 px. Teď je vizuální výška nižší a klepací cíl 44 px
+   drží hit-area (::before přesah, u čísla přesahující vstup).
+   Selektory nesou body:has(#repapex-inline-coach), takže specificita
+   (ID v :has) přebíjí bundle i dřívější pravidla tohoto souboru a
+   bez HUD panelu se nativní vzhled vrací. Soubor se načítá po
+   bundlu; po něm jdou jen repapex-anim.css (animace) a
+   repapex-features-m.css (bez pravidel pro řádky sérií).
+   ========================================================================== */
+
+/* Duplicitní nativní burst řádek („Blok 1 … 15 s“) pryč: přidaná
+   minisérie žije jako RP mini-řádek se štítkem RPn, cílem,
+   mikro-pauzou v proužku a časovačem po dokončení. */
+body:has(#repapex-inline-coach) .subrow.rx-burst-subrow {
+  display: none !important;
+}
+/* Nativní RIR buňky pryč na celé kartě v režimu RIR (i řádky bez
+   spárování); režim RPE třídu nedostane. RIR nese pilulka proužku. */
+body:has(#repapex-inline-coach) .card.rx-card-rir .effcell,
+body:has(#repapex-inline-coach) .card.rx-card-rir .effcell-stp {
+  display: none !important;
+}
+
+/* Karta sérií: bundle padding 16 px a inline margin-top 10 px
+   zabíraly víc než samotné zúžení řádků. */
+body:has(#repapex-inline-coach) #root .card:has(.rx-set-table-head) {
+  padding: 6px 8px;
+  margin-top: 6px !important;
+  margin-bottom: 6px;
+}
+body:has(#repapex-inline-coach) #root .ss-card { padding: 6px; }
+body:has(#repapex-inline-coach) #root .ss-hd { margin-bottom: 6px; }
+body:has(#repapex-inline-coach) #root .ss-amp { margin: 6px 0 4px; }
+body:has(#repapex-inline-coach) #root .wl-unit { padding: 6px 6px 2px; }
+body:has(#repapex-inline-coach) #root .wl-hd { margin-bottom: 6px; }
+
+/* Hlavička sloupců kompaktně (jedna na každou kartu). */
+body:has(#repapex-inline-coach) .rx-set-table-head {
+  padding: 3px 8px 1px;
+  line-height: 1.2;
+}
+
+/* Nativní řádek série: vizuálně 40 px (padding 2+2, obsah 36),
+   dřív 52 px. Stepper box 36 px, tlačítka 36 px s hit-area 44 px,
+   číslo má vstup vysoký 44 px přesahující box nahoru/dolů, takže
+   klepací plocha pole zůstává 44 px, i když box vypadá užší. */
+body:has(#repapex-inline-coach) #root .card .setrow.rx-set-table-row,
+body:has(#repapex-inline-coach) #root .card .setrow-side.rx-set-table-row {
+  padding: 2px 8px;
+  margin: 0;
+  gap: 6px;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .stp,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp {
+  height: 36px;
+  overflow: visible;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .stp button,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp button {
+  height: 36px;
+  min-height: 36px;
+  position: relative;
+  z-index: 1;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .stp button::before,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+body:has(#repapex-inline-coach) #root .card .setrow .stp .val,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp .val {
+  align-items: center;
+  overflow: visible;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .stp .num,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp .num {
+  height: 44px;
+  min-height: 44px;
+  margin: -4px 0;
+  font-size: 18px;
+  line-height: 1.1;
+}
+/* RPE buňka (neskrývá se) stejně vysoká jako stepper box. */
+body:has(#repapex-inline-coach) #root .card .setrow .effcell,
+body:has(#repapex-inline-coach) #root .card .setrow .effcell-stp {
+  height: 36px;
+  min-height: 36px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) #root .card .setrow button.effcell::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .setgo {
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) #root .card .setrow .setgo::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+/* Jednostranné řádky: vnitřní L/R řádky bez vlastního velkého
+   paddingu (bundle 4+4 na každý), obsah drží stepper 36 px. */
+body:has(#repapex-inline-coach) #root .card .setrow-side .setrow.side {
+  padding: 1px 0;
+}
+body:has(#repapex-inline-coach) #root .card .setrow.rx-set-table-row.rx-work-start,
+body:has(#repapex-inline-coach) #root .card .setrow-side.rx-set-table-row.rx-work-start {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+body:has(#repapex-inline-coach) #root .card .setrow.rx-rp-row::before {
+  padding: 2px 7px;
+  margin-right: 4px;
+}
+
+/* Proužek Série/Minule/Cíl/RIR: vizuálně 38 px (padding 1+1,
+   pilulka 36), dřív 48 px; mezera pod ním 3 px. Pilulka má
+   hit-area 44 px přes ::before, statická pilulka stejnou
+   geometrii bez akce. */
+body:has(#repapex-inline-coach) .rx-set-ctx {
+  padding: 1px 8px;
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+body:has(#repapex-inline-coach) .rx-ctx-rir-label,
+body:has(#repapex-inline-coach) .rx-ctx-rir-static {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) .rx-ctx-rir-label::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+/* Rozbalená volba RIR: hodnoty vizuálně 40 px, hit-area 44 px. */
+body:has(#repapex-inline-coach) .rx-ctx-rir.is-open .rx-rir-btn {
+  min-height: 40px;
+  height: 40px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) .rx-ctx-rir.is-open .rx-rir-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+body:has(#repapex-inline-coach) .rx-ctx-rir.is-open {
+  padding: 3px 0;
+  row-gap: 4px;
+}
+
+/* Zkratky + Shazování / + Minisérie: čipy vizuálně 32 px,
+   hit-area 44 px (bundle ::before inset -6, tady jen svisle). */
+body:has(#repapex-inline-coach) #root .card .setextra {
+  margin: 1px 0 4px 8px;
+  gap: 6px;
+}
+body:has(#repapex-inline-coach) #root .card .setextra button.chip.add {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 11px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) #root .card .setextra button.chip.add::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+/* Shazování (drop subrow) kompaktně; správný selektor je
+   .subrow .stp.mini (dřívější .subrow.stp.mini v tomto souboru
+   mířil na prvek se všemi třídami najednou a nikdy se neuplatnil). */
+body:has(#repapex-inline-coach) #root .card .subrow {
+  padding-block: 1px;
+}
+body:has(#repapex-inline-coach) #root .card .subrow .stp.mini {
+  height: 32px;
+  overflow: visible;
+}
+body:has(#repapex-inline-coach) #root .card .subrow .stp.mini button {
+  height: 32px;
+  min-height: 32px;
+  position: relative;
+}
+body:has(#repapex-inline-coach) #root .card .subrow .stp.mini button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+body:has(#repapex-inline-coach) #root .card .subrow .stp.mini .num {
+  height: 44px;
+  min-height: 44px;
+  margin: -6px 0;
+}
+
+/* ==========================================================================
+   v1.4.87 hierarchie, kompaktní oprava po zpětné vazbě uživatele:
+   odmítnutá vzdušná verze (nadpisy 24 px, mezery 24 px, karty
+   padding 20–24 px) stránku roztahovala a znepřehledňovala.
+   Nový směr je míň vzduchu, ne víc: rytmus blízký v1.4.85
+   (karta padding 14 px, hlavní karta 16 px, mezery mezi sekcemi
+   12 px, boční odsazení obrazovek 16 px) a hierarchie jen tím, co
+   je na obrazovce hlavní: jeden hlavní údaj nebo úkon (název
+   dnešního tréninku 24 px, připravenost 32 px, kalorie jako
+   jediné akcentované číslo), čitelné nadpisy sekcí 18 px bez
+   obřích mezer a tišší vedlejší akce v neutrální ploše místo
+   limetkové. Limetková zůstává jen na jedné primární akci
+   obrazovky (start, hlavní potvrzení), cíle min. 44 px.
+   Sekce je na konci tohoto souboru, tedy po všech starších
+   pravidlech vrstev; kde starší pravidlo drží hodnotu přes důraz,
+   nese ji i tady a selektory mají navíc předponu body, takže
+   vyhrávají i nad soubory načítanými po HUD (animace a balíček M
+   mají jen jedno-třídní selektory). Barvy jen přes tokeny Iron,
+   žádná vlastní paleta. Tréninková obrazovka a řádky sérií jsou
+   nedotčené; odstup karet cviků se vrací na původních 12 px.
+   ========================================================================== */
+
+body {
+  --rx-h-gap: 12px;
+  --rx-h-pad: 14px;
+  --rx-h-pad-hero: 16px;
+  --rx-h-title: 18px;
+}
+
+/* --- Společný rytmus sekcí ------------------------------------------- */
+/* Nadpis sekce je čitelný, ale ne obří: 18 px display verzálky,
+   popis pod ním tišší a hned pod ním obsah. */
+body .th-section h2, body .rc-section h2, body .rg-section h2,
+body .ox-card h2, body .rx-iron-section h2 {
+  font-family: var(--rx-font-display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: var(--rx-h-title);
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: var(--rx-text);
+}
+body .th-section > p.th-muted, body .rc-section > p.rc-muted,
+body .rx-iron-section > p.rx-iron-muted {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+/* --- Úvodní obrazovka ------------------------------------------------- */
+/* Hlavní je dnešní trénink: název 24 px a jediná limetková akce.
+   Kouč a cíle pod ní jsou klidnější a jejich akce neutrální, aby
+   start tréninku nic nepřebíjelo; vše v kompaktním rytmu, aby
+   domov šel přehlédnout na jedné obrazovce. */
+body .narrow > .hdr { margin: 0 0 12px; }
+body .narrow > .hdr .sub { font-size: var(--rx-fs-decision); margin-top: 2px; }
+body #root .narrow > .oga-today-card {
+  padding: var(--rx-h-pad-hero) !important;
+  margin: 0 0 var(--rx-h-gap) !important;
+}
+body .oga-today-eyebrow, body .rx-eyebrow {
+  font-size: 11px !important;
+  letter-spacing: .14em;
+}
+body .oga-today-title {
+  font-size: 24px !important;
+  line-height: 1.1;
+  margin: 4px 0;
+}
+body .oga-today-sub { line-height: 1.45; }
+body .oga-today-meta { margin-top: 2px; color: var(--rx-muted); }
+body .oga-week-head { margin-top: 12px; }
+body .oga-week-strip { gap: 6px; margin-top: 8px; }
+body .oga-week-day { padding: 8px 0; }
+body .oga-today-btn { min-height: 56px; margin-top: 12px; font-size: 17px; }
+/* Vedlejší volba je tlačítko s plochou, jen bez limetkové. */
+body .oga-today-alt {
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  background: var(--rx-surface);
+  color: var(--rx-text);
+}
+body .oga-home-cards { gap: var(--rx-h-gap); }
+body .rc-home-card, body .rg-home-card {
+  padding: var(--rx-h-pad) !important;
+}
+body .rc-home-card h2, body .rg-home-card h2 {
+  font-size: 17px !important;
+  line-height: 1.15;
+}
+body .rc-home-ready-block { margin-top: 6px; }
+body .rc-home-card .rc-ready-score { font-size: 32px; }
+body .rc-home-tip { margin-top: 10px; padding: 12px; }
+/* Na domově je limetková jen akce dnešní karty. Selektor nese
+   i třídy primárního tlačítka, jinak by starší pravidlo
+   body .rc-btn.rc-primary s důrazem a vyšší specificitou
+   limetkovou vrátilo. */
+body .rc-btn.rc-primary.rc-home-open {
+  background: var(--rx-surface-2) !important;
+  color: var(--rx-text) !important;
+  min-height: 48px;
+  margin-top: 10px;
+}
+/* Nativní karty domova a ostatních obrazovek ve stejném rytmu.
+   Karta s řádky sérií je vyjmutá, její kompaktní geometrie
+   z v1.4.84 platí dál. */
+body #root .narrow > .card:not(:has(.rx-set-table-head)) {
+  padding: var(--rx-h-pad) !important;
+  margin-bottom: var(--rx-h-gap);
+}
+body #root .card > h2 {
+  font-family: var(--rx-font-display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: var(--rx-h-title);
+  line-height: 1.15;
+  color: var(--rx-text);
+  margin: 0 0 8px;
+}
+body #root .card .big { font-size: 28px; }
+body .sect { margin-top: 16px; margin-bottom: 12px; }
+
+/* --- Moje tréninky ---------------------------------------------------- */
+/* Záložka Dnes: hlavní sekce s dnešním tréninkem nahoře, ostatní
+   sekce klidnější a jejich primární tlačítka neutrální. */
+body .th-tabs { margin: 10px 16px 0; }
+body .th-content {
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+body .th-content > .th-section {
+  padding: var(--rx-h-pad) !important;
+  margin: 0 0 var(--rx-h-gap) !important;
+}
+body .th-content > h2 {
+  font-family: var(--rx-font-display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: var(--rx-h-title);
+  line-height: 1.15;
+  margin: 20px 0 8px;
+}
+body .th-content > h2:first-child { margin-top: 4px; }
+body .th-today-card { gap: 6px; padding: 12px; margin-top: 2px; }
+body .th-today-card strong { font-size: 24px; line-height: 1.1; }
+body .th-start-btn { min-height: 56px; margin-top: 6px; font-size: 17px; }
+body .th-section:not(:first-of-type) .th-primary {
+  background: var(--rx-surface-3) !important;
+  color: var(--rx-text) !important;
+}
+body .th-actions { gap: 8px; }
+body .th-workout { padding: 12px; margin-bottom: 10px; }
+body .th-history-list { gap: 10px; margin-top: 10px; }
+body .th-calendar { gap: 5px; margin-bottom: 12px; }
+body .th-coach-group { gap: 8px; margin: 8px 0; }
+body .th-coach-group h3 { font-size: var(--rx-fs-decision); margin: 6px 0 0; }
+
+/* --- Kouč ------------------------------------------------------------- */
+/* Připravenost je hlavní číslo obrazovky (32 px), sekce pod ní
+   mají stejný kompaktní rytmus a upozornění drží návrh a důvod
+   pohromadě bez zbytečného vzduchu. */
+body .rc-header { padding: 12px 16px 6px; }
+body .rc-header h1 { font-size: 22px; }
+body .rc-body {
+  gap: var(--rx-h-gap);
+  padding: 6px 16px calc(20px + var(--sab, 0px));
+}
+body .rc-body > .rc-section { padding: var(--rx-h-pad) !important; }
+body .rc-panel .rc-ready-score { font-size: 32px; line-height: 1.05; }
+body .rc-ready-head { gap: 8px; }
+body .rc-bar { margin-top: 8px; }
+body .rc-ready-text { margin-top: 8px; line-height: 1.45; }
+body .rc-stats { gap: 8px; margin-top: 2px; }
+body .rc-stat { padding: 10px 8px; }
+body .rc-stat strong { font-size: 24px; line-height: 1.1; }
+body .rc-stat span { display: block; margin-top: 2px; }
+body .rc-alert { padding: 12px; margin-top: 10px; }
+body .rc-alert-head h3 { font-size: var(--rx-fs-decision); }
+body .rc-alert p { margin-top: 6px; line-height: 1.45; }
+body .rc-actions { gap: 8px; margin-top: 10px; }
+body .rc-actions .rc-btn { min-height: 48px; }
+body .rc-subhead { font-size: var(--rx-fs-decision); margin: 14px 0 4px; }
+body .rc-trend-row, body .rc-rec-row, body .rc-lm-row, body .rc-hard-row {
+  padding: 10px 0;
+}
+body .rc-setting { padding: 8px 0; }
+
+/* --- Katalog plánů a detail plánu ------------------------------------- */
+/* Karta plánu: obálka, název a jedna hlavní akce; meta a štítky
+   tišší pod názvem. Detail: hlavní akce velká, vedlejší neutrální. */
+body .ogp-body { padding: 14px 16px 24px; }
+body .ogp-body > .ogp-card {
+  padding: var(--rx-h-pad) !important;
+  margin: 0 0 var(--rx-h-gap) !important;
+}
+body .ogp-plan-list { gap: var(--rx-h-gap); }
+body .ogp-section-title {
+  font-size: 20px;
+  margin: 20px 0 10px;
+}
+body .ogp-body > .ogp-section-title:first-child { margin-top: 2px; }
+body .ogp-plan-list .ogp-plan-card h2 { font-size: 18px; line-height: 1.15; margin: 10px 0 4px; }
+body .ogp-catalog .ogp-cover-frame .ogp-cover { height: 120px; }
+body .ogp-plan-meta { margin: 0 0 6px; }
+body .ogp-card-actions { gap: 8px; margin-top: 10px; }
+body .ogp-card-actions .ogp-card-primary { min-height: 52px; }
+body .ogp-catalog-tools { gap: 8px; }
+body .ogp-filter-chips { gap: 8px; }
+body .ogp-result-count { margin: 2px 0 10px; }
+body .ogp-plan-entry { padding: 14px; min-height: 56px; margin: 0 0 10px; }
+body .ogp-card h2 { font-size: var(--rx-h-title); line-height: 1.15; margin: 0 0 8px; }
+body .ogp-card h3 { font-size: 16px; margin: 16px 0 6px; }
+body .ogp-card p { margin: 0 0 8px; }
+body .ogp-main-actions { gap: 8px; margin: 10px 0 12px; }
+body .ogp-main-actions .ogp-primary { min-height: 52px; }
+body .ogp-secondary-actions { gap: 8px; margin: 8px 0; }
+body .ogp-pin-plan { margin: 0 0 12px; }
+body .ogp-session-exercises { margin: 8px 0 10px; }
+body .ogp-session-exercises li { padding: 5px 0; }
+body .ogp-week { margin: 14px 0; }
+/* Výběr dnešního tréninku: aktuální plán je hlavní karta, ostatní
+   plány pod oddělovačem tišší řádky. */
+body .oga-picker-body { gap: 10px; margin-top: 12px; }
+body .oga-picker-current { padding: var(--rx-h-pad); }
+body .oga-picker-plan-name { font-size: 20px; margin-top: 4px; }
+body .oga-picker-days, body .oga-picker-list { gap: 8px; margin-top: 10px; }
+body .oga-picker-day, body .oga-picker-plan {
+  min-height: 52px;
+  padding: 10px 12px;
+}
+body .oga-picker-divider { margin: 14px 0 4px; padding-top: 10px; }
+
+/* --- Statistiky ------------------------------------------------------- */
+body .ox-panel { padding-inline: 16px; }
+body .ox-panel nav { gap: 8px; margin: 8px 0 var(--rx-h-gap); }
+body .ox-body { gap: var(--rx-h-gap); }
+body .ox-body > .ox-card { padding: var(--rx-h-pad) !important; }
+body .ox-kpis { gap: 8px; }
+body .ox-kpis article { padding: 12px; }
+body .ox-kpis strong { font-size: 28px; margin: 4px 0 2px; }
+body .ox-muscles { gap: 10px; }
+body .ox-muscle { padding: 12px; }
+body .ox-chip-row { gap: 8px; margin: 8px 0 12px; }
+body .ox-chart-bars { gap: 8px; margin: 6px 0 12px; }
+body .ox-legend { margin: 10px 0; }
+/* Karty balíčku M (měsíční report, radar) ve stejném rytmu; předpona
+   body přebíjí jejich soubor načítaný až po HUD. */
+body .rx-m-card { padding: var(--rx-h-pad); }
+body .rx-m-title { font-size: var(--rx-h-title); line-height: 1.15; }
+body .rx-m-head { margin-bottom: 6px; }
+body .rx-m-sub { margin-bottom: 10px; line-height: 1.45; }
+body .rx-m-stats { gap: 8px; margin-bottom: 10px; }
+body .rx-m-stat { padding: 10px; }
+body .rx-m-stat strong { font-size: 20px; }
+body .rx-m-actions { gap: 8px; margin-top: 10px; }
+
+/* --- Výživa ----------------------------------------------------------- */
+/* Kalorie jsou hlavní číslo jen akcentem a velikostí v původní
+   řadě čtyř cílů, žádná roztažená karta přes celou šířku; makra
+   tišší v neutrálním textu. Suplementy klidný seznam, řádky
+   min. 44 px. */
+body .rx-iron-header { padding: 12px 16px 6px; }
+body .rx-iron-header h1 { font-size: 22px; }
+body .rx-iron-body {
+  gap: var(--rx-h-gap);
+  padding: 6px 16px calc(20px + var(--sab, 0px));
+}
+body .rx-iron-section { padding: var(--rx-h-pad); border: 0; }
+body .rx-iron-targets {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+body .rx-iron-target { padding: 10px 4px; border: 0; }
+body .rx-iron-target strong {
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--rx-text);
+}
+body .rx-iron-target:first-child strong {
+  font-size: 24px;
+  color: var(--rx-accent-ink);
+}
+body .rx-iron-target:first-child span { color: var(--rx-muted); }
+body .rx-iron-toggle { gap: 8px; margin-top: 12px; }
+body .rx-iron-toggle-btn { min-height: 48px; }
+body .rx-iron-actions { gap: 8px; margin-top: 10px; }
+body .rx-iron-goal-grid { gap: 8px; }
+body .rx-iron-subhead { font-size: var(--rx-fs-decision); margin: 14px 0 8px; }
+body .rx-iron-sup-row { padding: 8px 0; gap: 8px; }
+body .rx-iron-sup-form { gap: 8px; margin-top: 8px; }
+
+/* --- Tréninková obrazovka: nedotčená ---------------------------------- */
+/* Řádky sérií a proužek pod nimi beze změny; odstup karet cviků
+   je původních 12 px z bundlu, žádný přidaný vzduch. */
+body:has(#repapex-inline-coach) #root .card:has(.rx-set-table-head) {
+  margin-bottom: 12px;
+}
+body:has(#repapex-inline-coach) #root .ss-card { margin-bottom: 12px; }
+
+/* Hlavičky zarovnané s tělem obrazovky na stejných 16 px. */
+body .th-header { padding-inline: 16px; }
+body .ogp-panel > header { padding-inline: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body .oga-today-btn, body .th-start-btn, body .rc-alert,
+  body .ogp-plan-card, body .rx-iron-target {
+    transition: none !important;
+    animation: none !important;
+  }
+}

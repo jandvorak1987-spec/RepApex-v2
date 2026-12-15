@@ -1,4 +1,4 @@
-# RepApex v2.4.0
+# RepApex v3.0.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,33 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.0.0 – základ RepApex Coach 1.4.89 + funkce z v2
+
+Webová vrstva je teď převzatá z **RepApex Coach 1.4.89** (Kouč, Výživa, Moje tréninky, katalog plánů,
+editor plánů, silueta svalů, rest-pause minisérie, záloha). Funkce z v2 běží nad ní jako doplňkové moduly
+(`src/repapex-v2.js/.css`, hodnocení plánu, výživa, skupiny sestav, list Plány).
+
+**Opravy chyb Coach 1.4.89**
+- Kouč dostává knihovnu cviků: místo ID ukazuje názvy (s velkými písmeny) a objem na svaly už není 0.
+- Středa se zobrazuje jako „St“ (ne „My“), „5 tréninků“ místo „5 tréninky“.
+- Připravenost už neříká „Plný výkon“, když kouč současně doporučuje deload („Normál · zvaž deload“);
+  shrnutí týdne nepíše „Tento týden deload“, dokud ho nenaplánuješ.
+- Na Domů je jen jeden týdenní pás (karta „Co dnes?“ nahrazuje nativní kartu).
+- Deload týden z programu se pozná podle názvu i poznámky týdne a nepočítá se do progrese.
+- Fotky nastavení strojů jsou v IndexedDB místo hlavního stavu (dřív až 2× 3 MB při každém uložení).
+  Staré fotky (i z obnovené zálohy) se přesunou samy. Fotky zůstávají v telefonu a nejsou v JSON záloze.
+
+**Spojení**
+- Hodnocení plánu přenechává deload Kouči: samo deload nenavrhuje, při doporučeném nebo běžícím deloadu
+  nepřidává objem. Bolest, výměny cviků, frekvence a check-iny zůstávají.
+- Výživa: spočítaný cíl se propíše do obrazovky Výživa z Coach (tréninkový i volný den), ručně zadané cíle
+  se nepřepisují. Z listu Výživa vede odkaz na denní záznam jídla a doplňků.
+- List Plány je jediný plovoucí vstup: katalog a import, Programy A/B/C/D, Najdi split, Moje tréninky, Výživa,
+  Kontrola týdne.
+
+**Přechod z aplikace RepApex Coach:** je to jiná aplikace v telefonu (jiné ID balíčku), data se nepřenesou
+sama. V Coach udělej zálohu (Moje tréninky → Záloha dat) a v RepApex 3 ji obnov.
 
 ## Verze 2.7.0 – výživa
 

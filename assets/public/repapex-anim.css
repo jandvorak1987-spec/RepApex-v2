@@ -1,0 +1,296 @@
+/* ==========================================================================
+   RepApex Coach — Balíček 1: Animace (v1.4.64)
+   Načítá se jako poslední CSS (po src/repapex-hud.css) z index.html.
+
+   Pravidla:
+   - Barvy výhradně přes tokeny --rx-* / --bg/--sep/--acc a jejich aliasy
+     z repapex-hud.css; žádné nové hex barvy.
+   - Keyframes animují jen transform a opacity. Jediná výjimka je
+     stroke-dashoffset u „kreslení“ čáry (fajfka, e1RM graf) — je to
+     paint-only vlastnost bez layoutu, vyžadovaná zadáním; hlídá ji
+     test audit/tests-coach/test-anim.js (whitelist vlastností).
+   - prefers-reduced-motion (i html[data-repapex-motion="reduced"])
+     všechny animace vypíná; přirozený (neanimovaný) stav každého prvku
+     je vždy plně viditelný, takže vypnutí nic neskryje.
+   ========================================================================== */
+
+/* ---------- klíčové snímky (jen transform/opacity + stroke-dashoffset) --- */
+@keyframes rxa-check-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rxa-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes rxa-badge-in {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-50%) scale(1.08); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+@keyframes rxa-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes rxa-rp-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes rxa-pr-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes rxa-ring-pulse {
+  0%, 100% { transform: rotate(-90deg) scale(1); }
+  50% { transform: rotate(-90deg) scale(1.14); }
+}
+@keyframes rxa-spark-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rxa-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rxa-fill-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rxa-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- odškrtnutí série: fajfka + zvýraznění řádku ------------------ */
+/* Fajfka je kruhový odznak přes číslo série (.n); přidává ji repapex-hud.js
+   do řádku .setrow/.rx-setrow. Kreslí se jen při přechodu na „hotovo“
+   (třída .rxa-draw), při překreslení řádku se zobrazí staticky. */
+.rxa-check {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  margin-top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--rx-r-chip, 99px);
+  background: var(--rx-accent, var(--acc));
+  color: var(--rx-on-accent, var(--on-acc));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.rxa-check svg { width: 14px; height: 14px; display: block; }
+.rxa-check path {
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.rxa-check.rxa-draw { animation: rxa-pop 0.35s ease-out both; }
+.rxa-check.rxa-draw path { animation: rxa-check-draw 0.35s ease-out both; }
+
+/* Jemné zvýraznění řádku po odškrtnutí, které odezní (overlay přes opacity,
+   žádná animace background/layoutu). */
+.setrow.rxa-just-done::after,
+.rx-setrow.rxa-just-done::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rx-r-control, 10px);
+  background: color-mix(in srgb, var(--rx-accent, var(--acc)) 16%, transparent);
+  pointer-events: none;
+  z-index: 1;
+  animation: rxa-flash 0.9s ease-out both;
+}
+.setrow.rxa-just-done.is-pr::after,
+.rx-setrow.rxa-just-done.is-pr::after {
+  background: color-mix(in srgb, var(--rx-pr, var(--yellow)) 22%, transparent);
+}
+
+/* ---------- osobní rekord (PR): zlatý řádek + oslava --------------------- */
+/* Zlaté orámování/pozadí řádku řeší .setrow.is-pr v repapex-hud.css;
+   tady je jen krátká oslavná animace a odznak. */
+.setrow.rxa-pr-celebrate,
+.rx-setrow.rxa-pr-celebrate { animation: rxa-pr-pop 0.5s ease-out both; }
+.setrow.is-pr .rxa-check,
+.rx-setrow.is-pr .rxa-check {
+  background: var(--rx-pr, var(--yellow));
+  color: var(--rx-on-pr);
+}
+.rxa-pr-badge {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 10px;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: var(--rx-r-chip, 99px);
+  border: 1px solid var(--rx-pr, var(--yellow));
+  background: var(--rx-pr, var(--yellow));
+  color: var(--rx-on-pr);
+  font-size: var(--fs-footnote);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  pointer-events: none;
+  z-index: 3;
+  animation: rxa-badge-in 0.4s ease-out both;
+}
+
+/* ---------- rest-pause mini-řádky: postupný slide-in --------------------- */
+/* Třídu .rxa-rp-in a zpoždění --rxa-i (= rpIndex-1) nastavuje
+   repapex-hud.js při prvním označení řádku jako RP. */
+.setrow.rxa-rp-in,
+.rx-setrow.rxa-rp-in {
+  animation: rxa-rp-in 0.3s ease-out both;
+  animation-delay: calc(var(--rxa-i, 0) * 60ms);
+}
+
+/* ---------- časovač pauzy: kruhový prstenec v HUD čipu ------------------- */
+/* Prstenec plní repapex-hud.js z microLeft()/microTotal(), které čtou
+   nativní timer.endsAt — prstenec a nativní odpočet se nikdy nerozejdou.
+   Fáze: akcent -> varovná (oranžová) -> nebezpečí (červená); mikro-pauzy
+   RP drží barvu RP; posledních 3 s pulzuje (transform scale). */
+.rxa-ring {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  transform: rotate(-90deg);
+}
+.rxa-ring-bg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rx-accent, var(--acc)) 18%, transparent);
+  stroke-width: 3;
+}
+.rxa-ring-fg {
+  fill: none;
+  stroke: var(--rx-accent, var(--acc));
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear, stroke 0.3s linear;
+}
+.rx-micro.is-warn .rxa-ring-fg { stroke: var(--rx-warn, var(--orange)); }
+.rx-micro.is-danger .rxa-ring-fg { stroke: var(--rx-danger, var(--red)); }
+.rx-micro.is-rp .rxa-ring-bg { stroke: color-mix(in srgb, var(--rx-rp, var(--purple)) 18%, transparent); }
+.rx-micro.is-rp .rxa-ring-fg { stroke: var(--rx-rp, var(--purple)); }
+.rx-micro.is-done .rxa-ring-fg { stroke: var(--rx-ok, var(--green)); }
+.rx-micro.is-final .rxa-ring { animation: rxa-ring-pulse 0.5s ease-in-out infinite; }
+
+/* ---------- graf e1RM v kouči: čára se nakreslí -------------------------- */
+/* pathLength="100" nastavuje repapex-coach.js ve sparkline(). */
+.rc-spark .rc-spark-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: rxa-spark-draw 0.7s ease-out both;
+}
+.rc-spark .rc-spark-dot { animation: rxa-fade-in 0.3s ease-out 0.55s both; }
+
+/* ---------- svalová mapa ve statistikách plánu: pruhy se naplní ---------- */
+/* Šířku pruhu dál řídí inline style z opengym-programs.js; animuje se jen
+   transform scaleX (transform-origin vlevo), zpoždění roste po řádcích. */
+.ogp-muscle-fill {
+  transform-origin: left center;
+  animation: rxa-fill-x 0.6s ease-out both;
+}
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(2) .ogp-muscle-fill { animation-delay: 0.05s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(3) .ogp-muscle-fill { animation-delay: 0.1s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(4) .ogp-muscle-fill { animation-delay: 0.15s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(5) .ogp-muscle-fill { animation-delay: 0.2s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(6) .ogp-muscle-fill { animation-delay: 0.25s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(7) .ogp-muscle-fill { animation-delay: 0.3s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(8) .ogp-muscle-fill { animation-delay: 0.35s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(9) .ogp-muscle-fill { animation-delay: 0.4s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(10) .ogp-muscle-fill { animation-delay: 0.45s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(11) .ogp-muscle-fill { animation-delay: 0.5s; }
+.ogp-plan-stats-card .ogp-muscle-row:nth-of-type(12) .ogp-muscle-fill { animation-delay: 0.55s; }
+
+/* Stejné naplnění pro pruhy objemových landmarků v kouči (Balíček B,
+   .rc-bar-fill z repapex-coach.js) — šířku dál řídí inline style. */
+.rc-bar-fill {
+  transform-origin: left center;
+  animation: rxa-fill-x 0.6s ease-out both;
+}
+
+/* ---------- karty katalogu: jemný stagger fade-in (max 12 karet) --------- */
+/* fill-mode backwards (ne both): před startem platí výchozí snímek, ale po
+   skončení animace na kartě nezůstává žádný transform. S both zůstával
+   translateY(0) trvale, karta měla vlastní vrstvu/stacking context a při
+   rolování v Android WebView se vrstvy mohly překreslovat přes sebe. */
+.ogp-plan-list .ogp-plan-card:nth-child(-n+12) { animation: rxa-card-in 0.28s ease-out backwards; }
+.ogp-plan-list .ogp-plan-card:nth-child(2) { animation-delay: 0.04s; }
+.ogp-plan-list .ogp-plan-card:nth-child(3) { animation-delay: 0.08s; }
+.ogp-plan-list .ogp-plan-card:nth-child(4) { animation-delay: 0.12s; }
+.ogp-plan-list .ogp-plan-card:nth-child(5) { animation-delay: 0.16s; }
+.ogp-plan-list .ogp-plan-card:nth-child(6) { animation-delay: 0.2s; }
+.ogp-plan-list .ogp-plan-card:nth-child(7) { animation-delay: 0.24s; }
+.ogp-plan-list .ogp-plan-card:nth-child(8) { animation-delay: 0.28s; }
+.ogp-plan-list .ogp-plan-card:nth-child(9) { animation-delay: 0.32s; }
+.ogp-plan-list .ogp-plan-card:nth-child(10) { animation-delay: 0.36s; }
+.ogp-plan-list .ogp-plan-card:nth-child(11) { animation-delay: 0.4s; }
+.ogp-plan-list .ogp-plan-card:nth-child(12) { animation-delay: 0.44s; }
+
+/* ---------- reduced motion: všechny animace vypnout ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .rxa-check, .rxa-check path, .rxa-pr-badge, .rxa-ring,
+  .setrow.rxa-rp-in, .rx-setrow.rxa-rp-in,
+  .setrow.rxa-pr-celebrate, .rx-setrow.rxa-pr-celebrate,
+  .rc-spark .rc-spark-line, .rc-spark .rc-spark-dot,
+  .ogp-muscle-fill, .rc-bar-fill,
+  .ogp-plan-list .ogp-plan-card:nth-child(-n+12) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rxa-ring-fg { transition: none !important; }
+  .setrow.rxa-just-done::after, .rx-setrow.rxa-just-done::after { display: none; }
+}
+html[data-repapex-motion="reduced"] .rxa-check,
+html[data-repapex-motion="reduced"] .rxa-check path,
+html[data-repapex-motion="reduced"] .rxa-pr-badge,
+html[data-repapex-motion="reduced"] .rxa-ring,
+html[data-repapex-motion="reduced"] .setrow.rxa-rp-in,
+html[data-repapex-motion="reduced"] .rx-setrow.rxa-rp-in,
+html[data-repapex-motion="reduced"] .setrow.rxa-pr-celebrate,
+html[data-repapex-motion="reduced"] .rx-setrow.rxa-pr-celebrate,
+html[data-repapex-motion="reduced"] .rc-spark .rc-spark-line,
+html[data-repapex-motion="reduced"] .rc-spark .rc-spark-dot,
+html[data-repapex-motion="reduced"] .ogp-muscle-fill,
+html[data-repapex-motion="reduced"] .rc-bar-fill,
+html[data-repapex-motion="reduced"] .ogp-plan-list .ogp-plan-card:nth-child(-n+12) {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-repapex-motion="reduced"] .rxa-ring-fg { transition: none !important; }
+html[data-repapex-motion="reduced"] .setrow.rxa-just-done::after,
+html[data-repapex-motion="reduced"] .rx-setrow.rxa-just-done::after { display: none; }
+
+/* Balíček F (v1.4.68): choreografie „další akce“ — fajfka (existující
+   rxa-draw) → čip pauzy v rezervovaném slotu → zvýraznění další série.
+   Celá sekvence do ~600 ms, přerušitelná klepnutím (JS ruší timery). */
+@keyframes rxa-next-in {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.setrow.rxa-next, .rx-setrow.rxa-next { animation: rxa-next-in 0.22s cubic-bezier(0.2, 0, 0, 1) both; }
+.rx-pause-slot .rx-micro { animation: rxa-fade-in 0.18s cubic-bezier(0.2, 0, 0, 1) both; }
+/* Rest-pause sekvence: linka se během mikro-pauzy vyplňuje (šířku řídí
+   existující tick čipu; tady jen plynulost a barva přes token). */
+.rx-micro .rx-micro-bar-fill { background: var(--rx-rp, var(--purple)); }
+.rx-micro.is-done .rx-micro-bar-fill { background: var(--rx-ok, var(--green)); }
+.rx-guide > summary::after { transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .setrow.rxa-next, .rx-setrow.rxa-next,
+  .rx-pause-slot .rx-micro, .rx-guide > summary::after {
+    animation: none !important; transition: none !important;
+  }
+}
+html[data-repapex-motion="reduced"] .setrow.rxa-next,
+html[data-repapex-motion="reduced"] .rx-setrow.rxa-next,
+html[data-repapex-motion="reduced"] .rx-pause-slot .rx-micro {
+  animation: none !important; transition: none !important;
+}

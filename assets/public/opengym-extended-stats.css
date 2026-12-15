@@ -1,3 +1,147 @@
-.ox-overlay{position:fixed;inset:0;z-index:15300;background:var(--bg,#0c0e12);color:var(--label,#eef2f6);overflow:auto;overscroll-behavior:contain;font:inherit;line-height:1.5}.ox-overlay *{box-sizing:border-box}.ox-panel{width:min(980px,100%);margin:auto;padding:20px 20px max(50px,env(safe-area-inset-bottom))}.ox-panel>header{display:flex;justify-content:space-between;align-items:start;gap:14px;position:sticky;top:0;background:var(--bg,#0c0e12);z-index:2;padding:12px 0}.ox-panel h1{font-size:25px;line-height:1.2;margin:0;letter-spacing:-.02em}.ox-panel h2{font-size:20px;line-height:1.3;margin:0 0 12px}.ox-panel h3{font-size:14px;line-height:1.4;margin:0}.ox-panel button,.ox-native-entry button{font:inherit;min-height:44px;color:var(--label,#eef2f6);background:var(--surface-2,#24272d);border:1px solid var(--sep,#3b4049);border-radius:12px;padding:10px 13px;cursor:pointer}.ox-panel button[aria-pressed=true]{color:var(--on-acc,#101510);background:var(--acc,#a3e635);border-color:var(--acc,#a3e635)}.ox-panel :focus-visible{outline:2px solid var(--acc,#a3e635);outline-offset:3px}.ox-panel nav{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}.ox-body{display:grid;gap:18px}.ox-card{background:var(--surface,#191c22);border:1px solid var(--sep,#3b4049);border-radius:18px;padding:20px;min-width:0}.ox-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ox-kpis article{border:1px solid var(--sep,#3b4049);border-radius:16px;background:var(--surface,#191c22);padding:16px}.ox-kpis span,.ox-kpis small{display:block;color:var(--label-2,#adb5c2);font-size:12px}.ox-kpis strong{display:block;font-size:29px;line-height:1.3;font-variant-numeric:tabular-nums;margin:7px 0}.ox-kpis small{font-size:11px}.ox-muted,.ox-note{font-size:13px;color:var(--label-2,#adb5c2);line-height:1.55}.ox-note{border-left:3px solid var(--acc,#a3e635);padding-left:10px}.ox-muscles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ox-muscle{border:1px solid var(--sep,#3b4049);border-radius:12px;padding:13px;background:var(--surface-2,#24272d);min-width:0}.ox-muscle-head{display:flex;justify-content:space-between;align-items:start;gap:8px}.ox-muscle-head>span{font-size:11px;color:var(--label-2,#adb5c2);text-align:right}.ox-bars{display:grid;gap:5px;margin:12px 0 8px}.ox-track{height:6px;background:var(--sep,#3b4049);border-radius:4px;overflow:hidden}.ox-track span{display:block;height:100%;border-radius:4px}.ox-direct{background:var(--acc,#a3e635)}.ox-indirect{background:#74a8d6}.ox-muscle small{font-size:10px;color:var(--label-2,#adb5c2);line-height:1.4;display:block}.ox-legend{display:flex;gap:16px;font-size:12px;margin:15px 0}.ox-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.ox-direct-key:before{background:var(--acc,#a3e635)}.ox-indirect-key:before{background:#74a8d6}.ox-table-wrap{overflow:auto}.ox-table-wrap table{width:100%;border-collapse:collapse;min-width:280px;font-size:13px}.ox-table-wrap th,.ox-table-wrap td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--sep,#3b4049)}.ox-table-wrap th{font-size:11px;color:var(--label-2,#adb5c2)}.ox-panel summary{min-height:44px;cursor:pointer;font-weight:650}.ox-notice{color:var(--label,#eef2f6);margin:0}.ox-notice:not(:empty){border:1px solid var(--sep,#3b4049);padding:12px;border-radius:12px;margin-bottom:12px}.ox-native-entry{margin:12px 0 20px}.ox-native-entry button{width:100%;color:var(--acc-ink,var(--acc,#a3e635))}.ox-empty{font-size:14px;padding:12px;border:1px dashed var(--sep,#3b4049);border-radius:12px}@media(max-width:600px){.ox-panel{padding:14px 16px 48px}.ox-panel>header>button{flex-shrink:0}.ox-panel h1{font-size:21px}.ox-kpis{grid-template-columns:1fr 1fr}.ox-kpis article:last-child{grid-column:1/-1}.ox-kpis strong{font-size:27px}.ox-muscles{grid-template-columns:1fr}.ox-card{padding:17px 14px}.ox-muscle-head>span{font-size:11px}.ox-panel nav button{flex:1;font-size:13px;padding:10px 8px}}@media(prefers-reduced-motion:reduce){.ox-overlay *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.ox-overlay{position:fixed;inset:0;z-index:var(--z-overlay, 1100);background:var(--bg);color:var(--label);overflow:auto;overscroll-behavior:contain;font:inherit;line-height:1.5}
+.ox-overlay *{box-sizing:border-box}
+.ox-panel{width:min(980px,100%);margin:auto;padding:20px 20px max(50px,env(safe-area-inset-bottom))}
+.ox-panel>header{display:flex;justify-content:space-between;align-items:start;gap:14px;position:sticky;top:0;background:var(--bg);z-index:2;padding:12px 0}
+.ox-panel h1{font-size:var(--fs-large);line-height:1.2;margin:0;letter-spacing:-.02em}
+.ox-panel h2{font-size:var(--fs-title3);line-height:1.3;margin:0 0 12px}
+.ox-panel h3{font-size:var(--fs-subhead);line-height:1.4;margin:0}
+.ox-panel button,.ox-native-entry button{font:inherit;min-height:44px;color:var(--label);background:var(--surface-2);border:1px solid var(--sep);border-radius:var(--r);padding:10px 13px;cursor:pointer}
+.ox-panel button[aria-pressed=true]{color:var(--on-acc);background:var(--acc);border-color:var(--on-acc)}
+.ox-panel :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ox-panel nav{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
+.ox-body{display:grid;gap:18px}
+.ox-card{background:var(--surface);border:1px solid var(--sep);border-radius:var(--r-lg);padding:20px;min-width:0}
+.ox-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ox-kpis article{border:1px solid var(--sep);border-radius:var(--r-lg);background:var(--surface);padding:16px}
+.ox-kpis span,.ox-kpis small{display:block;color:var(--label-2);font-size:var(--fs-caption)}
+.ox-kpis strong{display:block;font-size:var(--fs-large);line-height:1.3;font-variant-numeric:tabular-nums;margin:7px 0}
+.ox-kpis small{font-size:var(--fs-footnote)}
+.ox-muted,.ox-note{font-size:var(--fs-footnote);color:var(--label-2);line-height:1.55}
+.ox-note{border-left:3px solid var(--acc);padding-left:10px}
+.ox-muscles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ox-muscle{border:1px solid var(--sep);border-radius:var(--r);padding:13px;background:var(--surface-2);min-width:0}
+.ox-muscle-head{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.ox-muscle-head>span{font-size:var(--fs-footnote);color:var(--label-2);text-align:right}
+.ox-bars{display:grid;gap:5px;margin:12px 0 8px}
+.ox-track{height:6px;background:var(--sep);border-radius:var(--r-sm);overflow:hidden}
+.ox-track span{display:block;height:100%;border-radius:var(--r-sm)}
+.ox-direct{background:var(--acc)}
+.ox-indirect{background:color-mix(in srgb,var(--rx-text) 38%,var(--rx-surface))}
+.ox-muscle small{font-size:var(--fs-footnote);color:var(--label-2);line-height:1.4;display:block}
+.ox-legend{display:flex;gap:16px;font-size:var(--fs-caption);margin:15px 0}
+.ox-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:var(--r-sm);margin-right:7px}
+.ox-direct-key:before{background:var(--acc)}
+.ox-indirect-key:before{background:color-mix(in srgb,var(--rx-text) 38%,var(--rx-surface))}
+.ox-table-wrap{overflow:auto}
+.ox-table-wrap table{width:100%;border-collapse:collapse;min-width:280px;font-size:var(--fs-footnote)}
+.ox-table-wrap th,.ox-table-wrap td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--sep)}
+.ox-table-wrap th{font-size:var(--fs-footnote);color:var(--label-2)}
+.ox-panel summary{min-height:44px;cursor:pointer;font-weight:650}
+.ox-notice{color:var(--label);margin:0}
+.ox-notice:not(:empty){border:1px solid var(--sep);padding:12px;border-radius:var(--r);margin-bottom:12px}
+.ox-native-entry{margin:12px 0 20px}
+.ox-native-entry button{width:100%;color:var(--acc-ink,var(--acc))}
+.ox-empty{font-size:var(--fs-subhead);padding:12px;border:1px dashed var(--sep);border-radius:var(--r)}
+@media(max-width:600px){.ox-panel{padding:14px 16px 48px}
+.ox-panel>header>button{flex-shrink:0}
+.ox-panel h1{font-size:var(--fs-title2)}
+.ox-kpis{grid-template-columns:1fr 1fr}
+.ox-kpis article:last-child{grid-column:1/-1}
+.ox-kpis strong{font-size:var(--fs-large)}
+.ox-muscles{grid-template-columns:1fr}
+.ox-card{padding:17px 14px}
+.ox-muscle-head>span{font-size:var(--fs-footnote)}
+.ox-panel nav button{flex:1;font-size:var(--fs-footnote);padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.ox-overlay *{transition:none;animation:none;scroll-behavior:auto}}
+.ox-native-total .small{margin-top:8px;font-size:var(--fs-caption);line-height:1.45}
+.ox-native-total .v{font-variant-numeric:tabular-nums}
 
-.ox-native-total .small{margin-top:8px;font-size:12px;line-height:1.45}.ox-native-total .v{font-variant-numeric:tabular-nums}
+/* v1.4.70: hlavička pod stavovým řádkem jako katalog */
+.ox-overlay{z-index:var(--z-page,10000)}
+.ox-panel{padding-top:0}
+.ox-panel>header{padding:calc(max(env(safe-area-inset-top, 0px), var(--sat, 0px), 28px) + 12px) 0 12px;align-items:center}
+.ox-panel h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ox-panel>header>button{flex:none;min-width:44px;min-height:44px}
+@media(max-width:600px){.ox-panel{padding-top:0}}
+
+/* ==========================================================================
+   Balíček L „Iron“ (v1.4.72): statistiky — figura s přepínačem otázky,
+   graf jedné metriky s čipy, karty bez okrajů, prázdné stavy.
+   ========================================================================== */
+body .ox-card, body .ox-kpis article {
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); padding: var(--rx-pad-lg, 20px);
+}
+body .ox-kpis article { background: var(--rx-surface-2); }
+body .ox-panel h1, body .ox-card h2 {
+  font-family: var(--rx-font-display); text-transform: uppercase; letter-spacing: .02em;
+}
+body .ox-card h2 { font-size: var(--rx-fs-title, 20px); }
+body .ox-muted, body .ox-note { font-size: var(--rx-fs-decision, 15px); line-height: 1.55; color: var(--rx-muted); }
+body .ox-muscle { background: var(--rx-surface-2); border: 0; border-radius: var(--rx-r-card, 16px); }
+body .ox-track { background: var(--rx-surface-3); height: 8px; border-radius: 99px; }
+body .ox-panel button {
+  min-height: var(--rx-touch, 44px); border: 0;
+  border-radius: var(--rx-r-control, 12px);
+  background: var(--rx-surface-2); color: var(--rx-text);
+  font-size: var(--rx-fs-decision, 15px); font-weight: 700;
+}
+body .ox-panel button[aria-pressed="true"] { background: var(--rx-accent); color: var(--rx-on-accent); }
+.ox-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+body .ox-chip {
+  border-radius: var(--rx-r-chip, 99px) !important;
+  min-height: var(--rx-touch, 44px); padding: 10px 16px;
+}
+.ox-figure-question { margin: 0; }
+.ox-figure-detail { margin: 10px 0 0; min-height: 1.5em; }
+/* graf jedné metriky */
+.ox-chart-bars { display: grid; gap: 8px; margin: 6px 0 14px; }
+.ox-chart-row {
+  display: grid; grid-template-columns: 52px 1fr 40px;
+  align-items: center; gap: 10px; min-height: 32px;
+}
+.ox-chart-label { color: var(--rx-muted); font-size: var(--rx-fs-small, 13px); text-align: right; }
+.ox-chart-track {
+  height: 18px; border-radius: 99px; overflow: hidden;
+  background: var(--rx-surface-2);
+}
+.ox-chart-fill { display: block; height: 100%; border-radius: 99px; background: var(--rx-brand); }
+.ox-chart-value { font-size: var(--rx-fs-decision, 15px); }
+.ox-table-details summary {
+  min-height: var(--rx-touch, 44px); display: flex; align-items: center;
+  cursor: pointer; font-weight: 700; font-size: var(--rx-fs-decision, 15px);
+}
+/* prázdný stav */
+body .ox-empty-state {
+  display: grid; justify-items: center; gap: 10px; text-align: center;
+  padding: 28px 20px; margin: 0 0 4px;
+  background: var(--rx-surface); border: 0;
+  border-radius: var(--rx-r-card, 16px); color: var(--rx-text);
+}
+.ox-card .ox-empty-state { background: var(--rx-surface-2); }
+.ox-empty-icon {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--rx-accent-soft); color: var(--rx-accent-ink);
+}
+.ox-empty-text { margin: 0; max-width: 44ch; font-size: var(--rx-fs-decision, 15px); line-height: 1.5; }
+body .ox-empty-btn {
+  min-height: 52px; padding: 0 20px;
+  background: var(--rx-accent) !important; color: var(--rx-on-accent) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ox-chart-fill, body .ox-card { transition: none !important; animation: none !important; }
+}
+
+/* v1.4.80: nativní Statistiky → Cviky → Svaly mají naši realistickou
+   postavu místo původních dvou šedých figur bundlu. Původní figury
+   (.bodymap) a jejich legenda Méně→Více (.hm-legend) se skryjí jen
+   v této kartě a jen po úspěšném vložení naší postavy
+   (.ox-figure-replaced přidává JS); bez ní zůstává původní karta
+   nedotčená. Přepínače Série/Únava/Síla, Dokončeno/Naplánováno
+   i období zůstávají prvky bundlu a dál řídí hodnoty postavy. */
+body .card.muscles-card.ox-figure-replaced .bodymap,
+body .card.muscles-card.ox-figure-replaced .hm-legend {
+  display: none !important;
+}
+body .card.muscles-card .ox-native-figure { margin: 10px 0 4px; }
+body .card.muscles-card .ox-native-figure .rx-sil { margin: 0; }

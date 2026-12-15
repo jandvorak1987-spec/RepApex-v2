@@ -1,0 +1,4471 @@
+{
+ "id": "korte-3x3-8w",
+ "title": "Korte 3×3 · Silový blok (8 týdnů)",
+ "style": "korte",
+ "styleConfidence": 100,
+ "styleReasons": [
+  "šablona stylu Korte 3×3"
+ ],
+ "introduction": "Stephan Korte 3×3: dřep, bench a mrtvý tah třikrát týdně. Objemová fáze (týdny 1–4) 5×5 na 58–64 % 1RM. Soutěžní fáze (týdny 5–8): každý den jen jeden cvik těžce 1–2×1 na 80/85/90/95 % 1RM, ostatní dva technicky na 60 % (dřep a mrtvý tah 3×3, bench 5×4). Váhy se počítají z tvého 1RM a zaokrouhlují na nejbližších 2,5 kg (1RM 100 kg: 58 % = 57,5 kg, 64 % = 65 kg, 80 % = 80 kg, 95 % = 95 kg). 1RM zadej v detailu plánu nebo v kouči; bez něj se odhadne z historie. Série nikdy do selhání; po týdnu 8 si dej volno nebo lehký týden před dalším cyklem.",
+ "weeks": [
+  {
+   "number": 1,
+   "label": "Týden 1 · Objemová 58 %",
+   "notes": "Objemová fáze: 5×5 na 58 % 1RM. Technika soutěžních cviků, pauzy 2–3 min.",
+   "sessions": [
+    {
+     "id": "korte-w1-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 58 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w1-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 58 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w1-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 58 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 58 % 1RM\nKorte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 58
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 58 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Týden 2 · Objemová 60 %",
+   "notes": "Objemová fáze: 5×5 na 60 % 1RM. Technika soutěžních cviků, pauzy 2–3 min.",
+   "sessions": [
+    {
+     "id": "korte-w2-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 60 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w2-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 60 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w2-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 60 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 60 % 1RM\nKorte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 60 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "Týden 3 · Objemová 62 %",
+   "notes": "Objemová fáze: 5×5 na 62 % 1RM. Technika soutěžních cviků, pauzy 2–3 min.",
+   "sessions": [
+    {
+     "id": "korte-w3-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 62 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w3-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 62 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w3-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 62 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 62 % 1RM\nKorte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 62
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 62 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Týden 4 · Objemová 64 %",
+   "notes": "Objemová fáze: 5×5 na 64 % 1RM. Technika soutěžních cviků, pauzy 2–3 min.",
+   "sessions": [
+    {
+     "id": "korte-w4-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 64 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w4-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 64 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w4-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Objemová fáze: 5×5 na 64 % 1RM u všech tří cviků.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 5 · pauza 3 min · 64 % 1RM\nKorte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        },
+        {
+         "kind": "working",
+         "repsMin": 5,
+         "repsMax": 5,
+         "restSeconds": 180,
+         "percent1RM": 64
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií fáze zvyš 1RM o 2,5 kg pro další cyklus. Deload týden bez selhání."
+       },
+       "phase": "volume",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte objemová fáze: 5×5 na 64 % 1RM (zaokrouhleno na 2,5 kg). Soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "label": "Týden 5 · Soutěžní 80 %",
+   "notes": "Soutěžní fáze: těžký cvik dne 1–2×1 na 80 % 1RM, ostatní technicky na 60 %. Pauzy 3–5 min, žádná série do selhání, nikdy nad 95 %.",
+   "sessions": [
+    {
+     "id": "korte-w5-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Deadlift 80 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      }
+     ]
+    },
+    {
+     "id": "korte-w5-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Bench press 80 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w5-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Squat 80 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 80 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 80
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "label": "Týden 6 · Soutěžní 85 %",
+   "notes": "Soutěžní fáze: těžký cvik dne 1–2×1 na 85 % 1RM, ostatní technicky na 60 %. Pauzy 3–5 min, žádná série do selhání, nikdy nad 95 %.",
+   "sessions": [
+    {
+     "id": "korte-w6-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Deadlift 85 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      }
+     ]
+    },
+    {
+     "id": "korte-w6-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Bench press 85 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w6-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Squat 85 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "2× 1 · pauza 5 min · 85 % 1RM\nKorte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 85
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: těžký cvik dne, druhou sérii jen po čisté první. Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "label": "Týden 7 · Soutěžní 90 %",
+   "notes": "Soutěžní fáze: těžký cvik dne 1–2×1 na 90 % 1RM, ostatní technicky na 60 %. Pauzy 3–5 min, žádná série do selhání, nikdy nad 95 %.",
+   "sessions": [
+    {
+     "id": "korte-w7-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Deadlift 90 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 90
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      }
+     ]
+    },
+    {
+     "id": "korte-w7-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Bench press 90 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 90
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w7-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Squat 90 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 90 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 90
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "label": "Týden 8 · Soutěžní 95 %",
+   "notes": "Soutěžní fáze: těžký cvik dne 1–2×1 na 95 % 1RM, ostatní technicky na 60 %. Pauzy 3–5 min, žádná série do selhání, nikdy nad 95 %.",
+   "sessions": [
+    {
+     "id": "korte-w8-d1",
+     "title": "Den 1 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Deadlift 95 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 95
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      }
+     ]
+    },
+    {
+     "id": "korte-w8-d2",
+     "title": "Den 2 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Bench press 95 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 95
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    },
+    {
+     "id": "korte-w8-d3",
+     "title": "Den 3 · Dřep, bench, mrtvý tah",
+     "notes": "Těžce: Squat 95 % 1RM; ostatní technicky 60 %.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 300,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "1× 1 · pauza 5 min · 95 % 1RM\nKorte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 1,
+         "repsMax": 1,
+         "restSeconds": 300,
+         "percent1RM": 95
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Korte soutěžní fáze: těžký cvik dne, Soutěžní technika, nikdy do selhání, pojistky/dopomoc u dřepu a benče."
+      },
+      {
+       "name": "Bench press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "5× 4 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 4,
+         "repsMax": 4,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      },
+      {
+       "name": "Deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 180,
+       "techniques": [
+        "% 1RM"
+       ],
+       "shortNote": "3× 3 · pauza 3 min · 60 % 1RM\nKorte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 8,
+         "repsMax": 8
+        },
+        {
+         "kind": "warmup",
+         "repsMin": 5,
+         "repsMax": 5
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        },
+        {
+         "kind": "working",
+         "repsMin": 3,
+         "repsMax": 3,
+         "restSeconds": 180,
+         "percent1RM": 60
+        }
+       ],
+       "style": "korte",
+       "progression": {
+        "style": "korte",
+        "mode": "KORTE",
+        "rule": "Váhy podle procent 1RM a fáze; po splnění všech sérií cyklu zvyš 1RM o 2,5 kg pro další cyklus. Nikdy nad 95 %."
+       },
+       "phase": "competition",
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Korte soutěžní fáze: technický cvik dne na 60 % 1RM. Výbušně, soutěžní technika, nikdy do selhání."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dataVersion": 2
+}

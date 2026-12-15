@@ -1,0 +1,4861 @@
+{
+ "id": "fst7-4w",
+ "title": "FST-7 · 5denní split (4 týdny)",
+ "style": "fst7",
+ "styleConfidence": 100,
+ "styleReasons": [
+  "šablona stylu FST-7"
+ ],
+ "introduction": "FST-7 (Fascia Stretch Training): hlavní cviky partie 3×8–12 s pauzou 60–90 s a poslední cvik jako finisher 7×8–12 s pauzou jen 30–45 s. Mezi FST sériemi sval protahuj nebo napínej — cílem je maximální napumpování. Progrese: všech 7 sérií po 12 opakováních znamená příště +2,5 kg; 6×12 + 1×11 znamená váhu držet. Čtvrtý týden je deload.",
+ "weeks": [
+  {
+   "number": 1,
+   "label": "Týden 1 · Seznámení",
+   "notes": "Najdi váhy: hlavní cviky 3×8–12 s rezervou, FST finisher tak, aby prvních 5 sérií šlo 12 opakování.",
+   "sessions": [
+    {
+     "id": "fst7-w1-d1",
+     "title": "Den 1 · Hrudník a triceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w1-d2",
+     "title": "Den 2 · Záda a biceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w1-d3",
+     "title": "Den 3 · Nohy",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Plná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Romanian deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w1-d4",
+     "title": "Den 4 · Ramena a lýtka",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w1-d5",
+     "title": "Den 5 · Paže",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Close-grip bench press",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Hammer curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Rope pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Týden 2 · Přidávej opakování",
+   "notes": "Stejné váhy, tlač opakování k horní hranici. FST pauzy drž 35 s.",
+   "sessions": [
+    {
+     "id": "fst7-w2-d1",
+     "title": "Den 1 · Hrudník a triceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w2-d2",
+     "title": "Den 2 · Záda a biceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w2-d3",
+     "title": "Den 3 · Nohy",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Plná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Romanian deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w2-d4",
+     "title": "Den 4 · Ramena a lýtka",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w2-d5",
+     "title": "Den 5 · Paže",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Close-grip bench press",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Hammer curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Rope pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "Týden 3 · Vrchol",
+   "notes": "Kde padlo 7×12, přidej 2,5 kg. Poslední FST série do selhání.",
+   "sessions": [
+    {
+     "id": "fst7-w3-d1",
+     "title": "Den 1 · Hrudník a triceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          0,
+          0
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w3-d2",
+     "title": "Den 2 · Záda a biceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          0,
+          0
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w3-d3",
+     "title": "Den 3 · Nohy",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nPlná pauza před sérií, technika před váhou. Poslední série RIR 1–2.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Plná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Romanian deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          0,
+          0
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w3-d4",
+     "title": "Den 4 · Ramena a lýtka",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          0,
+          0
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w3-d5",
+     "title": "Den 5 · Paže",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Close-grip bench press",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Hammer curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "3× 8–12 · pauza 75 s\nKontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          1,
+          1
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Rope pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "7× 8–12 · pauza 35 s · FST-7\nFST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          1,
+          2
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          0,
+          0
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Týden 4 · Deload",
+   "notes": "Objem −40 %: hlavní cviky 2 série, FST finisher 4 série, vše RIR 2–3.",
+   "sessions": [
+    {
+     "id": "fst7-w4-d1",
+     "title": "Den 1 · Hrudník a triceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Incline dumbbell press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Stabilní postoj, zpevněný střed těla · Kontrolovaný pohyb v plném rozsahu, cíli na hlavní sval · Krátká kontrakce, pomalý návrat do protažení. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Machine chest press",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Triceps pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable fly",
+       "originalName": null,
+       "muscleLabel": "Hrudník",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty lehce pokrčené a fixované · Objímej široký oblouk, cíli na protažení hrudníku · V kontrakci krátce zatni, nevrážej závaží. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w4-d2",
+     "title": "Den 2 · Záda a biceps",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Lat pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Barbell row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Seated cable row",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Předklon/ opora hrudníku, rovná záda · Táhni lokty dozadu k bokům, lopatky k sobě · Krátká pauza v kontrakci, spouštěj kontrolovaně. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Straight-arm pulldown",
+       "originalName": null,
+       "muscleLabel": "Záda",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Úchop o něco širší než ramena, hrudník nahoru · Táhni lokty dolů k bokům, tyč k hornímu hrudníku · Plné protažení nahoře bez houpání. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w4-d3",
+     "title": "Den 3 · Nohy",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Squat",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Postoj na šířku ramen, špičky mírně ven, zpevněný střed · Klesej s koleny ve směru špiček, hrudník vzpřímený · Vstaň přes celé chodidlo, nahoře zatni hýždě. Plná pauza před sérií, technika před váhou. Poslední série RIR 1–2."
+      },
+      {
+       "name": "Leg press",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Chodidla na šířku ramen, celá plocha na desce · Spouštěj do ~90° v koleni, kolena ve směru špiček · Netlač kolena do zámku, bedra přitisknutá k opěrce. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Romanian deadlift",
+       "originalName": null,
+       "muscleLabel": "Zadní řetězec",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Kyčle vzadu, rovná záda, osa u holení · Táhni kyčlemi, osa klouže těsně podél nohou · Nahoře zatni hýždě, nepřeklápěj pánev. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Leg extension",
+       "originalName": null,
+       "muscleLabel": "Stehna",
+       "equipment": "stroj",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Osa válce nad kotníky, záda na opěrce · Propínej kolena do plného zámku · Pauza 1 s nahoře, spouštěj pomalu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w4-d4",
+     "title": "Den 4 · Ramena a lýtka",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Overhead press",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Zpevněný střed, hýždě zatnuté, úchop těsně za rameny · Tlač nahoru těsně kolem obličeje, hlava projde „oknem“ · Nahoře osa nad středem chodidel, lokty propnuté. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Standing calf raise",
+       "originalName": null,
+       "muscleLabel": "Lýtka",
+       "equipment": "stroj",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Špičky na hraně, plný rozsah kotníku · Výpon co nejvýš, pauza v kontrakci · Spusť paty pod úroveň a protáhni 2 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Cable lateral raise",
+       "originalName": null,
+       "muscleLabel": "Ramena",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Mírný předklon, lokty lehce pokrčené · Zvedej do výšky ramen, malíček mírně nahoru · Spouštěj pomalu, nepokládej váhu. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    },
+    {
+     "id": "fst7-w4-d5",
+     "title": "Den 5 · Paže",
+     "notes": "Poslední cvik je FST-7 finisher: 7 sérií, pauza 30–45 s, mezi sériemi protažení/napnutí svalu.",
+     "exercises": [
+      {
+       "name": "Barbell curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Close-grip bench press",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "velká činka",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lopatky stažené k sobě a dolů, chodidla pevně na zemi · Spouštěj osu/kotouče na střed hrudníku, lokty ~45–75° od těla · Tlač nahoru a mírně zpět, zápěstí rovná. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Hammer curl",
+       "originalName": null,
+       "muscleLabel": "Biceps",
+       "equipment": "jednoručky",
+       "restSeconds": 75,
+       "techniques": [],
+       "shortNote": "2× 8–12 · pauza 75 s · deload\nDeload: jen 2 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "warmup",
+         "repsMin": 10,
+         "repsMax": 10
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 75,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla, zápěstí rovná · Zvedej bez švihu, plný rozsah dolů · Nahoře zatni, spouštěj 2–3 s. Kontrolovaná technika, poslední série RIR 1. Váhu zvyš, až dáš 3×12."
+      },
+      {
+       "name": "Rope pushdown",
+       "originalName": null,
+       "muscleLabel": "Triceps",
+       "equipment": "kladka",
+       "restSeconds": 35,
+       "techniques": [
+        "fst-7"
+       ],
+       "shortNote": "4× 8–12 · pauza 35 s · deload\nDeload: finisher zkrácen na 4 série, vše RIR 2–3, žádná série do selhání.",
+       "sets": [
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "working",
+         "repsMin": 8,
+         "repsMax": 12,
+         "restSeconds": 35,
+         "rir": [
+          2,
+          3
+         ]
+        }
+       ],
+       "style": "fst7",
+       "progression": {
+        "style": "fst7",
+        "mode": "FST7",
+        "rule": "Všech 7 sérií ≥12 opakování → příště +2,5 kg; jinak váhu drž a přidávej opakování."
+       },
+       "instruction": "Lokty u těla / na bradlech trup mírně vpřed · Propínej lokty do plného zámku bez pohybu ramen · Krátká kontrakce, kontrolovaný návrat. FST-7 finisher: 7 sérií, pauza jen 30–45 s. Mezi sériemi sval protáhni nebo napni. Všech 7×12 = příště +2,5 kg."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dataVersion": 2
+}
