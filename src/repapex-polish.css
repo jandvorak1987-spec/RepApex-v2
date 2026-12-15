@@ -1,0 +1,202 @@
+/* RepApex 3.1 · sjednocený vzhled
+ *
+ * Rozhodnutí:
+ * - Jeden vizuální systém: tokeny nativní aplikace (--surface, --label-2, --r-card, --fs-*, --acc).
+ *   Doplňky z Coach měly vlastní neonovou paletu, nadpisy VELKÝMI PÍSMENY s prostrkáním a různá
+ *   zaoblení; tady je srovnáváme na nativní karty.
+ * - Akcent jen pro hlavní akci a aktivní stav. Stav (dobře / pozor / problém) nese barva jen
+ *   v malém prvku (tečka, číslo), ne celé plochy.
+ * - Nadpisy sekcí: větou, ne kapitálkami. Popisky šedě (--label-2).
+ * - Žádné plovoucí bubliny přes obsah: Plány v hlavičce, Tréninky ve spodní liště.
+ */
+
+/* ---------- Spodní lišta: Tréninky místo Cviky ---------- */
+#tabbar [data-tour="tab-library"] { display: none !important; }
+#tabbar .rx-tab-trainings {
+  color: var(--label-2); letter-spacing: .005em; transition: color var(--fast);
+  flex-direction: column; flex: 1; align-items: center; gap: 3px; padding-top: 3px;
+  font-size: 10px; font-weight: 500; display: flex; background: none; border: 0; font-family: inherit;
+}
+#tabbar .rx-tab-trainings .icn { --icon-stroke: 1.65; color: var(--label); font-size: 25px; width: 1em; height: 1em;
+  fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+#tabbar .rx-tab-trainings.on { color: var(--acc-ink); }
+#tabbar .rx-tab-trainings.on .icn { --icon-stroke: 2; color: inherit; }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) { color: var(--label-2); }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn { --icon-stroke: 1.65; color: var(--label); }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .tab-ic::before,
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings)::before { opacity: 0 !important; }
+
+/* Hub jako obrazovka pod lištou */
+body.rx-trainings-tab .th-overlay { z-index: 45; }
+body.rx-trainings-tab .th-overlay > .th-panel { padding-bottom: var(--rx-tabbar-space, 84px); }
+body.rx-trainings-tab .th-close { display: none; }
+body.rx-trainings-tab .th-header { border-bottom: 0; }
+body.rx-trainings-tab .th-header h1 { font-size: var(--fs-large); letter-spacing: var(--ls-large); font-weight: 800; text-transform: none; }
+
+/* ---------- Plány v hlavičce ---------- */
+.rx-hdr-plans {
+  display: inline-flex; align-items: center; gap: 6px; align-self: center; margin-left: auto; margin-right: 8px;
+  height: 36px; padding: 0 14px 0 11px; border-radius: 999px; border: 0;
+  background: var(--surface); color: var(--label); font: inherit; font-size: var(--fs-footnote); font-weight: 600;
+}
+.rx-hdr-plans svg { width: 18px; height: 18px; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; }
+.rx-hdr-plans:active { transform: scale(var(--press-scale)); background: var(--surface-2); }
+.rx-hdr-plans:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.repapex-plans-fab { display: none !important; }
+
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) { background: transparent !important; box-shadow: none !important; }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) span { color: var(--label-2) !important; }
+
+/* Záložky v Tréninkách: pět stejně širokých, nic se neořízne */
+.th-overlay .th-tabs { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 3px;
+  margin: 0 16px 8px; border-radius: 10px; background: var(--surface); overflow: visible; }
+.th-overlay .th-tab { min-width: 0; padding: 8px 2px !important; font-size: var(--fs-footnote) !important; font-weight: 600;
+  border-radius: 8px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th-overlay .th-tab[aria-selected="false"] { background: transparent !important; color: var(--label-2) !important; }
+
+/* ---------- Domů: jedna podoba karty ---------- */
+#root .narrow > .oga-today-card,
+#root .narrow .oga-home-cards > section,
+#root .narrow > .card.repapex-review,
+#root .narrow > .card.repapex-nutri {
+  background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card) !important;
+  box-shadow: none !important; padding: 16px !important; margin-bottom: 12px !important;
+}
+#root .narrow .oga-home-cards { display: flex; flex-direction: column; gap: 0; }
+
+/* Nadpisy karet: větou, stejná velikost */
+#root .rc-home-heading h2, #root .rg-home-heading h2,
+#root .repapex-review .rv-title, #root .repapex-nutri .nu-title {
+  font-size: var(--fs-callout) !important; font-weight: 700 !important; letter-spacing: var(--ls-body) !important;
+  text-transform: none !important; color: var(--label) !important; margin: 0 !important;
+}
+#root .repapex-review .rv-sub, #root .repapex-nutri .nu-sub { font-size: var(--fs-footnote); color: var(--label-2); font-weight: 400; }
+#root .rc-home-heading, #root .rg-home-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#root .rc-text-button, #root .rg-text-button {
+  background: none !important; border: 0 !important; padding: 6px 0 !important; min-height: 32px;
+  color: var(--acc-ink) !important; font-size: var(--fs-subhead) !important; font-weight: 600 !important; box-shadow: none !important;
+}
+
+/* „Co dnes?“ – štítky bez kapitálek a neonu */
+#root .oga-today-eyebrow, #root .oga-week-head {
+  text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-footnote) !important;
+  font-weight: 500 !important; color: var(--label-2) !important;
+}
+#root .oga-today-title { font-size: var(--fs-title2) !important; letter-spacing: var(--ls-title) !important; text-transform: none !important; }
+#root .oga-today-sub { color: var(--label-2) !important; font-size: var(--fs-subhead) !important; }
+
+/* Kouč na Domů: jen shrnutí. Celé zdůvodnění je o klepnutí dál v Kouči. */
+#root .rc-home-card .rc-home-why { display: none !important; }
+#root .rc-home-card .rc-home-ready { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--label-2) !important; font-size: var(--fs-footnote) !important; }
+#root .rc-home-card .rc-home-tip { background: var(--surface-2) !important; border: 0 !important; border-radius: var(--r) !important;
+  padding: 12px !important; margin-top: 12px; }
+#root .rc-home-card .rc-home-alert { font-size: var(--fs-subhead) !important; font-weight: 600 !important; margin: 0 0 4px !important; }
+#root .rc-home-card .rc-muted { font-size: var(--fs-footnote) !important; color: var(--label-2) !important; margin: 0 0 10px !important; }
+#root .rc-home-card .rc-home-open { width: 100%; }
+
+/* Prázdné cíle: jen jeden řádek */
+#root .rg-home-card .rg-muted { margin: 0 !important; font-size: var(--fs-footnote); color: var(--label-2); }
+#root .rg-home-card .rg-home-heading { margin-bottom: 4px; }
+
+/* Kouč na Domů: skóre a stav na jednom řádku, tenký pruh, bez barevných okrajů */
+#root .rc-home-card .rx-decision { border-left: 0 !important; padding-left: 0 !important; }
+#root .rc-home-card .rc-ready-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+#root .rc-home-card .rc-ready-score { font-size: 28px !important; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+#root .rc-home-card .rc-ready-head .rc-chip { background: none !important; border: 0 !important; padding: 0 !important;
+  font-size: var(--fs-footnote) !important; font-weight: 500; color: var(--label-2) !important; }
+#root .rc-home-card .rc-bar { height: 4px !important; border-radius: 2px !important; margin: 0 0 10px !important; background: var(--surface-2) !important; }
+#root .rc-home-card .rc-bar-fill { border-radius: 2px !important; }
+#root .rc-home-card .rc-home-open { background: var(--surface-3, #3a3a3c) !important; font-weight: 600; min-height: 40px; }
+
+/* Odkazy „Vrátit“ a podobné: akcentem aplikace, ne systémovou zelenou */
+#root .repapex-review .rv-link { color: var(--acc-ink) !important; font-weight: 600; }
+#root .repapex-review .rv-hist { border-top: var(--hair) solid var(--sep-op); margin-top: 12px; padding-top: 8px; }
+#root .repapex-review .rv-hist > div { font-size: var(--fs-footnote); color: var(--label-2); padding: 4px 0; }
+
+/* ---------- Panely doplňků (Kouč, Výživa, Cíle, nástroje) ---------- */
+.rc-header .rc-eyebrow, .rx-iron-header .rx-iron-eyebrow,
+[class*="-header"] > div > .rg-eyebrow, [class*="-header"] > div > .rx-m-eyebrow { display: none !important; }
+.rc-header h1, .rx-iron-header h1, [class^="rg-"] header h1, [class^="rx-m"] header h1 {
+  text-transform: none !important; letter-spacing: var(--ls-large) !important;
+  font-size: var(--fs-large) !important; font-weight: 800 !important; line-height: var(--lh-tight) !important;
+}
+.rc-header .rc-btn, .rx-iron-header > button, .rx-iron-header .rx-iron-btn {
+  border: 0 !important; outline: 0; box-shadow: none !important; border-radius: 999px !important;
+  background: var(--surface-2) !important; color: var(--label) !important;
+  min-height: 36px; padding: 0 16px !important; font-size: var(--fs-subhead) !important; font-weight: 600 !important;
+}
+.rc-header .rc-btn:focus-visible, .rx-iron-header > button:focus-visible { outline: 2px solid var(--acc) !important; outline-offset: 2px; }
+
+/* Nadpisy sekcí: větou */
+.rc-section > h2, .rx-iron-body h2, .rx-iron-body .rx-iron-title, .rc-subhead {
+  text-transform: none !important; letter-spacing: var(--ls-title) !important;
+  font-size: var(--fs-callout) !important; font-weight: 700 !important;
+}
+.rc-section { border: 0 !important; padding: 16px !important; }
+.rc-section + .rc-section { margin-top: 12px; }
+
+/* Rozhodovací texty bez barevné čáry vlevo – zvýraznění nese nadpis karty */
+.rx-decision { border-left: 0 !important; padding-left: 0 !important; }
+
+/* Upozornění kouče: tenký stavový proužek nahoře místo tlustého okraje, bez zdvojeného názvu cviku */
+.rc-alert { border-left: 0 !important; position: relative; overflow: hidden; padding: 14px !important; }
+.rc-alert::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--label-4); }
+.rc-alert.rc-sev-high::before { background: var(--red); }
+.rc-alert.rc-sev-med::before { background: var(--orange); }
+.rc-alert + .rc-alert { margin-top: 10px; }
+.rc-alert .rc-alert-ex { display: none !important; }
+.rc-alert-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+.rc-alert-head h3 { font-size: var(--fs-subhead) !important; font-weight: 700 !important; line-height: var(--lh-title); margin: 0 !important; }
+.rc-alert-head .rc-chip { font-size: var(--fs-caption2) !important; font-weight: 600 !important; padding: 2px 8px !important; border-radius: 999px !important; }
+.rc-alert .rc-alert-detail { font-size: var(--fs-subhead) !important; line-height: var(--lh-small); }
+.rc-alert .rc-facts, .rc-alert .rc-muted { font-size: var(--fs-footnote) !important; color: var(--label-2) !important; }
+.rc-section > h2, .rx-iron-body h2 { font-size: var(--fs-title3) !important; margin-bottom: 4px !important; }
+.rc-header .rc-btn:focus:not(:focus-visible), .rx-iron-header > button:focus:not(:focus-visible) { outline: none !important; box-shadow: none !important; }
+
+/* ---------- Nadpisy obrazovek: jeden styl všude ---------- */
+#root .narrow > .hdr h1, .rc-header h1, .rx-iron-header h1, .th-header h1 {
+  font-family: "Roboto Condensed", "Arial Narrow", Roboto, system-ui, sans-serif !important;
+  font-size: 32px !important; font-weight: 700 !important; letter-spacing: -.01em !important;
+  text-transform: none !important; line-height: 1.05 !important;
+}
+html[data-rx-route="home"] #root .narrow > .hdr h1 { text-transform: uppercase !important; letter-spacing: .01em !important; }
+#root .narrow > .hdr .sub { color: var(--label-2); font-size: var(--fs-footnote); }
+.th-overlay .th-tab { font-size: var(--fs-caption) !important; letter-spacing: -.01em !important; }
+.th-panel h2, .th-panel h3, .th-panel .rx-m-title, .th-panel .rx-m-eyebrow, .rx-m-title, .rx-m-eyebrow {
+  text-transform: none !important; letter-spacing: var(--ls-body) !important;
+}
+.th-panel h2 { font-size: var(--fs-title3) !important; font-weight: 700 !important; }
+.th-panel .rx-m-eyebrow, .rx-m-eyebrow { font-size: var(--fs-footnote) !important; color: var(--label-2) !important; font-weight: 500 !important; }
+.th-panel .rx-m-title, .rx-m-title { font-size: var(--fs-callout) !important; font-weight: 700 !important; }
+
+/* Tréninky → Historie: přehledná karta tréninku */
+.th-workout { background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card) !important; padding: 14px 16px !important; }
+.th-workout + .th-workout { margin-top: 10px; }
+.th-workout h3 { font-size: var(--fs-callout) !important; font-weight: 700 !important; margin: 0 0 2px !important; text-transform: none !important; }
+.th-workout > .th-muted { font-size: var(--fs-footnote) !important; color: var(--label-2) !important; margin: 0 0 10px !important; }
+.th-workout .th-set-summary { display: flex; flex-direction: column; gap: 1px; margin: 0 !important; padding: 7px 0 !important;
+  border-top: var(--hair) solid var(--sep-op); font-size: var(--fs-footnote) !important; }
+.th-workout .th-set-summary b { font-weight: 600; color: var(--label); font-size: var(--fs-subhead); }
+.th-workout .th-set-summary span { color: var(--label-2); font-variant-numeric: tabular-nums; }
+.th-workout .rx-actions-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.th-workout .rx-actions-row > button { margin: 0 !important; min-height: 38px; padding: 0 8px !important; border-radius: 10px !important;
+  background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; font-size: var(--fs-footnote) !important; font-weight: 600 !important; }
+.th-panel input[type="search"] { width: 100% !important; box-sizing: border-box; min-height: 40px; border-radius: 10px !important;
+  background: var(--surface) !important; border: 0 !important; color: var(--label); padding: 0 12px !important; margin: 4px 0 12px; }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) span { font-weight: 600 !important; }
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn,
+body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: var(--label) !important; stroke: var(--label) !important; }
+
+/* Statistiky: vstupy do podrobných přehledů jako běžná skupina řádků */
+#opengym-extended-stats-entry.ox-native-entry { display: flex !important; flex-direction: column; gap: 0 !important;
+  background: var(--surface) !important; border-radius: var(--r-card) !important; overflow: hidden; margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; }
+#opengym-extended-stats-entry.ox-native-entry > button {
+  display: flex !important; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  min-height: 48px; margin: 0 !important; padding: 12px 16px !important; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; color: var(--label) !important;
+  font: inherit; font-size: var(--fs-subhead) !important; font-weight: 500 !important; text-align: left !important;
+}
+#opengym-extended-stats-entry.ox-native-entry > button + button { border-top: var(--hair) solid var(--sep-op) !important; }
+#opengym-extended-stats-entry.ox-native-entry > button::after { content: '›'; color: var(--label-3); font-size: 20px; line-height: 1; }
+#opengym-extended-stats-entry.ox-native-entry > button:active { background: var(--surface-2) !important; }

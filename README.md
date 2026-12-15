@@ -1,4 +1,4 @@
-# RepApex v3.0.0
+# RepApex v3.1.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,22 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.1.0 – navigace a jednotný vzhled
+
+- **Tréninky ve spodní liště** (Domů · Plán · Spustit · Tréninky · Statistiky). Kalendář, historie, sestavy
+  a progrese se otevírají jako běžná obrazovka nad lištou, jiná záložka je zavře. Tlačítko „Cviky“ nahradily,
+  protože jen otevíralo Statistiky → Cviky (ta sekce ve Statistikách zůstává).
+- **Plány v hlavičce** Domů, Plán a Spustit místo plovoucí bubliny přes obsah.
+- **Jeden vizuální styl** (`src/repapex-polish.css`): stejné karty, nadpisy obrazovek jedním písmem a větou,
+  nadpisy sekcí bez kapitálek, akcent jen pro hlavní akci, bez barevných okrajů u textů.
+- **Kouč na Domů** jen jako shrnutí (připravenost, hlavní upozornění, počet dalších); podrobnosti v Kouči.
+- **Kouč, Výživa, Tréninky:** sjednocené hlavičky a tlačítko Zavřít, upozornění s tenkým stavovým proužkem,
+  bez zdvojeného názvu cviku.
+- **Historie tréninků:** české datum, názvy cviků s velkými písmeny, stejné série sloučené („72,5 kg × 9 (3×)“),
+  tři krátká tlačítka v řádku.
+- **Statistiky:** vstupy do podrobných přehledů jako běžné řádky.
+- Opravené skloňování „1 trénink / 3 tréninky / 5 tréninků“ ve všech textech kouče.
 
 ## Verze 3.0.0 – základ RepApex Coach 1.4.89 + funkce z v2
 

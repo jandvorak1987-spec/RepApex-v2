@@ -31,6 +31,8 @@ function overlayOpen() {
 }
 
 function syncFab() {
+  // RepApex 3.1: Plány jsou tlačítko v hlavičce (src/repapex-nav.js), ne plovoucí bublina.
+  if (window.RepApexNav) { fab?.remove(); fab = null; return; }
   const S = store.getState().S;
   const st = store.getState();
   // Jen v hotové aplikaci: ne na úvodní obrazovce, onboardingu ani v prohlídce.
@@ -206,7 +208,8 @@ async function openSheet() {
 
   body.append(el('h4', 'repapex-ph-sec', 'Přehled'));
   const misc = el('div', 'repapex-ph-group');
-  misc.append(row(ICON.cal, 'Moje tréninky', 'Dnešek, kalendář, historie, sestavy, kouč, cíle a záloha', () => go(() => window.OpenGymTrainingHub?.open?.())));
+  // Moje tréninky mají vlastní záložku ve spodní liště (repapex-nav.js); řádek jen tam, kde lišta chybí.
+  if (!window.RepApexNav) misc.append(row(ICON.cal, 'Moje tréninky', 'Dnešek, kalendář, historie, sestavy, kouč, cíle a záloha', () => go(() => (window.RepApexNav?.openTrainings ? window.RepApexNav.openTrainings() : window.OpenGymTrainingHub?.open?.()))));
   if (window.RepApexNutrition?.open) misc.append(row(ICON.food, 'Výživa', 'Kalorie, makra, trend váhy a doplňky', () => go(() => window.RepApexNutrition.open('overview'))));
   if (window.OpenGymPlanCheck?.open) misc.append(row(ICON.check, 'Kontrola týdne', 'Objem na partie a vyváženost rozpisu', () => go(() => window.OpenGymPlanCheck.open())));
   body.append(misc);

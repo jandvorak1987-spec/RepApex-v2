@@ -715,7 +715,7 @@ function alertCard(a){
   const exposures=per?.exposuresSinceImprovement;
   const last=per?.recent||per?.lastPerformances||a.lastPerformances;
   const facts=[];
-  if(Number.isFinite(exposures)&&exposures>0)facts.push(`${exposures} tréninky cviku bez zlepšení${Number.isFinite(days)?` za ${days} dní`:''}`);
+  if(Number.isFinite(exposures)&&exposures>0)facts.push(`${exposures} ${exposures>=5?'tréninků':exposures===1?'trénink':'tréninky'} cviku bez zlepšení${Number.isFinite(days)?` za ${days} dní`:''}`);
   else if(Number.isFinite(days))facts.push(`${days} dní bez progresu`);
   if(Array.isArray(last)&&last.length)facts.push('poslední top sety: '+last.slice(-3).map(x=>typeof x==='string'?x:`${fmt(toUnit(Number(x.top?.weightKg??x.weightKg??x.w)))} ${unit()} × ${x.top?.reps??x.reps??x.r??'—'}`).join(' · '));
   if(facts.length)card.append(el('p','Proč: '+facts.join(' · ')+'.','rc-facts rc-why rx-decision'));
@@ -1006,7 +1006,7 @@ function mountCard(container){
     const days=a.daysWithoutProgress??per?.daysSinceImprovement??per?.daysSinceProgress;
     const exposures=per?.exposuresSinceImprovement;
     const why=[a.detail,
-      Number.isFinite(exposures)&&exposures>0?`${exposures} tréninky cviku bez zlepšení${Number.isFinite(days)?` za ${days} dní`:''}`
+      Number.isFinite(exposures)&&exposures>0?`${exposures} ${exposures>=5?'tréninků':exposures===1?'trénink':'tréninky'} cviku bez zlepšení${Number.isFinite(days)?` za ${days} dní`:''}`
         :Number.isFinite(days)?`${days} dní bez progresu`:null].filter(Boolean).join(' ');
     const tip=el('div',undefined,'rc-home-tip');
     tip.append(el('p',a.title||a.exerciseName||'Návrh kouče','rc-home-alert rx-decision'));
@@ -1099,7 +1099,7 @@ async function renderHint(){
   if(hintSig===sig)return;
   hintSig=sig;
   hintBar.replaceChildren(
-    el('span',`${a.exerciseName||'Cvik'}: ${Number.isFinite(exposures)&&exposures>0?exposures+' tréninky cviku bez zlepšení — ':Number.isFinite(days)?days+' dní bez progresu — ':''}${tip}.`),
+    el('span',`${a.exerciseName||'Cvik'}: ${Number.isFinite(exposures)&&exposures>0?exposures+(exposures>=5?' tréninků':exposures===1?' trénink':' tréninky')+' cviku bez zlepšení — ':Number.isFinite(days)?days+' dní bez progresu — ':''}${tip}.`),
     btn('Detail',()=>open(),'rc-text-button'),
     btn('Skrýt',()=>{hintDismissedFor=key;hintBar?.remove();hintBar=null;},'rc-text-button')
   );
