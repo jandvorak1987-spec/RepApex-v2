@@ -479,22 +479,31 @@ function sorenessCandidates(st) {
   return [...today].filter((m) => recent.has(m)).slice(0, 4);
 }
 
+// RepApex 3.2: dotaz je karta v kartě cviku (pod řádkem plánu), ne plovoucí panel přes sérii.
+let ciPanel = null;
+function placeCheckin(panel) {
+  const card = document.querySelector('#root .workout-swipe-card');
+  const anchor = card && (card.querySelector(':scope > .planline') || card.querySelector(':scope > .row'));
+  if (!anchor) return false;
+  if (panel.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', panel);
+  return true;
+}
 function ensureCheckin() {
   const st = S();
-  let panel = document.getElementById('repapex-checkin');
+  let panel = ciPanel;
   const a = st.active;
   const key = activeKey(a);
   const mem = loadMem();
   const show = appReady() && route() === '/workout' && a && !a.editingWorkoutId && key && !mem.prompted[key] && !(a.entries || []).some((e) => (e.sets || []).some((s) => s.done));
-  if (!show) { panel?.remove(); return; }
-  if (panel) return;
+  if (!show) { panel?.remove(); ciPanel = null; return; }
+  if (panel) { placeCheckin(panel); return; }
   const ms = sorenessCandidates(st);
   if (!ms.length) { mem.prompted[key] = Date.now(); saveMem(mem); return; }
   const picked = {};
   panel = document.createElement('div');
   panel.id = 'repapex-checkin';
   panel.className = 'repapex-checkin';
-  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('role', 'group');
   panel.setAttribute('aria-label', 'Jak bolí svaly z minula');
   const draw = () => {
     panel.innerHTML = `<div class="ci-title">Bolí ještě svaly z minula?</div>
@@ -511,10 +520,12 @@ function ensureCheckin() {
     if (save && Object.keys(picked).length) m.checkins.push({ at: Date.now(), muscles: { ...picked } });
     saveMem(m);
     panel.remove();
+    ciPanel = null;
     if (save) toast('Díky, zapsáno.');
   };
   draw();
-  document.body.appendChild(panel);
+  ciPanel = panel;
+  placeCheckin(panel);
 }
 
 function ensurePainButton() {

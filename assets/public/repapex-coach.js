@@ -1058,7 +1058,9 @@ async function renderHint(){
   if(!active||active.editingWorkoutId||!Array.isArray(active.entries)){hintBar?.remove();hintBar=null;hintSig='';return;}
   await analyze(false,{allowStale:true});
   if(analysisError||!analysis)return;
-  const ids=new Set(active.entries.map(e=>e.id));
+  // RepApex 3.2: v kartách tréninku jen upozornění k právě zobrazenému cviku (dřív první z celé sestavy).
+  const curEntry=active.workoutView!=='list'&&Number.isInteger(active.cur)?active.entries[active.cur]:null;
+  const ids=new Set(curEntry?[curEntry.id]:active.entries.map(e=>e.id));
   const relevant=(analysis.alerts||[]).filter(a=>a.exerciseId&&ids.has(a.exerciseId)&&!isDismissed(a)&&a.action?.kind!=='none'&&(['stagnant','long-stagnant','regressing'].includes(analysis.perExercise?.[a.exerciseId]?.status)||severityRank(a.severity)===0));
   if(!relevant.length){
     /* Balíček B: gentle recovery hint (<60 %) — informs, never blocks. */

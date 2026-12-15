@@ -200,3 +200,107 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 #opengym-extended-stats-entry.ox-native-entry > button + button { border-top: var(--hair) solid var(--sep-op) !important; }
 #opengym-extended-stats-entry.ox-native-entry > button::after { content: '›'; color: var(--label-3); font-size: 20px; line-height: 1; }
 #opengym-extended-stats-entry.ox-native-entry > button:active { background: var(--surface-2) !important; }
+
+/* =====================================================================
+ * Trénink (3.2)
+ * - Série: nativní řádek (váha, opakování, hotovo) zůstává hlavní; řádek kouče pod ním je jen
+ *   drobný popisek „Minule · Cíl · RIR“, ne druhý řádek stejné váhy. Bez limetkových závorek.
+ * - Doporučení kouče, nastavení stroje a provedení jako jedna skupina řádků s chevrony.
+ * - Připravenost se při tréninku neopakuje (je na Domů a v Kouči).
+ * - Spodní lišta s popisky „Váha“ a „Opakování“, aby bylo jasné, co tlačítka mění.
+ * ===================================================================== */
+
+/* Dotaz na bolest svalů: karta v kartě cviku */
+.workout-swipe-card > .repapex-checkin {
+  position: static !important; left: auto; right: auto; bottom: auto; z-index: auto;
+  margin: 10px 0 4px; padding: 14px !important; border-radius: var(--r) !important;
+  background: var(--surface-2) !important; border: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.workout-swipe-card > .repapex-checkin .ci-title { font-size: var(--fs-subhead); }
+.workout-swipe-card > .repapex-checkin .ci-sub { color: var(--label-2); font-size: var(--fs-footnote); margin-top: -4px; }
+.workout-swipe-card > .repapex-checkin .ci-seg button.is-on { background: var(--acc); color: var(--on-acc); }
+
+/* Blok kouče nad sériemi */
+#repapex-inline-coach { display: flex; flex-direction: column; margin: 10px 0 8px !important; padding: 0 !important;
+  background: var(--surface-2) !important; border: 0 !important; border-radius: var(--r) !important; box-shadow: none !important; overflow: hidden; }
+#repapex-inline-coach > * { border: 0 !important; border-radius: 0 !important; margin: 0 !important; background: transparent !important; box-shadow: none !important; }
+#repapex-inline-coach > * + * { border-top: var(--hair) solid var(--sep-op) !important; }
+#repapex-inline-coach > .rx-pause-slot:empty { display: none; }
+#repapex-inline-coach > .rx-ready-block { display: none !important; }
+#repapex-inline-coach .rx-collapse-head, #repapex-inline-coach summary, #repapex-inline-coach .rx-coach-head {
+  min-height: 44px; padding: 10px 14px !important; background: transparent !important; border: 0 !important;
+  font-size: var(--fs-subhead) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--label) !important;
+}
+#repapex-inline-coach .rx-collapse-arrow { color: var(--label-3) !important; font-size: 0 !important; }
+#repapex-inline-coach .rx-collapse-arrow::before { content: '›'; font-size: 20px; line-height: 1; display: inline-block; transition: transform var(--fast); }
+#repapex-inline-coach .rx-collapse:not(.is-collapsed) .rx-collapse-arrow::before,
+#repapex-inline-coach details[open] .rx-collapse-arrow::before { transform: rotate(90deg); }
+#repapex-inline-coach .rx-inline-coach-row { display: flex; align-items: center; gap: 8px; padding-right: 10px; }
+#repapex-inline-coach .rx-inline-coach-row > .rx-btn { flex: none; min-height: 32px; padding: 0 14px !important; border-radius: 999px !important;
+  background: var(--acc) !important; color: var(--on-acc) !important; border: 0 !important; font-weight: 700; font-size: var(--fs-footnote) !important; }
+#repapex-inline-coach .rx-coach-head [class*="chip"], #repapex-inline-coach .rx-coach-head b:first-child {
+  text-transform: none !important; letter-spacing: 0 !important; }
+#repapex-inline-coach .rx-collapse-body, #repapex-inline-coach .rx-guide-body, #repapex-inline-coach .rx-set-guide {
+  padding: 0 14px 12px !important; font-size: var(--fs-footnote) !important; color: var(--label-2); }
+
+/* Upozornění kouče a foto stroje ve stejném stylu */
+.workout-swipe-card > .rc-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px !important;
+  padding: 10px 14px !important; border-radius: var(--r) !important; background: var(--surface-2) !important; border: 0 !important;
+  font-size: var(--fs-footnote) !important; color: var(--label-2) !important; }
+.workout-swipe-card > .rc-hint > span { flex: 1 1 100%; color: var(--label); }
+.workout-swipe-card > .rc-hint .rc-text-button { padding: 2px 0 !important; min-height: 28px; }
+#rx-m-photo { margin: 0 0 8px !important; border: 0 !important; border-radius: var(--r) !important; background: var(--surface-2) !important; box-shadow: none !important; }
+#rx-m-photo .rx-m-photo-head { min-height: 44px; padding: 10px 14px !important; background: transparent !important; border: 0 !important; }
+#rx-m-photo .rx-m-photo-head strong { font-size: var(--fs-subhead); font-weight: 600; }
+#rx-m-photo .rx-m-photo-status { color: var(--label-2); font-size: var(--fs-footnote); }
+#rx-m-photo .rx-m-collapse-arrow { color: var(--label-3) !important; }
+.workout-swipe-card > .progline { font-size: var(--fs-footnote) !important; color: var(--label-2) !important; }
+.workout-swipe-card > .progline strong { color: var(--label); }
+.workout-swipe-card > .repapex-pain { margin: 2px 0 8px; }
+.workout-swipe-card > .repapex-pain .rv-link { color: var(--label-2) !important; font-size: var(--fs-footnote); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Série */
+.workout-swipe-card .setrow, .workout-swipe-card .rx-set-ctx { box-shadow: none !important; border-left: 0 !important; }
+.workout-swipe-card #rx-set-table-head { display: none !important; }
+.workout-swipe-card .setrow.rx-row-active { background: var(--surface-2) !important; border-radius: 10px 10px 0 0; }
+.workout-swipe-card .setrow.rx-row-active .n { background: var(--acc) !important; color: var(--on-acc) !important; }
+.workout-swipe-card .rx-set-ctx {
+  display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-height: 0 !important;
+  padding: 2px 12px 8px 48px !important; margin: 0 0 6px !important; background: transparent !important;
+  font-size: var(--fs-caption) !important; color: var(--label-2) !important; font-variant-numeric: tabular-nums;
+}
+.workout-swipe-card .rx-set-ctx.rx-ctx-active { background: var(--surface-2) !important; border-radius: 0 0 10px 10px; }
+.workout-swipe-card .rx-set-ctx .rx-ctx-type { display: none !important; }
+.workout-swipe-card .rx-set-ctx .rx-ctx-last::before { content: 'Minule '; color: var(--label-3); }
+.workout-swipe-card .rx-set-ctx .rx-ctx-target::before { content: 'Cíl '; color: var(--label-3); }
+.workout-swipe-card .rx-set-ctx .rx-ctx-last, .workout-swipe-card .rx-set-ctx .rx-ctx-target { color: var(--label-2) !important; font-weight: 500; text-transform: none !important; }
+.workout-swipe-card .rx-set-ctx .rx-ctx-rir { margin-left: auto; }
+.workout-swipe-card .rx-set-ctx .rx-ctx-rir-label { min-height: 26px; padding: 0 10px !important; border-radius: 999px !important;
+  background: var(--surface-3, #3a3a3c) !important; color: var(--label) !important; border: 0 !important;
+  font-size: var(--fs-caption) !important; font-weight: 600 !important; text-transform: none !important; }
+
+/* Spodní lišta tréninku: popisky skupin */
+#rx-thumbbar { display: grid !important; grid-template-columns: 1fr 1fr 1.7fr 1fr 1fr; grid-template-rows: auto auto auto;
+  column-gap: 6px; row-gap: 2px; align-items: center; }
+#rx-thumbbar > .rx-thumb-label { grid-column: 1 / -1; grid-row: 1; position: static !important; transform: none !important;
+  text-align: center; font-size: var(--fs-caption) !important; color: var(--label-2) !important; background: none !important; padding: 0 0 4px !important; }
+#rx-thumbbar > button { grid-row: 2; }
+#rx-thumbbar > .rx-thumb-step:nth-of-type(1) { grid-column: 1; }
+#rx-thumbbar > .rx-thumb-step:nth-of-type(2) { grid-column: 2; }
+#rx-thumbbar > .rx-thumb-done { grid-column: 3; }
+#rx-thumbbar > button:nth-of-type(4) { grid-column: 4; }
+#rx-thumbbar > button:nth-of-type(5) { grid-column: 5; }
+#rx-thumbbar::before, #rx-thumbbar::after { grid-row: 3; font-size: var(--fs-caption2); color: var(--label-3); text-align: center; line-height: 1.4; }
+#rx-thumbbar::before { content: 'Váha'; grid-column: 1 / 3; }
+#rx-thumbbar::after { content: 'Opakování'; grid-column: 4 / 6; }
+#rx-thumbbar > .rx-thumb-step { background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; font-size: 22px !important; }
+
+#repapex-inline-coach summary { list-style: none; display: flex; align-items: center; justify-content: space-between; }
+#repapex-inline-coach summary::-webkit-details-marker { display: none; }
+#repapex-inline-coach summary::after { content: '›' !important; color: var(--label-3) !important; font-size: 20px; line-height: 1; transition: transform var(--fast); }
+#repapex-inline-coach details[open] > summary::after { transform: rotate(90deg); }
+#rx-m-photo .rx-m-collapse-arrow { font-size: 0 !important; }
+#rx-m-photo .rx-m-collapse-arrow::before { content: '›'; font-size: 20px; line-height: 1; color: var(--label-3); display: inline-block; }
+#repapex-inline-coach .rx-badge { text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-caption) !important;
+  background: var(--acc-soft) !important; color: var(--acc-ink) !important; border: 0 !important; border-radius: 999px !important; padding: 3px 8px !important; }

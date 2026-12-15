@@ -1,4 +1,4 @@
-# RepApex v3.1.0
+# RepApex v3.2.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,16 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.2.0 – přehlednější obrazovka tréninku
+
+- **Série:** každá série je jeden řádek (váha, opakování, hotovo) s drobným popiskem pod ním
+  „Minule · Cíl · RIR“. Dřív měla každá série dva řádky s limetkovými závorkami a nesouhlasnou hlavičkou.
+- **Kouč nad sériemi** jako jedna skupina řádků (doporučení s tlačítkem Použít, nastavení stroje, provedení)
+  se šedými šipkami. Připravenost se při tréninku neopakuje.
+- **Upozornění kouče jen k aktuálnímu cviku** (dřív první upozornění z celé sestavy, i u jiného cviku).
+- **Dotaz „Bolí ještě svaly z minula?“** je karta v kartě cviku, ne plovoucí panel přes sérii.
+- **Spodní lišta tréninku** má popisky „Váha“ a „Opakování“; text aktuální série už nepřekrývá tlačítka.
 
 ## Verze 3.1.0 – navigace a jednotný vzhled
 
