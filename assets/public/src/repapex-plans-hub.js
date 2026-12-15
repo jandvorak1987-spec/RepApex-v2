@@ -32,7 +32,10 @@ function overlayOpen() {
 
 function syncFab() {
   const S = store.getState().S;
-  const show = !!S && !S.active && ROUTES.has(route()) && !sheet && !overlayOpen();
+  const st = store.getState();
+  // Jen v hotové aplikaci: ne na úvodní obrazovce, onboardingu ani v prohlídce.
+  const ready = !!(st.ready && (st.user || st.isGuest?.()) && !st.needsMobileOnboarding && !st.permSteps && !st.tourSandbox);
+  const show = ready && !!S && !S.active && ROUTES.has(route()) && !sheet && !overlayOpen();
   if (!fab) {
     fab = el('button', 'repapex-plans-fab');
     fab.type = 'button';

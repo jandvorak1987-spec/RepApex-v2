@@ -83,7 +83,8 @@ export function evaluate(input) {
   const cutting = Number(input.rateGoal) < 0;
   const memory = input.memory || {};
   const routinesById = new Map((input.routines || []).map((r) => [r.id, r]));
-  const deloadRoutine = (w) => (w.routineIds || [w.routineId]).some((id) => routinesById.get(id)?.excludeFromProgression);
+  const windows = input.deloadWindows || [];
+  const deloadRoutine = (w) => (w.routineIds || [w.routineId]).some((id) => routinesById.get(id)?.excludeFromProgression) || windows.some((x) => tsOf(w) >= x.from && tsOf(w) <= x.until);
 
   const all = (input.workouts || []).filter((w) => w && Array.isArray(w.entries) && tsOf(w) > 0).sort((a, b) => tsOf(a) - tsOf(b));
   const recent = all.filter((w) => tsOf(w) >= now - CFG.windowDays * DAY);
@@ -146,7 +147,7 @@ export function evaluate(input) {
     // Opakování při stejné váze: porovnáme průměr prvních a posledních dvou tréninků (jeden výkyv nestačí).
     const avg = (a) => a.reduce((t, p) => t + p.repsAtTop, 0) / a.length;
     const repSlope = theilSen(sameLoad.map((p) => ({ x: (p.at - sameLoad[0].at) / (7 * DAY), y: p.repsAtTop })));
-    const repsUp = sameLoad.length >= 3 && repSlope >= 0.5 && avg(sameLoad.slice(-2)) - avg(sameLoad.slice(0, 2)) >= 1.5;
+    const repsUp = sameLoad.length >= 3 && repSlope >= 0.3 && avg(sameLoad.slice(-2)) - avg(sameLoad.slice(0, 2)) >= 1.5;
     let status;
     if (pctWeek <= CFG.regressPct) status = 'regress';
     else if (pctWeek >= progressPct || loadUp || repsUp) status = 'progress';
@@ -231,7 +232,8 @@ export function evaluate(input) {
   const tiredStalled = stalledMuscles.filter((m) => muscles[m].highFatigue);
   const adherence = plannedPerWeek > 0 ? perWeek / plannedPerWeek : null;
 
-  if (tiredStalled.length || (weeksSinceDeload >= CFG.deloadAfterWeeks && stalledMuscles.length >= 2)) {
+  const recentDeload = memory.lastDeloadAt && now - memory.lastDeloadAt < 21 * DAY; // po odlehčení 3 týdny nový neplánujeme
+  if (!recentDeload && (tiredStalled.length || (weeksSinceDeload >= CFG.deloadAfterWeeks && stalledMuscles.length >= 2))) {
     const why = tiredStalled.length
       ? `${tiredStalled.map((m) => MUSCLE_LABEL[m]).join(', ')}: síla stojí ${cutting ? 'nebo klesá ' : ''}3+ týdny a známky únavy (${fatigueText(muscles[tiredStalled[0]])}).`
       : `${weeksText(weeksSinceDeload)} bez odlehčení a stagnuje ${stalledMuscles.length} partií (${stalledMuscles.map((m) => MUSCLE_LABEL[m]).join(', ')}).`;
@@ -333,7 +335,8 @@ function exWhy(x) {
 }
 
 // ---- Úpravy sestav (čisté: vrací nové pole ex) ---------------------------------------------
-export function addSets(routines, muscle, delta, musclesOf, cap = 5) {
+// weights: kolikrát týdně se sestava opakuje – série navíc v sestavě 2× týdně = +2 série týdně.
+export function addSets(routines, muscle, delta, musclesOf, cap = 5, weights = {}) {
   const out = new Map();
   const list = routines.map((r) => ({ r, ex: (r.ex || []).map((e) => ({ ...e })) }));
   let left = Math.abs(delta);
@@ -342,6 +345,8 @@ export function addSets(routines, muscle, delta, musclesOf, cap = 5) {
     let changed = false;
     for (const it of list) {
       if (left <= 0) break;
+      const wgt = Math.max(1, Number(weights[it.r.id]) || 1);
+      if (wgt / 2 > left) continue; // nepřestřelit cíl víc než o polovinu
       const cands = it.ex.filter((e) => musclesOf(e.id).primary.includes(muscle));
       if (!cands.length) continue;
       if (delta > 0) {
@@ -354,7 +359,7 @@ export function addSets(routines, muscle, delta, musclesOf, cap = 5) {
         e.sets = (Number(e.sets) || 0) - 1;
       }
       out.set(it.r.id, it.ex);
-      left--;
+      left -= wgt;
       changed = true;
     }
     if (!changed) break;

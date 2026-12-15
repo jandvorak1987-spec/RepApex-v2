@@ -62,6 +62,20 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
 
+## Verze 2.6.0 – hodnocení plánu podle výsledků
+
+- **Karta „Hodnocení plánu“ na Domů.** Po 3 týdnech dat (aspoň 2 tréninky týdně) vyhodnotí posledních 6 týdnů a navrhne nanejvýš 3 změny, každou s důvodem v číslech.
+- **Signály:** trend odhadu 1RM u každého cviku (Epley, jen série do 12 opakování, Theil–Senův sklon), opakování při stejné váze, odcvičené vs. plánované série na sval, docházka, bolest svalů z check-inu a bolest kloubu.
+- **Návrhy:**
+  - výměna cviku, který opakovaně bolí (náhrada s jiným nástrojem);
+  - odlehčovací týden (poloviční série, mimo progresi, po 7 dnech se sestavy samy vrátí);
+  - méně dní v týdnu při nízké docházce;
+  - ±1–2 série na partii, nebo výměna stagnujícího cviku či rozsahu opakování.
+- **Pojistky:** 1 změna na sval, celkový objem nanejvýš ±15 %, změněný sval 4 týdny beze změn, odmítnutý návrh se 4 týdny neukáže, každá změna jde 4 týdny vrátit. Importované plány se během bloku nemění. Při hubnutí (cíl úbytku váhy) se držení síly nepočítá jako stagnace.
+- **Check-in:** na začátku tréninku dva ťuky „Bolí ještě svaly z minula?“ (jen partie trénované v posledních dnech) a u cviku tlačítko „Bolí kloub u tohohle cviku?“.
+- **Výkon:** žádný nový MutationObserver, výpočet se načte až na Domů a přepočítá se jen při změně tréninků. Data hodnocení jsou v samostatném klíči `repapex_review_v1`, ne v hlavním stavu.
+- Bublina „Plány“ se už neukazuje na úvodní obrazovce a v onboardingu.
+
 ## Verze 2.5.0 – progrese z plánů a nový generátor splitu
 
 - **Tréninky z plánů se počítají do progrese.** Dřív měly všechny týdny plánu příznak odlehčovací sestavy, takže výkon z plánu nenavazoval ve vlastních sestavách se stejnými cviky. Teď ho má jen deload / regenerační týden. Váhy uvnitř plánu dál určuje plán. Už založené sestavy a odcvičené tréninky se převedou automaticky.
