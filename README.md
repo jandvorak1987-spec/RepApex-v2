@@ -62,6 +62,18 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
 
+## Verze 2.7.0 – výživa
+
+- **Karta „Výživa“ na Domů** a list Výživa (Přehled · Nastavení · Doplňky), dostupný i z listu Plány.
+- **Výpočet:** bazální metabolismus podle Mifflin-St Jeor (s % tuku Katch-McArdle) × konzervativní koeficient pohybu. Cíl hubnutí 0,25–1 % váhy týdně, nabírání 0,1–0,5 %, nebo udržení.
+- **Makra:** bílkoviny 1,8 g/kg (při hubnutí 2,2 g/kg, u BMI nad 30 z váhy odpovídající BMI 27), tuky aspoň 0,8 g/kg a 20 % energie, zbytek sacharidy.
+- **Pojistky:** cíl nikdy pod bazálním metabolismem, varování pod 1 500 / 1 200 kcal a u tempa nad 0,75 % týdně.
+- **Trend váhy:** z vážení, které aplikace už má (vyhlazený průměr, tempo za 14 dní). Nic se nepočítá dvakrát.
+- **Týdenní kontrola:** jedna otázka, jestli jsi držel(a) cíl. Když trend 2 týdny po sobě nesedí, upraví kalorie o 150 kcal (udržení 100), pak znovu 2 týdny čeká. Prvních 14 dní hubnutí se neupravuje (voda, glykogen). Korekce celkem nanejvýš ±600 kcal.
+- **Doplňky:** vzdělávací přehled podle síly důkazů (kreatin, kofein, protein, vitamin D, beta-alanin, citrulin, dusičnany; a co nefunguje), bez značek a zdravotních tvrzení. Pod 18 let bez dávek.
+- Cíl se ukládá i jako nativní cíl tempa váhy, takže graf váhy i hodnocení plánu (držení síly při hubnutí) ho znají.
+- Bez deníku jídla, bez databáze potravin, bez sítě. Data výživy jsou v samostatném klíči `repapex_nutrition_v1`.
+
 ## Verze 2.6.0 – hodnocení plánu podle výsledků
 
 - **Karta „Hodnocení plánu“ na Domů.** Po 3 týdnech dat (aspoň 2 tréninky týdně) vyhodnotí posledních 6 týdnů a navrhne nanejvýš 3 změny, každou s důvodem v číslech.

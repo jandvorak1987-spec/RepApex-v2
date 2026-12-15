@@ -12,7 +12,7 @@
  *  - Nanejvýš 3 návrhy, 1 na sval, ±2 série na sval; frekvence se nikdy nekombinuje s objemem.
  *  - Sval změněný v posledních 28 dnech se znovu nemění; odmítnutý návrh se 28 dní neukazuje.
  *  - Bolest kloubu je bezpečnostní pravidlo a může přijít kdykoli.
- *  - Při hubnutí (rateGoal < 0) se stejná síla nepočítá jako stagnace, až pokles.
+ *  - Při hubnutí (rateGoal.dir = 'lose') se stejná síla nepočítá jako stagnace, až pokles.
  */
 
 export const CFG = {
@@ -80,7 +80,8 @@ function workSets(entry) {
 export function evaluate(input) {
   const now = input.now || Date.now();
   const level = input.level || 'intermediate';
-  const cutting = Number(input.rateGoal) < 0;
+  // rateGoal je nativní cíl aplikace {dir:'lose'|'gain'|'hold', by:'%'|'w', lo, hi}.
+  const cutting = input.rateGoal?.dir === 'lose' || Number(input.rateGoal) < 0;
   const memory = input.memory || {};
   const routinesById = new Map((input.routines || []).map((r) => [r.id, r]));
   const windows = input.deloadWindows || [];

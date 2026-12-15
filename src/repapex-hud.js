@@ -894,7 +894,7 @@ function init() {
 }
 
 // Ladicí rozhraní pro konzoli (např. RepApex.repair()).
-window.RepApex = { version: '2.6.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
+window.RepApex = { version: '2.7.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

@@ -104,6 +104,7 @@ function row(icon, title, sub, onClick) {
 const ICON = {
   catalog: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg>',
   prog: '<svg viewBox="0 0 24 24"><path d="M3 12h2.5M18.5 12H21M6.5 8v8M9.5 9.5v5M17.5 8v8M14.5 9.5v5M9.5 12h5"/></svg>',
+  food: '<svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 3c-2 2-2.5 5-2.5 8h2.5v10"/></svg>',
   split: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></svg>',
   cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
@@ -206,6 +207,7 @@ async function openSheet() {
   body.append(el('h4', 'repapex-ph-sec', 'Přehled'));
   const misc = el('div', 'repapex-ph-group');
   misc.append(row(ICON.cal, 'Kalendář a historie', 'Odcvičené a naplánované tréninky, progrese', () => go(() => window.OpenGymTrainingHub?.open?.())));
+  if (window.RepApexNutrition?.open) misc.append(row(ICON.food, 'Výživa', 'Kalorie, makra, trend váhy a doplňky', () => go(() => window.RepApexNutrition.open('overview'))));
   if (window.OpenGymPlanCheck?.open) misc.append(row(ICON.check, 'Kontrola týdne', 'Objem na partie a vyváženost rozpisu', () => go(() => window.OpenGymPlanCheck.open())));
   body.append(misc);
 }

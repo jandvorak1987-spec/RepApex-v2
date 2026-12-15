@@ -1021,3 +1021,57 @@ html[data-repapex-glass="on"] body {
 .repapex-pain .rv-btn { padding: 6px 12px; font-size: 13px; }
 .repapex-pain .rv-link { color: rgba(255,255,255,.6); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .repapex-review *, .repapex-checkin * { transition: none !important; } }
+
+/* ---- v2.7 Výživa: karta na Domů a list (sdílí vzhled listu Plány a tlačítka .rv-btn) ---- */
+.repapex-nutri { padding: 14px 16px; }
+.repapex-nutri .nu-open { all: unset; display: block; width: 100%; cursor: pointer; }
+.repapex-nutri .nu-open:focus-visible { outline: 2px solid var(--accent, #30d158); outline-offset: 4px; border-radius: 10px; }
+.nu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.nu-title { font-size: 17px; font-weight: 700; }
+.nu-sub { font-size: 13px; color: rgba(255,255,255,.62); }
+.nu-kcal { font-size: 15px; color: rgba(255,255,255,.8); }
+.nu-kcal b { font-size: 28px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.nu-macros { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.7); }
+.nu-macros b { color: #fff; font-variant-numeric: tabular-nums; }
+.nu-trend { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.62); }
+.nu-text { margin: 4px 0 10px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); }
+.nu-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.nu-actions.nu-left { justify-content: flex-start; }
+.nu-due { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: .5px solid rgba(255,255,255,.12); font-size: 14px; }
+.nu-tabs { display: flex; gap: 4px; margin: 4px 16px 8px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.08); }
+.nu-tabs button { flex: 1; appearance: none; border: 0; border-radius: 9px; padding: 8px 6px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: rgba(255,255,255,.75); cursor: pointer; }
+.nu-tabs button.is-on { background: rgba(255,255,255,.18); color: #fff; }
+.nu-tabs button:disabled { opacity: .4; cursor: default; }
+.nu-body { padding: 4px 16px 20px; overflow-y: auto; }
+.nu-block { margin: 0 0 12px; padding: 12px 14px; border: 0; border-radius: 16px; background: rgba(255,255,255,.06); min-width: 0; }
+.nu-label { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.7); margin-bottom: 8px; padding: 0; }
+.nu-mt { margin-top: 12px; }
+.nu-macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
+.nu-macro-grid div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.nu-macro-grid b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.nu-macro-grid span { font-size: 12px; color: rgba(255,255,255,.62); }
+.nu-small { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.66); }
+.nu-warn { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: rgba(255,159,10,.14); color: #ffd28a; }
+.nu-error { margin: 0 0 8px; font-size: 14px; color: #ff6961; }
+.nu-foot { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.5); margin: 4px 2px 0; }
+.nu-spark { display: block; width: 100%; height: 56px; }
+.nu-spark path { fill: none; stroke: var(--accent, #30d158); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nu-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.nu-seg button { flex: 1; min-width: 64px; appearance: none; border: 0; border-radius: 10px; padding: 10px 8px; font: inherit; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.nu-seg button.is-on { background: var(--accent, #30d158); color: #000; }
+.nu-seg button:focus-visible, .nu-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nu-check { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.75); }
+.nu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nu-grid .nu-label, .nu-span { grid-column: 1 / -1; }
+.nu-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
+.nu-grid label small { color: rgba(255,255,255,.5); }
+.nu-grid input, .nu-grid select { font: inherit; font-size: 16px; padding: 9px 10px; border-radius: 10px; border: .5px solid rgba(255,255,255,.18); background: rgba(0,0,0,.25); color: #fff; min-width: 0; }
+.nu-grid input:disabled { opacity: .6; }
+.nu-radios { display: flex; flex-direction: column; gap: 6px; }
+.nu-radio { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.nu-radio input { margin-top: 2px; accent-color: var(--accent, #30d158); }
+.nu-supp { padding: 10px 0; border-top: .5px solid rgba(255,255,255,.1); }
+.nu-supp:first-of-type { border-top: 0; padding-top: 0; }
+.nu-supp-name { font-size: 15px; font-weight: 700; }
+.nu-supp-dose { margin-top: 2px; font-size: 13px; color: var(--accent, #30d158); }
+.nu-note { color: rgba(255,255,255,.55); }
