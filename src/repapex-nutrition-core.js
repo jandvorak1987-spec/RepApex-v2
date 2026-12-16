@@ -135,3 +135,28 @@ export function nativeRateGoal(goal, rate) {
   const r = Number(rate) || 0.5;
   return goal === 'lose' ? { dir: 'lose', by: '%', lo: Math.max(0.1, r - 0.25), hi: r + 0.25 } : { dir: 'gain', by: '%', lo: Math.max(0.05, r - 0.1), hi: r + 0.1 };
 }
+
+/**
+ * RepApex 3.5.9: tréninkový den vs. volno.
+ * Týdenní součet zůstává stejný jako u rovného cíle (rozhoduje týdenní bilance), jen se přesune:
+ * tréninkový den má o ~15 % víc než volný a rozdíl nesou sacharidy (palivo na trénink).
+ * Bílkoviny a tuky jsou oba dny stejné. trainingDays = počet tréninků týdně (1–6).
+ */
+export function splitByDay(t, trainingDays) {
+  const n = Math.min(6, Math.max(1, Math.round(Number(trainingDays) || 3)));
+  const avg = t.kcal;
+  // rozdíl trénink − volno; volný den si nechá aspoň 60 g sacharidů
+  let diff = Math.round((avg * 0.15) / 10) * 10;
+  const restCarbsAt = (d) => t.carbs - (d * n) / 7 / 4;
+  while (diff > 0 && restCarbsAt(diff) < 60) diff -= 10;
+  const up = Math.round((diff * (7 - n)) / 7 / 10) * 10;
+  const down = diff - up;
+  const day = (kcal, delta) => ({ kcal, protein: t.protein, fat: t.fat, carbs: r5(t.carbs + delta / 4) });
+  return {
+    trainingDays: n,
+    diff,
+    training: day(avg + up, up),
+    rest: day(avg - down, -down),
+    weekly: (avg + up) * n + (avg - down) * (7 - n),
+  };
+}

@@ -1,4 +1,4 @@
-# RepApex v3.5.8
+# RepApex v3.5.9
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,12 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.9 – kalorie podle dne a souhrn s nazvedanými kily
+
+- **Výživa:** tréninkový a volný den mají vlastní cíl (dřív stejný). Týdenní součet zůstává stejný jako při rovném cíli, tréninkový den má asi o 15 % víc a rozdíl nesou sacharidy; bílkoviny a tuky jsou stejné. Počet tréninků týdně se bere ze dnů plánu (jinak z posledních 4 týdnů, jinak 3). Karta ukazuje cíl pro dnešek a druhý typ dne, přehled oba dny. Cíle se propíšou i do Kouč → Výživa (ručně zadané hodnoty se nepřepisují).
+- **Souhrn po tréninku:** velké „Nazvedáno X kg“ a rozdíl proti minulému stejnému tréninku v kg i % (stejný den plánu napříč týdny, dřív se hledal jen přesně stejný název). Rozpis po cvicích: kila, změna proti minule, nejlepší série teď a minule, štítek PR. Blok „Nové osobní rekordy“ (nejtěžší váha nebo nejlepší odhad 1RM proti celé historii).
+- Oprava: „Pokračovat v tréninku“ v listu „Skončit dřív?“ zavírá svůj list, ne horní.
 
 ## Verze 3.5.8 – opravy z revize (UX audit, průchod tréninkem, code review)
 

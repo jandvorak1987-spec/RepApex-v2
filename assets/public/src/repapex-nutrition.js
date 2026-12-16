@@ -7,7 +7,7 @@
  * Bez deníku jídla, bez databáze potravin a bez síťových volání – vše offline.
  */
 import { r as store } from '../assets/useStore-DndfNqgN.js';
-import { ACTIVITY, GOALS, targets, weightTrend, weeklyCheck, nativeRateGoal } from './repapex-nutrition-core.js';
+import { ACTIVITY, GOALS, targets, weightTrend, weeklyCheck, nativeRateGoal, splitByDay } from './repapex-nutrition-core.js';
 
 const LS = 'repapex_nutrition_v1';
 const DAY = 86400000;
@@ -35,24 +35,51 @@ let rev = 0;
 // RepApex 3: obrazovka Výživa z Coach (RepApexIron) má vlastní cíle pro tréninkový a volný den
 // v S.repapexCoach.nutrition.targets. Spočítaný cíl do ní propíšeme, aby obě místa ukazovala totéž.
 // Ručně zadané cíle v Iron nepřepisujeme: měníme je jen když jsou prázdné nebo je tam náš poslední zápis.
-function syncIron(t) {
-  if (!t) return;
-  const want = { kcal: t.kcal, protein: t.protein, carbs: t.carbs, fat: t.fat };
+// 3.5.9: tréninkový a volný den mají vlastní cíl (stejný týdenní součet, rozdíl v sacharidech).
+const pick = (x) => ({ kcal: x.kcal, protein: x.protein, carbs: x.carbs, fat: x.fat });
+function syncIron(t, split) {
+  if (!t || !split) return;
+  const want = { training: pick(split.training), rest: pick(split.rest) };
   const p = load();
-  const last = JSON.stringify(p.ironSync || null);
-  const same = (x) => !x || ['kcal', 'protein', 'carbs', 'fat'].every((k) => x[k] == null)
-    || JSON.stringify({ kcal: x.kcal, protein: x.protein, carbs: x.carbs, fat: x.fat }) === last;
+  const prev = p.ironSync || null;
+  // starší verze ukládala jeden společný cíl {kcal,…}; novější {training, rest}
+  const lastFor = (kind) => JSON.stringify(prev ? (prev.training ? prev[kind] : prev) : null);
+  const same = (x, kind) => !x || ['kcal', 'protein', 'carbs', 'fat'].every((k) => x[k] == null)
+    || JSON.stringify(pick(x)) === lastFor(kind);
   const cur = store.getState().S?.repapexCoach?.nutrition?.targets || {};
-  if (!same(cur.training) || !same(cur.rest)) return;
-  if (JSON.stringify(want) === last) return;
+  if (!same(cur.training, 'training') || !same(cur.rest, 'rest')) return;
+  if (JSON.stringify(want) === JSON.stringify(prev)) return;
   store.getState().update((d) => {
     d.repapexCoach = d.repapexCoach || {};
     d.repapexCoach.nutrition = d.repapexCoach.nutrition || {};
-    d.repapexCoach.nutrition.targets = { training: { ...want }, rest: { ...want } };
+    d.repapexCoach.nutrition.targets = { training: { ...want.training }, rest: { ...want.rest } };
   });
   store.getState().saveNow?.();
   p.ironSync = want;
   localStorage.setItem(LS, JSON.stringify(p));
+}
+const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+// Počet tréninků týdně: dny zvolené u plánu, jinak průměr za poslední 4 týdny, jinak 3.
+function trainingDaysPerWeek(st) {
+  try {
+    const c = window.RepApexPlanDays?.currentPlanDays?.(st);
+    if (c?.days?.length) return { n: c.days.length, src: 'plan' };
+  } catch {}
+  const from = new Date(Date.now() - 28 * DAY);
+  const iso = from.getFullYear() + '-' + String(from.getMonth() + 1).padStart(2, '0') + '-' + String(from.getDate()).padStart(2, '0');
+  const days = new Set((st.workouts || []).filter((w) => w?.d >= iso).map((w) => w.d));
+  if (days.size >= 4) return { n: Math.round(days.size / 4), src: 'history' };
+  return { n: 3, src: 'default' };
+}
+function todayIsTraining(st) {
+  const iso = todayIso();
+  if (st.active) return true;
+  if ((st.workouts || []).some((w) => w?.d === iso)) return true;
+  try {
+    const c = window.RepApexPlanDays?.currentPlanDays?.(st);
+    if (c?.days?.includes(window.RepApexPlanDays.isoWd(new Date()))) return true;
+  } catch {}
+  return false;
 }
 function openIron() {
   closeSheet();
@@ -86,9 +113,12 @@ function state() {
   const sex = p.sex || (st.body === 'female' ? 'female' : 'male');
   const ready = !!(p.setup && weight > 0 && p.height > 0 && p.age > 0);
   const t = ready ? targets({ ...p, sex, weight }) : null;
+  const tdw = trainingDaysPerWeek(st);
+  const split = t ? splitByDay(t, tdw.n) : null;
+  const isTraining = todayIsTraining(st);
   const lastCheck = (p.checks || []).slice(-1)[0];
   const due = ready && Date.now() - (lastCheck?.at || p.startAt || Date.now()) >= 7 * DAY;
-  return { p, tr, weight, sex, ready, t, due };
+  return { p, tr, weight, sex, ready, t, due, split, tdw, isTraining };
 }
 
 // ---- Karta na Domů ------------------------------------------------------------------------------
@@ -109,8 +139,9 @@ function ensureCard() {
   const a = anchor();
   if (!a) return;
   const st = S();
-  const sig = [rev, s.ready, s.t?.kcal, s.tr.trend, s.tr.ratePerWeek, s.due, (st.bodyweight || []).length].join('|');
+  const sig = [rev, s.ready, s.t?.kcal, s.tr.trend, s.tr.ratePerWeek, s.due, (st.bodyweight || []).length, s.split?.trainingDays, s.isTraining].join('|');
   if (card && card.previousElementSibling === a && card.dataset.sig === sig) return;
+  if (s.ready) syncIron(s.t, s.split); // i pro starší uložený rovný cíl
   if (!card) {
     card = document.createElement('section');
     card.id = 'repapex-nutri-card';
@@ -129,8 +160,10 @@ function ensureCard() {
     const rate = s.tr.ratePerWeek != null && s.tr.enough ? `${rate2(s.tr.ratePerWeek)} kg/týden` : 'trend zatím nemám';
     card.innerHTML = `<button type="button" class="nu-open" data-act="open" aria-label="Otevřít výživu">
         <div class="nu-head"><span class="nu-title">Výživa</span><span class="nu-sub">${esc(goal)}${t.perWeekKg ? ` · cíl ${rate2(t.perWeekKg)} kg/týden` : ''}</span></div>
-        <div class="nu-kcal"><b>${t.kcal}</b> kcal denně</div>
-        <div class="nu-macros"><span><b>${t.protein} g</b> bílkoviny</span><span><b>${t.fat} g</b> tuky</span><span><b>${t.carbs} g</b> sacharidy</span></div>
+        ${(() => { const d = s.isTraining ? s.split.training : s.split.rest; const o = s.isTraining ? s.split.rest : s.split.training; return `
+        <div class="nu-kcal"><b>${d.kcal}</b> kcal dnes · ${s.isTraining ? 'tréninkový den' : 'volný den'}</div>
+        <div class="nu-macros"><span><b>${d.protein} g</b> bílkoviny</span><span><b>${d.fat} g</b> tuky</span><span><b>${d.carbs} g</b> sacharidy</span></div>
+        <div class="nu-trend">${s.isTraining ? 'Volný den' : 'Tréninkový den'}: ${o.kcal} kcal · ${o.carbs} g sacharidů</div>`; })()}
         <div class="nu-trend">Váha ${s.tr.trend ? `${num(s.tr.trend)} kg (trend)` : `${num(s.weight)} kg`} · ${esc(rate)}</div>
       </button>
       ${s.due ? '<div class="nu-due"><span>Je čas na týdenní kontrolu.</span><button type="button" class="rv-btn is-primary" data-act="check">Zkontrolovat</button></div>' : ''}`;
@@ -219,12 +252,16 @@ function renderOverview(body, s) {
   const checks = (s.p.checks || []).slice(-4).reverse();
   body.innerHTML = `
     <div class="nu-block nu-hero">
-      <div class="nu-kcal"><b>${t.kcal}</b> kcal denně</div>
+      <div class="nu-day-split">
+        <div class="nu-day${s.isTraining ? ' is-today' : ''}"><span>Tréninkový den${s.isTraining ? ' · dnes' : ''}</span><b>${s.split.training.kcal} kcal</b><small>${s.split.training.carbs} g sacharidů</small></div>
+        <div class="nu-day${s.isTraining ? '' : ' is-today'}"><span>Volný den${s.isTraining ? '' : ' · dnes'}</span><b>${s.split.rest.kcal} kcal</b><small>${s.split.rest.carbs} g sacharidů</small></div>
+      </div>
       <div class="nu-macro-grid">
         <div><b>${t.protein} g</b><span>bílkoviny · ${num(t.proteinPerKg)} g/kg</span></div>
         <div><b>${t.fat} g</b><span>tuky</span></div>
-        <div><b>${t.carbs} g</b><span>sacharidy</span></div>
+        <div><b>${t.kcal} kcal</b><span>průměr na den</span></div>
       </div>
+      <p class="nu-small">Týdně ${s.split.trainingDays} ${s.split.trainingDays < 5 ? 'tréninky' : 'tréninků'} (${s.tdw.src === 'plan' ? 'podle dnů plánu' : s.tdw.src === 'history' ? 'podle posledních 4 týdnů' : 'odhad, nastav dny u plánu'}). Týdenní součet je stejný jako při rovném cíli — v tréninkový den je víc sacharidů na výkon, ve volný méně.</p>
       <p class="nu-small">Bazální metabolismus ${t.bmr} kcal · výdej s aktivitou ${t.tdee - adj} kcal${adj ? ` · korekce z kontrol ${adj > 0 ? '+' : ''}${adj} kcal` : ''}.</p>
       ${t.warnings.map((w) => `<p class="nu-warn">${esc(w)}</p>`).join('')}
     </div>
@@ -251,7 +288,7 @@ function renderOverview(body, s) {
     p.adjust = (Number(p.adjust) || 0) + r.adjust;
     p.checks = [...(p.checks || []), { at: Date.now(), adherence: b.dataset.adh, off: r.off, adjusted: !!r.adjust, adjust: r.adjust, message: r.message }];
     save(p);
-    syncIron(state().t);
+    { const s2 = state(); syncIron(s2.t, s2.split); }
     toast(r.adjust ? `Nový cíl: ${state().t.kcal} kcal denně.` : 'Kontrola zapsána.');
     renderSheet();
   }));
@@ -324,7 +361,7 @@ function renderSettings(body, s) {
     store.getState().update((d) => { d.rateGoal = nativeRateGoal(p2.goal, p2.rate); });
     store.getState().saveNow?.();
     vibrate([20, 30, 20]);
-    syncIron(state().t);
+    { const s2 = state(); syncIron(s2.t, s2.split); }
     toast(`Cíl: ${state().t.kcal} kcal denně.`);
     tab = 'overview';
     renderSheet();

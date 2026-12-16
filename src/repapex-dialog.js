@@ -176,7 +176,16 @@ function addContinue() {
     if (!/^\s*Skončit dřív\?/.test(sh.textContent || '')) continue;
     const b = el('button', 'Pokračovat v tréninku', 'rx-dlg-continue');
     b.type = 'button';
-    b.onclick = () => { try { const st = ui.getState(); const top = (st.sheets || []).slice(-1)[0]; if (top) st.closeSheet(top.id); } catch {} };
+    b.onclick = () => {
+      // zavřít právě tenhle list (ne horní) — pořadí .sheet v DOM odpovídá ui.sheets
+      try {
+        const st = ui.getState();
+        const idx = [...document.querySelectorAll('.sheet')].indexOf(sh);
+        const list = st.sheets || [];
+        const own = list.length === document.querySelectorAll('.sheet').length ? list[idx] : null;
+        if (own) st.closeSheet(own.id);
+      } catch {}
+    };
     sh.append(b);
   }
 }
