@@ -1,4 +1,4 @@
-# RepApex v3.5.0
+# RepApex v3.5.1
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,11 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.1 – bez zjednodušených Programů A/B/C/D
+
+- Odstraněn rychlý start „Programy A/B/C/D“ (zkrácené verze Blood & Guts, Upper/Lower a Push/Pull bez rest-pause a technik z v1.4.41). Plné programy jsou v Plány → Katalog a import.
+- Sestavy, které z nich už vznikly, a uložené tréninky zůstávají beze změny; smazat je jde ručně v Sestavách.
 
 ## Verze 3.5.0 – rekapitulace, tréninkové dny, připomínka a pauza (inspirace Iron Doctrine)
 

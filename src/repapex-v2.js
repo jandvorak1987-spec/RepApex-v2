@@ -16,8 +16,6 @@ function backoffRatio() {
   const v = parseFloat(localStorage.getItem('repapex_backoff_pct'));
   return Number.isFinite(v) && v >= 0.5 && v <= 0.98 ? v : BACKOFF_DEFAULT;
 }
-const LS_PROG_LAST = 'repapex_v2_program_last_day';
-const LS_PROG_OPEN = 'repapex_v2_program_open';
 
 // ---------------------------------------------------------------------------
 // Pomocné funkce
@@ -432,148 +430,6 @@ function openSplitBuilder() {
   render();
 }
 
-// ---------------------------------------------------------------------------
-// Rychlý start programů A/B/C/D na obrazovce „Spustit trénink“
-// ---------------------------------------------------------------------------
-const e = (name, en, sets, reps) => ({ name, en, sets, reps });
-const PROGRAMS = [
-  {
-    id: 'blood-and-guts',
-    title: 'Blood & Guts (Dorian Yates HIT)',
-    subtitle: '4 dny · 1× top set do selhání + back-off',
-    days: [
-      { code: 'A', name: 'Prsa & biceps', entries: [e('Šikmé tlaky na multipressu', 'smith incline bench press', 2, 8), e('Tlaky na hrudník na stroji', 'lever chest press', 2, 8), e('Pec-deck', 'lever seated fly', 2, 10), e('Zdvihy JČ na šikmé lavici', 'dumbbell incline biceps curl', 2, 8), e('Scottova lavice na stroji', 'lever preacher curl', 1, 9)] },
-      { code: 'B', name: 'Záda & zadní delty', entries: [e('Pullover na stroji', 'lever pullover', 2, 10), e('Stahování horní kladky', 'cable bar lateral pulldown', 2, 8), e('T-bar s oporou hrudníku', 'lever lying t bar row', 2, 8), e('Reverse pec-deck', 'lever seated reverse fly', 2, 10), e('Hyperextenze', '45 degree hyperextension (arms in front of chest)', 1, 10)] },
-      { code: 'C', name: 'Ramena & triceps', entries: [e('Tlaky na ramena na stroji', 'lever shoulder press', 2, 8), e('Upažování na stroji', 'lever lateral raise', 2, 10), e('Upažování kladkou jednoruč', 'cable one arm lateral raise', 1, 10), e('Stahování kladky s lanem', 'cable pushdown (with rope attachment)', 2, 9), e('Dip na stroji', 'lever overhand triceps dip', 1, 9)] },
-      { code: 'D', name: 'Nohy', entries: [e('Předkopávání na stroji', 'lever leg extension', 2, 11), e('Legpress 45°', 'sled 45 degrees leg press', 2, 10), e('Zakopávání vsedě', 'lever seated leg curl', 2, 10), e('Výpony v legpressu', 'sled 45° calf press', 2, 12)] }
-    ]
-  },
-  {
-    id: 'upper-lower-power',
-    title: 'Upper / Lower · síla & hypertrofie',
-    subtitle: '4 dny · top set + back-off',
-    days: [
-      { code: 'A', name: 'Upper A', entries: [e('Šikmé tlaky s jednoručkami', 'dumbbell incline bench press', 2, 6), e('Stahování na stroji', 'lever front pulldown', 2, 7), e('Přítahy vsedě na stroji', 'lever narrow grip seated row', 2, 7), e('Upažování na stroji', 'lever lateral raise', 2, 12)] },
-      { code: 'B', name: 'Lower A', entries: [e('Legpress 45°', 'sled 45 degrees leg press', 2, 8), e('Zakopávání vsedě', 'lever seated leg curl', 2, 9), e('Předkopávání na stroji', 'lever leg extension', 2, 12)] },
-      { code: 'C', name: 'Upper B', entries: [e('Tlaky na ramena na stroji', 'lever shoulder press', 2, 7), e('Přítahy vsedě na stroji', 'lever narrow grip seated row', 2, 8), e('Pec-deck', 'lever seated fly', 2, 11), e('Scottova lavice na stroji', 'lever preacher curl', 2, 10), e('Stahování kladky s lanem', 'cable pushdown (with rope attachment)', 2, 10)] },
-      { code: 'D', name: 'Lower B', entries: [e('Rumunský mrtvý tah s JČ', 'dumbbell romanian deadlift', 2, 9), e('Pendulum dřep', 'lever pendulum squat (plate loaded)', 2, 9), e('Výpony vsedě', 'lever seated calf raise', 2, 14)] }
-    ]
-  },
-  {
-    id: 'push-pull-lvhi',
-    title: '4× Push / Pull LVHI',
-    subtitle: '4 dny · priorita vršek · 0–1 RIR',
-    days: [
-      { code: 'A', name: 'Push A', entries: [e('Šikmé tlaky na stroji', 'lever incline chest press', 2, 7), e('Tlaky na hrudník na stroji', 'lever chest press', 2, 8), e('Upažování na stroji', 'lever lateral raise', 2, 13), e('Stahování kladky s lanem', 'cable pushdown (with rope attachment)', 2, 10)] },
-      { code: 'B', name: 'Pull A', entries: [e('Stahování horní kladky', 'cable bar lateral pulldown', 2, 7), e('Přítahy vsedě na stroji', 'lever narrow grip seated row', 2, 8), e('Reverse pec-deck', 'lever seated reverse fly', 2, 13), e('Bicepsový zdvih na kladce', 'cable biceps curl (sz bar)', 2, 10)] },
-      { code: 'C', name: 'Push B', entries: [e('Tlaky na ramena na stroji', 'lever shoulder press', 2, 7), e('Šikmé tlaky na multipressu', 'smith incline bench press', 2, 9), e('Pec-deck', 'lever seated fly', 2, 12), e('Extenze nad hlavou na kladce', 'cable overhead triceps extension (rope attachment)', 2, 11)] },
-      { code: 'D', name: 'Pull B', entries: [e('T-bar s oporou hrudníku', 'lever lying t bar row', 2, 7), e('Jednoruční kladka', 'cable one arm lat pulldown', 2, 9), e('Zakopávání vsedě', 'lever seated leg curl', 2, 10), e('Kladivové zdvihy', 'dumbbell hammer curl', 2, 10)] }
-    ]
-  }
-];
-
-function programLastDays() {
-  try {
-    return JSON.parse(localStorage.getItem(LS_PROG_LAST) || '{}') || {};
-  } catch {
-    return {};
-  }
-}
-
-function startProgramDay(prog, dayIdx) {
-  if (S().active) {
-    toast('Nejdřív dokonči nebo zavři rozpracovaný trénink.', false);
-    return;
-  }
-  const day = prog.days[dayIdx];
-  let rid = (S().routines || []).find((r) => r?.repapex?.program === prog.id && r.repapex.day === day.code)?.id;
-  if (!rid) {
-    store.getState().update((draft) => {
-      rid = createNativeRoutine(draft, { name: `${prog.title.split('(')[0].trim()} · ${day.code} ${day.name}`, entries: day.entries, tag: { program: prog.id, day: day.code } });
-    });
-    store.getState().saveNow?.();
-  }
-  const last = programLastDays();
-  last[prog.id] = dayIdx;
-  localStorage.setItem(LS_PROG_LAST, JSON.stringify(last));
-  localStorage.setItem(LS_PROG_OPEN, prog.id);
-  vibrate([25, 40, 60]);
-  startRoutine([rid], null);
-  location.hash = '#/workout';
-}
-
-function openProgramLauncher() {
-  if (document.getElementById('repapex-split-modal')) return;
-  const prevFocus = document.activeElement;
-  const modal = document.createElement('div');
-  modal.id = 'repapex-split-modal';
-  modal.className = 'repapex-split-modal';
-  modal.setAttribute('role', 'dialog');
-  modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', 'Rychlý start programu');
-  document.body.appendChild(modal);
-  document.body.classList.add('repapex-modal-open');
-  const close = () => {
-    modal.remove();
-    document.body.classList.remove('repapex-modal-open');
-    document.removeEventListener('keydown', onKey);
-    prevFocus?.focus?.();
-  };
-  const onKey = (ev) => ev.key === 'Escape' && close();
-  document.addEventListener('keydown', onKey);
-
-  function render() {
-    const last = programLastDays();
-    const openId = localStorage.getItem(LS_PROG_OPEN) || PROGRAMS[0].id;
-    modal.innerHTML = `
-      <div class="repapex-split-top">
-        <span></span>
-        <div class="repapex-split-title">Rychlý start programu</div>
-        <button type="button" class="repapex-split-iconbtn" data-act="close" aria-label="Zavřít">✕</button>
-      </div>
-      <div class="repapex-split-body">
-        <div class="repapex-split-qsub">Vyber program a den. Trénink se spustí jako běžný trénink RepApexu, sestava se uloží do Sestav.</div>
-        ${PROGRAMS.map((p) => {
-          const open = p.id === openId;
-          const next = Number.isFinite(last[p.id]) ? (last[p.id] + 1) % p.days.length : 0;
-          return `
-          <div class="repapex-pl-card${p.id in last ? ' is-active' : ''}">
-            <button type="button" class="repapex-pl-head" data-toggle="${esc(p.id)}" aria-expanded="${open}">
-              <span><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small></span><span aria-hidden="true">${open ? '▲' : '▼'}</span>
-            </button>
-            <div class="repapex-pl-days"${open ? '' : ' hidden'}>
-              ${p.days
-                .map(
-                  (d, i) => `
-                <div class="repapex-pl-day${i === next ? ' is-next' : ''}">
-                  <span><strong>${esc(d.code)} · ${esc(d.name)}</strong><small>${d.entries.length} cviků${i === next ? ' · další na řadě' : ''}</small></span>
-                  <button type="button" class="repapex-pl-start" data-prog="${esc(p.id)}" data-day="${i}">Spustit ${esc(d.code)}</button>
-                </div>`
-                )
-                .join('')}
-            </div>
-          </div>`;
-        }).join('')}
-      </div>`;
-    modal.querySelector('[data-act="close"]').addEventListener('click', close);
-    modal.querySelectorAll('[data-toggle]').forEach((b) =>
-      b.addEventListener('click', () => {
-        localStorage.setItem(LS_PROG_OPEN, openId === b.dataset.toggle ? '' : b.dataset.toggle);
-        render();
-      })
-    );
-    modal.querySelectorAll('[data-prog]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const prog = PROGRAMS.find((p) => p.id === b.dataset.prog);
-        if (!prog) return;
-        close();
-        startProgramDay(prog, Number(b.dataset.day) || 0);
-      })
-    );
-  }
-  render();
-}
-
 let repaired = false;
 function tryRepair() {
   if (repaired || !store.getState().ready) return;
@@ -635,7 +491,7 @@ async function migrateMachinePhotos() {
   }
 }
 
-window.RepApex = { version: '3.5.0', repair: repairLegacyData, openSplitBuilder, openProgramLauncher, generateSplit, PROGRAMS };
+window.RepApex = { version: '3.5.1', repair: repairLegacyData, openSplitBuilder, generateSplit };
 tryRepair();
 const unsub = store.subscribe((a) => { if (a.ready) { tryRepair(); if (repaired) unsub(); } });
 // Kontrola i po každé změně stavu: obnova zálohy může fotky do stavu vrátit.

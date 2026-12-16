@@ -201,7 +201,6 @@ async function openSheet() {
   const find = el('div', 'repapex-ph-group');
   find.append(
     row(ICON.catalog, 'Katalog a import', 'Hotové plány nebo vlastní soubor PDF / JSON', () => go(() => programs().open())),
-    row(ICON.prog, 'Programy A/B/C/D', 'Ověřené rozpisy na 3–4 dny v týdnu', () => go(() => window.RepApex?.openProgramLauncher?.())),
     row(ICON.split, 'Najdi split', 'Pár otázek a sestavím rozpis na míru', () => go(() => window.RepApex?.openSplitBuilder?.())),
   );
   body.append(find);
