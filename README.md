@@ -1,4 +1,4 @@
-# RepApex v3.5.4
+# RepApex v3.5.7
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,12 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.7 – klepací týdenní kalendář na úvodní stránce
+
+- Dny v pásu „Tento týden“ jdou zmáčknout.
+- Den s hotovým tréninkem otevře jeho detail (cviky, váhy, poznámka).
+- Ostatní dny ukážou pod pásem krátký popis: tréninkový den podle plánu, volno nebo bez tréninku.
 
 ## Verze 3.5.4 – původní cvik pod názvem a ve „Vyměnit cvik“
 

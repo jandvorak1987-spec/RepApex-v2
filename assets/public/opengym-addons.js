@@ -2,7 +2,7 @@
 import {r as store} from './assets/useStore-DndfNqgN.js';
 import {t as ui} from './assets/useUI-DzNhKiG-.js';
 import {_ as scheduledRoutineIds} from './assets/history-DWeH8PVt.js';
-import {c as startRoutine} from './assets/sheets-DObTDx8L.js';
+import {c as startRoutine, Q as openWorkoutSheet} from './assets/sheets-DObTDx8L.js';
 const state=()=>store.getState().S;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn,cls)=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.5.4';
+const COACH_VERSION='3.5.7';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){
@@ -335,17 +335,43 @@ function syncTodayCard(home) {
   card.append(eyebrow, title, sub);
   if (model.meta) card.append(el('p', model.meta, 'oga-today-meta rx-num'));
   const strip = el('div', undefined, 'oga-week-strip');
-  strip.setAttribute('role', 'img');
-  strip.setAttribute('aria-label', `Tento týden: ${week.doneCount} ${week.doneCount === 1 ? 'uložený trénink' : 'uložených tréninků'}. `
-    + week.days.map((d) => `${d.label} ${d.date}.${d.done ? ' hotovo' : d.planned ? ' naplánováno' : ''}${d.today ? ' (dnes)' : ''}`).join(', '));
+  strip.setAttribute('role', 'group');
+  strip.setAttribute('aria-label', 'Tento týden');
+  // RepApex 3.5.5: dny jsou klepací — hotový den otevře detail tréninku,
+  // ostatní dny ukážou pod pásem krátký popis (plán / volno).
+  const hint = el('p', '', 'oga-week-hint rx-decision');
+  hint.hidden = true;
+  const firstPlanned = week.days.find((x) => x.planned && !x.done && x.iso >= todayIso);
+  const dayText = (d) => {
+    const dt = new Date(d.iso + 'T12:00:00');
+    const when = d.today ? 'Dnes' : d.label + ' ' + dt.getDate() + '. ' + (dt.getMonth() + 1) + '.';
+    if (d.planned && d.iso >= todayIso) {
+      let s = when + ' · tréninkový den podle plánu';
+      if (d === firstPlanned) { const n = window.RepApexToday?.nextPlanSession?.(); if (n?.title) s += ': ' + n.title; }
+      return s + '.';
+    }
+    if (d.today) return 'Dnes zatím bez tréninku.';
+    return when + (d.iso < todayIso ? ' · bez tréninku.' : ' · volno.');
+  };
   for (const d of week.days) {
-    const cell = el('div', undefined, 'oga-week-day' + (d.done ? ' is-done' : '') + (d.planned && !d.done ? ' is-planned' : '') + (d.today ? ' is-today' : ''));
-    cell.setAttribute('aria-hidden', 'true');
+    const cell = el('button', undefined, 'oga-week-day' + (d.done ? ' is-done' : '') + (d.planned && !d.done ? ' is-planned' : '') + (d.today ? ' is-today' : ''));
+    cell.type = 'button';
+    cell.setAttribute('aria-label', `${d.label} ${d.date}.${d.done ? ' hotovo, otevřít trénink' : d.planned ? ' naplánováno' : ''}${d.today ? ' (dnes)' : ''}`);
     cell.append(el('span', d.label, 'oga-week-label'), el('span', d.done ? '✓' : d.planned ? '●' : String(d.date), 'oga-week-mark rx-num'));
+    cell.addEventListener('click', () => {
+      if (d.done) {
+        const list = (state()?.workouts || []).filter((w) => w?.d === d.iso);
+        const w = list[list.length - 1];
+        if (w) { hint.hidden = true; try { openWorkoutSheet(w); return; } catch { location.hash = '/history'; return; } }
+      }
+      const txt = dayText(d);
+      if (!hint.hidden && hint.dataset.iso === d.iso) { hint.hidden = true; return; }
+      hint.textContent = txt; hint.dataset.iso = d.iso; hint.hidden = false;
+    });
     strip.append(cell);
   }
   const weekHead = el('p', `Tento týden · ${week.doneCount} ${week.doneCount === 1 ? 'trénink' : week.doneCount > 1 && week.doneCount < 5 ? 'tréninky' : 'tréninků'}`, 'oga-week-head');
-  card.append(weekHead, strip);
+  card.append(weekHead, strip, hint);
   const btn = button(model.kind === 'today' || model.kind === 'resume' || model.kind === 'plan-next' ? '▶ ' + model.action : model.action, () => {
     if (model.kind === 'resume') { location.hash = '/workout'; return; }
     if (model.kind === 'today') {

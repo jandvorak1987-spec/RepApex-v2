@@ -491,7 +491,7 @@ async function migrateMachinePhotos() {
   }
 }
 
-window.RepApex = { version: '3.5.4', repair: repairLegacyData, openSplitBuilder, generateSplit };
+window.RepApex = { version: '3.5.7', repair: repairLegacyData, openSplitBuilder, generateSplit };
 tryRepair();
 const unsub = store.subscribe((a) => { if (a.ready) { tryRepair(); if (repaired) unsub(); } });
 // Kontrola i po každé změně stavu: obnova zálohy může fotky do stavu vrátit.
