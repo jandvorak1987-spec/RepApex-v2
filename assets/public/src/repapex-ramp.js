@@ -1,4 +1,5 @@
 import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { num, isWarm, isWork, isBarbell, stepOf, rampWeights, dropKg, calibKgFrom, firstInt } from './repapex-ramp-core.js';
 
 /* RepApex 3.7.0 – rozcvička z pracovní váhy, kotouče u série, rekord hned u série.
  *
@@ -13,10 +14,7 @@ import { r as store } from '../assets/useStore-DndfNqgN.js';
  */
 
 const S = () => store.getState().S;
-const num = (v) => { const n = Number(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
 const fmt = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
-const isWarm = (s) => !!(s && (s.warmup || s.phase === 'warmup' || s.kind === 'warmup'));
-const isWork = (s) => s && !isWarm(s) && !s.rpMini;
 
 /* ---------- vybavení ---------- */
 const eqCache = new Map();
@@ -33,12 +31,6 @@ function equipmentOf(st, id) {
   eq = eq ? String(eq).toLowerCase() : null;
   eqCache.set(id, eq);
   return eq;
-}
-const isBarbell = (eq) => !!eq && /barbell|smith|ez|trap bar|olympic/.test(eq);
-function stepOf(eq) {
-  if (isBarbell(eq)) return { step: 2.5, min: 20 };
-  if (eq && /dumbbell|kettlebell/.test(eq)) return { step: 2, min: 2 };
-  return { step: 2.5, min: 5 };
 }
 
 /* ---------- pracovní váha ---------- */
@@ -57,22 +49,15 @@ function workingKg(st, entry) {
   return 0;
 }
 
-const RAMPS = { 1: [60], 2: [50, 75], 3: [40, 60, 80], 4: [40, 55, 70, 85] };
 function warmupPlan(st, entry) {
   const sets = entry?.sets || [];
   const warmIdx = sets.map((s, i) => (isWarm(s) && !s.rpMini ? i : -1)).filter((i) => i >= 0);
   if (!warmIdx.length) return new Map();
   const work = workingKg(st, entry);
   if (!(work > 0)) return new Map();
-  const eq = equipmentOf(st, entry.id);
-  const { step, min } = stepOf(eq);
-  const n = warmIdx.length;
-  const pcts = RAMPS[n] || warmIdx.map((_, k) => Math.round(35 + (50 * k) / (n - 1)));
+  const ws = rampWeights(work, warmIdx.length, equipmentOf(st, entry.id));
   const out = new Map();
-  warmIdx.forEach((i, k) => {
-    const kg = Math.max(min, Math.round((work * pcts[k] / 100) / step) * step);
-    if (kg < work) out.set(i, { kg, pct: pcts[k], work });
-  });
+  warmIdx.forEach((i, k) => { if (ws[k]) out.set(i, { ...ws[k], work }); });
   return out;
 }
 function warmupKg(st, entry, idx) {
@@ -85,8 +70,6 @@ function warmupKg(st, entry, idx) {
 function hasHistory(st, entry) {
   return historyOf(st, entry.id, st?.active?.id).some((e) => (e.sets || []).some((s) => isWork(s) && s.done !== false && num(s.w) > 0 && num(s.r) > 0));
 }
-// „0,1“ / „1–2“ jsou rozsahy RIR → první celé číslo
-const firstNum = (v) => { const m = String(v ?? '').match(/\d+/); return m ? Number(m[0]) : null; };
 function calibPlan(st, entry, idx) {
   const sets = entry?.sets || [];
   const set = sets[idx];
@@ -108,11 +91,14 @@ function calibPlan(st, entry, idx) {
   const srcIdx = sets.indexOf(src);
   for (let i = srcIdx + 1; i < idx; i++) if (isWork(sets[i]) && !sets[i].done) return null;
   const reps = hi || lo || num(src.r);
-  const rir = firstNum(set.pdfRir) ?? (set.pdfRpe != null ? Math.max(0, 10 - (firstNum(set.pdfRpe) ?? 9)) : 1);
-  const W = num(src.w), R = Math.min(num(src.r), 15);
-  const e1 = W * (1 + R / 30);
-  const { step, min } = stepOf(equipmentOf(st, entry.id));
-  const kg = Math.max(min, Math.round((e1 / (1 + (reps + rir) / 30)) / step) * step);
+  // „0,1“ / „1–2“ jsou rozsahy RIR → první celé číslo
+  const rir = firstInt(set.pdfRir) ?? (set.pdfRpe != null ? Math.max(0, 10 - (firstInt(set.pdfRpe) ?? 9)) : 1);
+  const eq = equipmentOf(st, entry.id);
+  const { step } = stepOf(eq);
+  const c = calibKgFrom(src, reps, rir, eq);
+  if (!c) return null;
+  const { kg, e1 } = c;
+  const W = num(src.w);
   const have = num(set.w);
   // předvyplněná váha (back-off z plánu, kopie) blízko návrhu → není co radit
   if (have > 0 && Math.abs(have - kg) < Math.max(step, kg * 0.1)) return null;
@@ -272,7 +258,6 @@ let dropBusy = false;
 function syncDropWeights() {
   const st = S(), A = st?.active;
   if (!A || dropBusy || !Array.isArray(A.entries)) return;
-  const step = st.unit === 'lb' ? 5 : 2.5;
   const writes = [];
   A.entries.forEach((e, ei) => {
     const sets = e?.sets || [];
@@ -281,7 +266,7 @@ function syncDropWeights() {
       if (!s?.dropMini) return;
       const prev = sets[si - 1];
       const prevW = calc.has(si - 1) ? calc.get(si - 1) : num(prev?.w);
-      const want = prevW > 0 ? Math.max(step, Math.round(prevW * (1 - (num(s.dropPct) || 20) / 100) / step) * step) : 0;
+      const want = dropKg(prevW, s.dropPct, st.unit);
       // ručně přepsaná nebo hotová série zůstává
       const manual = s._dropSyncedW != null && num(s.w) > 0 && num(s.w) !== s._dropSyncedW;
       calc.set(si, manual || s.done ? num(s.w) : want);

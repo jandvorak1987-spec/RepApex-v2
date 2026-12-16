@@ -1,4 +1,4 @@
-# RepApex v3.8.0
+# RepApex v3.9.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,14 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.9.0 – testy, menší APK a české názvy cviků
+
+- **Menší APK o 22 MB:** vyřazeno 18 jazyků základu, které aplikace nenabízí (zůstává čeština a angličtina). Skript `tools/slim-locales.mjs`.
+- **České názvy cviků:** 1 153 cviků katalogu má český název ze slovníku pojmů, ostatní anglický s velkým jen prvním písmenem. Skript `tools/cs-exercise-names.mjs` (spustit znovu po aktualizaci základu).
+- **Testy:** `node --test "tests/*.test.mjs"` – 26 testů: rozcvička, drop sety, kalibrace, plán, kouč, výživa a kontrola celku (odkazy na soubory, syntaxe, verze).
+- **Vydání jedním příkazem:** `node tools/release.mjs X.Y.Z "popis"` zvedne verzi na všech místech, zkopíruje `src/` a spustí testy.
+- Výpočty rozcvičky, drop setů a kalibrace jsou v samostatném jádře `src/repapex-ramp-core.js`.
 
 ## Verze 3.8.0 – drop sety jako skupina a kalibrace váhy z 1RM
 

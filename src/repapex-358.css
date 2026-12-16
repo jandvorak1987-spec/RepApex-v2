@@ -175,3 +175,9 @@ body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
 .rx-calib-hint { color: var(--accent, #c8f560); }
 .rx-calib-use { margin-left: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600; }
 .rx-set-ctx .rx-ctx-ramp.is-pr { font-size: 13px; }
+
+/* 3.9.0: názvy cviků jedním stylem – velké jen první písmeno (místo Každé Slovo Velkým) */
+.pcard-ex-n, .ins-row-n, .cmp-h, .focus-card-header h2, .oga-alt-choice strong,
+.rx-swap-origin-sub .rx-swap-origin-name, .rx-swap-origin-pick-text strong { text-transform: none !important; }
+.pcard-ex-n::first-letter, .ins-row-n::first-letter, .cmp-h::first-letter, .focus-card-header h2::first-letter,
+.oga-alt-choice strong::first-letter, .rx-swap-origin-name::first-letter, .rx-swap-origin-pick-text strong::first-letter { text-transform: uppercase; }
