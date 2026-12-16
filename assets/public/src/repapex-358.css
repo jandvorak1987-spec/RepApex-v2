@@ -70,3 +70,8 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 .nu-day b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .nu-day small { font-size: 13px; color: rgba(255,255,255,.72); }
 .nu-day.is-today { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: -2px; }
+
+/* ---------- 3.5.10: aktuální plán v katalogu ---------- */
+.ogp-plan-card.is-current { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: -2px; box-shadow: 0 0 0 4px rgba(200,255,60,.12), 0 0 24px rgba(200,255,60,.14); background: linear-gradient(180deg, rgba(200,255,60,.07), transparent 70%); }
+.rx-plan-current { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 4px 0 2px; padding: 3px 10px; border-radius: 999px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font-size: 13px; font-weight: 800; }
+.rx-plan-current::before { content: '▶'; font-size: 10px; }

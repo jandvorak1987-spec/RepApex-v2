@@ -183,11 +183,38 @@ function syncCalendar() {
   (grid || sh.firstElementChild)?.before(wrap);
 }
 
+/* ---------- Katalog plánů: aktuální plán označený a nahoře (3.5.10) ---------- */
+function syncPlanList() {
+  const lists = document.querySelectorAll('.ogp-plan-list');
+  if (!lists.length) return;
+  let curId = null;
+  try { curId = window.RepApexPlanPickerCore?.currentPlan(S())?.planId || null; } catch {}
+  for (const list of lists) {
+    for (const c of list.querySelectorAll(':scope > .ogp-plan-card.is-current')) {
+      if (c.dataset.planId !== curId) { c.classList.remove('is-current'); c.querySelector('.rx-plan-current')?.remove(); c.removeAttribute('aria-current'); }
+    }
+    if (!curId) continue;
+    const card = [...list.querySelectorAll(':scope > .ogp-plan-card')].find((c) => c.dataset.planId === curId);
+    if (!card) continue;
+    if (!card.classList.contains('is-current')) { card.classList.add('is-current'); card.setAttribute('aria-current', 'true'); }
+    let badge = card.querySelector('.rx-plan-current');
+    let week = '';
+    try { const n = window.RepApexToday?.nextPlanSession?.(); if (n?.planId === curId && n.week) week = String(n.week); } catch {}
+    const txt = 'Právě jedeš' + (week ? ' · ' + (/^\d+$/.test(week) ? 'týden ' + week : week) : '');
+    if (!badge) {
+      badge = el('span', txt, 'rx-plan-current');
+      const h = card.querySelector('h2, h3');
+      (h || card.firstElementChild)?.before(badge);
+    } else if (badge.textContent !== txt) badge.textContent = txt;
+    if (list.firstElementChild !== card) list.prepend(card);
+  }
+}
+
 /* ---------- smyčka ---------- */
 let frame = 0;
 function run() {
   frame = 0;
-  for (const f of [syncHome, syncWorkout, syncStats, syncChallenges, syncCalendar]) { try { f(); } catch {} }
+  for (const f of [syncHome, syncWorkout, syncStats, syncChallenges, syncCalendar, syncPlanList]) { try { f(); } catch {} }
 }
 const schedule = () => { if (!frame) frame = requestAnimationFrame(run); };
 new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });

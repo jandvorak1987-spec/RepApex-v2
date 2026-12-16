@@ -1,4 +1,4 @@
-# RepApex v3.5.9
+# RepApex v3.5.10
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,10 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.10 – aktuální plán označený v katalogu
+
+- V katalogu plánů (Plány → Katalog a import) je plán, který právě jedeš, vždy první, orámovaný a podsvícený akcentní barvou, se štítkem „▶ Právě jedeš · Týden N“. Při změně plánu se označení přesune.
 
 ## Verze 3.5.9 – kalorie podle dne a souhrn s nazvedanými kily
 
