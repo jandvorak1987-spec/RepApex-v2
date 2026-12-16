@@ -571,3 +571,11 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup{margin-top:30px}
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{content:"Rozcvička";color:#ffb340}
 .workout-swipe-card .swrow:has(> .swfront > .setrow:is(.rx-work-start,.rx-row-warmup)){overflow:visible}
+
+/* ===== RepApex 3.5.3 – „Původně: …“ po výměně cviku ===== */
+.workout-swipe-card > .rx-swap-origin{display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.05));border:1px dashed var(--sep,rgba(255,255,255,.16))}
+.rx-swap-origin-text{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--label,#fff);overflow-wrap:anywhere}
+.rx-swap-origin-k{color:var(--label-2,#a1a1aa)}
+.rx-swap-origin-text strong{font-weight:600;text-transform:capitalize}
+.workout-swipe-card > .rx-swap-origin .rx-swap-origin-btn{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--acc,#c8f03c));background:transparent;color:var(--acc-ink,var(--acc,#c8f03c));font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rx-swap-origin-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}
