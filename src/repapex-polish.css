@@ -572,10 +572,13 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{content:"Rozcvička";color:#ffb340}
 .workout-swipe-card .swrow:has(> .swfront > .setrow:is(.rx-work-start,.rx-row-warmup)){overflow:visible}
 
-/* ===== RepApex 3.5.3 – „Původně: …“ po výměně cviku ===== */
-.workout-swipe-card > .rx-swap-origin{display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.05));border:1px dashed var(--sep,rgba(255,255,255,.16))}
-.rx-swap-origin-text{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--label,#fff);overflow-wrap:anywhere}
-.rx-swap-origin-k{color:var(--label-2,#a1a1aa)}
-.rx-swap-origin-text strong{font-weight:600;text-transform:capitalize}
-.workout-swipe-card > .rx-swap-origin .rx-swap-origin-btn{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--acc,#c8f03c));background:transparent;color:var(--acc-ink,var(--acc,#c8f03c));font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.rx-swap-origin-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}
+/* ===== RepApex 3.5.4 – „(původně: …)“ pod názvem cviku a původní cvik ve výběru náhrady ===== */
+.rx-swap-origin-sub{display:block;margin-top:3px;font-size:12px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--label-2,#a1a1aa);text-transform:none}
+.rx-swap-origin-sub .rx-swap-origin-name{text-transform:capitalize}
+.rx-swap-origin-sub .rx-swap-origin-link{display:inline;padding:4px 0;margin:-4px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc,#c8f03c));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rx-swap-origin-pick{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.05));border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.16)))}
+.rx-swap-origin-pick-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rx-swap-origin-pick-k{font-size:12px;color:var(--label-2,#a1a1aa)}
+.rx-swap-origin-pick-text strong{font-size:15px;font-weight:600;text-transform:capitalize;overflow-wrap:anywhere}
+.rx-swap-origin-pick-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--acc,#c8f03c);color:var(--on-acc,#111);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rx-swap-origin-link:focus-visible,.rx-swap-origin-pick-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}

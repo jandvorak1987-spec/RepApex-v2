@@ -1,5 +1,6 @@
 import { r as store } from '../assets/useStore-DndfNqgN.js';
 import { r as library, G as displayName } from '../assets/exercises-CVUJgN8u.js';
+import { t as ui } from '../assets/useUI-DzNhKiG-.js';
 
 /* RepApex 3.5.3 – „Původně: …“ po výměně cviku.
  *
@@ -118,37 +119,76 @@ function restore(newId) {
   try { navigator.vibrate?.(10); } catch {}
 }
 
-/* ---------- karta ---------- */
+/* ---------- karta a výběr náhrady ---------- */
+// 1) Pod názvem cviku malým písmem „(původně: X · vrátit)“.
+// 2) Ve „Vyměnit cvik“ nahoře blok „Původní cvik: X“ s tlačítkem zpět.
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
-function render() {
+function current() {
   const S = store.getState().S;
   const A = S?.active;
-  const card = document.querySelector('.workout-swipe-card');
-  const old = card?.querySelector(':scope > .rx-swap-origin');
-  if (!A || !card || !String(location.hash).includes('workout')) { old?.remove(); return; }
-  const entry = A.entries?.[Number(A.cur) || 0];
+  if (!A) return null;
   const m = load(A.id);
-  const rec = entry && m.map[entry.id];
-  if (!rec) { old?.remove(); return; }
-  const origIn = (A.entries || []).some((e) => e?.id === rec.fromId);
-  const subDone = doneCount(entry);
-  const label = origIn && subDone ? 'Přejít na původní' : 'Vrátit zpět';
-  const fromName = nameOf(S, rec.fromId);
-  const sig = [entry.id, rec.fromId, label].join('|');
-  if (old && old.dataset.sig === sig) return;
-  old?.remove();
-  const box = el('div', undefined, 'rx-swap-origin');
-  box.dataset.sig = sig;
-  const txt = el('span', undefined, 'rx-swap-origin-text');
-  txt.append(el('span', 'Původně: ', 'rx-swap-origin-k'), el('strong', fromName));
-  const btn = el('button', label, 'rx-swap-origin-btn');
-  btn.type = 'button';
-  btn.setAttribute('aria-label', label + ': ' + fromName);
-  btn.dataset.rxSwapBack = entry.id;
-  box.append(txt, btn);
-  const hd = card.querySelector(':scope > .exhd');
-  if (hd) hd.after(box); else card.prepend(box);
+  const entry = A.entries?.[Number(A.cur) || 0];
+  return { S, A, m, entry, rec: entry ? m.map[entry.id] : null };
 }
+function labelFor(A, entry, rec) {
+  const origIn = (A.entries || []).some((e) => e?.id === rec.fromId);
+  return origIn && doneCount(entry) ? 'přejít na původní' : 'vrátit';
+}
+function renderCard() {
+  const card = document.querySelector('.workout-swipe-card');
+  const nameEl = card?.querySelector(':scope > .exhd > .capitalize');
+  const old = document.querySelector('.rx-swap-origin-sub');
+  const c = current();
+  if (!c || !nameEl || !c.rec || !String(location.hash).includes('workout')) { old?.remove(); return; }
+  const { S, A, entry, rec } = c;
+  const fromName = nameOf(S, rec.fromId);
+  const label = labelFor(A, entry, rec);
+  const sig = [entry.id, rec.fromId, label].join('|');
+  if (old && old.dataset.sig === sig && old.parentElement === nameEl) return;
+  old?.remove();
+  const sub = el('span', undefined, 'rx-swap-origin-sub');
+  sub.dataset.sig = sig;
+  sub.append(el('span', '(původně: '), el('span', fromName, 'rx-swap-origin-name'), el('span', ' · '));
+  const btn = el('button', label, 'rx-swap-origin-link');
+  btn.type = 'button';
+  btn.setAttribute('aria-label', (label === 'vrátit' ? 'Vrátit původní cvik: ' : 'Přejít na původní cvik: ') + fromName);
+  btn.dataset.rxSwapBack = entry.id;
+  sub.append(btn, el('span', ')'));
+  nameEl.append(sub);
+}
+function renderPicker() {
+  const c = current();
+  const sheet = [...document.querySelectorAll('.sheet')].find((sh) => /Nahrazuje se/.test(sh.querySelector('.small.dim')?.textContent || ''));
+  const old = document.querySelector('.rx-swap-origin-pick');
+  if (!sheet || !c) { old?.remove(); return; }
+  const line = sheet.querySelector('.small.dim');
+  const replacing = (line.textContent.replace(/^.*Nahrazuje se\s*/i, '') || '').trim().toLowerCase();
+  const { S, A, m } = c;
+  // položka, kterou výběr nahrazuje: podle názvu, jinak aktuální karta
+  let newId = Object.keys(m.map).find((id) => nameOf(S, id).toLowerCase() === replacing);
+  if (!newId && c.rec) newId = c.entry.id;
+  const rec = newId && m.map[newId];
+  if (!rec) { old?.remove(); return; }
+  const entry = (A.entries || []).find((e) => e?.id === newId);
+  if (!entry) { old?.remove(); return; }
+  const fromName = nameOf(S, rec.fromId);
+  const label = labelFor(A, entry, rec) === 'vrátit' ? 'Vrátit původní' : 'Přejít na původní';
+  const sig = [newId, rec.fromId, label].join('|');
+  if (old && old.dataset.sig === sig && old.isConnected && sheet.contains(old)) return;
+  old?.remove();
+  const box = el('div', undefined, 'rx-swap-origin-pick');
+  box.dataset.sig = sig;
+  const txt = el('div', undefined, 'rx-swap-origin-pick-text');
+  txt.append(el('span', 'Původní cvik', 'rx-swap-origin-pick-k'), el('strong', fromName));
+  const btn = el('button', label, 'rx-swap-origin-pick-btn');
+  btn.type = 'button';
+  btn.dataset.rxSwapBack = newId;
+  btn.dataset.rxSwapClose = '1';
+  box.append(txt, btn);
+  line.after(box);
+}
+function render() { renderCard(); renderPicker(); }
 
 // Karta cviku je „swipe“ (posun mezi cviky) a klepnutí si může přivlastnit — tlačítko
 // proto obsluhujeme v capture fázi a pamatujeme si ho už při pointerdown.
@@ -162,13 +202,14 @@ document.addEventListener('click', (ev) => {
   downBtn = null;
   if (!b) return;
   ev.preventDefault(); ev.stopPropagation();
+  if (b.dataset.rxSwapClose) { try { const st = ui.getState(); for (const sh of [...(st.sheets || [])].reverse()) st.closeSheet(sh.id); } catch {} }
   restore(b.dataset.rxSwapBack);
 }, true);
 
 let frame = 0;
 const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; try { render(); } catch {} }); };
 store.subscribe((next, prev) => { try { detect(next.S, prev.S); } catch {} schedule(); });
-new MutationObserver(schedule).observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
 window.addEventListener('hashchange', schedule);
 window.RepApexSwapOrigin = { restore, list: () => (store.getState().S?.active ? load(store.getState().S.active.id).map : {}) };
 schedule();

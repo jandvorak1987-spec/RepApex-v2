@@ -1,4 +1,4 @@
-# RepApex v3.5.3
+# RepApex v3.5.4
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,11 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.4 – původní cvik pod názvem a ve „Vyměnit cvik“
+
+- Pod názvem vyměněného cviku je malým písmem „(původně: X · vrátit)“.
+- Když znovu otevřeš ⋯ → Vyměnit cvik, nahoře je blok „Původní cvik: X“ s tlačítkem **Vrátit původní** – i po několika výměnách ukazuje úplně první cvik.
 
 ## Verze 3.5.3 – návrat k původnímu cviku po výměně
 
