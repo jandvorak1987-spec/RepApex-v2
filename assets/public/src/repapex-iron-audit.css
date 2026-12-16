@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Iron audit v2 (balicek A, v3.5.6) - posledni CSS v index.html.
+   Jedna limetkova #c6f135, pismo min. 13 px, dotykove plochy na
+   treninkove obrazovce min. 48 px a +/- hit-area 56 px, kontrast
+   sedych popisku min. 4,5:1. Jen prezentacni vrstva, zadna data.
+   POZOR: v komentari nesmi byt sekvence hvezdicka-lomitko drive
+   nez na konci, jinak se pravidla potichu zahodi (pouceni z Coach).
+   ========================================================================== */
+
+:root {
+  --rx-touch: 48px;
+}
+
+/* --- dotykove plochy: treninkova obrazovka --- */
+/* Steppery: vizualni vyska zustava uzka (radky serii), neviditelna
+   hit-area roste na 56 px pro zpoceny prst. */
+.setrow .stp button::before,
+.setrow .effcell-stp button::before,
+.subrow.stp.mini button::before,
+.cfgrow.stp button::before,
+body:has(#repapex-inline-coach) #root .card .setrow .stp button::before,
+body:has(#repapex-inline-coach) #root .card .setrow-side .stp button::before {
+  width: max(100%, 56px);
+  height: max(100%, 56px);
+}
+.setrow .stp button,
+.setrow .effcell-stp button,
+.subrow.stp.mini button,
+.cfgrow.stp button {
+  min-height: 48px;
+}
+/* Cipy a segmenty na 48 px (byly 36-44). */
+body .chip, body .ogp-chip, body .rc-chip, body .rx-chip, body .ogp-tech-chip,
+body .seg button, body .th-tab, body .ogp-view-toggle button,
+body .rc-toggle-btn, body .ox-chip {
+  min-height: 48px;
+}
+/* Mala tlacitka v2 modulu a polish vrstvy na 48 px. */
+.repapex-split-iconbtn,
+.repapex-ph-x {
+  width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+}
+.rx-plan-days button.rx-pd-suggest, .rx-pd-suggest,
+.rx-swap-origin-pick-btn,
+#repapex-inline-coach .rx-inline-coach-row > .rx-btn,
+.ogp-overlay .ogp-backoff-bar > button,
+.ogp-overlay .ogp-secondary-actions button,
+.ogp-overlay .ogp-panel > header button,
+.repapex-rp-actions button,
+.rv-btn, .nu-seg button {
+  min-height: 48px;
+}
+.repapex-pl-start { min-height: 48px; }
+
+/* --- kontrast: tlumene popisky na grafitu min. 4,5:1 --- */
+/* rgba(255,255,255,.5) na #16191f vychazi ~4,3:1, zvedame na .68. */
+.repapex-review .rv-sub,
+.repapex-review .rv-note,
+.repapex-review .rv-tag,
+.nu-foot, .nu-note {
+  color: rgba(255, 255, 255, 0.68);
+}
+.repapex-review .rv-hist > div,
+.nu-macro-grid span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --- rezim posilovna: vetsi pismo a tlacitka na treninkove obrazovce ---
+   Zapina se v Nastaveni - Posilovna, uklada se do localStorage
+   (repapex_gym_mode), mimo datovy blob. Tridu rx-gym-mode nasazuje
+   preboot skript jeste pred vykreslenim, zbytek aplikace beze zmeny. */
+html.rx-gym-mode {
+  --rx-fs-small: 15px;
+  --rx-fs-decision: 17px;
+  --fs-caption: 0.9375rem;
+  --fs-caption2: 0.9375rem;
+  --fs-footnote: 1.0625rem;
+  --fs-subhead: 1.0625rem;
+}
+html.rx-gym-mode .setrow .stp .num,
+html.rx-gym-mode .setrow .effcell-stp .val,
+html.rx-gym-mode .subrow.stp.mini .num {
+  font-size: 22px !important;
+}
+html.rx-gym-mode .setrow .stp button,
+html.rx-gym-mode .setrow .effcell-stp button,
+html.rx-gym-mode .subrow.stp.mini button {
+  height: 56px;
+  min-height: 56px;
+  font-size: 22px;
+}
+html.rx-gym-mode body:has(#repapex-inline-coach) #root .card .setrow .stp,
+html.rx-gym-mode body:has(#repapex-inline-coach) #root .card .setrow-side .stp {
+  height: 48px;
+}
+html.rx-gym-mode body:has(#repapex-inline-coach) #root .card .setrow .stp button,
+html.rx-gym-mode body:has(#repapex-inline-coach) #root .card .setrow-side .stp button {
+  height: 48px;
+  min-height: 48px;
+}
+html.rx-gym-mode body .chip, html.rx-gym-mode body .rx-chip,
+html.rx-gym-mode body .seg button {
+  min-height: 56px;
+  font-size: 16px;
+}

@@ -109,7 +109,7 @@ body #tabbar button {
   padding: 6px 4px;
   border-radius: var(--rx-nav-radius, 99px);
   color: var(--rx-nav-text);
-  font-size: 11px; font-weight: 600;
+  font-size: 13px; font-weight: 600;
   justify-content: center;
 }
 body #tabbar button .icn { color: inherit; font-size: 22px; }

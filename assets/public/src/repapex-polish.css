@@ -474,7 +474,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
   padding: 8px 0 8px 30px !important; margin: 0 !important; border: 0 !important; background: none !important; }
 .ogp-overlay .ogp-session-exercises > li + li { border-top: var(--hair, .5px) solid var(--sep-op) !important; }
 .ogp-overlay .ogp-session-exercises > li::before { content: counter(rx-ex); position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--surface-2); color: var(--label-2); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  background: var(--surface-2); color: var(--label-2); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
 .ogp-overlay .ogp-session-ex-name { font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; color: var(--label) !important; }
 .ogp-overlay .ogp-session-ex-name::first-letter { text-transform: uppercase; }
 .ogp-overlay .ogp-session-ex-scheme { font-size: var(--fs-caption, 12px) !important; color: var(--label-2) !important; line-height: 1.35; }
@@ -528,21 +528,21 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .rx-plan-days{margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--surface-2,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
 .rx-pd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .rx-pd-head strong{font-size:15px}
-.rx-pd-count{font-size:12px;color:var(--label-2,#9aa)}
+.rx-pd-count{font-size:13px;color:var(--label-2,#9aa)}
 .rx-pd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .rx-plan-days .rx-pd-days button.rx-pd-day{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:0;width:auto;margin:0;box-shadow:none;}
 .rx-plan-days .rx-pd-days button.rx-pd-day,.rx-pd-day{min-height:44px;border-radius:12px;border:1px solid var(--sep,rgba(255,255,255,.12));background:transparent;color:var(--label,#fff);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:0}
-.rx-plan-days .rx-pd-days button.rx-pd-day.is-on,.rx-pd-day.is-on{background:var(--acc,#c8f03c);border-color:var(--acc,#c8f03c);color:var(--on-acc,#111)}
-.rx-pd-day:focus-visible,.rx-pd-suggest:focus-visible,.rx-lock-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}
+.rx-plan-days .rx-pd-days button.rx-pd-day.is-on,.rx-pd-day.is-on{background:var(--acc,#c6f135);border-color:var(--acc,#c6f135);color:var(--on-acc,#111)}
+.rx-pd-day:focus-visible,.rx-pd-suggest:focus-visible,.rx-lock-btn:focus-visible{outline:2px solid var(--acc,#c6f135);outline-offset:2px}
 .rx-pd-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
-.rx-plan-days button.rx-pd-suggest,.rx-pd-suggest{width:auto;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.15)));background:transparent;color:var(--acc-ink,var(--acc,#c8f03c));font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rx-plan-days button.rx-pd-suggest,.rx-pd-suggest{width:auto;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.15)));background:transparent;color:var(--acc-ink,var(--acc,#c6f135));font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .rx-lock-alert{margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--surface,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
 .rx-lock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rx-lock-head strong{font-size:15px}
-.rx-lock-badge{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--fill-3,rgba(255,255,255,.08));color:var(--label-2,#9aa)}
-.rx-lock-badge.is-on{background:var(--acc,#c8f03c);color:var(--on-acc,#111)}
+.rx-lock-badge{flex:none;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--fill-3,rgba(255,255,255,.08));color:var(--label-2,#9aa)}
+.rx-lock-badge.is-on{background:var(--acc,#c6f135);color:var(--on-acc,#111)}
 .rx-lock-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
-.rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--acc,#c8f03c);color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
+.rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--acc,#c6f135);color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
 .rx-rem-note{margin:6px 16px 10px;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
 
 /* ===== RepApex 3.5.2 – přehlednější a hustší řádky sérií =====
@@ -560,25 +560,25 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .workout-swipe-card .swfront > .setrow.rx-row-warmup .stp .num{color:var(--label-2,#a1a1aa) !important;font-weight:500 !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup > .n{font-size:0 !important;background:color-mix(in srgb,#ff9f0a 24%,transparent) !important;color:#ffb340 !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup > .n > *{display:none !important}
-.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n::after{content:"Z";font-size:12px;font-weight:800}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n::after{content:"Z";font-size:13px;font-weight:800}
 .workout-swipe-card .swfront > .rx-set-ctx.is-warmup{display:none !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup.rx-row-done .stp .num{opacity:.7}
 /* štítky skupin */
 .workout-swipe-card .swfront > .setrow.rx-work-start::before,
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{
-  position:absolute;left:4px;top:-19px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+  position:absolute;left:4px;top:-19px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
 .workout-swipe-card .swfront > .setrow.rx-work-start::before{content:"Pracovní série";color:var(--label-2,#a1a1aa)}
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup{margin-top:30px}
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{content:"Rozcvička";color:#ffb340}
 .workout-swipe-card .swrow:has(> .swfront > .setrow:is(.rx-work-start,.rx-row-warmup)){overflow:visible}
 
 /* ===== RepApex 3.5.4 – „(původně: …)“ pod názvem cviku a původní cvik ve výběru náhrady ===== */
-.rx-swap-origin-sub{display:block;margin-top:3px;font-size:12px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--label-2,#a1a1aa);text-transform:none}
+.rx-swap-origin-sub{display:block;margin-top:3px;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--label-2,#a1a1aa);text-transform:none}
 .rx-swap-origin-sub .rx-swap-origin-name{text-transform:capitalize}
-.rx-swap-origin-sub .rx-swap-origin-link{display:inline;padding:4px 0;margin:-4px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc,#c8f03c));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rx-swap-origin-sub .rx-swap-origin-link{display:inline;padding:4px 0;margin:-4px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc,#c6f135));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .rx-swap-origin-pick{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.05));border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.16)))}
 .rx-swap-origin-pick-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.rx-swap-origin-pick-k{font-size:12px;color:var(--label-2,#a1a1aa)}
+.rx-swap-origin-pick-k{font-size:13px;color:var(--label-2,#a1a1aa)}
 .rx-swap-origin-pick-text strong{font-size:15px;font-weight:600;text-transform:capitalize;overflow-wrap:anywhere}
-.rx-swap-origin-pick-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--acc,#c8f03c);color:var(--on-acc,#111);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.rx-swap-origin-link:focus-visible,.rx-swap-origin-pick-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}
+.rx-swap-origin-pick-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--acc,#c6f135);color:var(--on-acc,#111);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rx-swap-origin-link:focus-visible,.rx-swap-origin-pick-btn:focus-visible{outline:2px solid var(--acc,#c6f135);outline-offset:2px}

@@ -9,6 +9,7 @@
  * Je psaný ve starém JS bez modulů, aby běžel i na starších WebView.
  */
 (function () {
+  try { if (localStorage.getItem('repapex_gym_mode') === '1') document.documentElement.classList.add('rx-gym-mode'); } catch (e) {}
   var KEY = 'gym_state_v1';
   var LEGACY_ID = /^(pdf|smart)-ex-/;
   try {
