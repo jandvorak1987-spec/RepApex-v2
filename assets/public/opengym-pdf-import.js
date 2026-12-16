@@ -38,13 +38,13 @@ function friendlyPdfError(err, file) {
   const name = (err && err.name) || '';
   const msg = String((err && err.message) || err || '');
   if (name === 'PasswordException' || /password/i.test(msg)) {
-    return Error('PDF je chráněné heslem. Odemkněte ho prosím (uložte kopii bez hesla) a zkuste import znovu.');
+    return Error('PDF je chráněné heslem. Odemkni ho prosím (ulož kopii bez hesla) a zkus import znovu.');
   }
   if (name === 'InvalidPDFException' || /invalid pdf|missing pdf|not a pdf/i.test(msg)) {
     return Error('Soubor „' + (file ? file.name : '') + '“ není platné PDF nebo je poškozený.');
   }
   if (/worker|pdf\.min\.js|fake worker/i.test(msg)) {
-    return Error('Nepodařilo se načíst knihovnu pro čtení PDF. Zkuste aplikaci znovu otevřít.');
+    return Error('Nepodařilo se načíst knihovnu pro čtení PDF. Zkus aplikaci znovu otevřít.');
   }
   return err instanceof Error ? err : Error(msg || 'Import PDF se nezdařil.');
 }
@@ -97,7 +97,7 @@ function setImportButtonsDisabled(disabled) {
 export async function extractPdfLines(file, onProgress, isCancelled) {
   if (!file) throw Error('Nebyl vybrán žádný soubor.');
   if (file.size > MAX_PDF_BYTES) {
-    throw Error('PDF je příliš velké (' + Math.round(file.size / 1024 / 1024) + ' MB). Limit je ' + Math.round(MAX_PDF_BYTES / 1024 / 1024) + ' MB — rozdělte prosím plán na menší části.');
+    throw Error('PDF je příliš velké (' + Math.round(file.size / 1024 / 1024) + ' MB). Limit je ' + Math.round(MAX_PDF_BYTES / 1024 / 1024) + ' MB — rozděl prosím plán na menší části.');
   }
   const parser = await ensureParser();
   const pdfjs = await ensurePdfJs();
@@ -110,7 +110,7 @@ export async function extractPdfLines(file, onProgress, isCancelled) {
     task.onPassword = (updatePassword) => { try { updatePassword(''); } catch { /* reject path handles it */ } };
     pdf = await task.promise;
     if (pdf.numPages > MAX_PDF_PAGES) {
-      throw Error('PDF má ' + pdf.numPages + ' stran, limit je ' + MAX_PDF_PAGES + '. Rozdělte prosím plán na menší části.');
+      throw Error('PDF má ' + pdf.numPages + ' stran, limit je ' + MAX_PDF_PAGES + '. Rozděl prosím plán na menší části.');
     }
     const pagesItems = [];
     let textChars = 0;
@@ -126,7 +126,7 @@ export async function extractPdfLines(file, onProgress, isCancelled) {
     if (textChars < MIN_TEXT_CHARS) {
       // Balíček D: mrtvá OCR cesta odstraněna (OCR knihovna v aplikaci
       // nikdy nebyl). Naskenované PDF dostane srozumitelnou chybu.
-      const err = Error('PDF neobsahuje čitelný text — vypadá to na naskenovaný obrázek. Naskenované plány zatím neumím přečíst; zkuste prosím PDF s textovou vrstvou (export z Wordu/Excelu) nebo plán přepište do textového PDF.');
+      const err = Error('PDF neobsahuje čitelný text — vypadá to na naskenovaný obrázek. Naskenované plány zatím neumím přečíst; zkus prosím PDF s textovou vrstvou (export z Wordu/Excelu) nebo plán přepiš do textového PDF.');
       err.code = 'PDF_NO_TEXT';
       throw err;
     }
@@ -187,7 +187,7 @@ async function geminiInvoke(cfg, key, prompt, system) {
     timeoutMs: 180000,
     fetch: api.guardedFetch,
   });
-  if (result.code) throw Error('Gemini převod nedokončil: ' + (result.stderr || 'zkuste to znovu.'));
+  if (result.code) throw Error('Gemini převod nedokončil: ' + (result.stderr || 'zkus to znovu.'));
   return result.text;
 }
 
@@ -234,16 +234,16 @@ function matchStatusText(ex, lib) {
     return { ok: true, text: '✓ Spárováno s knihovnou: ' + st.exercise.n + via };
   }
   if (st.via === 'libraryId-missing') {
-    return { ok: false, text: '⚠ Dříve přiřazený cvik už není v knihovně — přiřaďte ho znovu níže.' };
+    return { ok: false, text: '⚠ Dříve přiřazený cvik už není v knihovně — přiřaď ho znovu níže.' };
   }
-  return { ok: false, text: '⚠ Nespárováno s knihovnou — cvik nebude mít obrázek ani historii. Přiřaďte ho níže.' };
+  return { ok: false, text: '⚠ Nespárováno s knihovnou — cvik nebude mít obrázek ani historii. Přiřaď ho níže.' };
 }
 
 // Sends only uncertain exercises to Gemini, in chunks (never truncated),
 // and merges the suggestions back. The user still confirms in the preview.
 async function geminiFixUncertain(plan, onStatus) {
   const g = await geminiConfig();
-  if (!g) throw Error('Gemini není připojeno. Klíč nastavíte v sekci AI trenér → Nastavení; lokální import funguje i bez něj.');
+  if (!g) throw Error('Gemini není připojeno. Klíč nastavíš v sekci AI trenér → Nastavení; lokální import funguje i bez něj.');
   const parser = await ensureParser();
   const uncertain = exerciseRefs(plan).filter((r) => r.ex.reviewRequired);
   const targets = uncertain.length ? uncertain : exerciseRefs(plan);
@@ -262,7 +262,7 @@ async function geminiFixUncertain(plan, onStatus) {
     }));
     const prompt = 'Pro každý cvik zkontroluj předpis proti zdrojovému textu z PDF a vrať opravené údaje. Přelož poznámky do češtiny, názvy cviků nepřekládej. Vrať JSON pole objektů {"key":"w:s:e","name":"...","notes":"česky","muscleLabel":"...","restPause":{"count":2,"microRestSec":15}|null,"sets":[{"kind":"working","role":null,"repsMin":8,"repsMax":12,"rir":[1,2],"rpe":null,"restSeconds":90,"weightKg":null,"weightFromTopSetFactor":null}]}. Nic si nevymýšlej; co ve zdroji není, nech null.\n\nCVIKY:\n' + JSON.stringify(payload);
     const parsed = parseGeminiJson(await geminiInvoke(g.cfg, g.key, prompt, PDF_SYSTEM_PROMPT));
-    if (!Array.isArray(parsed)) throw Error('Gemini vrátila neplatný JSON. Zkuste doplnění znovu.');
+    if (!Array.isArray(parsed)) throw Error('Gemini vrátila neplatný JSON. Zkus doplnění znovu.');
     for (const item of parsed) {
       const ref = chunk.find((r) => r.wi + ':' + r.si + ':' + r.ei === item.key);
       if (!ref) continue;
@@ -315,7 +315,7 @@ async function geminiParseLines(lines, file) {
   for (let i = 0; i < chunks.length; i++) {
     const prompt = 'Soubor: ' + file.name + '\nČást ' + (i + 1) + ' z ' + chunks.length + ' (zpracuj jen tuto část, týdny čísluj podle PDF).\n\nOBSAH PDF:\n' + chunks[i].join('\n');
     const parsed = parseGeminiJson(await geminiInvoke(g.cfg, g.key, prompt, PDF_SYSTEM_PROMPT));
-    if (!parsed || !Array.isArray(parsed.weeks)) throw Error('Gemini vrátila neplatný JSON v části ' + (i + 1) + '. Zkuste import znovu.');
+    if (!parsed || !Array.isArray(parsed.weeks)) throw Error('Gemini vrátila neplatný JSON v části ' + (i + 1) + '. Zkus import znovu.');
     if (!merged) merged = parsed;
     else {
       for (const w of parsed.weeks) {
@@ -340,7 +340,7 @@ async function geminiParseLines(lines, file) {
       for (const e of s.exercises || []) {
         e.originalName = e.originalName || e.name;
         e.reviewRequired = true;
-        e.warnings = ['Převedeno přes Gemini — zkontrolujte předpis.'];
+        e.warnings = ['Převedeno přes Gemini — zkontroluj předpis.'];
         for (const set of e.sets || []) if (set.weightKg != null) set.weight = set.weightKg;
       }
     }
@@ -354,7 +354,7 @@ async function geminiParseLines(lines, file) {
 // uživatel ho přijímá po položkách; pak proběhne validace + adaptace.
 async function geminiFixUnassigned(plan, onStatus) {
   const g = await geminiConfig();
-  if (!g) throw Error('Gemini není připojeno. Klíč nastavíte v sekci AI trenér → Nastavení; lokální import funguje i bez něj.');
+  if (!g) throw Error('Gemini není připojeno. Klíč nastavíš v sekci AI trenér → Nastavení; lokální import funguje i bez něj.');
   const parser = await ensureParser();
   const report = plan.importReport || parser.buildImportReport(plan, []);
   const targets = (report.unassigned || []).slice(0, 40);
@@ -370,7 +370,7 @@ async function geminiFixUnassigned(plan, onStatus) {
     + '"sets":[{"kind":"working","repsMin":8,"repsMax":12,"restSeconds":90}]}. '
     + 'Řádky, které cvik nejsou, vynech.\n\nŘÁDKY:\n' + JSON.stringify(payload);
   const parsed = parseGeminiJson(await geminiInvoke(g.cfg, g.key, prompt, PDF_SYSTEM_PROMPT));
-  if (!Array.isArray(parsed)) throw Error('Gemini vrátila neplatný JSON. Zkuste doplnění znovu.');
+  if (!Array.isArray(parsed)) throw Error('Gemini vrátila neplatný JSON. Zkus doplnění znovu.');
   const suggestions = [];
   for (const item of parsed) {
     const src = targets.find((l) => l.line === item.line);
@@ -392,7 +392,7 @@ async function geminiFixUnassigned(plan, onStatus) {
           ...(x.restSeconds ? { restSeconds: x.restSeconds } : {}),
         })),
         reviewRequired: true,
-        warnings: ['Doplněno přes Gemini ze zdrojového řádku ' + src.line + ' — zkontrolujte předpis.'],
+        warnings: ['Doplněno přes Gemini ze zdrojového řádku ' + src.line + ' — zkontroluj předpis.'],
         sourceText: src.text, sourcePages: src.page != null ? [src.page] : [],
         geminiAssisted: true,
       },
@@ -468,7 +468,7 @@ function showPlanPreview(plan, warnings, sourceName, meta) {
     closeBtn.setAttribute('aria-label', 'Zrušit import');
     header.append(closeBtn);
     panel.append(header);
-    panel.append(el('p', 'ogp-pdf-muted', 'Zkontrolujte a případně upravte předpis. Zvýrazněné cviky vyžadují potvrzení. Plán se uloží až po kliknutí na „Uložit plán“.'));
+    panel.append(el('p', 'ogp-pdf-muted', 'Zkontroluj a případně uprav předpis. Zvýrazněné cviky vyžadují potvrzení. Plán se uloží až po kliknutí na „Uložit plán“.'));
     if (opts.sourceName) panel.append(el('p', 'ogp-pdf-muted', 'Zdroj: ' + opts.sourceName));
     const lib = currentLibrary();
     const matchSummary = el('p', 'ogp-pdf-muted ogp-pdf-match-summary');
@@ -536,7 +536,7 @@ function showPlanPreview(plan, warnings, sourceName, meta) {
         const box = el('div', 'ogp-pdf-unassigned');
         box.append(el('h3', null, 'Nepřiřazené řádky (' + unassigned.length + ')'));
         box.append(el('p', 'ogp-pdf-muted',
-          'Tyhle řádky se nepodařilo přiřadit. Přiřaďte je ručně jako cvik, nebo je zahoďte — nic se neztratí tiše.'));
+          'Tyhle řádky se nepodařilo přiřadit. Přiřaď je ručně jako cvik, nebo je zahoď — nic se neztratí tiše.'));
         const sessionOptions = [];
         (plan.weeks || []).forEach((w) => (w.sessions || []).forEach((sess) => sessionOptions.push(sess)));
         for (const item of unassigned) {
@@ -1046,13 +1046,13 @@ function showPlanPreview(plan, warnings, sourceName, meta) {
         if (unassignedCount) {
           aiSuggestions = await geminiFixUnassigned(plan, (m) => { status.textContent = m; });
           status.textContent = aiSuggestions.length
-            ? 'Gemini navrhla ' + aiSuggestions.length + ' doplnění — přijměte je po položkách výše.'
+            ? 'Gemini navrhla ' + aiSuggestions.length + ' doplnění — přijmi je po položkách výše.'
             : 'Gemini nenašla v nepřiřazených řádcích žádné cviky.';
           renderReport();
         } else {
           const n = await geminiFixUncertain(plan, (m) => { status.textContent = m; });
           applySavedAliases(plan);
-          status.textContent = 'Gemini doplnila ' + n + ' cviků. Zkontrolujte zvýrazněné položky a potvrďte je.';
+          status.textContent = 'Gemini doplnila ' + n + ' cviků. Zkontroluj zvýrazněné položky a potvrď je.';
           render();
         }
       } catch (e) {
@@ -1169,11 +1169,11 @@ async function finishImport(plan, warnings, lines, sourceName, progress, process
       if (geminiPlan) {
         plan = geminiPlan;
         parser.adaptPlanForRules(plan);
-        warnings = ['Plán převedla Gemini — zkontrolujte všechny cviky.', ...(plan.warnings || [])];
+        warnings = ['Plán převedla Gemini — zkontroluj všechny cviky.', ...(plan.warnings || [])];
       }
     }
     if (!exerciseRefs(plan).length) {
-      throw Error('Nepodařilo se rozpoznat žádný tréninkový plán. Zkontrolujte, že zdroj obsahuje rozpis tréninků (dny, cviky, série a opakování), nebo připojte Gemini klíč pro AI převod.');
+      throw Error('Nepodařilo se rozpoznat žádný tréninkový plán. Zkontroluj, že zdroj obsahuje rozpis tréninků (dny, cviky, série a opakování), nebo připoj Gemini klíč pro AI převod.');
     }
   }
   applySavedAliases(plan);
@@ -1185,7 +1185,7 @@ async function finishImport(plan, warnings, lines, sourceName, progress, process
 }
 
 async function runImport(label, onProgress, work) {
-  if (importRunning) throw Error('Import už probíhá, počkejte prosím na jeho dokončení.');
+  if (importRunning) throw Error('Import už probíhá, počkej prosím na jeho dokončení.');
   importRunning = true;
   setImportButtonsDisabled(true);
   let cancelled = false;
@@ -1244,7 +1244,7 @@ export async function importPlanFromUrl(url, onProgress) {
       return finishImport(plan, [], null, source.sourceName, progress, processing, urlMeta);
     }
     progress('Rozpoznávám tréninky, cviky a série…');
-    if (!source.lines.length) throw Error('Na odkazu se nepodařilo najít čitelný text plánu. Zkuste vložit text plánu ručně.');
+    if (!source.lines.length) throw Error('Na odkazu se nepodařilo najít čitelný text plánu. Zkus vložit text plánu ručně.');
     const { plan, warnings } = parser.parsePlanText(source.lines, { title: source.title });
     plan.sourceUrl = source.url;
     plan.sourceFile = source.sourceName;
@@ -1256,7 +1256,7 @@ export async function importPlanFromText(text, onProgress) {
   return runImport('Zpracovávám text…', onProgress, async (progress, isCancelled, processing) => {
     const parser = await ensureParser();
     const raw = String(text || '').trim();
-    if (raw.length < 20) throw Error('Vložte prosím text plánu (dny, cviky, série a opakování).');
+    if (raw.length < 20) throw Error('Vlož prosím text plánu (dny, cviky, série a opakování).');
     const lines = parser.textToLines(raw);
     const firstLine = (lines[0] && lines[0].text) || '';
     const title = firstLine.length >= 3 && firstLine.length <= 80 && !/\d+\s*[x×]\s*\d+/.test(firstLine) ? firstLine : 'Importovaný plán';

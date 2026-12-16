@@ -509,7 +509,8 @@ function ensureCheckin() {
     panel.innerHTML = `<div class="ci-title">Bolí ještě svaly z minula?</div>
       <div class="ci-sub">Pomůže mi to poznat únavu. Dva ťuky, pak už jen cvičíš.</div>
       ${ms.map((m) => `<div class="ci-row"><span>${esc(MUSCLE_LABEL[m])}</span><div class="ci-seg" role="radiogroup">${[[1, 'Ne'], [2, 'Trochu'], [3, 'Hodně']].map(([v, l]) => `<button type="button" role="radio" aria-checked="${picked[m] === v}" class="${picked[m] === v ? 'is-on' : ''}" data-m="${m}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('')}
-      <div class="ci-actions"><button type="button" class="rv-btn" data-act="skip">Přeskočit</button><button type="button" class="rv-btn is-primary" data-act="save"${Object.keys(picked).length ? '' : ' disabled'}>Uložit</button></div>`;
+      <div class="ci-actions"><button type="button" class="rv-btn" data-act="skip">Přeskočit</button><button type="button" class="rv-btn is-primary" data-act="save"${Object.keys(picked).length ? '' : ' disabled aria-describedby="ci-save-hint"'}>Uložit</button></div>
+      ${Object.keys(picked).length ? '' : '<div class="ci-sub" id="ci-save-hint">Uložit půjde, až vybereš aspoň jeden sval.</div>'}`;
     panel.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { picked[b.dataset.m] = Number(b.dataset.v); vibrate(8); draw(); }));
     panel.querySelector('[data-act="skip"]').addEventListener('click', () => finish(false));
     panel.querySelector('[data-act="save"]').addEventListener('click', () => finish(true));

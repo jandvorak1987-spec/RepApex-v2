@@ -307,7 +307,7 @@ function openSplitBuilder() {
       const q = QUIZ[step];
       const pct = Math.round(((step + 1) / QUIZ.length) * 100);
       modal.innerHTML = `
-        ${topBar(`<div class="repapex-split-progtrack" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="repapex-split-progfill" style="width:${pct}%"></div></div>`)}
+        ${topBar(`<div class="repapex-split-progtrack" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="repapex-split-progfill" style="transform:scaleX(${pct / 100})"></div></div>`)}
         <div class="repapex-split-body">
           <div class="repapex-split-step">Krok ${step + 1} z ${QUIZ.length}</div>
           <div class="repapex-split-qtitle">${esc(q.title)}</div>
@@ -491,7 +491,7 @@ async function migrateMachinePhotos() {
   }
 }
 
-window.RepApex = { version: '3.5.7', repair: repairLegacyData, openSplitBuilder, generateSplit };
+window.RepApex = { version: '3.5.8', repair: repairLegacyData, openSplitBuilder, generateSplit };
 tryRepair();
 const unsub = store.subscribe((a) => { if (a.ready) { tryRepair(); if (repaired) unsub(); } });
 // Kontrola i po každé změně stavu: obnova zálohy může fotky do stavu vrátit.

@@ -60,7 +60,7 @@ async function openPlanEditor(planId,hooks={}){
 async function openPlanEditorInner(planId,hooks={}){
  document.querySelectorAll('.ogp-editor-overlay').forEach(n=>n.remove());
  const stored=state().pdfPrograms?.customPlans?.[planId];
- if(!stored)throw Error('Editor je dostupný jen pro vlastní (importované) plány. Vestavěný plán nejprve duplikujte.');
+ if(!stored)throw Error('Editor je dostupný jen pro vlastní (importované) plány. Vestavěný plán nejprve duplikuj.');
  const parser=await ensureParser();
  const work=clone(stored);
  const originalNotes=new Map();
@@ -81,7 +81,7 @@ async function openPlanEditorInner(planId,hooks={}){
  overlay.append(panel);
  document.body.append(overlay);
  const say=(t,err=false)=>{notice.textContent=t;notice.classList.toggle('ogp-error',err);};
- function close(){if(closed)return;if(dirty&&!confirm('Zahodit neuložené změny plánu?'))return;closed=true;document.removeEventListener('keydown',onKey);overlay.remove();editorHandle=null;hooks.onClose?.();}
+ async function close(){if(closed)return;if(dirty&&!(window.RepApexDialog?await window.RepApexDialog.confirm('Zahodit neuložené změny?','Úpravy plánu, které jsi neuložil, se ztratí.',{ok:'Zahodit změny',cancel:'Pokračovat v úpravách',danger:true}):confirm('Zahodit neuložené změny plánu?')))return;closed=true;document.removeEventListener('keydown',onKey);overlay.remove();editorHandle=null;hooks.onClose?.();}
  const onKey=e=>{if(e.key==='Escape')close();};
  document.addEventListener('keydown',onKey);
  overlay.onclick=e=>{if(e.target===overlay)close();};
@@ -267,12 +267,12 @@ async function openPlanEditorInner(planId,hooks={}){
   for(const ex of library(state())){const o=el('option');o.value=ex.n;dl.append(o);}
   body.append(dl);
   const s=session();
-  if(!s){body.append(el('p','ogp-muted','Tento týden neobsahuje samostatné tréninky k úpravě. Zvolte jiný týden.'));footer.append(button('Uložit změny',()=>save(),'ogp-primary'));return;}
+  if(!s){body.append(el('p','ogp-muted','Tento týden neobsahuje samostatné tréninky k úpravě. Zvol jiný týden.'));footer.append(button('Uložit změny',()=>save(),'ogp-primary'));return;}
   (s.exercises||[]).forEach((ex,ei)=>body.append(exerciseCard(ex,ei)));
   const addRow=el('div','ogp-editor-add');
   const addName=input('ogp-editor-txt','',{type:'text',placeholder:'Název nového cviku'});addName.setAttribute('list','ogp-editor-library');
   addRow.append(addName,button('+ Přidat cvik',()=>{
-   const name=addName.value.trim();if(!name){say('Zadejte název cviku.',true);return;}
+   const name=addName.value.trim();if(!name){say('Zadej název cviku.',true);return;}
    collectSession();
    session().exercises.push({name,originalName:name,techniques:[],warnings:[],sets:[{kind:'working',role:null,repsMin:8,repsMax:12,restSeconds:90}],shortNote:''});
    dirty=true;render();
@@ -325,10 +325,10 @@ async function openPlanEditorInner(planId,hooks={}){
   dirty=false;closed=true;document.removeEventListener('keydown',onKey);overlay.remove();editorHandle=null;
   hooks.onSaved?.(next);
  }
- function undo(){
+ async function undo(){
   const current=state().pdfPrograms?.customPlans?.[planId];
   if(!current||!(current.history||[]).length)return;
-  if(!confirm('Vrátit plán na předchozí uloženou verzi? Současná verze se uloží do historie, takže vrácení půjde zopakovat.'))return;
+  if(!(window.RepApexDialog?await window.RepApexDialog.confirm('Vrátit předchozí verzi plánu?','Současná verze se uloží do historie, takže vrácení půjde zopakovat.',{ok:'Vrátit verzi',cancel:'Zrušit'}):confirm('Vrátit plán na předchozí uloženou verzi? Současná verze se uloží do historie, takže vrácení půjde zopakovat.')))return;
   const restored=core.restorePlanVersion(current);
   if(!restored)return;
   finalize(restored);

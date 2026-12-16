@@ -1113,12 +1113,12 @@
           if (!(e.sets || []).length) errors.push(e.name + ': chybí série.');
           (e.sets || []).forEach((set, i) => {
             const tag = e.name + ', série ' + (i + 1) + ': ';
-            if (!['working', 'warmup'].includes(set.kind)) errors.push(tag + 'určete pracovní/zahřívací sérii.');
+            if (!['working', 'warmup'].includes(set.kind)) errors.push(tag + 'urči pracovní/zahřívací sérii.');
             const lo = set.repsMin, hi = set.repsMax;
             const open = hi === null && set.openEnded === true && intIn(lo, 1, 500);
             const textOnly = lo == null && hi == null && clean(set.repsText);
             if (!open && !textOnly && !(intIn(lo, 1, 500) && intIn(hi, 1, 500) && lo <= hi)) {
-              errors.push(tag + 'doplňte opakování od–do.');
+              errors.push(tag + 'doplň opakování od–do.');
             }
             if (set.weightKg != null && !(Number.isFinite(set.weightKg) && set.weightKg >= 0 && set.weightKg <= 5000)) errors.push(tag + 'neplatná váha.');
             if (set.weightFromTopSetFactor != null && !(set.weightFromTopSetFactor > 0 && set.weightFromTopSetFactor <= 2)) errors.push(tag + 'neplatný faktor back-offu.');
@@ -1241,7 +1241,7 @@
     const timeoutMs = (opts && opts.timeoutMs) || 20000;
     const raw = clean(url);
     let parsed;
-    try { parsed = new URL(raw); } catch { throw Error('Zadejte platnou adresu začínající http:// nebo https://.'); }
+    try { parsed = new URL(raw); } catch { throw Error('Zadej platnou adresu začínající http:// nebo https://.'); }
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
       throw Error('Odkaz musí začínat http:// nebo https://.');
     }
@@ -1258,14 +1258,14 @@
       });
     } catch (e) {
       if (e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))) {
-        throw Error('Načtení odkazu trvalo příliš dlouho (limit ' + Math.round(timeoutMs / 1000) + ' s). Zkuste to znovu, nebo stáhněte soubor a importujte ho.');
+        throw Error('Načtení odkazu trvalo příliš dlouho (limit ' + Math.round(timeoutMs / 1000) + ' s). Zkus to znovu, nebo stáhni soubor a importuj ho.');
       }
-      throw Error('Stránka nedovoluje stažení z aplikace – stáhněte PDF a importujte soubor, nebo vložte text plánu níže.');
+      throw Error('Stránka nedovoluje stažení z aplikace – stáhni PDF a importuj soubor, nebo vlož text plánu níže.');
     } finally {
       if (timer) clearTimeout(timer);
     }
     if (!res || !res.ok) {
-      throw Error('Odkaz vrátil chybu HTTP ' + (res ? res.status : '?') + '. Zkontrolujte adresu, nebo stáhněte soubor a importujte ho.');
+      throw Error('Odkaz vrátil chybu HTTP ' + (res ? res.status : '?') + '. Zkontroluj adresu, nebo stáhni soubor a importuj ho.');
     }
     const contentType = String((res.headers && res.headers.get && res.headers.get('content-type')) || '').toLowerCase();
     const finalUrl = res.url || parsed.href;

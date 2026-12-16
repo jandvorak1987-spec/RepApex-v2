@@ -2174,7 +2174,7 @@
 
     const labels = { full: 'Plný výkon', normal: 'Normál', light: 'Lehčí trénink / deload' };
     const advices = {
-      full: 'Můžeš jet naplno podle plánu.',
+      full: 'Můžeš trénovat naplno.',
       normal: 'Jeď podle plánu a sleduj zahřívací série.',
       light: 'Zvaž lehčí trénink nebo deload (objem −40 %, rezerva RIR 2–3).',
     };

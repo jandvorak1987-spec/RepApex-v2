@@ -421,7 +421,7 @@
     const done = reps.length && reps.every((r) => r != null);
     const base = {
       style, status: done ? 'completed' : 'in_progress',
-      action: 'pending', label: 'Nejprve dokončete série',
+      action: 'pending', label: 'Nejprve dokonči série',
       weightKg: weight, nextWeightKg: weight, incrementKg: step, canApply: false,
     };
     if (!done || weight == null) return base;

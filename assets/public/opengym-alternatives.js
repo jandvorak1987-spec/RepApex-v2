@@ -135,7 +135,7 @@ function paint(panel,ctx,source,S,data){
   panel.append(el('h4','★ Nejbližší náhrady'));
   panel.append(el('p',`Pro ${displayName(source)} · prohledán celý katalog (${data.all.length} cviků). Pořadí určuje pohybový vzor a zatížení svalů${data.rpSafe?' a bezpečné vybavení pro rest-pause':''}.`,'oga-alt-help'));
   const {close:recommended,less}=core.groups(ranked);
-  if(!recommended.length)panel.append(el('p','Z dostupných údajů není spolehlivá blízká náhrada. Další cviky můžete vyhledat v původním seznamu.','oga-alt-help'));
+  if(!recommended.length)panel.append(el('p','Z dostupných údajů není spolehlivá blízká náhrada. Další cviky můžeš vyhledat v původním seznamu.','oga-alt-help'));
   const list=el('div',undefined,'oga-alt-results');panel.append(list);
   const buildChoice=item=>{
     const button=el('button',undefined,'oga-alt-choice');button.type='button';button.dataset.exerciseId=item.ex.id;
@@ -164,7 +164,7 @@ function paint(panel,ctx,source,S,data){
     other.ontoggle=()=>{if(other.open&&!limit)show();};
     panel.append(other);
   }
-  panel.append(el('p',direct?'Klepnutí cvik rovnou vymění: série, pauzy, rest-pause i progrese zůstanou podle původního plánu, váhy se vezmou z historie náhrady. Hotové série zůstanou zachované.':'Shoda je odhad z pohybu a svalových metadat. Výběr otevře nastavení cviku; zkontrolujte techniku a nastavte zátěž pro nový cvik.','oga-alt-help'));
+  panel.append(el('p',direct?'Klepnutí cvik rovnou vymění: série, pauzy, rest-pause i progrese zůstanou podle původního plánu, váhy se vezmou z historie náhrady. Hotové série zůstanou zachované.':'Shoda je odhad z pohybu a svalových metadat. Výběr otevře nastavení cviku; zkontroluj techniku a nastavte zátěž pro nový cvik.','oga-alt-help'));
 }
 function render(){
   frame=0;if(!core)return;const S0=store.getState().S;const ctx=context(),sheets=[...document.querySelectorAll('.sheet')],sheet=sheets[sheets.length-1];

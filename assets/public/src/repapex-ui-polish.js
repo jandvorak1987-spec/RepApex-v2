@@ -1,0 +1,195 @@
+import { r as store } from '../assets/useStore-DndfNqgN.js';
+
+/* RepApex 3.5.8 – drobné úpravy obrazovek z revize (domov, trénink, statistiky, kalendář).
+ *
+ * Obrazovky vykresluje základní aplikace (React), tady jen doplňujeme texty, popisky
+ * a atributy, které React nespravuje. Žádná data se tu nemění.
+ *  - Domov: pod „Co dnes?“ a Koučem jen tlačítko „Další přehledy“ (ostatní karty sbalené).
+ *  - Trénink: v hlavičce název dne místo dlouhého názvu plánu; „0 kg“ → „Objem 0 kg“.
+ *  - Statistiky: srozumitelné popisky dlaždic, prázdný graf hmotnosti s cestou dál,
+ *    přístupné názvy buněk aktivity a grafů, „✓ 4 / 3“ → „✓ splněno“.
+ *  - Změna data tréninku: tečky u dnů s tréninkem a možnost datum napsat.
+ */
+
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+const hash = () => String(location.hash || '');
+const S = () => store.getState().S;
+const LS_MORE = 'rx_home_more';
+
+/* ---------- Domov ---------- */
+function syncHome() {
+  const host = document.querySelector('#root [data-path="/home"] .narrow') || (hash().includes('home') || hash() === '' || hash() === '#/' ? document.querySelector('#root .narrow') : null);
+  if (!host || !document.getElementById('oga-today-card')) return;
+  const open = localStorage.getItem(LS_MORE) === '1';
+  document.body.classList.toggle('rx-home-more', open);
+  const cards = document.getElementById('oga-home-cards');
+  const more = [];
+  if (cards) [...cards.children].slice(1).forEach((c) => more.push(c));
+  let after = cards || document.getElementById('oga-today-card');
+  for (const c of host.children) {
+    if (c === after || c.id === 'rx-home-more-btn') continue;
+    if (c.querySelector('.oga-week-day')) continue; // týdenní pás zůstává vždy vidět
+    if (after && (after.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)) more.push(c);
+  }
+  const visible = more.filter((c) => getComputedStyle(c).display !== 'none' || c.hasAttribute('data-rx-more'));
+  for (const c of more) if (!c.hasAttribute('data-rx-more')) c.setAttribute('data-rx-more', '');
+  let btn = document.getElementById('rx-home-more-btn');
+  if (!btn) {
+    btn = el('button', '', 'rx-home-more-btn');
+    btn.id = 'rx-home-more-btn'; btn.type = 'button';
+    btn.onclick = () => {
+      const now = localStorage.getItem(LS_MORE) === '1';
+      try { localStorage.setItem(LS_MORE, now ? '0' : '1'); } catch {}
+      syncHome();
+    };
+  }
+  const week = [...host.children].find((c) => c.querySelector && c.querySelector('.oga-week-day'));
+  if (week) { week.removeAttribute('data-rx-more'); if (after.compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING) after = week; }
+  if (btn.previousElementSibling !== after) after.after(btn);
+  const n = visible.length;
+  const txt = open ? 'Skrýt další přehledy' : `Další přehledy (${n})`;
+  if (btn.textContent !== txt) btn.textContent = txt;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.hidden = n === 0;
+}
+
+/* ---------- Trénink ---------- */
+function syncWorkout() {
+  if (!hash().includes('workout')) return;
+  const name = document.querySelector('.whdr-mid .whdr-name');
+  const A = S()?.active;
+  if (name && A?.name) {
+    const parts = String(A.name).split('·').map((x) => x.trim()).filter(Boolean);
+    const di = parts.findIndex((p) => /^Den\s+\d/i.test(p));
+    const short = di >= 0 ? parts.slice(di).join(' · ') : null;
+    if (short && name.textContent !== short) {
+      name.textContent = short;
+      name.title = A.name;
+      name.setAttribute('aria-label', A.name);
+    }
+  }
+  const vol = document.querySelector('.wprog-row .wvol');
+  if (vol && /^\d[\d\s,.]* kg$/.test(vol.textContent.trim())) vol.textContent = 'Objem ' + vol.textContent.trim();
+}
+
+/* ---------- Statistiky ---------- */
+const MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+function syncStats() {
+  if (!hash().includes('stats')) return;
+  for (const l of document.querySelectorAll('.kpis .tile > .l')) {
+    const t = l.textContent.trim();
+    if (t === 'Tréninky') l.textContent = 'Celkem tréninků';
+    else if (t === 'Tento měsíc') { const m = MONTHS[new Date().getMonth()]; l.textContent = m.charAt(0).toUpperCase() + m.slice(1); }
+    else if (t === 'Hmotnost za 30 dní') {
+      const v = l.parentElement?.querySelector('.v');
+      if (v && /^[–-]$/.test(v.textContent.trim())) { v.textContent = 'neváženo'; v.classList.add('rx-kpi-empty'); }
+    }
+  }
+  for (const e of document.querySelectorAll('.chart .empty')) {
+    if (e.dataset.rxEmpty || e.textContent.trim() !== 'Zatím žádná data') continue;
+    e.dataset.rxEmpty = '1';
+    e.textContent = 'Zapiš první vážení a uvidíš tu křivku hmotnosti.';
+    const b = el('button', 'Zapsat hmotnost', 'rx-empty-cta');
+    b.type = 'button';
+    b.onclick = async () => {
+      // Zápis hmotnosti je na Domově v kartě „Tělesná hmotnost“ — otevřeme ji rovnou.
+      try { localStorage.setItem(LS_MORE, '1'); } catch {}
+      location.hash = '/home';
+      for (let i = 0; i < 30; i++) {
+        await new Promise((r) => setTimeout(r, 100));
+        const card = [...document.querySelectorAll('.card')].find((c) => /^Tělesná hmotnost/.test(c.textContent.trim()));
+        const z = card && [...card.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Zapsat');
+        if (z) { card.scrollIntoView({ block: 'center' }); z.click(); return; }
+      }
+    };
+    e.append(b);
+  }
+  const cells = document.querySelectorAll('.hm-c[role="button"]:not([aria-label])');
+  for (const c of cells) if (c.title) c.setAttribute('aria-label', c.title.replace(/^(\d{4})-(\d{2})-(\d{2})/, (_, y, m, d) => `${Number(d)}. ${Number(m)}. ${y}`));
+  for (const svg of document.querySelectorAll('.chart-i svg:not([aria-label])')) {
+    const h = svg.closest('.card')?.querySelector('h2')?.textContent.trim() || 'Graf';
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Graf: ' + h);
+  }
+}
+function syncChallenges() {
+  for (const e of document.querySelectorAll('.card.challenges *')) {
+    if (e.children.length) continue;
+    const m = e.textContent.trim().match(/^✓\s*(\d+)\s*\/\s*(\d+)$/);
+    if (m && Number(m[1]) >= Number(m[2])) e.textContent = '✓ splněno';
+  }
+}
+
+/* ---------- Kalendář (Změnit datum a čas) ---------- */
+const CS_MONTHS = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+function parseLabelDate(label) {
+  const m = String(label || '').match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+  return m ? `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}` : null;
+}
+function calendarSheet() {
+  return [...document.querySelectorAll('.sheet')].find((sh) => sh.querySelector('button[aria-label="Předchozí měsíc"]') && sh.querySelector('button[aria-label="Příští měsíc"]'));
+}
+function syncCalendar() {
+  const sh = calendarSheet();
+  if (!sh) return;
+  const days = new Set((S()?.workouts || []).map((w) => w?.d).filter(Boolean));
+  for (const b of sh.querySelectorAll('button[aria-label]')) {
+    const iso = parseLabelDate(b.getAttribute('aria-label'));
+    if (!iso) continue;
+    const has = days.has(iso);
+    if (b.classList.contains('rx-has-workout') !== has) b.classList.toggle('rx-has-workout', has);
+    if (has && !/trénink/.test(b.getAttribute('aria-label'))) b.setAttribute('aria-label', b.getAttribute('aria-label') + ', uložený trénink');
+  }
+  if (sh.querySelector('.rx-date-type')) return;
+  const wrap = el('form', undefined, 'rx-date-type');
+  const lab = el('label', 'Napsat datum');
+  const input = el('input');
+  input.type = 'text'; input.inputMode = 'numeric'; input.placeholder = 'např. 2. 12.';
+  input.id = 'rx-date-type-input'; lab.htmlFor = input.id;
+  const help = el('p', 'Formát D. M. nebo D. M. RRRR', 'rx-date-type-help');
+  const err = el('p', '', 'rx-date-type-error'); err.hidden = true;
+  const go = el('button', 'Vybrat', 'rx-date-type-btn'); go.type = 'submit';
+  const row = el('div', undefined, 'rx-date-type-row');
+  row.append(input, go);
+  wrap.append(lab, row, help, err);
+  input.addEventListener('input', () => { err.hidden = true; });
+  wrap.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const m = input.value.trim().match(/^(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]?\s*(\d{2,4})?\.?$/);
+    const now = new Date();
+    if (!m) { err.textContent = 'Datum nerozumím. Napiš ho třeba jako 2. 12.'; err.hidden = false; return; }
+    let y = m[3] ? Number(m[3]) : now.getFullYear();
+    if (y < 100) y += 2000;
+    const d = new Date(y, Number(m[2]) - 1, Number(m[1]), 12);
+    if (d.getDate() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1) { err.textContent = 'Takové datum neexistuje.'; err.hidden = false; return; }
+    if (!m[3] && d > now) d.setFullYear(y - 1);
+    if (d > now) { err.textContent = 'Trénink nemůže být v budoucnu.'; err.hidden = false; return; }
+    const target = d.getFullYear() * 12 + d.getMonth();
+    for (let i = 0; i < 36; i++) {
+      const head = sh.querySelector('button[aria-label$="Vybrat měsíc"]')?.getAttribute('aria-label') || '';
+      const hm = head.toLowerCase().match(/([a-zěščřžýáíéůú]+)\s+(\d{4})/);
+      if (!hm) break;
+      const cur = Number(hm[2]) * 12 + CS_MONTHS.indexOf(hm[1]);
+      if (cur === target) break;
+      sh.querySelector(`button[aria-label="${cur > target ? 'Předchozí' : 'Příští'} měsíc"]`)?.click();
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    const want = `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`;
+    const day = [...sh.querySelectorAll('button[aria-label]')].find((b) => (b.getAttribute('aria-label') || '').includes(want));
+    if (!day || day.disabled) { err.textContent = 'Tenhle den nejde vybrat.'; err.hidden = false; return; }
+    day.click();
+  });
+  const grid = sh.querySelector('button[aria-label="Předchozí měsíc"]')?.parentElement;
+  (grid || sh.firstElementChild)?.before(wrap);
+}
+
+/* ---------- smyčka ---------- */
+let frame = 0;
+function run() {
+  frame = 0;
+  for (const f of [syncHome, syncWorkout, syncStats, syncChallenges, syncCalendar]) { try { f(); } catch {} }
+}
+const schedule = () => { if (!frame) frame = requestAnimationFrame(run); };
+new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+window.addEventListener('hashchange', schedule);
+schedule();

@@ -848,8 +848,19 @@ function coachSettingOn(S, key) {
 // všechny cviky. Chybějící/neplatná hodnota = sbaleno (podrobné texty
 // nesmí zakrývat série); rozbaleno je jen výslovné false.
 const RX_COLLAPSE_KEYS = ['coach', 'readiness', 'setup', 'photo', 'guide'];
+// 3.5.8: Provedení, nastavení stroje a foto se otevírají jen pro aktuální cvik.
+// Po přechodu na jiný cvik (nebo nový trénink) jsou zase zavřené, aby nezakrývaly série.
+const RX_PER_ENTRY_KEYS = ['guide', 'setup', 'photo'];
+const rxOpenForEntry = {};
+function rxEntryKey(S) {
+  const A = S?.active;
+  if (!A) return '';
+  const cur = Number(A.cur) || 0;
+  return (A.id || '') + ':' + cur + ':' + (A.entries?.[cur]?.id || '');
+}
 function isBlockCollapsed(S, key) {
   if (!RX_COLLAPSE_KEYS.includes(key)) return false;
+  if (RX_PER_ENTRY_KEYS.includes(key)) return rxOpenForEntry[key] !== rxEntryKey(S);
   return S?.repapexCoach?.collapsed?.[key] !== false;
 }
 function collapsedStateOf(S) {
@@ -862,6 +873,11 @@ function collapsedStateOf(S) {
 // nepřepisuje, aby se neztratila ostatní data kouče).
 function toggleCollapsedBlock(S, key) {
   if (!S || typeof S !== 'object' || !RX_COLLAPSE_KEYS.includes(key)) return null;
+  if (RX_PER_ENTRY_KEYS.includes(key)) {
+    const k = rxEntryKey(S);
+    rxOpenForEntry[key] = rxOpenForEntry[key] === k ? null : k;
+    return rxOpenForEntry[key] !== k;
+  }
   if (S.repapexCoach !== undefined
     && (typeof S.repapexCoach !== 'object' || S.repapexCoach === null
       || Array.isArray(S.repapexCoach))) return null;
@@ -1500,8 +1516,14 @@ function applyRecommendation() {
   }
   const overwrites = writes.filter((w) => w[2]);
   if (overwrites.length) {
-    const ok = window.confirm(`Přepsat vyplněné hodnoty (${overwrites.map((w) => w[2]).join(', ')}) doporučením z panelu?`);
-    if (!ok) return false;
+    const what = overwrites.map((w) => w[2]).join(', ');
+    // 3.5.8: vlastní dialog místo window.confirm (asynchronní, zápis až po potvrzení).
+    if (window.RepApexDialog) {
+      window.RepApexDialog.confirm('Přepsat zapsané hodnoty?', `Doporučení z panelu změní ${what}.`, { ok: 'Přepsat', cancel: 'Nechat' })
+        .then((ok) => { if (!ok) return; for (const [input, value] of writes) setNativeInputValue(input, value); scheduleRender(); });
+      return false;
+    }
+    if (!window.confirm(`Přepsat vyplněné hodnoty (${what}) doporučením z panelu?`)) return false;
   }
   for (const [input, value] of writes) setNativeInputValue(input, value);
   return writes.length > 0;
@@ -1621,7 +1643,7 @@ function updateMicroChip() {
     chip.classList.add('is-done');
     chip.classList.remove('is-warn', 'is-danger', 'is-final');
     if (timeEl) timeEl.textContent = 'Hotovo – další série';
-    if (barEl) barEl.style.width = '100%';
+    if (barEl) barEl.style.transform = 'scaleX(1)';
     if (ringEl) ringEl.style.strokeDashoffset = '0';
     return;
   }
@@ -1632,7 +1654,7 @@ function updateMicroChip() {
   chip.classList.toggle('is-final', phase.final);
   if (ringEl) ringEl.style.strokeDashoffset = String(ringDashoffset(left, total));
   if (timeEl) timeEl.textContent = fmtClock(left);
-  if (barEl) barEl.style.width = `${Math.min(100, Math.max(0, (1 - left / total) * 100))}%`;
+  if (barEl) barEl.style.transform = `scaleX(${Math.min(1, Math.max(0, 1 - left / total))})`;
 }
 
 function tickMicro() {
@@ -1947,7 +1969,7 @@ function microHtml(entryIdx) {
     ${ring}${rpSeq}
     <span class="rx-micro-label">${microState.label}${src}</span>
     <span class="rx-micro-time">${done ? 'Hotovo – další série' : fmtClock(left)}</span>
-    <span class="rx-micro-bar"><span class="rx-micro-bar-fill" style="width:${done ? 100 : pct}%"></span></span>
+    <span class="rx-micro-bar"><span class="rx-micro-bar-fill" style="transform:scaleX(${(done ? 100 : pct) / 100})"></span></span>
   </div>`;
 }
 
@@ -2569,7 +2591,7 @@ function updatePauseSlot(panel, entryIdx) {
   const timeTxt = done ? 'Hotovo – další série' : fmtClock(left);
   if (time && time.textContent !== timeTxt) time.textContent = timeTxt;
   const fill = existing.querySelector('.rx-micro-bar-fill');
-  if (fill) fill.style.width = (done ? 100 : Math.min(100, Math.max(0, (1 - left / total) * 100))) + '%';
+  if (fill) fill.style.transform = 'scaleX(' + (done ? 1 : Math.min(1, Math.max(0, 1 - left / total))) + ')';
   const ringFg = existing.querySelector('.rxa-ring-fg');
   if (ringFg) ringFg.setAttribute('stroke-dashoffset', String(done ? 0 : ringDashoffset(left, total)));
   existing.classList.toggle('is-done', done);
@@ -2664,9 +2686,55 @@ function renderRestDim(rec, ctx) {
       + '<span class="rx-rest-dim-hint">Klepnutím zavřít</span>';
   }
 }
+// 3.5.8: výchozí hodnoty pro palcovou lištu — cílová opakování z plánu a poslední známá
+// váha (stejný typ série v tomto cviku, doporučení, nebo minulý trénink).
+function thumbPrefill(ctx, idx, rec) {
+  const entry = ctx?.entry;
+  const set = entry?.sets?.[idx];
+  if (!set) return { w: null, r: null };
+  const warm = isWarmupSet(set);
+  const r = parseNum(set.r) || targetRepsOf(set, entry);
+  let w = parseNum(set.w) > 0 ? parseNum(set.w) : null;
+  if (!w && !warm && rec && rec.setIndex === idx && Number(rec.w) > 0) w = Number(rec.w);
+  if (!w) {
+    for (let i = idx - 1; i >= 0; i--) {
+      const s = entry.sets[i];
+      if (s && isWarmupSet(s) === warm && !s.rpMini && parseNum(s.w) > 0) { w = parseNum(s.w); break; }
+    }
+  }
+  if (!w) {
+    try {
+      const S = getStoreState();
+      const same = entry.sets.filter((s) => s && isWarmupSet(s) === warm && !s.rpMini);
+      const ord = Math.max(0, same.indexOf(set));
+      const hist = (S?.workouts || []).slice().reverse();
+      for (const wk of hist) {
+        const e = (wk.entries || []).find((x) => x && x.id === entry.id);
+        if (!e) continue;
+        const hs = (e.sets || []).filter((s) => s && isWarmupSet(s) === warm && !s.rpMini && parseNum(s.w) > 0);
+        const pick = hs[Math.min(ord, hs.length - 1)];
+        if (pick) { w = parseNum(pick.w); break; }
+      }
+    } catch {}
+  }
+  return { w, r };
+}
+function thumbSetLabel(entry, idx) {
+  const sets = entry?.sets || [];
+  const set = sets[idx];
+  if (!set) return 'Série';
+  if (set.rpMini) return 'Rest-pause ' + (set.rpIndex || 1);
+  const warm = isWarmupSet(set);
+  const group = sets.filter((s) => s && !s.rpMini && isWarmupSet(s) === warm);
+  const n = group.indexOf(set) + 1;
+  return (warm ? 'Rozcvička ' : 'Pracovní ') + n + '/' + group.length;
+}
+let rxThumbRec = null;
 function thumbStep(entryIdx, setIdx, field, delta) {
+  const ctx = getActiveContext();
+  const pre = ctx && ctx.entryIdx === entryIdx ? thumbPrefill(ctx, setIdx, rxThumbRec) : { w: null, r: null };
   updateActiveSet(entryIdx, setIdx, (s) => {
-    const cur = parseNum(s[field]) ?? (field === 'r' ? parseNum(s.targetReps) : null) ?? 0;
+    const cur = (parseNum(s[field]) || null) ?? (field === 'r' ? (parseNum(s.targetReps) ?? pre.r) : pre.w) ?? 0;
     const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
     s[field] = next;
     if (s.sides) { s.sides.L[field] = next; s.sides.R[field] = next; }
@@ -2712,10 +2780,12 @@ function renderThumbBar(rec, ctx) {
   }
   bar.classList.toggle('is-left', model.leftHand);
   document.body.classList.add('rx-thumbbar-on');
-  const set = ctx.entry.sets[model.setIndex];
+  rxThumbRec = rec || null;
+  const pre = thumbPrefill(ctx, model.setIndex, rec);
   const label = resting
     ? `${microState.label} · ${fmtClock(microLeft())}`
-    : `Série ${model.setIndex + 1}: ${parseNum(set?.w) ? `${set.w} ${ctx.unit}` : '—'} × ${parseNum(set?.r) ?? parseNum(set?.targetReps) ?? '—'}`;
+    : `${thumbSetLabel(ctx.entry, model.setIndex)}: ${pre.w ? `${pre.w} ${ctx.unit}` : '— ' + ctx.unit} × ${pre.r ?? '—'}`;
+  bar.classList.toggle('is-warmup', isWarmupSet(ctx.entry.sets[model.setIndex]));
   const sig = [model.mode, model.setIndex, model.leftHand, label].join('|');
   if (bar.dataset.sig === sig) return;
   bar.dataset.sig = sig;
@@ -2746,6 +2816,15 @@ function renderThumbBar(rec, ctx) {
       else if (a === 'done') {
         // Přednost má nativní zaškrtávátko řádku (bundle řeší strany,
         // časovač i historii); zápis do store je jen záloha.
+        // 3.5.8: prázdná váha/opakování se před potvrzením doplní výchozími hodnotami.
+        const pre = thumbPrefill(c, idx, rxThumbRec);
+        const cs = c.entry.sets[idx];
+        if ((!(parseNum(cs?.w) > 0) && pre.w) || (!(parseNum(cs?.r) > 0) && pre.r)) {
+          updateActiveSet(c.entryIdx, idx, (s) => {
+            if (!(parseNum(s.w) > 0) && pre.w) { s.w = pre.w; if (s.sides) { s.sides.L.w = pre.w; s.sides.R.w = pre.w; } }
+            if (!(parseNum(s.r) > 0) && pre.r) { s.r = pre.r; if (s.sides) { s.sides.L.r = pre.r; s.sides.R.r = pre.r; } }
+          });
+        }
         const row = rowContainerFor(c.entry, idx);
         const box = row?.querySelector('input[type="checkbox"], button[role="checkbox"], [aria-checked]');
         if (box) box.click();
@@ -2772,7 +2851,7 @@ function timerDockHtml(model) {
     + `<span class="rx-dock-label">${escHtml(model.label)}</span>`
     + `<span class="rx-dock-time" role="timer" aria-live="off">${escHtml(model.timeText)}</span></div></div>`
     + `<div class="rx-dock-actions">${actions}</div>`
-    + `<span class="rx-dock-bar"><span class="rx-dock-bar-fill" style="width:${model.barPct}%"></span></span>`;
+    + `<span class="rx-dock-bar"><span class="rx-dock-bar-fill" style="transform:scaleX(${model.barPct / 100})"></span></span>`;
 }
 function currentDockModel() {
   if (!microState) return null;
@@ -2800,6 +2879,8 @@ function renderTimerDock() {
       if (!btn) return;
       const a = btn.dataset.rxDock;
       if (a === 'close') { clearMicro(); scheduleRender(); return; }
+      // 3.5.8: Přeskočit pauzu rovnou zavře dock — bez dalšího „Zavřít“.
+      if (a === 'skip') { Promise.resolve(thumbRestAction(a)).finally(() => { clearMicro(); scheduleRender(); }); return; }
       thumbRestAction(a);
     });
   }
@@ -2833,7 +2914,7 @@ function updateTimerDock() {
   const time = dock.querySelector('.rx-dock-time');
   if (time && time.textContent !== model.timeText) time.textContent = model.timeText;
   const fill = dock.querySelector('.rx-dock-bar-fill');
-  if (fill) fill.style.width = model.barPct + '%';
+  if (fill) fill.style.transform = 'scaleX(' + (model.barPct / 100) + ')';
   const ringFg = dock.querySelector('.rxa-ring-fg');
   if (ringFg) ringFg.setAttribute('stroke-dashoffset', String(model.ringDashoffset));
 }

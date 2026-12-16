@@ -1,4 +1,4 @@
-# RepApex v3.5.7
+# RepApex v3.5.8
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,18 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.8 – opravy z revize (UX audit, průchod tréninkem, code review)
+
+- **Domov:** po uloženém tréninku karta „Dnes máš odcvičeno“ s odkazem na trénink a dalším dnem plánu (už ne „Zatím žádný plán“). Pod „Co dnes?“, týdenním pásem a Koučem jsou ostatní karty schované pod „Další přehledy“. Minulé dny v týdnu jsou tlumené.
+- **Trénink:** spodní lišta říká, o jakou sérii jde („Rozcvička 1/1“, „Pracovní 1/2“, „Rest-pause 1“), předvyplní opakování z plánu a váhu z poslední série / minulého tréninku. „Hotovo“ prázdná pole doplní. „Přeskočit pauzu“ lištu rovnou zavře. Provedení, nastavení stroje a foto se otevírají jen u aktuálního cviku. Hlavička ukazuje den plánu, pruh objemu má popisek „Objem“.
+- **Dokončení:** trénink jen s rozcvičkou nabídne „Pokračovat / Přesto uložit / Zahodit“ (dřív se uložil a započítal). List „Skončit dřív?“ má tlačítko „Pokračovat v tréninku“. Bez vah se po tréninku neukazuje doporučení „0 kg“.
+- **Vlastní dialogy** místo systémových `confirm()`/`prompt()` (přepsání hodnot, neuložené změny plánu, vrácení verze, záloha, back-off %, vybavení fitka) s kontrolou čísla.
+- **Statistiky:** srozumitelné dlaždice („Celkem tréninků“, název měsíce, „neváženo“), prázdný graf hmotnosti má tlačítko „Zapsat hmotnost“, graf pokroku bez zavádějící plochy, grafy a buňky aktivity mají přístupné názvy, nadpisy bez verzálek.
+- **Kalendář:** tečky u dnů s uloženým tréninkem a pole „Napsat datum“ (např. „2. 12.“).
+- **Texty:** jednotné tykání v celé aplikaci, „opak.“ místo „reps“, kouč bez „podle plánu“.
+- **Vzhled a přístupnost:** text min. 13 px i v týdnu a spodní liště, tlačítko Plány 44 px, průběhové pruhy animují `transform` místo `width`, nápověda u neaktivního „Uložit“.
+- **Code review:** detekce vloženého cviku jen po otevření výběru (bez falešných „původně:“), obnova knihovny názvů, připomínky se po souběžné změně znovu naplánují.
 
 ## Verze 3.5.7 – klepací týdenní kalendář na úvodní stránce
 

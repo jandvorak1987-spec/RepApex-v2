@@ -1,0 +1,64 @@
+/* RepApex 3.5.8 – opravy z revize (dialogy, domov, trénink, statistiky, kalendář).
+ * Rozhodnutí: jedna barva akcentu (--rx-accent), text min. 13 px, cíle dotyku 44–48 px,
+ * animace jen transform/opacity, nadpisy bez verzálek (lépe se čtou česky). */
+
+/* ---------- Vlastní dialog (repapex-dialog.js) ---------- */
+.rx-dlg-backdrop { position: fixed; inset: 0; z-index: 10050; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px 12px calc(16px + env(safe-area-inset-bottom)); animation: rx-dlg-fade .16s ease; }
+.rx-dlg { width: 100%; max-width: 440px; background: var(--surface, #1c1c1e); color: var(--label, #fff); border-radius: 20px; padding: 20px 18px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.45); animation: rx-dlg-up .2s ease; }
+.rx-dlg-title { margin: 0 0 6px; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.rx-dlg-text { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--label-2, rgba(255,255,255,.72)); }
+.rx-dlg-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.rx-dlg-btn { min-height: 48px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; padding: 0 16px; background: var(--surface-2, #2c2c2e); color: var(--label, #fff); }
+.rx-dlg-btn.is-primary { background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); }
+.rx-dlg-btn.is-danger { background: #c62828; color: #fff; }
+.rx-dlg-btn.is-option { text-align: left; }
+.rx-dlg-btn:focus-visible { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: 2px; }
+.rx-dlg-btn:active { transform: scale(.98); }
+.rx-dlg-field { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; }
+.rx-dlg-field input { flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 20px; padding: 0 12px; }
+.rx-dlg-suffix { font-size: 17px; color: var(--label-2, rgba(255,255,255,.72)); }
+.rx-dlg-error { margin: 6px 0 0; font-size: 14px; color: #ff8a80; }
+.rx-dlg-continue { display: block; width: calc(100% - 32px); margin: 8px 16px 16px; min-height: 48px; border: 0; border-radius: 14px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font: inherit; font-size: 16px; font-weight: 700; }
+@keyframes rx-dlg-fade { from { opacity: 0; } }
+@keyframes rx-dlg-up { from { transform: translateY(24px); opacity: 0; } }
+
+/* ---------- Domov: méně karet najednou ---------- */
+body:not(.rx-home-more) [data-rx-more] { display: none !important; }
+body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !important; }
+.rx-home-more-btn { display: block; width: 100%; min-height: 48px; margin: 4px 0 16px; border: 1px solid var(--separator, rgba(255,255,255,.14)); border-radius: 14px; background: transparent; color: var(--label, #fff); font: inherit; font-size: 15px; font-weight: 600; }
+.rx-home-more-btn:focus-visible { outline: 2px solid var(--rx-accent); outline-offset: 2px; }
+
+/* Týden: minulé dny bez tréninku jsou tlumené, budoucí plné */
+.oga-week-day.is-past { opacity: .45; }
+
+/* ---------- Trénink ---------- */
+.wchip.done::after, .wchip.is-done::after { content: ' ✓'; }
+.rx-thumbbar.is-warmup .rx-thumb-label, .rx-thumbbar.is-warmup [class*="label"] { opacity: .85; }
+
+/* ---------- Statistiky ---------- */
+.rx-kpi-empty { font-size: 15px !important; color: var(--label-2, rgba(255,255,255,.7)) !important; }
+.rx-empty-cta { display: block; margin: 10px auto 0; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font: inherit; font-size: 15px; font-weight: 700; }
+.chart .empty { text-align: center; }
+/* buňky aktivity: větší cíl dotyku bez změny mřížky */
+.hm-c[role="button"] { position: relative; }
+.hm-c[role="button"]::after { content: ''; position: absolute; inset: -6px; }
+/* nadpisy bez verzálek */
+.card > h2, .rx-sil-list-head, .card h2 { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ---------- Kalendář: tečky u dnů s tréninkem, psané datum ---------- */
+.sheet button.rx-has-workout { position: relative; }
+.sheet button.rx-has-workout::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--rx-accent, var(--acc)); }
+.rx-date-type { margin: 0 0 14px; }
+.rx-date-type label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.rx-date-type-row { display: flex; gap: 8px; }
+.rx-date-type-row input { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 16px; padding: 0 12px; }
+.rx-date-type-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface-2, #2c2c2e); color: inherit; font: inherit; font-size: 15px; font-weight: 600; }
+.rx-date-type-help { margin: 4px 0 0; font-size: 13px; color: var(--label-2, rgba(255,255,255,.7)); }
+.rx-date-type-error { margin: 4px 0 0; font-size: 14px; color: #ff8a80; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-dlg-backdrop, .rx-dlg { animation: none !important; }
+}
+
+/* Graf pokroku: osa nezačíná na 0, proto bez vyplněné plochy (jen čára a body). */
+.chart-i svg > polygon { display: none; }

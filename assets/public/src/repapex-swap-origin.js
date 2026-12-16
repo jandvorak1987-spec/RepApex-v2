@@ -18,6 +18,10 @@ import { t as ui } from '../assets/useUI-DzNhKiG-.js';
 const LS = 'repapex_swap_origins';
 let mem = null;
 let suppress = false;
+// 3.5.8: vložení cviku se bere jako výměna jen krátce po otevřeném výběru „Vyměnit cvik“
+// (jinak by se jako výměna tvářil i „Přidat cvik“ ve volném tréninku).
+let pickerSeenAt = 0;
+const PICKER_WINDOW_MS = 90000;
 
 function load(activeId) {
   if (mem && mem.activeId === activeId) return mem;
@@ -35,7 +39,7 @@ let libCache = null;
 function nameOf(S, id) {
   if (S?.exAliases?.[id]) return S.exAliases[id];
   try {
-    if (!libCache) libCache = new Map(library(S).map((x) => [x.id, x]));
+    if (!libCache || !libCache.has(id)) libCache = new Map(library(S).map((x) => [x.id, x]));
     const ex = libCache.get(id);
     return ex ? displayName(ex) : id;
   } catch { return id; }
@@ -75,8 +79,10 @@ function detect(next, prev) {
     const i = aIds.findIndex((id, k) => id !== bIds[k]);
     const ins = a[i];
     if (i > 0 && ins && !ins.addedInSession && !bIds.includes(ins.id)
+        && Date.now() - pickerSeenAt < PICKER_WINDOW_MS
         && aIds.slice(i + 1).join('|') === bIds.slice(i).join('|')) {
-      record(ins.id, aIds[i - 1], { fromId: aIds[i - 1], mode: 'inserted', entry: null });
+      // snímek originálu, aby šel vrátit i poté, co ho uživatel z tréninku odebere
+      record(ins.id, aIds[i - 1], { fromId: aIds[i - 1], mode: 'inserted', entry: copy(a[i - 1]) });
       changed = true;
     }
   }
@@ -160,6 +166,7 @@ function renderCard() {
 function renderPicker() {
   const c = current();
   const sheet = [...document.querySelectorAll('.sheet')].find((sh) => /Nahrazuje se/.test(sh.querySelector('.small.dim')?.textContent || ''));
+  if (sheet) pickerSeenAt = Date.now();
   const old = document.querySelector('.rx-swap-origin-pick');
   if (!sheet || !c) { old?.remove(); return; }
   const line = sheet.querySelector('.small.dim');
@@ -209,7 +216,12 @@ document.addEventListener('click', (ev) => {
 let frame = 0;
 const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; try { render(); } catch {} }); };
 store.subscribe((next, prev) => { try { detect(next.S, prev.S); } catch {} schedule(); });
-new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => {
+  if (!pickerSeenAt || Date.now() - pickerSeenAt > 1000) {
+    for (const d of document.querySelectorAll('.sheet .small.dim')) if (/Nahrazuje se/.test(d.textContent || '')) { pickerSeenAt = Date.now(); break; }
+  }
+  schedule();
+}).observe(document.body, { childList: true, subtree: true });
 window.addEventListener('hashchange', schedule);
 window.RepApexSwapOrigin = { restore, list: () => (store.getState().S?.active ? load(store.getState().S.active.id).map : {}) };
 schedule();

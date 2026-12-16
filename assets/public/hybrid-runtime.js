@@ -163,7 +163,7 @@ function prepareDouble(S,entry,meta) {
   const routine=(S.routines||[]).find(r=>r.id===entry.rid);
   if(routine?.pdf?.prescriptions?.[entry.id]||entry.pdfOriginId){
     applyMetaWeightsInPlace(entry,meta,factor);
-    const ranges=sets.map((s,i)=>`S${i+1}: ${s.min}–${s.max} reps / ${s.weightKg} kg`).join(' · ');
+    const ranges=sets.map((s,i)=>`S${i+1}: ${s.min}–${s.max} opak. / ${s.weightKg} kg`).join(' · ');
     entry.plan={policy:'off',kind:'off',why:['Double progrese: '+ranges]};
     entry.note=[meta.note,ranges].filter(Boolean).join('\n');
     delete entry.noProg;entry.hybridPrepared=1;
@@ -171,7 +171,7 @@ function prepareDouble(S,entry,meta) {
   }
   entry.sets=[...warmups,...carryMinis(entry.sets,sets.map(s=>({w:rounded(s.weightKg*factor),r:'',targetReps:s.max,targetRepsMin:s.min,done:false})))];
   entry.target={...entry.target,sets:sets.length,reps:sets[0].max,repsMin:sets[0].min,weight:rounded(sets[0].weightKg*factor),restSec:meta.restSeconds??90,prog:'off',inc:0};
-  const ranges=sets.map((s,i)=>`S${i+1}: ${s.min}–${s.max} reps / ${s.weightKg} kg`).join(' · ');
+  const ranges=sets.map((s,i)=>`S${i+1}: ${s.min}–${s.max} opak. / ${s.weightKg} kg`).join(' · ');
   entry.plan={policy:'off',kind:'off',why:['Double progrese: '+ranges]};
   entry.note=[meta.note,ranges,meta.doubleMode==='allSets'?'Váha se zvýší po splnění horní hranice všech sérií.':'Každá série zvyšuje váhu samostatně po splnění horní hranice.'].filter(Boolean).join('\n');
   delete entry.noProg;entry.hybridPrepared=1;

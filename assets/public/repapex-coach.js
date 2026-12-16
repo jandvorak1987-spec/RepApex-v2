@@ -551,7 +551,7 @@ function hardSetsBlock(){
         detail:`součást zad, ${fmt(back?back.hardSets:0)} tvrdých sérií za ${hardWindow} dní`},
     ]});
     box.append(silWrap);
-    box.append(el('p',`Postava: tvrdé série za ${hardWindow} dní vůči nejzatíženějšímu svalu (plná červená), přirozený tón = žádná tvrdá série. Klepnutím na sval nebo řádek seznamu zobrazíte detail.`,'rc-muted'));
+    box.append(el('p',`Postava: tvrdé série za ${hardWindow} dní vůči nejzatíženějšímu svalu (plná červená), přirozený tón = žádná tvrdá série. Klepnutím na sval nebo řádek seznamu zobrazíš detail.`,'rc-muted'));
   }
   if(silWrap){
     silApi.bindSelection(silWrap);
@@ -1000,7 +1000,7 @@ function mountCard(container){
       host.append(el('p','Připravenost: '+(r.reason||'zatím málo dat.'),'rc-home-ready rx-decision'));
     }
     const alerts=(analysis.alerts||[]).filter(a=>!isDismissed(a)).sort((x,y)=>severityRank(x.severity)-severityRank(y.severity));
-    if(!alerts.length){host.append(el('p','Žádná aktivní upozornění — progres běží podle plánu.','rc-home-ok rx-decision'));return;}
+    if(!alerts.length){host.append(el('p','Žádná aktivní upozornění — progres jde správným směrem.','rc-home-ok rx-decision'));return;}
     const a=alerts[0];
     const per=analysis.perExercise?.[a.exerciseId];
     const days=a.daysWithoutProgress??per?.daysSinceImprovement??per?.daysSinceProgress;

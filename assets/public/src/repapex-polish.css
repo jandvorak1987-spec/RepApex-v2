@@ -15,7 +15,7 @@
 #tabbar .rx-tab-trainings {
   color: var(--label-2); letter-spacing: .005em; transition: color var(--fast);
   flex-direction: column; flex: 1; align-items: center; gap: 3px; padding-top: 3px;
-  font-size: 10px; font-weight: 500; display: flex; background: none; border: 0; font-family: inherit;
+  font-size: 13px; font-weight: 500; display: flex; background: none; border: 0; font-family: inherit;
 }
 #tabbar .rx-tab-trainings .icn { --icon-stroke: 1.65; color: var(--label); font-size: 25px; width: 1em; height: 1em;
   fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
@@ -36,7 +36,7 @@ body.rx-trainings-tab .th-header h1 { font-size: var(--fs-large); letter-spacing
 /* ---------- Plány v hlavičce ---------- */
 .rx-hdr-plans {
   display: inline-flex; align-items: center; gap: 6px; align-self: center; margin-left: auto; margin-right: 8px;
-  height: 36px; padding: 0 14px 0 11px; border-radius: 999px; border: 0;
+  height: 44px; padding: 0 14px 0 11px; border-radius: 999px; border: 0;
   background: var(--surface); color: var(--label); font: inherit; font-size: var(--fs-footnote); font-weight: 600;
 }
 .rx-hdr-plans svg { width: 18px; height: 18px; fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; }

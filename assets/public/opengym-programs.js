@@ -50,12 +50,12 @@ function pinPlanBlock(p){
   store.getState().saveNow?.();
   drawPlan();
   say(pinned?'Připnutí zrušeno. Aktuální plán se zase určuje z historie tréninků.'
-   :'Plán je připnutý jako aktuální. Ve výběru dnešního tréninku se nabídne primárně, dokud nedokončíte trénink z jiného plánu — pak se aktuální plán přepne na něj.');
+   :'Plán je připnutý jako aktuální. Ve výběru dnešního tréninku se nabídne primárně, dokud nedokončíš trénink z jiného plánu — pak se aktuální plán přepne na něj.');
  },pinned?'ogp-pin-btn is-pinned':'ogp-pin-btn');
  btn.setAttribute('aria-pressed',pinned?'true':'false');
  box.append(btn,el('p',pinned
-  ?'Tento plán je ručně připnutý jako aktuální. Nabízí se primárně, dokud nedokončíte trénink z jiného plánu — pak se aktuální plán přepne na něj.'
-  :'Připnutý plán se ve výběru dnešního tréninku nabídne primárně, i před prvním tréninkem z něj. Jakmile dokončíte trénink z jiného plánu, aktuální plán se přepne na něj.','ogp-muted ogp-pin-note'));
+  ?'Tento plán je ručně připnutý jako aktuální. Nabízí se primárně, dokud nedokončíš trénink z jiného plánu — pak se aktuální plán přepne na něj.'
+  :'Připnutý plán se ve výběru dnešního tréninku nabídne primárně, i před prvním tréninkem z něj. Jakmile dokončíš trénink z jiného plánu, aktuální plán se přepne na něj.','ogp-muted ogp-pin-note'));
  return box;
 }
 // --- custom (imported) plan catalog helpers; mirror parser metadata logic ---
@@ -131,7 +131,7 @@ function deleteCustomPlan(id,title){
  if(!snapshot.plan)return;
  planDialog({
   title:'Smazat plán '+title+'?',
-  bodyText:'Plán zmizí z „Moje plány“ a přestane být vybraným plánem. Připravené sestavy v nabídce Workout a historie tréninků zůstanou uložené. Smazání můžete hned po akci vrátit tlačítkem Vrátit.',
+  bodyText:'Plán zmizí z „Moje plány“ a přestane být vybraným plánem. Připravené sestavy v nabídce Workout a historie tréninků zůstanou uložené. Smazání můžeš hned po akci vrátit tlačítkem Vrátit.',
   confirmText:'Smazat plán',danger:true,
   onConfirm:()=>{
    store.getState().update(S=>{if(S.pdfPrograms?.customPlans)delete S.pdfPrograms.customPlans[id];if(S.pdfPrograms?.installed)delete S.pdfPrograms.installed[id];if(S.pdfPrograms?.selectedId===id)S.pdfPrograms.selectedId=null;if(S.repapexCoach?.pinnedPlanId===id){delete S.repapexCoach.pinnedPlanId;delete S.repapexCoach.pinnedAt;delete S.repapexCoach.pinnedLastWorkoutId;}});
@@ -250,10 +250,10 @@ function renderCatalogList(){
  const filtering=!!catalogQuery.trim()||catalogSource!=='all';
  mineWrap.replaceChildren();builtinWrap.replaceChildren();emptyWrap.replaceChildren();
  if(mine.length){mineWrap.append(el('h2','Moje plány','ogp-section-title'));const list=el('div',undefined,'ogp-plan-list '+(viewMode()==='catalog'?'ogp-catalog':''));for(const p of mine)list.append(customCard(p));mineWrap.append(list);}
- else if(!customPlans.length&&!filtering){mineWrap.append(el('h2','Moje plány','ogp-section-title'),emptyPlansState('Zatím tu žádné vlastní plány nemáte. Importovaný plán z PDF, odkazu, textu nebo JSON se uloží sem a bude fungovat stejně jako plány v aplikaci.','Importovat plán',()=>document.querySelector('.ogp-import-btn')?.click()));}
+ else if(!customPlans.length&&!filtering){mineWrap.append(el('h2','Moje plány','ogp-section-title'),emptyPlansState('Zatím tu žádné vlastní plány nemáš. Importovaný plán z PDF, odkazu, textu nebo JSON se uloží sem a bude fungovat stejně jako plány v aplikaci.','Importovat plán',()=>document.querySelector('.ogp-import-btn')?.click()));}
  if(built.length){builtinWrap.append(el('h2','Plány v aplikaci','ogp-section-title'));const list=el('div',undefined,'ogp-plan-list '+(viewMode()==='catalog'?'ogp-catalog':''));for(const d of built)list.append(builtinCard(d.id,d.title));builtinWrap.append(list);}
  const indexPending=catalogIndexState==='loading'||catalogIndexState==='idle';
- if(!mine.length&&!built.length&&!indexPending&&catalogIndexState!=='error')emptyWrap.append(emptyPlansState('Žádný plán neodpovídá hledání ani filtru. Zkuste jiný název cviku, nebo hledání zrušte.','Zrušit hledání a filtry',resetCatalogFilters));
+ if(!mine.length&&!built.length&&!indexPending&&catalogIndexState!=='error')emptyWrap.append(emptyPlansState('Žádný plán neodpovídá hledání ani filtru. Zkus jiný název cviku, nebo hledání zruš.','Zrušit hledání a filtry',resetCatalogFilters));
  if(catalogStatusEl){
   catalogStatusEl.replaceChildren();
   catalogStatusEl.hidden=catalogIndexState==='ready';
@@ -355,7 +355,7 @@ function planStatsSection(p){
  if(!st.rotation&&st.weeks>1&&st.weeklySetsMin!==st.weeklySetsMax)card.append(el('p','Týdenní objem: '+st.weeklySetsMin+'–'+st.weeklySetsMax+' pracovních sérií podle týdne.','ogp-muted'));
  return card;
 }
-function catalog(){if(!overlay||!panel||!body)return;view='catalog';selectedPlan=null;setHeader('Tréninkové plány',null);body.append(el('p','Vyberte plán a konkrétní týden. Původní sestavy zůstávají v nabídce Workout.','ogp-muted'),viewToggle(catalog));const selected=core.metadata(state()).selectedId;if(selected){const card=el('section',undefined,'ogp-card');card.append(el('h2','Můj vybraný plán'),el('p',titleFor('plan',selected,state().pdfPrograms?.installed?.[selected]?.title||sources.find(x=>x[0]===selected)?.[1]||selected)),button('Pokračovat v plánu',()=>showPlan(selected),'ogp-primary'));body.append(card);}const pdfInput=el('input');pdfInput.type='file';pdfInput.accept='.pdf,.json,application/pdf,application/json';pdfInput.hidden=true;
+function catalog(){if(!overlay||!panel||!body)return;view='catalog';selectedPlan=null;setHeader('Tréninkové plány',null);body.append(el('p','Vyber plán a konkrétní týden. Původní sestavy zůstávají v nabídce Workout.','ogp-muted'),viewToggle(catalog));const selected=core.metadata(state()).selectedId;if(selected){const card=el('section',undefined,'ogp-card');card.append(el('h2','Můj vybraný plán'),el('p',titleFor('plan',selected,state().pdfPrograms?.installed?.[selected]?.title||sources.find(x=>x[0]===selected)?.[1]||selected)),button('Pokračovat v plánu',()=>showPlan(selected),'ogp-primary'));body.append(card);}const pdfInput=el('input');pdfInput.type='file';pdfInput.accept='.pdf,.json,application/pdf,application/json';pdfInput.hidden=true;
 pdfInput.onchange=async()=>{const f=pdfInput.files?.[0];if(!f)return;try{if(f.name.toLowerCase().endsWith('.json')){const raw=JSON.parse((await f.text()).replace(/^\uFEFF/,'').trim());const p=await importJsonPlan(raw,{sourceType:'json',sourceName:f.name},msg=>say(msg));presentations.delete(p.id);say('JSON plán '+p.title+' byl úspěšně importován.');catalog();}else{const p=await parsePdfWithGemini(f,msg=>say(msg));presentations.delete(p.id);say('Plán '+p.title+' byl úspěšně importován a uložen.');catalog();}}catch(e){say(e.message,true);}finally{pdfInput.value='';}};
 body.append(catalogTools());
 emptyWrap=el('div');body.append(emptyWrap);
@@ -363,9 +363,9 @@ mineWrap=el('div',undefined,'ogp-catalog-section');body.append(mineWrap);
 importWrap=el('div',undefined,'ogp-import-wrap');
 importWrap.append(pdfInput,button('+ Importovat plán (PDF / JSON)',()=>pdfInput.click(),'ogp-primary ogp-import-btn'));
 const urlCard=el('section',undefined,'ogp-card ogp-url-import');
-urlCard.append(el('h2','Importovat plán z odkazu'),el('p','Vložte odkaz na článek, PDF nebo JSON s tréninkovým programem. Plán se převede podle pravidel RepApex (techniky jako data, progrese, bezpečnostní úpravy) a před uložením ho zkontrolujete v náhledu.','ogp-muted'));
+urlCard.append(el('h2','Importovat plán z odkazu'),el('p','Vlož odkaz na článek, PDF nebo JSON s tréninkovým programem. Plán se převede podle pravidel RepApex (techniky jako data, progrese, bezpečnostní úpravy) a před uložením ho zkontroluješ v náhledu.','ogp-muted'));
 const urlInput=el('input');urlInput.type='url';urlInput.inputMode='url';urlInput.placeholder='https://…';urlInput.className='ogp-url-input';urlInput.setAttribute('aria-label','Odkaz na tréninkový plán');
-urlCard.append(urlInput,button('Načíst a převést',async()=>{const u=urlInput.value.trim();if(!u){say('Vložte prosím odkaz na plán.',true);return;}try{const p=await importPlanFromUrl(u,msg=>say(msg));presentations.delete(p.id);say('Plán '+p.title+' byl úspěšně importován a uložen.');catalog();}catch(e){say(e.message,true);}},'ogp-primary'));
+urlCard.append(urlInput,button('Načíst a převést',async()=>{const u=urlInput.value.trim();if(!u){say('Vlož prosím odkaz na plán.',true);return;}try{const p=await importPlanFromUrl(u,msg=>say(msg));presentations.delete(p.id);say('Plán '+p.title+' byl úspěšně importován a uložen.');catalog();}catch(e){say(e.message,true);}},'ogp-primary'));
 const textDetails=el('details',undefined,'ogp-url-text');textDetails.append(el('summary','Vložit text plánu'));
 const textArea=el('textarea');textArea.className='ogp-text-input';textArea.rows=8;textArea.placeholder='Den 1\nBench press 3x8-12\n…';textArea.setAttribute('aria-label','Text tréninkového plánu');
 textDetails.append(textArea,button('Převést text',async()=>{try{const p=await importPlanFromText(textArea.value,msg=>say(msg));presentations.delete(p.id);say('Plán '+p.title+' byl úspěšně importován a uložen.');catalog();}catch(e){say(e.message,true);}}));
@@ -374,10 +374,10 @@ importWrap.append(urlCard);body.append(importWrap);
 builtinWrap=el('div',undefined,'ogp-catalog-section');body.append(builtinWrap,glossary());
 renderCatalogList();ensureCatalogIndex();}
 function saveMetadata(m){store.getState().update(S=>{S.pdfPrograms=m;});store.getState().saveNow?.();}
-function askNewRun(p){if(state().active){say('Nejprve dokončete rozpracovaný trénink.',true);return;}const box=el('section',undefined,'ogp-card ogp-new-run');box.append(el('h2','Začít nový běh plánu?'),el('p','Nový běh začne původními předpisy. Vaše starší sestavy, váhy a historie zůstanou uložené. Zátěže staršího běhu se do nového automaticky nepřenášejí.'),button('Začít nový běh',()=>{saveMetadata(core.newRun(state(),p));selectedWeek=p.weeks[0].number;drawPlan();say('Nový běh je připravený od původních hodnot.');},'ogp-primary'),button('Zrušit',()=>box.remove()));body.prepend(box);box.scrollIntoView({block:'start'});}
+function askNewRun(p){if(state().active){say('Nejprve dokonči rozpracovaný trénink.',true);return;}const box=el('section',undefined,'ogp-card ogp-new-run');box.append(el('h2','Začít nový běh plánu?'),el('p','Nový běh začne původními předpisy. Tvoje starší sestavy, váhy a historie zůstanou uložené. Zátěže staršího běhu se do nového automaticky nepřenášejí.'),button('Začít nový běh',()=>{saveMetadata(core.newRun(state(),p));selectedWeek=p.weeks[0].number;drawPlan();say('Nový běh je připravený od původních hodnot.');},'ogp-primary'),button('Zrušit',()=>box.remove()));body.prepend(box);box.scrollIntoView({block:'start'});}
 async function showPlan(id,week){const token=overlay,seq=++navSeq;try{say('Načítám plán…');const p=await load(id);if(!overlay||overlay!==token||navSeq!==seq)return;selectedPlan=p;view='plan';const progress=core.progress(state(),p);selectedWeek=week??progress.next?.week??p.weeks[0].number;drawPlan();}catch(e){say(e.message,true);}}
 function details(title,text){const d=el('details',undefined,'ogp-source');d.append(el('summary',title),el('p',typeof text==='string'?text:JSON.stringify(text)));return d;}
-function warningText(w,p){if(typeof w==='string')return w;const title=core.sessions(p).find(s=>s.id===w.session);const context=title?title.weekLabel+' · '+title.title+': ':'';return context+(w.message|| (w.type==='source-number-sequence'?'Ve zdroji je nepravidelné číslování cviků. Podrobný předpis je zachován.':'Zdroj obsahuje nejasný předpis. Zkontrolujte uvedené stránky a původní poznámky.'));}
+function warningText(w,p){if(typeof w==='string')return w;const title=core.sessions(p).find(s=>s.id===w.session);const context=title?title.weekLabel+' · '+title.title+': ':'';return context+(w.message|| (w.type==='source-number-sequence'?'Ve zdroji je nepravidelné číslování cviků. Podrobný předpis je zachován.':'Zdroj obsahuje nejasný předpis. Zkontroluj uvedené stránky a původní poznámky.'));}
 
 // Balíček H/I + styly: rozpoznaný styl plánu, důvody, ruční změna
 // (u vlastních plánů se ukládá k plánu) a Korte 1RM vstupy.
@@ -451,10 +451,10 @@ function drawPlan(opts={}){
  // Hlavní akce nahoru, hned pod souhrn — ne až pod obálkou a úvodem.
  const mainActions=el('div',undefined,'ogp-main-actions');
  if(saved&&progress.next)mainActions.append(button('Další trénink · '+progress.next.weekLabel,()=>review(progress.next.id),'ogp-primary'));
- if(!core.guideOnly(p))mainActions.append(button(saved?'Používat tento plán':'Přidat do mých plánů',()=>{install(p);drawPlan();say('Plán je připraven. Zvolte týden a trénink; jeho předpis zkontrolujete před přidáním do Workout.');},saved&&progress.next?'':'ogp-primary'));
+ if(!core.guideOnly(p))mainActions.append(button(saved?'Používat tento plán':'Přidat do mých plánů',()=>{install(p);drawPlan();say('Plán je připraven. Zvol týden a trénink; jeho předpis zkontroluješ před přidáním do Workout.');},saved&&progress.next?'':'ogp-primary'));
  if(mainActions.children.length)summary.append(mainActions);
  if(!core.guideOnly(p))summary.append(pinPlanBlock(p));
- if(saved&&!progress.next&&!core.guideOnly(p)&&!core.rotation(p))summary.append(el('p','Všechny dostupné tréninky jsou dokončené. Můžete se vrátit k libovolnému týdnu.'));
+ if(saved&&!progress.next&&!core.guideOnly(p)&&!core.rotation(p))summary.append(el('p','Všechny dostupné tréninky jsou dokončené. Můžeš se vrátit k libovolnému týdnu.'));
  summary.append(coverFrame(cover('plan',p.id),null,coverTitleFor('plan',p.id),'ogp-cover-frame--detail'));
  if(state().pdfPrograms?.customPlans?.[p.id]){const meta=sourceMeta(p);summary.append(el('p',meta.badge+' · '+meta.name+(meta.importedAt?' · importováno '+formatImportDate(meta.importedAt):''),'ogp-muted'));}
  summary.append(details('Důležité informace a úvod plánu',p.introduction||'Úvod není ve zdroji uveden.'));
@@ -464,7 +464,7 @@ function drawPlan(opts={}){
  if(state().pdfPrograms?.customPlans?.[p.id]){
   secondary.append(button('Upravit plán',()=>openEditorFor(p.id)),button('Duplikovat',()=>duplicatePlanById(p.id)));
   const hist=state().pdfPrograms.customPlans[p.id].history||[];
-  if(hist.length)summary.append(el('p','Verze dat '+(p.dataVersion||1)+' · v historii '+hist.length+' předchozích verzí (vrácení najdete v editoru plánu).','ogp-muted'));
+  if(hist.length)summary.append(el('p','Verze dat '+(p.dataVersion||1)+' · v historii '+hist.length+' předchozích verzí (vrácení najdeš v editoru plánu).','ogp-muted'));
  }else if(!core.guideOnly(p))secondary.append(button('Duplikovat a upravit',()=>duplicateAndEdit(p.id)));
  // Balíček 4: export plánu z detailu — PDF (stránky z canvasu) a
  // tisknutelný HTML export pro prohlížeč (Tisk / Uložit jako PDF).
@@ -482,7 +482,7 @@ function drawPlan(opts={}){
   label.append(select);
   summary.append(label,button('Nový běh plánu',()=>askNewRun(p)),el('p','Předloha v zásobníku je původní. Úpravy a historie patří jen vybranému běhu.','ogp-muted'));
  }
- summary.append(el('p',state().pdfPrograms?.customPlans?.[p.id]?'Plán je uložený ve vašich datech aplikace; do zálohy se ukládá spolu s připravenými sestavami a historií.':'Celý zdrojový plán je součástí této verze aplikace. Do zálohy se ukládá výběr plánu, připravené sestavy a historie.','ogp-muted'));
+ summary.append(el('p',state().pdfPrograms?.customPlans?.[p.id]?'Plán je uložený v tvých datech aplikace; do zálohy se ukládá spolu s připravenými sestavami a historií.':'Celý zdrojový plán je součástí této verze aplikace. Do zálohy se ukládá výběr plánu, připravené sestavy a historie.','ogp-muted'));
  body.append(summary);
  body.append(styleBlock(p));
  body.append(planStatsSection(p));
@@ -500,7 +500,7 @@ function drawPlan(opts={}){
   getDays:()=>pdfDays(p,weekSessions,core.exactExercise,auditChoice),
   chooseDays:core.rotation(p)
  }),'ogp-primary'));
- if(!weekSessions.length)body.append(el('p',core.guideOnly(p)?'Tento týden obsahuje doporučení, nikoli hotový trénink.':'Zdroj pro tento týden neuvádí samostatné tréninky. Použijte zdrojové šablony a týdenní pravidla; rozvrh není odhadován.','ogp-muted'));
+ if(!weekSessions.length)body.append(el('p',core.guideOnly(p)?'Tento týden obsahuje doporučení, nikoli hotový trénink.':'Zdroj pro tento týden neuvádí samostatné tréninky. Použij zdrojové šablony a týdenní pravidla; rozvrh není odhadován.','ogp-muted'));
  for(const s of weekSessions){
   const card=el('section',undefined,'ogp-card');
   card.append(el('h2',s.title),el('p',`${s.exercises.length} cviků${progress.done.includes(s.id)?' · ✓ Dokončeno':''}`),el('p',(s.sourcePages||[]).length?'Strana '+s.sourcePages.join(', '):'','ogp-muted'));
@@ -635,8 +635,8 @@ function readDrafts(){
   return [index,{confirmed,fromSource:true,rows,...replacement?{exerciseId:replacement}:{}}];
  }));
 }
-function prepareSession(planId,sid,drafts){let p=presentations.get(planId);if(!p&&selectedPlan&&selectedPlan.id===planId)p=selectedPlan;if(!p){const customPlan=state().pdfPrograms?.customPlans?.[planId];if(customPlan){presentations.set(planId,freeze(clone(customPlan)));p=presentations.get(planId);}}if(!p)throw Error('Nejprve načtěte plán.');const prepared=core.prepare(state(),p,sid,drafts,library(state())),patch=core.applyPrepared(state(),p,prepared);store.getState().update(S=>{S.pdfPrograms=patch.pdfPrograms;S.routines=patch.routines;S.customEx=patch.customEx;});store.getState().saveNow?.();return prepared.routine.id;}
-function saveSession(start){try{if(start&&state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');const rid=savedRoutine(state(),selectedPlan,selectedSession)?.id||prepareSession(selectedPlan.id,selectedSession.id,readDrafts());if(start){close();startRoutine([rid],null);applyRuntime();}else{review(selectedSession.id);say('Trénink je uložený v sestavách.');}}catch(e){say(e.message,true);}}
+function prepareSession(planId,sid,drafts){let p=presentations.get(planId);if(!p&&selectedPlan&&selectedPlan.id===planId)p=selectedPlan;if(!p){const customPlan=state().pdfPrograms?.customPlans?.[planId];if(customPlan){presentations.set(planId,freeze(clone(customPlan)));p=presentations.get(planId);}}if(!p)throw Error('Nejprve načti plán.');const prepared=core.prepare(state(),p,sid,drafts,library(state())),patch=core.applyPrepared(state(),p,prepared);store.getState().update(S=>{S.pdfPrograms=patch.pdfPrograms;S.routines=patch.routines;S.customEx=patch.customEx;});store.getState().saveNow?.();return prepared.routine.id;}
+function saveSession(start){try{if(start&&state().active)throw Error('Nejprve dokonči rozpracovaný trénink.');const rid=savedRoutine(state(),selectedPlan,selectedSession)?.id||prepareSession(selectedPlan.id,selectedSession.id,readDrafts());if(start){close();startRoutine([rid],null);applyRuntime();}else{review(selectedSession.id);say('Trénink je uložený v sestavách.');}}catch(e){say(e.message,true);}}
 let upgradeCacheRoutines=null,upgradeCacheCustomEx=null;
 function upgradeProgramData(){
  // Existing program routines (prepared before hybrid meta existed) get
@@ -706,8 +706,8 @@ if(cur===pct)btn.classList.add('ogp-primary');
 btn.style.padding='4px 8px';
 boBar.append(btn);
 });
-const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',()=>{
-const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 82 pro 82 %):',String(cur));
+const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',async()=>{
+const raw=window.RepApexDialog?await window.RepApexDialog.number({title:'Váha back-off série',text:'Kolik procent váhy top série použít (50–99 %).',value:cur,min:50,max:99,suffix:'%'}):prompt('Zadej procento váhy pro Back-off sérii (např. 82 pro 82 %):',String(cur));
 const num=parseInt(raw,10);
 if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));renderBoBtns();say('Back-off nastaven na '+num+' %');}
 });
@@ -749,7 +749,7 @@ const ids=[...new Set(pdfRoutines.map(r=>r.pdf.planId).filter(Boolean))];for(con
 
 if(r==='/workout'&&workoutHost&&pdfRoutines.length){if(!existingNotes||existingNotes.dataset.activeId!==active.id||existingNotes.dataset.localeState!==stamp){existingNotes?.remove();const notes=el('details',undefined,'ogp-workout-notes');notes.id='opengym-pdf-workout-notes';notes.dataset.activeId=active.id;notes.dataset.localeState=stamp;notes.append(el('summary','PDF · Jak cvičit tento trénink'));
 if(!translationsReady){const failed=ids.some(id=>translationStatus(id)==='error');notes.append(el('p',failed?'České pokyny se nepodařilo načíst.':'Načítám české pokyny…'));if(failed)notes.append(button('Zkusit znovu',()=>{for(const id of ids)ensureTranslations(id,{retry:true}).then(schedule,()=>schedule());schedule();}));}
-else for(const routine of pdfRoutines){const id=routine.pdf.planId;notes.append(el('p','Týden '+routine.pdf.week+' · '+translateText(routine.pdf.title,id)));if(routine.pdf.weekNotes)notes.append(details('Pokyny pro tento týden',translateText(routine.pdf.weekNotes,id)));if(routine.pdf.notes)notes.append(details('Pokyny k tréninku',translateText(routine.pdf.notes,id)));if(routine.pdf.nativeRoutineSignature&&routine.pdf.nativeRoutineSignature!==String(routine.prog)+'|'+String(routine.excludeFromProgression)||(routine.ex||[]).some(ex=>routine.pdf.nativeSignatures?.[ex.id]&&routine.pdf.nativeSignatures[ex.id]!==core.configurationKey(ex)))notes.append(el('p','Tato sestava byla upravena v původním editoru. Používá vaše aktuální nastavení; níže zůstává původní předpis PDF pro srovnání.'));for(const source of Object.values(routine.pdf.prescriptions||{})){const own=exerciseOnlyText(translateText(source.notes,id),routine);const sourceDetail=details(translateText(source.name,id)+' · předpis a technika',own);sourceDetail.append(el('p',source.rows.map((row,i)=>`S${i+1}: ${row.kind==='warmup'?'zahřívací':'pracovní'} · ${rowTarget(row)}`).join('\n')));notes.append(sourceDetail);}}notes.append(glossary());const whdr=workoutHost.querySelector('.whdr,.hdr');if(whdr)whdr.after(notes);else workoutHost.prepend(notes);}}else existingNotes?.remove();document.querySelector('[data-ogp-hub]')?.remove();}
+else for(const routine of pdfRoutines){const id=routine.pdf.planId;notes.append(el('p','Týden '+routine.pdf.week+' · '+translateText(routine.pdf.title,id)));if(routine.pdf.weekNotes)notes.append(details('Pokyny pro tento týden',translateText(routine.pdf.weekNotes,id)));if(routine.pdf.notes)notes.append(details('Pokyny k tréninku',translateText(routine.pdf.notes,id)));if(routine.pdf.nativeRoutineSignature&&routine.pdf.nativeRoutineSignature!==String(routine.prog)+'|'+String(routine.excludeFromProgression)||(routine.ex||[]).some(ex=>routine.pdf.nativeSignatures?.[ex.id]&&routine.pdf.nativeSignatures[ex.id]!==core.configurationKey(ex)))notes.append(el('p','Tato sestava byla upravena v původním editoru. Používá tvoje aktuální nastavení; níže zůstává původní předpis PDF pro srovnání.'));for(const source of Object.values(routine.pdf.prescriptions||{})){const own=exerciseOnlyText(translateText(source.notes,id),routine);const sourceDetail=details(translateText(source.name,id)+' · předpis a technika',own);sourceDetail.append(el('p',source.rows.map((row,i)=>`S${i+1}: ${row.kind==='warmup'?'zahřívací':'pracovní'} · ${rowTarget(row)}`).join('\n')));notes.append(sourceDetail);}}notes.append(glossary());const whdr=workoutHost.querySelector('.whdr,.hdr');if(whdr)whdr.after(notes);else workoutHost.prepend(notes);}}else existingNotes?.remove();document.querySelector('[data-ogp-hub]')?.remove();}
 function schedule(){
  // Sync řeší jen vstup v Plánu a poznámky v tréninku; mimo tyhle
  // trasy (a bez zbylých uzlů k odstranění) nemá při každé změně
@@ -787,10 +787,10 @@ function resolveDynamicSubstitutes(exName){
  if(/curl|biceps/.test(n))return["Scottova lavice na stroji (Machine Preacher)","Bicepsový zdvih na spodní kladce s EZ adaptérem","Bicepsový zdvih s jednoručkami na šikmé lavici"];
  return[];
 }
-function applyGymModeSwap(){
+async function applyGymModeSwap(){
  const a=state().active;
  if(!a||!Array.isArray(a.entries))return;
- const modeRaw=prompt(
+ const modeRaw=window.RepApexDialog?await window.RepApexDialog.choose({title:'Vybavení tohoto fitka',text:'Podle toho vyměním cviky v rozdělaném tréninku.',options:[{label:'Původní plán',hint:'Prime / Matrix / Meadows',value:'0'},{label:'Jiný stroj',hint:'Hammer Strength / Panatta',value:'1'},{label:'Kladky a multipress',value:'2'},{label:'Jednoručky',hint:'v každém fitku',value:'3'}]}):prompt(
   "Vyber úroveň vybavení pro toto fitko:\n" +
   "0 = Původní plán (Prime / Matrix / Meadows)\n" +
   "1 = Jiný stroj (Hammer Strength / Panatta)\n" +
@@ -852,7 +852,7 @@ function analyzeExerciseAnalytics(S,entry){
 // repapex-hud dock is the single workout HUD. Kept as no-ops so existing
 // callers stay harmless and no #ogp-coach-hud element is ever created.
 function injectProStyles(){}
-function exportQuickBackup(){
+async function exportQuickBackup(){
  try{
   const now=new Date(),pad=n=>String(n).padStart(2,'0');
   const name='repapex-backup-'+now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+'.json';
@@ -863,7 +863,7 @@ function exportQuickBackup(){
   document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   // Balíček A: download start is not proof of saving - only confirmation
   // moves the last-backup date (shared with the coach backup).
-  if(confirm('Stažení zálohy '+name+' bylo spuštěno. Je soubor skutečně uložený v zařízení (Downloads)?')){
+  if(window.RepApexDialog?await window.RepApexDialog.confirm('Je záloha uložená?','Stažení zálohy '+name+' bylo spuštěno. Potvrď, až soubor uvidíš v zařízení (Stažené soubory).',{ok:'Ano, je uložená',cancel:'Ještě ne'}):confirm('Stažení zálohy '+name+' bylo spuštěno. Je soubor skutečně uložený v zařízení (Downloads)?')){
    store.getState().update(S=>{S.repapexCoach=S.repapexCoach||{};S.repapexCoach.lastBackupAt=Date.now();});
    store.getState().saveNow?.();
    say('Záloha '+name+' potvrzena jako uložená.');
@@ -979,8 +979,8 @@ function createBackoffBar(onAfterChange){
    btn.style.padding='4px 8px';
    bar.append(btn);
   });
-  const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',()=>{
-   const raw=prompt('Zadej procento váhy pro Back-off sérii (např. 84 pro 84 %):',String(cur));
+  const customBtn=button(![80,85,87,90].includes(cur)?'Vlastní ('+cur+' %)':'Vlastní %',async()=>{
+   const raw=window.RepApexDialog?await window.RepApexDialog.number({title:'Váha back-off série',text:'Kolik procent váhy top série použít (50–99 %).',value:cur,min:50,max:99,suffix:'%'}):prompt('Zadej procento váhy pro Back-off sérii (např. 84 pro 84 %):',String(cur));
    const num=parseInt(raw,10);
    if(Number.isFinite(num)&&num>=50&&num<=99){localStorage.setItem('repapex_backoff_pct',String(num/100));render();syncBackoffWeights(true);onAfterChange?.(num);}
   });
@@ -1038,7 +1038,7 @@ function convertAddedRp(){
  }finally{rpConvertBusy=false;}
 }
 function mount(){store.subscribe((a,b)=>{scheduleSyncBackoff();if(a.S.active!==b.S.active){convertAddedRp();applyRuntime();}if(overlay&&view==='plan'&&(a.S.workouts!==b.S.workouts||a.S.pdfPrograms!==b.S.pdfPrograms))drawPlan();schedule();});ui.subscribe(schedule);for(const event of['hashchange','popstate','opengym-route-change'])window.addEventListener(event,schedule);window.RepApexDomObserver?.subscribe(()=>{convertAddedRp();schedule();},{when:()=>['/plan','/workout'].includes(route())});convertAddedRp();applyRuntime();backfillPdfCardNotes().then(()=>{applyRuntime();schedule();});schedule();}
-window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,getBackoffRatio,syncBackoffWeights,backoffPlanFor,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokončete rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
+window.OpenGymPrograms={open,close,load,prepareSession,applyRuntime,getBackoffRatio,syncBackoffWeights,backoffPlanFor,newRun:async id=>{const p=await load(id);if(state().active)throw Error('Nejprve dokonči rozpracovaný trénink.');saveMetadata(core.newRun(state(),p));return core.activeRun(state(),p);},progress:plan=>core.progress(state(),plan),catalog};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 export{open,close,load,prepareSession,applyRuntime};
 

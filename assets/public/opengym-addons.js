@@ -14,7 +14,7 @@ function apply(){const glass=window.RepAPEXGlass;if(!glass)return;const prefs=st
 window.addEventListener('repapex-appearance-change',event=>{if(syncing||!canShow())return;const x=event.detail;if(typeof x?.enabled==='boolean'&&typeof x?.reducedMotion==='boolean')writeVisual({glass:x.enabled,reducedMotion:x.reducedMotion});});
 function close(){overlay?.remove();overlay=notice=null;document.body.style.overflow=oldOverflow;previous?.focus?.();schedule();}
 function say(text){if(notice)notice.textContent=text;}
-function openFeature(name){const api=name==='goals'?window.RepAPEXGoals:window.OpenGymExtendedStats;if(typeof api?.open!=='function'){say('Tato část se ještě načítá. Zkuste to za okamžik.');return;}close();api.open();}
+function openFeature(name){const api=name==='goals'?window.RepAPEXGoals:window.OpenGymExtendedStats;if(typeof api?.open!=='function'){say('Tato část se ještě načítá. Zkus to za okamžik.');return;}close();api.open();}
 function open(){if(overlay)return;previous=document.activeElement;oldOverflow=document.body.style.overflow;overlay=el('div',undefined,'oga-overlay');const panel=el('section',undefined,'oga-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','oga-title');const header=el('header'),title=el('h2','XP, vzhled a statistiky');title.id='oga-title';const exit=button('Zavřít',close);header.append(title,exit);panel.append(header,el('p','Doplňky k vašemu původnímu rozhraní. Tréninky, kalendář a ovládání zůstávají na svých místech.','oga-muted'));
 const group=el('section',undefined,'oga-settings');group.append(el('h3','Vzhled'));const values=window.RepAPEXGlass?.getSettings?.()||{enabled:true,reducedMotion:false};for(const[key,text,value]of[['glass','Průsvitný glass efekt',values.enabled],['reducedMotion','Omezit animace',values.reducedMotion]]){const label=el('label'),input=el('input');input.type='checkbox';input.checked=!!value;input.onchange=()=>{writeVisual({[key]:input.checked});apply();say('Volba vzhledu byla uložená do nastavení a bude součástí další zálohy.');};label.append(input,el('span',text));group.append(label);}group.append(el('p','Glass mění průhlednost původní navigace a záhlaví. Systémové omezení pohybu se vždy respektuje.','oga-muted'));const support=window.RepAPEXGlass?.getSettings?.();if(support&&!support.supported)group.append(el('p','Toto zařízení nepodporuje rozmazání pozadí. Ovládání zůstává dostupné s pevným podkladem.','oga-muted'));panel.append(group);
 const gym=el('section',undefined,'oga-settings');gym.append(el('h3','Posilovna'));
@@ -29,8 +29,8 @@ const diag=el('section',undefined,'oga-settings');diag.append(el('h3','Upozorně
 const notif=(typeof Notification!=='undefined'&&Notification.permission)||'neznámé';
 const native=!!(window.Capacitor?.isNativePlatform?.());
 diag.append(el('p',`Notifikace: ${notif}. Nativní prostředí: ${native?'ano':'ne (prohlížeč)'}. Displej vzhůru (wakeLock): ${navigator.wakeLock?'podporováno':'nepodporováno'}. Vibrace: ${typeof navigator.vibrate==='function'?'podporovány':'nepodporovány'}.`,'oga-muted'));
-diag.append(el('p','Přesné alarmy a výjimku z úspory baterie aplikace z webové vrstvy přečíst neumí. Na HyperOS ověřte ručně: Nastavení → Aplikace → RepApex Coach → Oznámení (povolit), Baterie → Bez omezení, a v nastavení aplikace povolte „Přesné alarmy / budíky a připomínky“. Pak zamkněte telefon během mikro-pauzy rest-pause — upozornění má zaznít i na zamčené obrazovce.','oga-muted'));
-diag.append(button('Otestovat vibraci',()=>{try{navigator.vibrate?.([80,40,80,40,180]);}catch{}say('Vibrace odeslána. Pokud telefon nezavibroval, zkontrolujte oprávnění výše.');}));
+diag.append(el('p','Přesné alarmy a výjimku z úspory baterie aplikace z webové vrstvy přečíst neumí. Na HyperOS ověř ručně: Nastavení → Aplikace → RepApex Coach → Oznámení (povolit), Baterie → Bez omezení, a v nastavení aplikace povol „Přesné alarmy / budíky a připomínky“. Pak zamkni telefon během mikro-pauzy rest-pause — upozornění má zaznít i na zamčené obrazovce.','oga-muted'));
+diag.append(button('Otestovat vibraci',()=>{try{navigator.vibrate?.([80,40,80,40,180]);}catch{}say('Vibrace odeslána. Pokud telefon nezavibroval, zkontroluj oprávnění výše.');}));
 panel.append(diag);
 const actions=el('div',undefined,'oga-actions');actions.append(button('Cíle, XP a odemykatelné efekty',()=>openFeature('goals'),'oga-primary'),button('Rozšířené statistiky',()=>openFeature('stats')));panel.append(actions,el('p','Odměny mění pouze vzhledové detaily. Žádné původní tréninkové funkce se nezamykají.','oga-muted'));notice=el('p','','oga-notice');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');panel.append(notice);overlay.append(panel);overlay.onclick=e=>{if(e.target===overlay)close();};overlay.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close();return;}if(e.key==='Tab'){const nodes=[...panel.querySelectorAll('button,input')].filter(n=>!n.disabled&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};document.body.append(overlay);document.body.style.overflow='hidden';exit.focus();schedule();}
 // Seasonal home cards (advent calendar + festive-icon offer) are removed
@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.5.7';
+const COACH_VERSION='3.5.8';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){
@@ -213,7 +213,7 @@ export function todayCardModel(S, scheduledIds) {
   if (S?.active && Array.isArray(S.active.entries) && S.active.entries.length) {
     const done = S.active.entries.flatMap((e) => e.sets || []).filter((s) => s.done).length;
     const total = S.active.entries.flatMap((e) => e.sets || []).length;
-    return { kind: 'resume', eyebrow: 'Rozdělaný trénink', title: S.active.name || 'Pokračovat v tréninku', sub: `${done}/${total} sérií hotovo — pokračujte tam, kde jste skončil.`, meta: '', action: 'Pokračovat v tréninku' };
+    return { kind: 'resume', eyebrow: 'Rozdělaný trénink', title: S.active.name || 'Pokračovat v tréninku', sub: `${done}/${total} sérií hotovo — pokračuj tam, kde jsi skončil.`, meta: '', action: 'Pokračovat v tréninku' };
   }
   const routines = S?.routines || [];
   const scheduled = (scheduledIds || []).map((id) => routines.find((r) => r.id === id)).filter(Boolean);
@@ -229,9 +229,9 @@ export function todayCardModel(S, scheduledIds) {
     };
   }
   if (!routines.length) {
-    return { kind: 'empty-plan', eyebrow: 'Co dnes?', title: 'Zatím žádný plán', sub: 'Vyberte si plán a první trénink bude na jedno klepnutí.', meta: '', action: 'Vybrat plán' };
+    return { kind: 'empty-plan', eyebrow: 'Co dnes?', title: 'Zatím žádný plán', sub: 'Vyber si plán a první trénink bude na jedno klepnutí.', meta: '', action: 'Vybrat plán' };
   }
-  return { kind: 'empty-today', eyebrow: 'Co dnes?', title: 'Den odpočinku', sub: 'Dnes není naplánovaný trénink. Odpočinek je součást progrese — nebo si vyberte sestavu ručně.', meta: '', action: 'Vybrat sestavu ručně' };
+  return { kind: 'empty-today', eyebrow: 'Co dnes?', title: 'Den odpočinku', sub: 'Dnes není naplánovaný trénink. Odpočinek je součást progrese — nebo si vyber sestavu ručně.', meta: '', action: 'Vybrat sestavu ručně' };
 }
 // Týdenní přehled Po–Ne: uložený trénink ✓, naplánováno ●, dnes zvýrazněno.
 // Čistá funkce; scheduledByIso je mapa iso -> počet naplánovaných sestav.
@@ -298,6 +298,26 @@ function syncTodayCard(home) {
       }
     } catch {}
   }
+  // RepApex 3.5.8: po dnešním uloženém tréninku karta netvrdí „Zatím žádný plán“ ani
+  // „Dnes není naplánovaný trénink“ — ukáže, že je hotovo, a co přijde příště.
+  const todayWorkouts = (S.workouts || []).filter((w) => w && w.d === todayIso);
+  if (todayWorkouts.length && (model.kind === 'empty-today' || model.kind === 'empty-plan')) {
+    let next = '';
+    try {
+      const picker = pickerModelNow();
+      const rec = picker && picker.current && picker.current.recommendation;
+      if (rec) {
+        const nx = window.RepApexPlanDays?.nextTrainingDate?.(S, new Date(), false);
+        next = 'Příště: ' + rec.title + (nx ? ' · ' + window.RepApexPlanDays.dayLabel(nx) : '') + '.';
+      }
+    } catch {}
+    const last = todayWorkouts[todayWorkouts.length - 1];
+    model = {
+      kind: 'done-today', eyebrow: 'Co dnes?', title: 'Dnes máš odcvičeno',
+      sub: (last.name ? last.name + ' je uložený. ' : 'Trénink je uložený. ') + (next || 'Odpočinek je součást progrese.'),
+      meta: '', action: 'Zobrazit dnešní trénink',
+    };
+  }
   const scheduledByIso = {};
   if (canSchedule) {
     const base = new Date(todayIso + 'T12:00:00');
@@ -354,7 +374,7 @@ function syncTodayCard(home) {
     return when + (d.iso < todayIso ? ' · bez tréninku.' : ' · volno.');
   };
   for (const d of week.days) {
-    const cell = el('button', undefined, 'oga-week-day' + (d.done ? ' is-done' : '') + (d.planned && !d.done ? ' is-planned' : '') + (d.today ? ' is-today' : ''));
+    const cell = el('button', undefined, 'oga-week-day' + (d.done ? ' is-done' : '') + (d.planned && !d.done ? ' is-planned' : '') + (d.today ? ' is-today' : '') + (!d.done && !d.today && d.iso < todayIso ? ' is-past' : ''));
     cell.type = 'button';
     cell.setAttribute('aria-label', `${d.label} ${d.date}.${d.done ? ' hotovo, otevřít trénink' : d.planned ? ' naplánováno' : ''}${d.today ? ' (dnes)' : ''}`);
     cell.append(el('span', d.label, 'oga-week-label'), el('span', d.done ? '✓' : d.planned ? '●' : String(d.date), 'oga-week-mark rx-num'));
@@ -380,6 +400,12 @@ function syncTodayCard(home) {
       return;
     }
     if (model.kind === 'plan-next') { startPlanSession(model.planId, model.sessionId); return; }
+    if (model.kind === 'done-today') {
+      const list = (state()?.workouts || []).filter((w) => w?.d === todayIso);
+      const w = list[list.length - 1];
+      if (w) { try { openWorkoutSheet(w); return; } catch {} }
+      location.hash = '/history'; return;
+    }
     // „Vybrat sestavu ručně“ / „Vybrat plán“: výběr podle aktuálního
     // plánu (primární sekce + ostatní plány); moje sestavy jsou v něm.
     openPlanPicker();
@@ -469,7 +495,7 @@ function openPlanDetail(planId){
 async function startPlanSession(planId,sessionId){
  const core=pickerCore();
  if(state().active){
-  if(pickerOverlay)pickerSay('Nejprve dokončete rozpracovaný trénink. Pak můžete vybrat další.');
+  if(pickerOverlay)pickerSay('Nejprve dokonči rozpracovaný trénink. Pak můžeš vybrat další.');
   else location.hash='/workout';
   return;
  }
@@ -486,7 +512,7 @@ async function startPlanSession(planId,sessionId){
   window.OpenGymPrograms?.applyRuntime?.();
  }catch(e){
   if(!pickerOverlay)openPlanPicker();
-  pickerSay('Trénink se nepodařilo připravit: '+(e&&e.message?e.message:e)+' Otevřete detail plánu a zkontrolujte předpis.');
+  pickerSay('Trénink se nepodařilo připravit: '+(e&&e.message?e.message:e)+' Otevři detail plánu a zkontroluj předpis.');
  }
 }
 function pickerPlanRow(plan){
@@ -503,7 +529,7 @@ function drawPlanPicker(){
  if(!pickerOverlay||!pickerBody)return;
  const model=pickerModelNow();
  pickerBody.replaceChildren();
- if(!model){pickerBody.append(el('p','Výběr tréninku se ještě načítá. Zkuste to za okamžik.','oga-picker-muted'));return;}
+ if(!model){pickerBody.append(el('p','Výběr tréninku se ještě načítá. Zkus to za okamžik.','oga-picker-muted'));return;}
  const S=state();
  if(model.current){
   const cur=model.current,rec=cur.recommendation;
@@ -531,11 +557,11 @@ function drawPlanPicker(){
    }
    sec.append(days);
   }else if(pickerPlanCache.get(cur.id)==='error'){
-   sec.append(el('p','Data aktuálního plánu se nepodařilo načíst. Otevřete ho přes detail plánu níže.','oga-picker-muted'));
+   sec.append(el('p','Data aktuálního plánu se nepodařilo načíst. Otevři ho přes detail plánu níže.','oga-picker-muted'));
   }else{
    sec.append(el('p','Načítám aktuální plán…','oga-picker-muted'));
   }
-  if(S.active)sec.append(el('p','Máte rozdělaný trénink — nový půjde spustit až po jeho dokončení.','oga-picker-muted'));
+  if(S.active)sec.append(el('p','Máš rozdělaný trénink — nový půjde spustit až po jeho dokončení.','oga-picker-muted'));
   sec.append(button('Otevřít detail plánu',()=>openPlanDetail(cur.id),'oga-picker-detail'));
   if(cur.pinned)sec.append(button('Odepnout aktuální plán',unpinCurrentPlan,'oga-picker-unpin'));
   pickerBody.append(sec);
@@ -546,7 +572,7 @@ function drawPlanPicker(){
   pickerBody.append(divider);
  }else{
   pickerBody.append(el('h3','Všechny plány','oga-picker-plan-name'),
-   el('p','Zatím nemáte aktuální plán. Vyberte si plán a jeho další trénink se příště nabídne nahoře.','oga-picker-muted'));
+   el('p','Zatím nemáš aktuální plán. Vyber si plán a jeho další trénink se příště nabídne nahoře.','oga-picker-muted'));
  }
  const mine=model.others.filter(p=>p.source==='custom');
  const builtin=model.others.filter(p=>p.source==='builtin');

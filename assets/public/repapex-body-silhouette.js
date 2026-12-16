@@ -457,13 +457,13 @@
         + '<div class="rx-sil-legend-bar rx-sil-legend-bar--recovery" aria-hidden="true"></div>'
         + '<div class="rx-sil-legend-labels"><span>Málo zregenerováno</span><span>Připraveno</span></div>'
         + '<p class="rx-sil-legend-note">Červená = sval ještě regeneruje, přirozený tón = připravený. '
-        + 'Přerušovaný obrys = bez záznamu zatížení. Klepnutím na sval nebo řádek seznamu zobrazíte detail.</p></div>';
+        + 'Přerušovaný obrys = bez záznamu zatížení. Klepnutím na sval nebo řádek seznamu zobrazíš detail.</p></div>';
     }
     return '<div class="rx-sil-legend">'
       + '<div class="rx-sil-legend-bar rx-sil-legend-bar--load" aria-hidden="true"></div>'
       + '<div class="rx-sil-legend-labels"><span>Méně</span><span>Více</span></div>'
       + '<p class="rx-sil-legend-note">Červená = pracovní série vůči nejzatíženějšímu svalu '
-      + '(plná červená), přirozený tón = bez sérií. Klepnutím na sval nebo řádek seznamu zobrazíte detail.</p></div>';
+      + '(plná červená), přirozený tón = bez sérií. Klepnutím na sval nebo řádek seznamu zobrazíš detail.</p></div>';
   }
 
   /* Celý blok postavy jako HTML řetězec. opts: {mode, entries,
@@ -487,7 +487,7 @@
       + (interactive && !compact ? listHtml(norm, uid, o.images, o) : '')
       + '</div>'
       + (interactive && !compact
-        ? '<p class="rx-sil-detail" data-rx-sil-detail-line aria-live="polite">Klepnutím na sval nebo řádek seznamu zobrazíte detail.</p>'
+        ? '<p class="rx-sil-detail" data-rx-sil-detail-line aria-live="polite">Klepnutím na sval nebo řádek seznamu zobrazíš detail.</p>'
         : '')
       + (o.legend === false || compact ? '' : legendHtml(norm.mode))
       + '</div>';
@@ -563,7 +563,7 @@
         const row = chips.find((c) => c.dataset.rxSilChip === selected);
         detailLine.textContent = selected && row
           ? row.dataset.rxSilName + ': ' + row.dataset.rxSilDetail + '.'
-          : 'Klepnutím na sval nebo řádek seznamu zobrazíte detail.';
+          : 'Klepnutím na sval nebo řádek seznamu zobrazíš detail.';
       }
       if (selected) setSide(BACK_GROUPS.has(selected) ? 'back' : 'front');
       if (typeof onSelect === 'function') {

@@ -572,7 +572,8 @@
   height: 100%;
   border-radius: inherit;
   background: var(--rx-rp);
-  transition: width 0.25s linear;
+  width: 100%; transform-origin: left center;
+  transition: transform 0.25s linear;
 }
 .rx-micro.is-done {
   border-color: color-mix(in srgb, var(--rx-ok) 55%, transparent);
@@ -1625,7 +1626,7 @@ body .setrow-side.rx-row-done > :not(.rxa-check):not(.rxa-pr-badge) { opacity: 1
 }
 .rx-dock-bar-fill {
   display: block; height: 100%; border-radius: inherit;
-  background: var(--rx-brand); transition: width 0.25s linear;
+  background: var(--rx-brand); width: 100%; transform-origin: left center; transition: transform 0.25s linear;
 }
 .rx-timer-dock.is-micro .rx-dock-bar-fill, .rx-timer-dock.is-rp .rx-dock-bar-fill { background: var(--rx-rp); }
 .rx-timer-dock.is-warn .rx-dock-bar-fill { background: var(--rx-amber); }
@@ -3052,7 +3053,7 @@ body .ogp-panel > header { padding-inline: 16px; }
 }
 
 /* RepApex 3.5.5: klepací dny v pásu „Tento týden“ */
-body button.oga-week-day { border: 0; margin: 0; min-width: 0; min-height: 44px; font: inherit; font-size: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body button.oga-week-day { border: 0; margin: 0; min-width: 0; min-height: 44px; font: inherit; font-size: 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 body button.oga-week-day:active { transform: scale(.94); }
 body button.oga-week-day:focus-visible { outline: 2px solid var(--rx-accent); outline-offset: 2px; }
 body .oga-week-hint { margin: 10px 2px 0; font-size: 13px; color: var(--rx-text); }

@@ -157,8 +157,9 @@ function syncDetail() {
 
 let reminderSig = '';
 let reminderBusy = false;
+let reminderPending = false;
 async function syncReminders() {
-  if (reminderBusy) return;
+  if (reminderBusy) { reminderPending = true; return; }
   const cap = window.Capacitor;
   if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return;
   const S = state();
@@ -207,6 +208,7 @@ async function syncReminders() {
     /* Bez pluginu (web) nebo bez oprávnění se nic neděje. */
   } finally {
     reminderBusy = false;
+    if (reminderPending) { reminderPending = false; setTimeout(syncReminders, 0); }
   }
 }
 
