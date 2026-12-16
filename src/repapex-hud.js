@@ -3586,6 +3586,39 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && keypadState) closeKeypad(true);
   });
+  // RepApex 3.5.2: rozbalení bloků (Provedení, Foto, Nastavení stroje…) spolehlivě i na
+  // dotykovém telefonu. Blok leží ve „swipe“ kartě sady, která si při klepnutí může
+  // přivlastnit ukazatel — click pak nemíří na hlavičku a nic se nestalo. Hlavičku si
+  // proto pamatujeme už při pointerdown a klik zpracujeme v capture fázi, dřív než
+  // swipe karta nebo React. Po rozbalení blok posuneme nad spodní lištu „Hotovo“.
+  let rxDownHead = null, rxDownX = 0, rxDownY = 0;
+  document.addEventListener('pointerdown', (ev) => {
+    rxDownHead = ev.target.closest?.('[data-rx-collapse]') || null;
+    rxDownX = ev.clientX; rxDownY = ev.clientY;
+  }, true);
+  document.addEventListener('click', (ev) => {
+    let head = ev.target.closest?.('[data-rx-collapse]') || null;
+    if (!head && rxDownHead && rxDownHead.isConnected
+      && Math.hypot(ev.clientX - rxDownX, ev.clientY - rxDownY) < 14) head = rxDownHead;
+    rxDownHead = null;
+    if (!head || !head.closest('#repapex-inline-coach, #repapex-core-layer')) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const key = head.dataset.rxCollapse;
+    if (!handleCollapseToggle(key)) return;
+    setTimeout(() => {
+      const block = document.querySelector('#repapex-inline-coach [data-rx-block="' + key + '"], #repapex-core-layer [data-rx-block="' + key + '"]');
+      if (!block || block.classList.contains('is-collapsed')) return;
+      const bar = document.getElementById('rx-thumbbar');
+      const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : window.innerHeight;
+      const r = block.getBoundingClientRect();
+      const overflow = r.bottom - (barTop - 12);
+      if (overflow > 0) {
+        const by = Math.min(overflow, Math.max(0, r.top - 72));
+        if (by > 0) window.scrollBy({ top: by, behavior: 'smooth' });
+      }
+    }, 60);
+  }, true);
   document.addEventListener('click', (ev) => {
     if (!ev.target.closest('#rx-thumbbar')) cancelChoreo();
     const rirToggle = ev.target.closest('.rx-set-ctx button[data-rx-rir-toggle]');

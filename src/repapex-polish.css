@@ -544,3 +544,30 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .rx-lock-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
 .rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--acc,#c8f03c);color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
 .rx-rem-note{margin:6px 16px 10px;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
+
+/* ===== RepApex 3.5.2 – přehlednější a hustší řádky sérií =====
+   - Rozcvička: oranžový podklad a proužek, „Z“ místo čísla, tlumené hodnoty a bez řádku
+     Minule/Cíl/RIR (u rozcvičky se nevyhodnocuje).
+   - Štítky „Rozcvička“ a „Pracovní série“ přímo nad první sérií skupiny.
+   - Pracovní série: Minule/Cíl/RIR v jedné nízké lince. */
+.workout-swipe-card .swfront > .setrow.rx-set-table-row{position:relative;min-height:40px;padding-top:2px !important;padding-bottom:2px !important}
+.workout-swipe-card .swfront > .rx-set-ctx{padding:0 10px 4px 44px !important;margin:0 0 4px !important;gap:2px 10px}
+.workout-swipe-card .swfront > .rx-set-ctx .rx-ctx-rir-label,.workout-swipe-card .swfront > .rx-set-ctx .rx-ctx-rir-static{min-height:28px !important;height:28px !important;line-height:26px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box}
+.workout-swipe-card .swfront > .setrow.rx-work-start{border-top:0 !important;margin-top:24px !important}
+/* rozcvička */
+.workout-swipe-card .swfront > .setrow.rx-row-warmup{background:color-mix(in srgb,#ff9f0a 10%,transparent) !important;box-shadow:inset 3px 0 0 #ff9f0a !important;border-radius:10px !important;margin-bottom:4px}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup .stp{background:transparent !important}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup .stp .num{color:var(--label-2,#a1a1aa) !important;font-weight:500 !important}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n{font-size:0 !important;background:color-mix(in srgb,#ff9f0a 24%,transparent) !important;color:#ffb340 !important}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n > *{display:none !important}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n::after{content:"Z";font-size:12px;font-weight:800}
+.workout-swipe-card .swfront > .rx-set-ctx.is-warmup{display:none !important}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup.rx-row-done .stp .num{opacity:.7}
+/* štítky skupin */
+.workout-swipe-card .swfront > .setrow.rx-work-start::before,
+.workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{
+  position:absolute;left:4px;top:-19px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.workout-swipe-card .swfront > .setrow.rx-work-start::before{content:"Pracovní série";color:var(--label-2,#a1a1aa)}
+.workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup{margin-top:30px}
+.workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{content:"Rozcvička";color:#ffb340}
+.workout-swipe-card .swrow:has(> .swfront > .setrow:is(.rx-work-start,.rx-row-warmup)){overflow:visible}
