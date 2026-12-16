@@ -1,5 +1,5 @@
-﻿version: 3.0.3
-apkFileName: RepApex-v2.4.0.apk
+version: 3.0.3
+apkFileName: RepApex-v2-v3.5.5.apk
 usesFramework:
   ids:
   - 1
@@ -7,11 +7,11 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 36
 versionInfo:
-  versionCode: 99
-  versionName: 3.5.4
+  versionCode: 100
+  versionName: 3.5.5
 resourcesInfo:
   packageId: 127
-  packageName: ch.duartesantos.opengym
+  packageName: cz.repapex.v2
 doNotCompress:
 - arsc
 - png

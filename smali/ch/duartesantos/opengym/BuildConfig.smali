@@ -4,7 +4,7 @@
 
 
 # static fields
-.field public static final APPLICATION_ID:Ljava/lang/String; = "ch.duartesantos.opengym"
+.field public static final APPLICATION_ID:Ljava/lang/String; = "cz.repapex.v2"
 
 .field public static final BACKGROUND_LOCATION:Z = true
 
