@@ -80,58 +80,61 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
  * Pořadí v kartě cviku: název → partie → plán → doporučení + řada nástrojů → minule → SÉRIE
  * → upozornění kouče → zbytek. Nástroje (stroj, provedení, připravenost, foto, kloub)
  * jsou sbalené jako malá tlačítka; rozbalený blok zabere celý řádek. */
-.workout-swipe-card { display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 6px; }
-.workout-swipe-card > * { flex: 1 1 100%; min-width: 0; order: 20; }
-.workout-swipe-card > .exhd { order: 1; }
-.workout-swipe-card > .row:not(.exhd) { order: 2; }
-.workout-swipe-card > .planline { order: 3; }
-.workout-swipe-card > #repapex-inline-coach { order: 4; }
-.workout-swipe-card > .repapex-pain,
-.workout-swipe-card > #rx-m-photo { order: 5; }
-.workout-swipe-card > .refline { order: 6; }
-.workout-swipe-card > .card { order: 7; }
-.workout-swipe-card > .rc-hint { order: 8; margin-top: 8px; }
+:is(.workout-swipe-card, .ss-ex) { display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 6px; }
+:is(.workout-swipe-card, .ss-ex) > * { flex: 1 1 100%; min-width: 0; order: 20; }
+:is(.workout-swipe-card, .ss-ex) > .exhd { order: 1; }
+:is(.workout-swipe-card, .ss-ex) > .row:not(.exhd) { order: 2; }
+:is(.workout-swipe-card, .ss-ex) > .planline { order: 3; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach { order: 4; }
+:is(.workout-swipe-card, .ss-ex) > .repapex-pain,
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo { order: 5; }
+:is(.workout-swipe-card, .ss-ex) > .refline { order: 6; }
+:is(.workout-swipe-card, .ss-ex) > .card { order: 7; }
+:is(.workout-swipe-card, .ss-ex) > .rc-hint { order: 8; margin-top: 8px; }
 
 /* Panel kouče se „rozpustí“ do karty, takže doporučení, nástroje, foto i kloub
  * jsou sourozenci a sbalené nástroje se vejdou do jedné řady pilulek. */
 #repapex-inline-coach { display: contents !important; }
-.workout-swipe-card > #repapex-inline-coach > * { order: 4; flex: 1 1 100%; min-width: 0; margin: 0 0 6px !important; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > * { order: 4; flex: 1 1 100%; min-width: 0; margin: 0 0 6px !important; }
 #repapex-inline-coach > .rx-pause-slot:empty { display: none; }
-.workout-swipe-card > #repapex-inline-coach > .rx-pause-slot { order: 4; }
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block),
-.workout-swipe-card > #rx-m-photo.is-collapsed,
-.workout-swipe-card > .repapex-pain { order: 5; flex: 0 0 auto; max-width: 100%; margin: 0 0 6px !important; }
-.workout-swipe-card > #repapex-inline-coach > .is-expanded:not(.rx-coach-block),
-.workout-swipe-card > #rx-m-photo:not(.is-collapsed) { order: 6; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-pause-slot { order: 4; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block),
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed,
+:is(.workout-swipe-card, .ss-ex) > .repapex-pain { order: 5; flex: 0 0 auto; max-width: 100%; margin: 0 0 6px !important; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-expanded:not(.rx-coach-block),
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo:not(.is-collapsed) { order: 6; }
 
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block),
-.workout-swipe-card > #rx-m-photo.is-collapsed {
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block),
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed {
   background: var(--surface-2, #232326) !important; border: 0 !important; border-radius: 999px !important;
   padding: 0 !important; box-shadow: none !important; min-height: 0 !important;
 }
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block) > .rx-collapse-head,
-.workout-swipe-card > #repapex-inline-coach > .rx-guide.is-collapsed > summary,
-.workout-swipe-card > #rx-m-photo.is-collapsed > .rx-m-photo-head,
-.workout-swipe-card > .repapex-pain .rx-tool-pill {
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block) > .rx-collapse-head,
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary,
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed > .rx-m-photo-head,
+:is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill {
   min-height: 38px !important; height: 38px; padding: 0 12px !important; display: inline-flex !important; align-items: center; gap: 4px;
   font-size: 13px !important; font-weight: 500; white-space: nowrap; background: transparent !important; border: 0 !important;
   color: var(--text, #f2f2f2) !important; text-decoration: none !important; max-width: 220px; overflow: hidden;
 }
-.workout-swipe-card > .repapex-pain .rx-tool-pill { background: var(--surface-2, #232326) !important; border-radius: 999px; }
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed .rx-collapse-label { overflow: hidden; text-overflow: ellipsis; }
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed .rx-chip { background: transparent !important; padding: 0 !important; font-size: 13px !important; }
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed .rx-collapse-arrow,
-.workout-swipe-card > #repapex-inline-coach > .is-collapsed .rx-collapse-icon,
-.workout-swipe-card > #rx-m-photo.is-collapsed .rx-m-collapse-arrow { display: none !important; }
-.workout-swipe-card > #repapex-inline-coach > .rx-setup-block.is-collapsed .rx-collapse-label::before { content: '🔧 '; }
-.workout-swipe-card > #repapex-inline-coach > .rx-guide.is-collapsed > summary { list-style: none; }
-.workout-swipe-card > #repapex-inline-coach > .rx-guide.is-collapsed > summary::-webkit-details-marker { display: none; }
-.workout-swipe-card > #repapex-inline-coach > .rx-guide.is-collapsed > summary::before { content: 'ℹ️'; }
-.workout-swipe-card > #rx-m-photo.is-collapsed .rx-m-photo-status { display: none; }
-.workout-swipe-card > #rx-m-photo.is-collapsed strong { font-size: 0; }
-.workout-swipe-card > #rx-m-photo.is-collapsed strong::before { content: '📷 Foto'; font-size: 13px; font-weight: 500; }
-.workout-swipe-card > .repapex-pain { margin: 0 0 6px !important; }
-.workout-swipe-card > .refline { margin-top: 2px; }
+:is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill { background: var(--surface-2, #232326) !important; border-radius: 999px; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-label { overflow: hidden; text-overflow: ellipsis; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-chip { background: transparent !important; padding: 0 !important; font-size: 13px !important; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-arrow,
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-icon,
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed .rx-m-collapse-arrow { display: none !important; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-setup-block.is-collapsed .rx-collapse-label::before { content: '🔧 '; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary { list-style: none; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary::-webkit-details-marker { display: none; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary::before { content: 'ℹ️'; }
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed .rx-m-photo-status { display: none; }
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed strong { font-size: 0; }
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed strong::before { content: '📷 Foto'; font-size: 13px; font-weight: 500; }
+:is(.workout-swipe-card, .ss-ex) > .repapex-pain { margin: 0 0 6px !important; }
+:is(.workout-swipe-card, .ss-ex) > .refline { margin-top: 2px; }
+
+.ss-ex > .ss-amp { order: 0; }
+.workout-swipe-card > .ss-card { order: 7; }
 
 /* Dotazník „Bolí ještě svaly z minula?“ – jednou na začátku jako okno, ne uprostřed karty */
 #repapex-checkin {
@@ -155,3 +158,17 @@ body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
 
 /* 3.6.0: co obsahuje záloha */
 .rx-backup-note { margin: 2px 4px 10px; font-size: 13px; line-height: 1.45; color: var(--text-2, #9a9aa0); }
+
+/* ---------- 3.7.0: rozcvička z pracovní váhy, kotouče, rekord u série ---------- */
+.rx-set-ctx .rx-ctx-ramp { flex-basis: 100%; display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--text-2, #9a9aa0); }
+.rx-set-ctx .rx-ctx-ramp.is-pr { color: var(--lime, #c8ff3c); font-weight: 600; }
+.rx-pr-toast {
+  position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 10050;
+  transform: translate(-50%, -140%); transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s; opacity: 0;
+  max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: var(--lime, #c8ff3c); color: #161a05;
+  font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+.rx-pr-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rx-pr-toast { transition: opacity .2s; transform: translate(-50%, 0); } }
+.rx-warm-hint { margin: -2px 6px 6px 40px; font-size: 12px; line-height: 1.35; color: var(--text-2, #9a9aa0); }
+.rx-set-ctx .rx-ctx-ramp.is-pr { font-size: 13px; }

@@ -2697,6 +2697,8 @@ function thumbPrefill(ctx, idx, rec) {
   const r = parseNum(set.r) || targetRepsOf(set, entry);
   let w = parseNum(set.w) > 0 ? parseNum(set.w) : null;
   if (!w && !warm && rec && rec.setIndex === idx && Number(rec.w) > 0) w = Number(rec.w);
+  // 3.7.0: rozcvička z pracovní váhy (rampa), před kopírováním z minula.
+  if (!w && warm) { try { w = window.RepApexRamp?.warmupKg?.(ctx.S || getStoreState(), entry, idx) || null; } catch {} }
   if (!w) {
     for (let i = idx - 1; i >= 0; i--) {
       const s = entry.sets[i];

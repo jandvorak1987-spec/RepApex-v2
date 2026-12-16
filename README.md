@@ -1,4 +1,4 @@
-# RepApex v3.6.0
+# RepApex v3.7.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,13 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.7.0 – rozcvička z pracovní váhy, kotouče a rekord hned u série
+
+- **Rozcvička z pracovní váhy.** Rozcvičkové série bez váhy dostanou návrh podle pracovní váhy cviku (rampa: 1 série 60 %, 2 série 50/75 %, 3 série 40/60/80 %, 4 série 40/55/70/85 %). Pod sérií je např. „Návrh 60 kg · 60 % z pracovních 100 kg · 20 na stranu“ a tlačítko Hotovo v liště palce návrh rovnou zapíše. Zaokrouhlení podle vybavení: velká činka po 2,5 kg (min. osa 20 kg), jednoručky po 2 kg, kladka a stroje po 2,5 kg. Pracovní váha je z vyplněné pracovní série, jinak z minulého tréninku cviku; když ji ještě neznáme, nic se nenavrhuje.
+- **Kotouče u rozcvičky.** U velké činky je u rozcvičky rozpis kotoučů na stranu (osa 20 kg); pracovní série je mají v řádku aplikace jako dosud.
+- **Rekord hned u série.** Když hotová pracovní série překoná historii cviku (vyšší váha, jinak vyšší odhad 1RM – stejné pravidlo jako souhrn po tréninku), nahoře vyjede „🏆 Nový rekord · cvik váha × opakování“ s krátkou vibrací. Po znovunačtení se neopakuje.
+- **Supersérie** mají stejné kompaktní rozložení jako běžný cvik (doporučení, řada nástrojů, hned série).
 
 ## Verze 3.6.0 – rychlejší zápis, krátké názvy, další trénink plánu, úplná záloha
 
