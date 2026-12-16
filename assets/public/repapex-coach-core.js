@@ -92,7 +92,8 @@
       if (!p) return;
       let reps = p.reps, rpReps = 0;
       sets.forEach((m, mi) => {
-        if (!m || !m.rpMini) return;
+        // 3.8.0: drop set (nižší váha) se k hlavní sérii nepřičítá.
+        if (!m || !m.rpMini || m.dropMini) return;
         const parent = Number.isInteger(m.rpOf) && sets[m.rpOf] && !sets[m.rpOf].rpMini ? m.rpOf : null;
         const attach = parent !== null ? parent : (() => {
           for (let j = mi - 1; j >= 0; j--) if (sets[j] && !sets[j].rpMini && !isWarmup(sets[j])) return j;

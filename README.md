@@ -1,4 +1,4 @@
-# RepApex v3.7.0
+# RepApex v3.8.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,12 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.8.0 – drop sety jako skupina a kalibrace váhy z 1RM
+
+- **Drop sety se zapisují.** Když má cvik v plánu drop set, poslední pracovní série dostane podřádky D1, D2… Váha každého je o zadané procento nižší (výchozí −20 %, zaokrouhleno po 2,5 kg) a přepočítá se, když změníš hlavní sérii; ručně přepsaná váha zůstane. Mezi drop sety je jen 5 s na přehození váhy („Uber váhu · drop 2“), plná pauza až po posledním. Opakování drop setů se nepřičítají k hlavní sérii, takže neovlivní progresi.
+- **Kalibrace nového cviku.** U cviku bez historie radí první série „začni lehčí váhou“. Po ní se z odhadu 1RM (Epley) spočítá váha pro další sérii na cílová opakování a rezervu RIR, např. „z 20 kg × 15 (1RM ≈ 30 kg) → 22 kg na 8–11“. Prázdnou sérii předvyplní lišta palce; když už je tam jiná váha (třeba back-off z plánu), objeví se tlačítko „Použít 22 kg“.
+- Supersérie už aplikace umí sama: spárované cviky A/B se cvičí hned po sobě a pauza je až na konci kola.
 
 ## Verze 3.7.0 – rozcvička z pracovní váhy, kotouče a rekord hned u série
 

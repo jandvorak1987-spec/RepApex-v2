@@ -115,7 +115,7 @@ function dropsetOf(ex,rows){
  const text=techText(ex,(rows||[]).at(-1));
  if(!structured&&!/drop[- ]?set|dropset|shazovan/.test(text))return null;
  let count=numOrNull(structured?.count);
- if(count===null){const m=text.match(/(\d+)\s*[×x]\s*(?:drop|shazovan)|(?:drop|shazovan)\w*\s*[×x]?\s*(\d+)/);count=m?Number(m[1]||m[2]):1;}
+ if(count===null){const m=text.match(/(\d+)\s*[×x]\s*(?:drop|shazovan)|(?:drop|shazovan)\w*\s*[×x]?\s*(\d+)/);count=m?Number(m[1]||m[2]):/(triple|troj)\w*\s*(drop|shazovan)/.test(text)?3:/(double|dvoj)\w*\s*(drop|shazovan)/.test(text)?2:1;}
  count=Math.max(1,Math.min(6,Math.round(count)));
  let pct=numOrNull(structured?.pct??structured?.percent);
  if(pct===null){const m=text.match(/(?:drop|shazovan)[^0-9%]{0,24}(\d+)\s*%/);pct=m?Number(m[1]):20;}
@@ -498,6 +498,29 @@ if(rp){
    const miniRest=restSecForSet({kind:'rp-mini',microRestSec:rp.microRestSec,fullRestSec:fullRest,isLastMini:k===rp.blocks.length-1});
    const mini={w:main.w>0?main.w:'',r:'',done:false,rpMini:true,rpOf:mainIdx,rpIndex:k+1,pdfRole:'restpause',pdfRow:main.pdfRow,targetReps:block.r,pdfRepsMin:block.r,pdfRepsMax:block.r,...miniRest!==null?{restSec:miniRest}:{},pdfRestSec:miniRest??rp.microRestSec};
    if(main.sides){mini.sides={};for(const side of['L','R'])mini.sides[side]={w:main.sides[side]?.w>0?main.sides[side].w:'',r:'',done:false};}
+   return mini;
+  });
+  built.splice(mainIdx+1,0,...minis);
+ }
+}
+// RepApex 3.8.0: drop set jako podřádky poslední pracovní série (stejná cesta jako RP
+// mini-řádky: rpMini → mimo progresi a objem hlavní série; navíc dropMini pro popisky).
+// Mezi drop sety se neodpočívá (5 s na přehození váhy), plná pauza až po posledním.
+else if(!cluster){
+ const drop=p.dropSet||dropsetOf(exLike,p.rows);
+ const mainIdx=drop?built.map((b,i)=>b.pdfRow===lastWorkIdx&&!b.warmup?i:-1).find(i=>i>=0):-1;
+ if(drop&&mainIdx>=0){
+  const main=built[mainIdx];
+  const full=numOrNull(main.restSec)??numOrNull(main.pdfRestSec)??fullRest;
+  main.restSec=5;main.dropSetMain=true;
+  const f=1-drop.pct/100;
+  const minis=Array.from({length:drop.count},(_,k)=>{
+   const isLast=k===drop.count-1;
+   const st=unit==='lb'?5:2.5,w=numOrNull(main.w)>0?Math.max(st,Math.round(main.w*Math.pow(f,k+1)/st)*st):'';
+   const rest=isLast?(full??90):5;
+   const mini={w:w>0?w:'',r:'',done:false,rpMini:true,dropMini:true,rpOf:mainIdx,rpIndex:k+1,dropIndex:k+1,dropPct:drop.pct,pdfRole:'dropset',pdfRow:main.pdfRow,pdfRepsMin:null,pdfRepsMax:null,pdfOpenEnded:true,restSec:rest,pdfRestSec:rest};
+   if(w>0)mini._dropSyncedW=w;
+   if(main.sides){mini.sides={};for(const side of['L','R'])mini.sides[side]={w:mini.w,r:'',done:false};}
    return mini;
   });
   built.splice(mainIdx+1,0,...minis);

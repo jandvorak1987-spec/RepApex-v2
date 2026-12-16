@@ -941,6 +941,8 @@ function syncBackoffWeights(forceRecalc=false){
    if(core.setDone(mini))continue;
    const parent=parents.find(pp=>(e.sets||[]).indexOf(pp)===mini.rpOf)||parents[parents.length-1];
    const pw=parent?.sides?(parent.sides.L?.w||parent.sides.R?.w||0):(Number(parent?.w)||0);
+   // RepApex 3.8.0: drop set má vlastní sníženou váhu (dopočítává src/repapex-ramp.js).
+   if(mini.dropMini)continue;
    if(pw>0&&mini.w!==pw)writes.push({ei,si:(e.sets||[]).indexOf(mini),w:pw,mini:true});
   }
  }

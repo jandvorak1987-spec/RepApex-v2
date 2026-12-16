@@ -171,4 +171,7 @@ body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
 .rx-pr-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .rx-pr-toast { transition: opacity .2s; transform: translate(-50%, 0); } }
 .rx-warm-hint { margin: -2px 6px 6px 40px; font-size: 12px; line-height: 1.35; color: var(--text-2, #9a9aa0); }
+/* 3.8.0: kalibrace nového cviku */
+.rx-calib-hint { color: var(--accent, #c8f560); }
+.rx-calib-use { margin-left: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600; }
 .rx-set-ctx .rx-ctx-ramp.is-pr { font-size: 13px; }

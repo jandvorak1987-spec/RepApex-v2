@@ -193,12 +193,21 @@ function restKindForSet(set, sets) {
     const siblings = (sets || []).filter((s) => s && s.rpMini && s.rpOf === set.rpOf);
     const maxIdx = siblings.length ? Math.max(...siblings.map((s) => s.rpIndex || 0)) : (set.rpIndex || 1);
     const isLast = (set.rpIndex || 1) >= maxIdx;
+    if (set.dropMini) {
+      return isLast
+        ? { kind: 'full', afterRp: true, sec, label: 'Pauza po drop setu' }
+        : { kind: 'micro', afterRp: true, sec, label: `Uber váhu · drop ${(set.dropIndex || set.rpIndex || 1) + 1}` };
+    }
     return isLast
       ? { kind: 'full', afterRp: true, sec, label: 'Pauza po rest-pause' }
       : { kind: 'micro', afterRp: true, sec, label: `Mikro-pauza RP${set.rpIndex || 1}` };
   }
   const hasRp = set.intensifier?.type === 'restpause' || Number(set.restPauseCount) > 0
     || (Array.isArray(set.bursts) && set.bursts.length > 0);
+  // 3.8.0: hlavní série drop setu – hned uber váhu.
+  if (set.dropSetMain && !isWarmupSet(set) && (sets || []).some((s) => s && s.dropMini)) {
+    return { kind: 'micro', afterRp: true, sec: sec ?? 5, label: 'Uber váhu · drop 1' };
+  }
   if (hasRp && !isWarmupSet(set)) {
     return { kind: 'micro', afterRp: true, sec: sec ?? parseNum(set.intensifier?.restSec) ?? 15, label: 'Mikro-pauza RP1' };
   }
@@ -593,6 +602,17 @@ function setTableRows(sets, ctxRows, opts) {
         // Stejný sloupec RIR jako pracovní řádky (jen statická pilulka:
         // u zahřátí se RIR nevolí), ať se sloupce neposouvají.
         rirSlot: 'RIR –', ...st,
+      };
+    }
+    if (st.rp && set.dropMini) {
+      // 3.8.0: drop set – podřádek poslední série, do selhání se sníženou vahou.
+      const rest = parseNum(set.restSec) ?? 5;
+      const pct = parseNum(set.dropPct);
+      return {
+        setIndex: idx, type: 'rest-pause', glyph: '▼', label: `DROP ${set.dropIndex || st.rpIndex}`,
+        targetText: `Do selhání${pct ? ' · −' + pct + ' %' : ''} · ${rest <= 10 ? 'hned bez pauzy' : 'pak pauza ' + rest + ' s'}`,
+        lastText: lastTxtOf(idx), rir: null, targetRir: null, hasRir: false,
+        rirSlot: 'RIR 0', microSec, restSec: rest, ...st,
       };
     }
     if (st.rp) {
@@ -1384,7 +1404,7 @@ function schemeChips(ctx, models) {
     const parents = (models || []).filter((m) => !isWarmupSet(m.set) && !m.set.rpMini);
     if (parents.length) chips.push({ cls: 'is-straight', txt: `${parents.length}× pracovní` });
     const minis = (models || []).filter((m) => m.set.rpMini);
-    minis.forEach((m, k) => chips.push({ cls: 'is-rp', txt: `RP${k + 1} ${m.set.targetReps ?? ''} · ${m.set.restSec ?? 15} s`.trim() }));
+    minis.forEach((m, k) => chips.push({ cls: 'is-rp', txt: m.set.dropMini ? `Drop ${m.set.dropIndex || k + 1} −${m.set.dropPct || 20} %` : `RP${k + 1} ${m.set.targetReps ?? ''} · ${m.set.restSec ?? 15} s`.trim() }));
   }
   return chips;
 }
@@ -2697,8 +2717,16 @@ function thumbPrefill(ctx, idx, rec) {
   const r = parseNum(set.r) || targetRepsOf(set, entry);
   let w = parseNum(set.w) > 0 ? parseNum(set.w) : null;
   if (!w && !warm && rec && rec.setIndex === idx && Number(rec.w) > 0) w = Number(rec.w);
+  // 3.8.0: drop set = váha předchozí série × (1 − %), zaokrouhleno po 2,5.
+  if (!w && set.dropMini) {
+    const prev = parseNum(entry.sets[idx - 1]?.w) > 0 ? parseNum(entry.sets[idx - 1].w) : (idx > 0 ? thumbPrefill(ctx, idx - 1, rec).w : null);
+    const f = 1 - (parseNum(set.dropPct) || 20) / 100;
+    if (prev > 0) w = Math.max(2.5, Math.round(prev * f / 2.5) * 2.5);
+  }
   // 3.7.0: rozcvička z pracovní váhy (rampa), před kopírováním z minula.
   if (!w && warm) { try { w = window.RepApexRamp?.warmupKg?.(ctx.S || getStoreState(), entry, idx) || null; } catch {} }
+  // 3.8.0: kalibrace nového cviku z odhadu 1RM předchozí hotové série.
+  if (!w && !warm && !set.rpMini) { try { w = window.RepApexRamp?.calibKg?.(ctx.S || getStoreState(), entry, idx) || null; } catch {} }
   if (!w) {
     for (let i = idx - 1; i >= 0; i--) {
       const s = entry.sets[i];
@@ -2726,6 +2754,7 @@ function thumbSetLabel(entry, idx) {
   const sets = entry?.sets || [];
   const set = sets[idx];
   if (!set) return 'Série';
+  if (set.dropMini) return 'Drop set ' + (set.dropIndex || set.rpIndex || 1);
   if (set.rpMini) return 'Rest-pause ' + (set.rpIndex || 1);
   const warm = isWarmupSet(set);
   const group = sets.filter((s) => s && !s.rpMini && isWarmupSet(s) === warm);
@@ -3410,7 +3439,7 @@ function renderCoreDock() {
       const hasRpMinis = sets.some((x) => x && x.rpMini && rpParentIndex(sets, sets.indexOf(x)) === m.setIndex);
       c.classList.toggle('rx-rp-parent', hasRpMinis);
       if (m.set.rpMini) {
-        c.dataset.rpLabel = 'RP' + (m.set.rpIndex || 1);
+        c.dataset.rpLabel = m.set.dropMini ? 'D' + (m.set.dropIndex || m.set.rpIndex || 1) : 'RP' + (m.set.rpIndex || 1);
         if (!wasRp) {
           c.style.setProperty('--rxa-i', String((m.set.rpIndex || 1) - 1));
           c.classList.add('rxa-rp-in');
