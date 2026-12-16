@@ -2179,9 +2179,10 @@ function setupRowHtml(ctx) {
   const note = machineSetupNoteOf(ctx.S, ctx.entry.id);
   const key = entryKeyOf(ctx.S.active, ctx.entry);
   const collapsed = isBlockCollapsed(ctx.S, 'setup');
+  // 3.6.0: sbalené je to malé tlačítko v řadě nástrojů cviku.
   const labelHtml = note
-    ? `Nastavení stroje: <strong>${escHtml(note)}</strong>`
-    : 'Nastavení stroje není uložené';
+    ? `Stroj: <strong>${escHtml(note)}</strong>`
+    : 'Stroj';
   let body;
   if (setupEditState.editing && setupEditState.entryKey === key) {
     body = `<div class="rx-setup is-editing">
@@ -2784,7 +2785,7 @@ function renderThumbBar(rec, ctx) {
   const pre = thumbPrefill(ctx, model.setIndex, rec);
   const label = resting
     ? `${microState.label} · ${fmtClock(microLeft())}`
-    : `${thumbSetLabel(ctx.entry, model.setIndex)}: ${pre.w ? `${pre.w} ${ctx.unit}` : '— ' + ctx.unit} × ${pre.r ?? '—'}`;
+    : `${thumbSetLabel(ctx.entry, model.setIndex)}: ${pre.w ? `${String(pre.w).replace('.', ',')} ${ctx.unit}` : '— ' + ctx.unit} × ${pre.r ?? '—'}`;
   bar.classList.toggle('is-warmup', isWarmupSet(ctx.entry.sets[model.setIndex]));
   const sig = [model.mode, model.setIndex, model.leftHand, label].join('|');
   if (bar.dataset.sig === sig) return;

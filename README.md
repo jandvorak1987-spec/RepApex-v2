@@ -1,4 +1,4 @@
-# RepApex v3.5.10
+# RepApex v3.6.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,16 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.6.0 – rychlejší zápis, krátké názvy, další trénink plánu, úplná záloha
+
+- **Trénink: série nahoře.** Pod názvem cviku je hned doporučení s tlačítkem Použít, pod ním jedna řada malých tlačítek (🔧 Stroj, ℹ️ Provedení, 📷 Foto, 🦴 Kloub) a hned potom série. První série je na telefonu zhruba o 460 px výš než dřív. Rozbalený nástroj se otevře na celou šířku pod řadou.
+- **Dotaz „Bolí ještě svaly z minula?“** se ukáže jen jednou na začátku tréninku jako samostatné okno, ne uprostřed karty cviku.
+- **Krátké názvy tréninků** v historii, na Domově, ve Spustit a v detailu: „Den 2 · Záda a zadní delty“, nad tím drobně „Blood and Guts · T1“. Plný název zůstává uložený a je v nápovědě.
+- **Spustit: karta „Další v plánu“** nahoře (např. „Den 3 · Prsa, biceps, břicho · 6 cviků · naplánováno na pátek“) s tlačítkem Začít trénink. Podtitul obrazovky říká podle plánu, jestli dnes trénuješ, máš volno nebo už máš odcvičeno.
+- **Spodní lišta:** na Historii svítí Tréninky (dřív Statistiky).
+- **Úplná záloha:** nastavení RepApexu mimo hlavní stav (profil výživy, paměť bolesti kloubů, původní cviky před výměnou, režimy…) se zrcadlí do stavu aplikace, takže je obsahuje ruční export i automatická záloha. Po importu zálohy se obnoví a aplikace se jednou sama znovu načte. V Nastavení → Data a zálohy je vidět, co záloha obsahuje.
+- **Opravy:** „Zahodit trénink“ bez zapsaných sérií dokončí i druhé potvrzení a neptá se dvakrát; váhy v liště palce s desetinnou čárkou (2,5 kg); tlačítko kloubu, upozornění na regeneraci a foto stroje se už nepřetahují o místo v kartě (dřív se karta neustále překreslovala a tlačítko kloubu nereagovalo).
 
 ## Verze 3.5.10 – aktuální plán označený v katalogu
 

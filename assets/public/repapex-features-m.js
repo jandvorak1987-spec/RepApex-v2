@@ -549,6 +549,9 @@ function renderPhotoStrip() {
   const cur = Number.isInteger(active.cur) ? active.cur : 0;
   const entry = active.entries[cur] || active.entries[0];
   if (!entry) { if (strip) strip.remove(); photoSig = null; return; }
+  // 3.6.0: panel kouče se může přesunout (nejdřív u sérií, pak pod plán) —
+  // foto drž vždy hned za ním, ať nezůstane uvnitř řádku série.
+  if (strip && strip.previousElementSibling !== panel) panel.after(strip);
 
   /* Fotka se mohla ztratit přepisem poznámky jinou vrstvou —
    * vrátit ze zrcadla (jednorázový commit, pak už nic nemění). */

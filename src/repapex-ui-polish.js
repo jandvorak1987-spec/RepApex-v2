@@ -53,6 +53,33 @@ function syncHome() {
   btn.hidden = n === 0;
 }
 
+/* ---------- Krátké názvy tréninků (3.6.0) ----------
+ * „Blood and Guts · 4týdenní blok (Natural 40+) · Týden 1 · Kalibrace vah · Den 2 · Záda…“
+ *   → název „Den 2 · Záda…“, podtitul „Blood and Guts · T1“. Uložený název se nemění. */
+function shortName(full) {
+  const parts = String(full || '').split('·').map((x) => x.trim()).filter(Boolean);
+  const di = parts.findIndex((p) => /^Den\s+\d/i.test(p));
+  if (di <= 0) return null;
+  const wk = parts.slice(0, di).map((p) => p.match(/^Týden\s+(\d+)/i)).find(Boolean);
+  return { title: parts.slice(di).join(' · '), sub: parts[0] + (wk ? ' · T' + wk[1] : ''), full: String(full) };
+}
+window.RepApexShortName = shortName;
+
+function syncNames() {
+  for (const tt of document.querySelectorAll('#root .item .tt, #root .rx-short-name, .oga-today-title, .sheet > h3')) {
+    const cur = tt.textContent.trim();
+    if (tt.dataset.rxShort === cur) continue;
+    const sn = shortName(cur);
+    if (!sn) continue;
+    tt.textContent = sn.title;
+    tt.dataset.rxShort = sn.title;
+    tt.title = sn.full;
+    let sub = tt.previousElementSibling?.classList.contains('rx-tt-prog') ? tt.previousElementSibling : null;
+    if (!sub) { sub = el(tt.tagName === 'STRONG' ? 'span' : 'div', '', 'rx-tt-prog'); tt.before(sub); }
+    if (sub.textContent !== sn.sub) sub.textContent = sn.sub;
+  }
+}
+
 /* ---------- Trénink ---------- */
 function syncWorkout() {
   if (!hash().includes('workout')) return;
@@ -70,6 +97,55 @@ function syncWorkout() {
   }
   const vol = document.querySelector('.wprog-row .wvol');
   if (vol && /^\d[\d\s,.]* kg$/.test(vol.textContent.trim())) vol.textContent = 'Objem ' + vol.textContent.trim();
+}
+
+/* ---------- Spustit: karta „Další v plánu“ (3.6.0) ---------- */
+const DAYS_FULL = ['Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota', 'Neděle'];
+function syncStart() {
+  const old = document.querySelector('.rx-next-plan');
+  const hdr = document.querySelector('#root .page .hdr');
+  const onStart = hash().includes('workout') && !S()?.active && hdr && hdr.querySelector('h1')?.textContent.trim() === 'Spustit trénink';
+  if (!onStart) { old?.remove(); return; }
+  let n = null;
+  try { n = window.RepApexToday?.nextPlanSession?.(); } catch {}
+  if (!n) { old?.remove(); return; }
+  const PD = window.RepApexPlanDays;
+  let when = '', trainToday = null, doneToday = false;
+  try {
+    const days = PD?.daysOf?.(S(), n.planId);
+    if (Array.isArray(days) && days.length) {
+      trainToday = days.includes(PD.isoWd(new Date()));
+      const t = new Date(); const iso = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+      doneToday = (S()?.workouts || []).some((w) => w && w.d === iso);
+      const nx = trainToday && !doneToday ? t : PD.nextTrainingDate(S(), t, false);
+      if (nx) when = 'naplánováno na ' + PD.dayLabel(nx);
+    }
+  } catch {}
+  const sub = hdr.querySelector('.sub');
+  if (sub && trainToday !== null) {
+    const t = DAYS_FULL[(new Date().getDay() + 6) % 7] + (doneToday ? ' · dnes máš odcvičeno' : trainToday ? ' · podle plánu dnes trénuješ' : ' · podle plánu volno, ale můžeš');
+    if (sub.textContent !== t) sub.textContent = t;
+  }
+  const sn = shortName((n.planTitle || '') + ' · ' + n.title) || { title: n.title };
+  const prog = String(n.planTitle || '').split('·')[0].trim();
+  const eyebrow = 'Další v plánu · ' + prog + (n.week ? ' · ' + String(n.week).split('·')[0].trim() : '');
+  const cnt = Number(n.exerciseCount) || 0;
+  const meta = [cnt ? cnt + ' ' + (cnt === 1 ? 'cvik' : cnt < 5 ? 'cviky' : 'cviků') : '', when].filter(Boolean).join(' · ');
+  const sig = [eyebrow, sn.title, meta].join('|');
+  if (old && old.dataset.sig === sig && old.previousElementSibling === hdr) return;
+  const card = old || el('section', undefined, 'rx-next-plan');
+  card.dataset.sig = sig;
+  card.setAttribute('aria-label', 'Další trénink v plánu');
+  card.replaceChildren(
+    el('div', eyebrow, 'rx-next-eyebrow'),
+    el('div', sn.title, 'rx-next-title'),
+    meta ? el('div', meta, 'rx-next-meta') : '',
+  );
+  const go = el('button', '▶ Začít trénink', 'btn rx-next-go');
+  go.type = 'button';
+  go.addEventListener('click', () => { try { window.RepApexToday.startNext(); } catch {} });
+  card.append(go);
+  if (card.previousElementSibling !== hdr) hdr.after(card);
 }
 
 /* ---------- Statistiky ---------- */
@@ -214,7 +290,7 @@ function syncPlanList() {
 let frame = 0;
 function run() {
   frame = 0;
-  for (const f of [syncHome, syncWorkout, syncStats, syncChallenges, syncCalendar, syncPlanList]) { try { f(); } catch {} }
+  for (const f of [syncNames, syncStart, syncHome, syncWorkout, syncStats, syncChallenges, syncCalendar, syncPlanList]) { try { f(); } catch {} }
 }
 const schedule = () => { if (!frame) frame = requestAnimationFrame(run); };
 new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });

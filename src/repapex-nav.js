@@ -77,7 +77,11 @@ function ensureTab() {
   if (stats && b.nextElementSibling !== stats) bar.insertBefore(b, stats);
   else if (!stats && !b.isConnected) bar.appendChild(b);
   // Nativní lišta drží „on“ na poslední obrazovce; když je otevřený hub, svítí jen Tréninky.
-  b.classList.toggle('on', tabOpen);
+  // 3.6.0: Historie patří pod Tréninky (dřív svítily Statistiky).
+  const onHist = tabOpen || route() === '/history';
+  b.classList.toggle('on', onHist);
+  if (onHist) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  if (!tabOpen) document.body.classList.toggle('rx-trainings-tab', onHist);
 }
 
 function ensureHeaderPlans() {

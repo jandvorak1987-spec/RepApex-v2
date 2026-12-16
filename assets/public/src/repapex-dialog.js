@@ -143,8 +143,10 @@ document.addEventListener('click', async (ev) => {
   const all = A.entries.flatMap((e) => e?.sets || []);
   const workDone = all.filter((s) => !isWarm(s) && isDone(s)).length;
   if (workDone > 0) return;
-  ev.preventDefault(); ev.stopPropagation();
   const warmDone = all.filter((s) => isWarm(s) && isDone(s)).length;
+  // Bez jediné zapsané série má aplikace vlastní dotaz („Zatím žádné záznamy“) — neptat se dvakrát.
+  if (!warmDone) return;
+  ev.preventDefault(); ev.stopPropagation();
   const v = await open({
     title: 'Trénink bez pracovních sérií',
     text: warmDone
@@ -160,11 +162,19 @@ document.addEventListener('click', async (ev) => {
   bypass = true;
   try { b.click(); } finally { bypass = false; }
   if (v === 'discard') {
-    for (let i = 0; i < 20; i++) {
-      await new Promise((r) => setTimeout(r, 100));
-      const sh = [...document.querySelectorAll('.sheet')].pop();
-      const d = sh && [...sh.querySelectorAll('button, [role=button], .row, li, div')].find((x) => x.textContent.trim() === 'Zahodit trénink' && x.children.length <= 3);
-      if (d) { (d.closest('button, [role=button]') || d).click(); break; }
+    // 1) v listu „Skončit dřív?“ položka „Zahodit trénink“, 2) potvrzení aplikace „Zahodit trénink?“ → „Zahodit“.
+    // Uživatel zahození už potvrdil v našem dialogu, takže druhý dotaz dokončíme za něj.
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let step = 0;
+    for (let i = 0; i < 40 && step < 2; i++) {
+      await wait(100);
+      if (step === 0) {
+        const it = [...document.querySelectorAll('.sheet .item, .sheet button')].find((x) => x.textContent.trim() === 'Zahodit trénink');
+        if (it) { it.click(); step = 1; }
+      } else {
+        const ok = [...document.querySelectorAll('button.btn.danger')].find((x) => x.textContent.trim() === 'Zahodit' && x.getClientRects().length);
+        if (ok) { ok.click(); step = 2; }
+      }
     }
   }
 }, true);

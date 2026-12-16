@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.5.10';
+const COACH_VERSION='3.6.0';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){
@@ -467,7 +467,7 @@ function pickerModelNow(){
  return model;
 }
 // RepApex 3.5: další trénink aktuálního plánu pro rekapitulaci po tréninku.
-window.RepApexToday={nextPlanSession(){try{const m=pickerModelNow();const r=m&&m.current&&m.current.recommendation;return r?{planId:m.current.id,planTitle:m.current.title,title:r.title,week:r.weekDisplay}:null;}catch{return null;}}};
+window.RepApexToday={nextPlanSession(){try{const m=pickerModelNow();const r=m&&m.current&&m.current.recommendation;return r?{planId:m.current.id,planTitle:m.current.title,title:r.title,week:r.weekDisplay,sessionId:r.sessionId,exerciseCount:r.exerciseCount}:null;}catch{return null;}},startNext(){const n=this.nextPlanSession();if(n)return startPlanSession(n.planId,n.sessionId);}};
 function unpinCurrentPlan(){
  const core=pickerCore();if(!core)return;
  try{store.getState().update(T=>core.clearPinnedPlan(T));store.getState().saveNow?.();}catch{}

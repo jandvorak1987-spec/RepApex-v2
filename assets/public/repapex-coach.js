@@ -1047,7 +1047,9 @@ function placeHintBar(){
   const inlinePanel=document.getElementById('repapex-inline-coach');
   const setrow=Array.from(document.querySelectorAll('#root .setrow')).find((n)=>n.getClientRects().length>0);
   if(inlinePanel&&inlinePanel.parentElement){
-    if(hintBar.previousElementSibling!==inlinePanel)inlinePanel.after(hintBar);
+    // 3.6.0: stačí být ve stejné kartě (pořadí řeší CSS order) — přesné „hned za panelem“
+    // se přetahovalo s fotkou stroje a smyčkou mutací.
+    if(hintBar.parentElement!==inlinePanel.parentElement)inlinePanel.after(hintBar);
   }else if(setrow&&setrow.parentElement){
     if(hintBar.nextElementSibling!==setrow)setrow.parentElement.insertBefore(hintBar,setrow);
   }

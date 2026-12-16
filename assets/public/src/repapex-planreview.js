@@ -536,7 +536,10 @@ function ensurePainButton() {
   document.querySelectorAll('.repapex-pain').forEach((n) => { if (!card || n.parentElement !== card) n.remove(); });
   if (!card) return;
   // Pod řádek progrese (ten je pod návrhem váhy); bez něj pod návrh váhy, nebo pod řádek plánu.
-  const anchor = card.querySelector(':scope > .progline') || card.querySelector(':scope > .repapex-hud') || card.querySelector(':scope > .planline');
+  // 3.6.0: za panel kouče / foto (planline si bere panel kouče — dřív se o místo přetahovaly
+  // a tlačítko se překreslovalo pod prstem). Vizuální pořadí řeší CSS order.
+  const anchor = card.querySelector(':scope > #rx-m-photo') || card.querySelector(':scope > #repapex-inline-coach')
+    || card.querySelector(':scope > .progline') || card.querySelector(':scope > .repapex-hud') || card.querySelector(':scope > .planline');
   if (!anchor) return;
   const idx = Math.min(Number(a.cur) || 0, (a.entries || []).length - 1);
   const entry = a.entries?.[idx];
@@ -552,7 +555,7 @@ function ensurePainButton() {
   el.dataset.sig = sig;
   el.innerHTML = logged
     ? `<span>Bolest kloubu zapsána (${logged.level === 3 ? 'silná' : 'mírná'}).</span><button type="button" class="rv-link" data-pain="0">Zrušit</button>`
-    : `<button type="button" class="rv-link" data-open="1">Bolí kloub u tohohle cviku?</button>`;
+    : `<button type="button" class="rv-link rx-tool-pill" data-open="1" aria-label="Bolí kloub u tohohle cviku?">🦴 Kloub</button>`;
   el.querySelector('[data-open]')?.addEventListener('click', () => {
     el.innerHTML = `<span>Jak moc?</span><button type="button" class="rv-btn" data-pain="2">Mírně</button><button type="button" class="rv-btn" data-pain="3">Silně</button>`;
     bindPain();
