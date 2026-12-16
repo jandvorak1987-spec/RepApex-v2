@@ -511,7 +511,21 @@
     if (n < minSessions) return { status: base.returning ? 'returning' : 'new', ...base };
     const prevBest = Math.max(...segment.slice(Math.max(0, n - 5), n - 1).map((x) => x.score));
     const dropPct = prevBest > 0 ? round1(((prevBest - last.score) / prevBest) * 100) : 0;
-    if (dropPct >= regressionPct) {
+    if (th.calmCoach) {
+      /* RepApex 3.4 (Spotter): pokles až když jsou POSLEDNÍ DVA tréninky
+       * cviku oba ≥ regressionPct pod maximem předchozích (až 4) tréninků.
+       * Jeden horší den je šum. V týdnu s novým maximem se nehlásí. */
+      if (n >= minSessions + 1) {
+        const ref = Math.max(...segment.slice(Math.max(0, n - 6), n - 2).map((x) => x.score));
+        const prev = segment[n - 2];
+        const d1 = ref > 0 ? ((ref - last.score) / ref) * 100 : 0;
+        const d2 = ref > 0 ? ((ref - prev.score) / ref) * 100 : 0;
+        const recentRecord = now - lastImprovementTs < 7 * DAY;
+        if (d1 >= regressionPct && d2 >= regressionPct && !recentRecord) {
+          return { status: 'regressing', ...base, prevBest: ref, dropPct: round1(d1), regressionSessions: 2 };
+        }
+      }
+    } else if (dropPct >= regressionPct) {
       return { status: 'regressing', ...base, prevBest, dropPct };
     }
     if (exposuresSinceImprovement >= longStagnantExposures && daysSinceImprovement >= longStagnationDays) {
@@ -815,10 +829,12 @@
       .map((gid) => recovery.byGroup[gid]).filter(Boolean);
     if (!candidates.length) return null;
     const worst = candidates.reduce((a, b) => (b.pct < a.pct ? b : a));
+    /* RepApex 3.4: klidný kouč napovídá až pod 35 % (dřív pod 60 %). */
+    const low = opts.calmCoach ? worst.pct < 35 : worst.low;
     return {
       exerciseId, groupId: worst.groupId, groupName: worst.name, pct: worst.pct,
-      low: worst.low, readyInHours: worst.readyInHours,
-      text: worst.low ? worst.name + ' regenerace ' + worst.pct + ' % — zvaž lehčí trénink' : null,
+      low, readyInHours: worst.readyInHours,
+      text: low ? worst.name + ' regenerace ' + worst.pct + ' % — zvaž lehčí trénink' : null,
     };
   }
 
@@ -1457,7 +1473,7 @@
           ...opts, now,
           series: cls.setupResetAt ? series12.filter((x) => x.ts >= cls.setupResetAt) : series12,
         }),
-        recovery: recoveryExerciseHint(S, id, { ...opts, now, _recovery: recovery }),
+        recovery: recoveryExerciseHint(S, id, { ...opts, now, _recovery: recovery, calmCoach }),
         /* Balíček E: historie/rekordy podle typu série a nastavení
          * stroje. setupChangedPending = nastavení se změnilo po
          * posledním tréninku, příští výkon zakládá novou řadu. */
@@ -1492,6 +1508,29 @@
       const sessions = collected.byId.get(id) || [];
       const info = infoOf(id);
       const base = { exerciseId: id, exerciseName: pe.exerciseName };
+      /* RepApex 3.4: plnění předpisu za poslední (až) 3 tréninky cviku. */
+      const recentSess = sessions.slice(-3);
+      const plannedAvg = recentSess.length ? recentSess.reduce((a, x) => a + (x.plannedSets || 0), 0) / recentSess.length : 0;
+      const doneAvg = recentSess.length ? recentSess.reduce((a, x) => a + Math.min(x.performedSets || 0, x.plannedSets || x.performedSets || 0), 0) / recentSess.length : 0;
+      const missingSets = calmCoach && plannedAvg >= 2 && doneAvg / plannedAvg < 0.75;
+      if (pe.status === 'regressing' && calmCoach) {
+        /* 90 % z AKTUÁLNÍ top váhy (Spotter: 67,5 kg × 5 → deload ~60 kg),
+         * ne z maxima — lehčí trénink musí být lehčí než poslední. */
+        const curKg = (pe.lastTop && pe.lastTop.weightKg) || 0;
+        const deloadKg = curKg > 0 ? roundStep(curKg * 0.9, curKg >= 20 ? 2.5 : 0.5) : null;
+        alerts.push({
+          ...base, type: 'deload', severity: deloadGlobal ? 'alert' : 'warn',
+          title: pe.exerciseName + ': výkon klesá',
+          detail: 'Poslední 2 tréninky cviku (' + recentText(sessions.slice(-2), unit) + ') jsou ' + fmtCs(pe.dropPct ?? 0)
+            + ' % pod tvým maximem. Dej jeden lehčí trénink cviku'
+            + (deloadKg ? ' na ~' + fmtW(deloadKg) + ' (90 % poslední váhy)' : ' na ~90 % poslední váhy')
+            + ' a pak se vrať na poslední váhu, která šla čistě.'
+            + (missingSets ? ''
+              : ' Předepsané série plníš, takže pokles nemusí být o síle — jak spíš, jak jsi na tom se stresem a jídlem?'),
+          action: { kind: 'deload', params: { scope: deloadGlobal ? 'global' : 'exercise', volumeFactor: 0.6, rir: '2-3', weightKg: deloadKg } },
+        });
+        continue;
+      }
       if (pe.status === 'regressing') {
         alerts.push({
           ...base, type: 'deload', severity: deloadGlobal ? 'alert' : 'warn',
@@ -1524,6 +1563,19 @@
       const days = pe.daysSinceImprovement;
       const facts = pe.exposuresSinceImprovement + (pe.exposuresSinceImprovement >= 5 ? ' tréninků' : ' tréninky') + ' cviku bez zlepšení za ' + days
         + ' dní. Poslední výkony: ' + recentText(sessions, unit) + '.';
+      /* RepApex 3.4 (Spotter): stagnace bez splněného předpisu není
+       * důvod nic přidávat — nejdřív dodělat předepsané série. */
+      if (missingSets) {
+        alerts.push({
+          ...base, type: 'monitor', severity: 'info',
+          title: pe.exerciseName + ': stagnace, ale chybí série',
+          detail: facts + ' V posledních tréninkcích cviku odcvičíš v průměru ' + fmtCs(round1(doneAvg)) + ' z '
+            + fmtCs(round1(plannedAvg)) + ' předepsaných pracovních sérií. Než cokoli měníme, dodělej předepsané série — '
+            + 'teprve pak má smysl stagnaci řešit.',
+          action: { kind: 'none', params: { doneSets: round1(doneAvg), plannedSets: round1(plannedAvg) } },
+        });
+        continue;
+      }
       if (deloadGlobal) {
         alerts.push({
           ...base, type: 'deload', severity: 'warn',
@@ -1627,7 +1679,7 @@
       });
     }
 
-    if (!deloadGlobal && fatigue.strong && !alerts.length) {
+    if (!calmCoach && !deloadGlobal && fatigue.strong && !alerts.length) {
       alerts.push({
         exerciseId: null, exerciseName: null, type: 'monitor', severity: 'info',
         title: 'Signály únavy bez poklesu výkonu',
@@ -1922,8 +1974,9 @@
     return {
       autoregulation: raw.autoregulation !== false,
       smartRest: raw.smartRest !== false,
-      /* Balíček 5: klidný režim je opt-in, stará data = vypnuto. */
-      calmCoach: raw.calmCoach === true,
+      /* RepApex 3.4: klidný režim (pravidla ve stylu Spotteru) je výchozí,
+       * vypne se jen výslovným calmCoach === false. */
+      calmCoach: raw.calmCoach !== false,
     };
   }
 

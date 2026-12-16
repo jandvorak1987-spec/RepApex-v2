@@ -882,14 +882,14 @@ function settingsBlock(){
   /* Balíček 5: klidnější kouč — přepínač jako tlačítko (ne checkbox),
    * výchozí vypnuto = dosavadní prahy. Volba aditivně v
    * S.repapexCoach.settings.calmCoach, přežije zálohu/obnovu. */
-  const calm=settings.calmCoach===true;
+  const calm=settings.calmCoach!==false;
   const calmWrap=el('div',undefined,'rc-setting rc-setting-calm');
   const calmTexts=el('span');
   calmTexts.append(
     el('strong','Klidnější kouč'),
     el('small',calm
-      ?'Zapnuto: stagnace až po 28 dnech bez nového maxima (aspoň 4 tréninky cviku), návrh výměny cviku až po 56 dnech / 6 trénincích, časné varování z trendu se nehlásí.'
-      :'Vypnuto: stagnace po cca 14 dnech bez zlepšení (aspoň 3 tréninky cviku), návrh výměny po 28 dnech / 4 trénincích. Zapnutím se prahy posunou na 28 a 56 dní.','rc-muted'),
+      ?'Zapnuto (výchozí): stagnace až po 28 dnech bez nového maxima (aspoň 4 tréninky cviku), pokles až po 2 slabších trénincích, v týdnu s rekordem ticho, u cviku jen jeden návrh. Když chybí předepsané série, nejdřív je doplň.'
+      :'Vypnuto: stagnace po cca 14 dnech bez zlepšení (aspoň 3 tréninky cviku), pokles už po jednom slabším tréninku, časné varování z trendu.','rc-muted'),
   );
   const calmBtn=btn(calm?'Klidnější kouč: zapnuto ✓':'Klidnější kouč: vypnuto',()=>{
     commit(S=>{S.repapexCoach.settings={...(S.repapexCoach.settings||{}),calmCoach:!calm};});

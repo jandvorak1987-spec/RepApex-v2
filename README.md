@@ -1,4 +1,4 @@
-# RepApex v3.3.0
+# RepApex v3.4.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,20 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.4.0 – klidnější kouč (pravidla ve stylu Spotteru)
+
+Zásada: přesnost před pokrytím, falešné doporučení je horší než ticho.
+
+- **Klidný režim je výchozí** (v Kouči jde vypnout). Stagnace až po 28 dnech bez nového maxima a aspoň 4 trénincích cviku;
+  časné varování z trendu a „signály únavy bez poklesu výkonu“ se nehlásí.
+- **Pokles výkonu až po 2 slabších trénincích** cviku (oba ≥ 3 % pod maximem), nikdy v týdnu s novým rekordem.
+  Návrh: jeden lehčí trénink na ~90 % poslední váhy s konkrétní hodnotou v kg; když předepsané série plníš,
+  i otázka na spánek, stres a jídlo.
+- **Stagnace, ale chybí série:** když v posledních trénincích cviku odcvičíš méně než 75 % předepsaných pracovních sérií,
+  kouč nic nepřidává a nejdřív chce dodělat předpis.
+- **Nápověda „regenerace X % — zvaž lehčí trénink“** během tréninku až pod 35 % (dřív pod 60 %).
+- U každého cviku dál jen jeden návrh.
 
 ## Verze 3.3.0 – přehlednější tréninkové plány
 
