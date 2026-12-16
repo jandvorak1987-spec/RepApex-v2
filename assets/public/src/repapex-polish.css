@@ -304,3 +304,222 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 #rx-m-photo .rx-m-collapse-arrow::before { content: '›'; font-size: 20px; line-height: 1; color: var(--label-3); display: inline-block; }
 #repapex-inline-coach .rx-badge { text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-caption) !important;
   background: var(--acc-soft) !important; color: var(--acc-ink) !important; border: 0 !important; border-radius: 999px !important; padding: 3px 8px !important; }
+
+/* =====================================================================
+ * Plány – katalog (3.3)
+ * Jedna obrazovka, jedno pořadí: hledání → programy → moje plány → import → slovníček.
+ * Program = řádek s fotkou; klepnutí kamkoli na řádek otevře plán (tlačítko „Otevřít plán“ je
+ * roztažené přes celý řádek, menu ⋯ zůstává nad ním). Filtry podle zdroje, řazení, přepínač
+ * zobrazení a back-off lišta se v seznamu neukazují (back-off zůstává v detailu plánu).
+ * ===================================================================== */
+.ogp-overlay .ogp-panel > header h1 { font-family: "Roboto Condensed", var(--font, system-ui), sans-serif; text-transform: none !important;
+  letter-spacing: 0 !important; font-size: 22px !important; font-weight: 700; }
+.ogp-overlay .ogp-panel > header button { min-height: 36px; padding: 0 14px !important; border-radius: 999px !important;
+  background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; box-shadow: none !important; font-weight: 600; }
+.ogp-overlay .ogp-panel:has(.ogp-plan-list) > .ogp-backoff-bar { display: none !important; }
+.ogp-overlay .ogp-panel > .ogp-notice:empty { display: none; }
+
+.ogp-overlay .ogp-body:has(> .ogp-catalog-section) { display: flex !important; flex-direction: column; gap: 14px; padding-top: 6px !important; }
+.ogp-body:has(> .ogp-catalog-section) > * { margin: 0 !important; }
+.ogp-body:has(> .ogp-catalog-section) > p.ogp-muted,
+.ogp-body:has(> .ogp-catalog-section) > .ogp-view-toggle,
+.ogp-body:has(> .ogp-catalog-section) > div:empty { display: none !important; }
+.ogp-body:has(> .ogp-catalog-section) > .ogp-catalog-tools { order: 1; }
+.ogp-body:has(> .ogp-catalog-section) > .ogp-catalog-section:has(.ogp-plan-list) { order: 2; }
+.ogp-body:has(> .ogp-catalog-section) > .ogp-catalog-section:not(:has(.ogp-plan-list)) { order: 3; }
+.ogp-body:has(> .ogp-catalog-section) > .ogp-import-wrap { order: 4; }
+.ogp-body:has(> .ogp-catalog-section) > .ogp-glossary { order: 5; }
+
+/* Hledání: jen pole, bez filtrů a řazení */
+.ogp-overlay .ogp-catalog-tools { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+.ogp-overlay .ogp-catalog-tools .ogp-filter-chips,
+.ogp-overlay .ogp-catalog-tools .ogp-tools-label:has(select),
+.ogp-overlay .ogp-catalog-tools .ogp-catalog-status:empty,
+.ogp-overlay .ogp-catalog-tools .ogp-result-count { display: none !important; }
+.ogp-overlay .ogp-catalog-tools .ogp-count-row:not(:has(.ogp-reset-filters:not([hidden]))) { display: none; }
+.ogp-overlay .ogp-catalog-tools .ogp-tools-label { display: block; font-size: 0; margin: 0; }
+.ogp-overlay .ogp-search-input { width: 100%; min-height: 44px; padding: 0 14px 0 40px !important; border-radius: 12px !important;
+  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 14px center !important;
+  border: 0 !important; color: var(--label) !important; font-size: var(--fs-body, 16px) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-reset-filters { background: none !important; border: 0 !important; color: var(--acc) !important; padding: 6px 0 !important; font-weight: 600; }
+
+/* Nadpisy oddílů */
+.ogp-overlay .ogp-section-title { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: var(--fs-footnote, 13px) !important; font-weight: 600 !important; color: var(--label-2) !important; margin: 0 4px 8px !important; }
+.ogp-overlay .ogp-catalog-section:has(.ogp-plan-list) > .ogp-section-title { font-size: 0 !important; }
+.ogp-overlay .ogp-catalog-section:has(.ogp-plan-list) > .ogp-section-title::before { content: 'Programy'; font-size: var(--fs-footnote, 13px); }
+
+/* Program jako řádek */
+.ogp-overlay .ogp-plan-list { display: flex !important; flex-direction: column; gap: 0; grid-template-columns: none !important;
+  background: var(--surface) !important; border-radius: var(--r-card, 16px); overflow: hidden; }
+.ogp-overlay .ogp-plan-card { position: relative; display: grid !important; grid-template-columns: 56px 1fr 28px; grid-template-rows: auto auto;
+  column-gap: 12px; row-gap: 2px; align-items: center; min-height: 72px; margin: 0 !important; padding: 10px 6px 10px 12px !important;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.ogp-overlay .ogp-plan-card + .ogp-plan-card { border-top: var(--hair, .5px) solid var(--sep-op, rgba(84,84,88,.6)) !important; }
+.ogp-overlay .ogp-plan-card:active { background: var(--surface-2) !important; }
+.ogp-overlay .ogp-plan-card .ogp-cover-frame { grid-column: 1; grid-row: 1 / 3; width: 56px !important; height: 56px !important; aspect-ratio: 1;
+  margin: 0 !important; border-radius: 12px !important; overflow: hidden; background: var(--surface-2) !important; }
+.ogp-overlay .ogp-plan-card .ogp-cover { width: 100% !important; height: 100% !important; object-fit: cover; opacity: 1 !important; filter: none !important; }
+.ogp-overlay .ogp-plan-card .ogp-cover-frame::after { display: none !important; }
+.ogp-overlay .ogp-plan-card .ogp-cover-label, .ogp-overlay .ogp-plan-card .ogp-cover-title { display: none !important; }
+.ogp-overlay .ogp-plan-card h2 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 !important; font-family: inherit !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-body, 16px) !important; font-weight: 600 !important; line-height: 1.25;
+  color: var(--label) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ogp-overlay .ogp-plan-card .ogp-plan-stats { grid-column: 2; grid-row: 2; align-self: start; margin: 0 !important;
+  font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ogp-overlay .ogp-plan-card .ogp-card-actions { grid-column: 3; grid-row: 1 / 3; display: block !important; margin: 0 !important; position: static; }
+.ogp-overlay .ogp-plan-card .ogp-card-primary { position: absolute !important; inset: 0; z-index: 1; width: auto !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; color: transparent !important;
+  font-size: 0 !important; border: 0 !important; box-shadow: none !important; }
+.ogp-overlay .ogp-plan-card .ogp-card-primary:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.ogp-overlay .ogp-plan-card .ogp-menu-wrap { position: relative; z-index: 2; }
+.ogp-overlay .ogp-plan-card .ogp-menu-btn { width: 28px !important; height: 44px !important; min-width: 0 !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; color: var(--label-3) !important; font-size: 18px !important; box-shadow: none !important; }
+.ogp-overlay .ogp-plan-card .ogp-menu { right: 0; left: auto; z-index: 5; }
+.ogp-overlay .ogp-plan-card > :not(.ogp-cover-frame):not(h2):not(.ogp-plan-stats):not(.ogp-card-actions) { grid-column: 2 / 4; position: relative; z-index: 2; }
+
+/* Moje plány a import: tiché, na konci */
+.ogp-overlay .ogp-empty-state { display: block !important; padding: 14px !important; background: var(--surface) !important; border: 0 !important;
+  border-radius: var(--r-card, 16px) !important; text-align: left !important; box-shadow: none !important; }
+.ogp-overlay .ogp-empty-state .ogp-empty-icon, .ogp-overlay .ogp-empty-state .ogp-empty-btn { display: none !important; }
+.ogp-overlay .ogp-empty-state .ogp-empty-text { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+  font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; text-align: left !important; }
+.ogp-overlay .ogp-import-wrap { display: flex; flex-direction: column; gap: 10px; }
+.ogp-overlay .ogp-import-btn { min-height: 48px; border-radius: 14px !important; background: var(--surface-2) !important; color: var(--label) !important;
+  border: 0 !important; box-shadow: none !important; font-weight: 600 !important; font-size: var(--fs-body, 16px) !important; }
+.ogp-overlay .ogp-url-import { padding: 14px !important; background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card, 16px) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-url-import h2 { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; margin: 0 0 4px !important; color: var(--label) !important; }
+.ogp-overlay .ogp-url-import > p { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; margin: 0 0 10px !important; }
+.ogp-overlay .ogp-url-import input, .ogp-overlay .ogp-url-import textarea { border-radius: 10px !important; background: var(--surface-2) !important; border: 0 !important; color: var(--label) !important; }
+.ogp-overlay .ogp-url-import .ogp-primary, .ogp-overlay .ogp-url-import button { border-radius: 999px !important; }
+.ogp-overlay .ogp-url-import summary { color: var(--label-2); font-size: var(--fs-footnote, 13px); padding: 8px 0; }
+.ogp-overlay .ogp-glossary { padding: 0 14px !important; background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card, 16px) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-glossary > summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; font-size: var(--fs-subhead, 15px); text-transform: none !important; letter-spacing: 0 !important; }
+.ogp-overlay .ogp-glossary h3 { text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-subhead, 15px) !important; margin: 12px 0 2px !important; }
+.ogp-overlay .ogp-glossary p { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; margin: 0 !important; }
+
+/* Plány – detail plánu (3.3): fotka a hlavní tlačítko → výběr týdne → tréninky dne → podrobnosti. */
+.ogp-overlay .ogp-panel > header { gap: 8px; }
+.ogp-overlay .ogp-panel > header h1 { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ogp-overlay .ogp-panel:not(:has(.ogp-plan-list)) > .ogp-backoff-bar { order: 9; display: flex !important; flex-wrap: nowrap; align-items: center; gap: 6px;
+  overflow-x: auto; margin: 0 !important; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)) !important; border: 0 !important; border-radius: 0 !important;
+  border-top: var(--hair, .5px) solid var(--sep-op) !important; background: var(--bg, #000) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-panel:not(:has(.ogp-plan-list)) > .ogp-body { order: 2; }
+.ogp-overlay .ogp-backoff-bar > span { flex: none; font-size: var(--fs-caption, 12px); color: var(--label-2); white-space: nowrap; }
+.ogp-overlay .ogp-backoff-bar > button { flex: none; min-height: 32px; padding: 0 12px !important; border-radius: 999px !important; border: 0 !important;
+  background: var(--surface-2) !important; color: var(--label) !important; font-size: var(--fs-footnote, 13px) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-backoff-bar > button.ogp-primary { background: var(--acc) !important; color: var(--on-acc, #000) !important; font-weight: 700; }
+
+.ogp-overlay .ogp-body:has(.ogp-session-exercises) { display: flex !important; flex-direction: column; gap: 12px; }
+.ogp-body:has(.ogp-session-exercises) > * { margin: 0 !important; }
+.ogp-body:has(.ogp-session-exercises) > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) { order: 1; }
+.ogp-body:has(.ogp-session-exercises) > .ogp-week { order: 2; }
+.ogp-body:has(.ogp-session-exercises) > details.ogp-source { order: 3; }
+.ogp-body:has(.ogp-session-exercises) > section.ogp-card:has(.ogp-session-exercises) { order: 4; }
+.ogp-body:has(.ogp-session-exercises) > .ogp-style-block { order: 6; }
+.ogp-body:has(.ogp-session-exercises) > .ogp-plan-stats-card { order: 7; }
+.ogp-body:has(.ogp-session-exercises) > button.ogp-primary { order: 8; background: var(--surface-2) !important; color: var(--label) !important;
+  border: 0 !important; box-shadow: none !important; min-height: 48px; border-radius: 14px !important; font-weight: 600; }
+.ogp-body:has(.ogp-session-exercises) > * ~ details:not(.ogp-source), .ogp-body:has(.ogp-session-exercises) > .ogp-glossary { order: 9; }
+
+.ogp-body:has(.ogp-session-exercises) > .ogp-card { padding: 14px !important; background: var(--surface) !important; border: 0 !important;
+  border-radius: var(--r-card, 16px) !important; box-shadow: none !important; }
+
+/* Úvodní karta */
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) { display: flex !important; flex-direction: column; gap: 10px; padding: 0 0 14px !important; overflow: hidden; }
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) > * { margin: 0 14px !important; }
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) > .ogp-cover-frame--detail { order: -1; margin: 0 !important; height: 150px !important;
+  aspect-ratio: auto !important; border-radius: 0 !important; position: relative; overflow: hidden; }
+.ogp-cover-frame--detail .ogp-cover { width: 100% !important; height: 100% !important; object-fit: cover; }
+.ogp-cover-frame--detail::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0) 60%); pointer-events: none; }
+.ogp-cover-frame--detail .ogp-cover-title { position: absolute; left: 14px; right: 14px; bottom: 10px; z-index: 1; text-transform: none !important;
+  letter-spacing: 0 !important; font-family: "Roboto Condensed", system-ui, sans-serif; font-size: 26px !important; font-weight: 700; color: #fff !important; }
+.ogp-cover-frame--detail .ogp-cover-title::before, .ogp-cover-frame--detail .ogp-cover-label { display: none !important; }
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) > p:first-child { order: 0; color: var(--label-2) !important; font-size: var(--fs-footnote, 13px) !important; }
+.ogp-overlay .ogp-main-actions { display: grid !important; gap: 8px; }
+.ogp-overlay .ogp-main-actions button { min-height: 48px; border-radius: 14px !important; font-weight: 700; box-shadow: none !important; }
+.ogp-overlay .ogp-pin-plan { display: flex; flex-direction: column; gap: 4px; }
+.ogp-overlay .ogp-pin-btn { min-height: 44px; border-radius: 14px !important; background: var(--surface-2) !important; color: var(--label) !important;
+  border: 0 !important; box-shadow: none !important; font-weight: 600 !important; }
+.ogp-overlay .ogp-pin-note { font-size: var(--fs-caption, 12px) !important; color: var(--label-3) !important; margin: 0 !important; }
+.ogp-overlay section.ogp-card > details.ogp-source { order: 5; }
+.ogp-overlay .ogp-secondary-actions { order: 6; display: flex !important; flex-wrap: wrap; gap: 6px; }
+.ogp-overlay .ogp-secondary-actions button { min-height: 32px; padding: 0 12px !important; border-radius: 999px !important; border: 0 !important;
+  background: var(--surface-2) !important; color: var(--label-2) !important; font-size: var(--fs-footnote, 13px) !important; font-weight: 500 !important; box-shadow: none !important; }
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) > p.ogp-muted:last-child { display: none !important; }
+
+/* Rozbalovací části (úvod plánu, pokyny) */
+.ogp-overlay details.ogp-source { background: transparent; border: 0 !important; padding: 0 !important; }
+.ogp-overlay details.ogp-source > summary { min-height: 40px; display: flex; align-items: center; color: var(--label) !important; font-weight: 600;
+  font-size: var(--fs-subhead, 15px) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.ogp-body > details.ogp-source { padding: 0 14px !important; background: var(--surface) !important; border-radius: var(--r-card, 16px); }
+.ogp-overlay details.ogp-source > p { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; line-height: 1.45; margin: 0 0 12px !important; white-space: pre-line; }
+
+/* Výběr týdne */
+.ogp-overlay .ogp-week { display: flex !important; flex-direction: column; gap: 6px; font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-weight: 600; padding: 0 4px; }
+.ogp-overlay .ogp-week select { min-height: 48px; padding: 0 14px !important; border-radius: 14px !important; background-color: var(--surface) !important;
+  border: 0 !important; color: var(--label) !important; font-size: var(--fs-body, 16px) !important; font-weight: 600; }
+
+/* Tréninkové dny */
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) { display: flex !important; flex-direction: column; gap: 6px; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > h2 { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: var(--fs-headline, 17px) !important; font-weight: 700 !important; margin: 0 !important; color: var(--label) !important; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > p { margin: -4px 0 0 !important; font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > p:empty { display: none; }
+.ogp-overlay .ogp-session-exercises { list-style: none; counter-reset: rx-ex; margin: 4px 0 2px !important; padding: 0 !important; }
+.ogp-overlay .ogp-session-exercises > li { counter-increment: rx-ex; position: relative; display: flex; flex-direction: column; gap: 1px;
+  padding: 8px 0 8px 30px !important; margin: 0 !important; border: 0 !important; background: none !important; }
+.ogp-overlay .ogp-session-exercises > li + li { border-top: var(--hair, .5px) solid var(--sep-op) !important; }
+.ogp-overlay .ogp-session-exercises > li::before { content: counter(rx-ex); position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface-2); color: var(--label-2); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.ogp-overlay .ogp-session-ex-name { font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; color: var(--label) !important; }
+.ogp-overlay .ogp-session-ex-name::first-letter { text-transform: uppercase; }
+.ogp-overlay .ogp-session-ex-scheme { font-size: var(--fs-caption, 12px) !important; color: var(--label-2) !important; line-height: 1.35; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > details.ogp-source { border-top: var(--hair, .5px) solid var(--sep-op) !important; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > button.ogp-primary { min-height: 46px; border-radius: 14px !important; margin-top: 4px !important;
+  font-weight: 700; box-shadow: none !important; }
+
+/* Podrobnosti na konci */
+.ogp-overlay .ogp-style-block h2, .ogp-overlay .ogp-plan-stats-card > summary { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; color: var(--label) !important; margin: 0 0 6px !important; }
+.ogp-overlay .ogp-style-block p { font-size: var(--fs-footnote, 13px) !important; margin: 4px 0 0 !important; }
+.ogp-overlay .ogp-style-badge { display: inline-block; padding: 3px 10px !important; border-radius: 999px !important; background: var(--surface-2) !important;
+  color: var(--label) !important; border: 0 !important; font-size: var(--fs-caption, 12px) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.ogp-overlay .ogp-tech-chip { border-radius: 999px !important; background: var(--surface-2) !important; border: 0 !important; color: var(--label-2) !important; }
+
+/* Katalog: import z odkazu bez druhé limetkové výzvy */
+.ogp-overlay .ogp-url-import .ogp-primary { background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; box-shadow: none !important; }
+.ogp-body:has(.ogp-session-exercises) > *, .ogp-body:has(> .ogp-catalog-section) > *,
+.ogp-body > section.ogp-card:has(.ogp-main-actions, .ogp-pin-plan) > *, .ogp-body > section.ogp-card:has(.ogp-session-exercises) > * { flex-shrink: 0; }
+.ogp-overlay .ogp-week { text-align: left !important; align-items: stretch; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > details.ogp-source { order: 1; }
+.ogp-body > section.ogp-card:has(.ogp-session-exercises) > button.ogp-primary { order: 2; }
+.ogp-overlay .ogp-pin-note { display: none !important; }
+.ogp-overlay details.ogp-source > summary, .ogp-overlay .ogp-glossary > summary, .ogp-overlay .ogp-plan-stats-card > summary, .ogp-overlay .ogp-url-text > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+.ogp-overlay details > summary::-webkit-details-marker { display: none; }
+.ogp-overlay details.ogp-source > summary::after, .ogp-overlay .ogp-glossary > summary::after, .ogp-overlay .ogp-plan-stats-card > summary::after, .ogp-overlay .ogp-url-text > summary::after {
+  content: '›'; flex: none; color: var(--label-3); font-size: 20px; line-height: 1; transition: transform var(--fast, .15s); }
+.ogp-overlay details[open] > summary::after { transform: rotate(90deg); }
+.ogp-overlay .ogp-plan-stats-card > summary { display: block !important; position: relative; padding-right: 24px !important; font-weight: 500 !important;
+  color: var(--label-2) !important; font-size: var(--fs-footnote, 13px) !important; }
+.ogp-overlay .ogp-plan-stats-card > summary::after { position: absolute; right: 0; top: 50%; margin-top: -10px; }
+.ogp-overlay .ogp-plan-stats-card > summary > * { color: var(--label) !important; }
+
+/* Plány – náhled tréninku před spuštěním (3.3) */
+.ogp-overlay .ogp-body:has(.ogp-preview-actions) { display: flex !important; flex-direction: column; gap: 12px; }
+.ogp-body:has(.ogp-preview-actions) > * { margin: 0 !important; flex-shrink: 0; }
+.ogp-overlay .ogp-preview-actions { display: grid !important; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+.ogp-overlay .ogp-preview-actions button { min-height: 48px; border-radius: 14px !important; font-weight: 700; box-shadow: none !important; }
+.ogp-overlay .ogp-preview-actions button:not(.ogp-primary) { background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; font-weight: 600; }
+.ogp-overlay .ogp-preview-exercise { padding: 14px !important; background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card, 16px) !important; box-shadow: none !important; }
+.ogp-overlay .ogp-preview-exercise > h2 { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: var(--fs-headline, 17px) !important; font-weight: 700 !important; margin: 0 0 8px !important; color: var(--label) !important; }
+.ogp-overlay .ogp-preview-exercise .ogp-short-note { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important;
+  background: var(--surface-2) !important; border: 0 !important; border-radius: 10px !important; padding: 10px 12px !important; margin: 8px 0 0 !important; }
+.ogp-overlay .ogp-preview-exercise .ogp-ex-instruction { font-size: var(--fs-footnote, 13px) !important; line-height: 1.45; color: var(--label-2) !important;
+  margin: 8px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
+.ogp-overlay .ogp-preview-actions { grid-template-columns: 1fr 1fr; } .ogp-overlay .ogp-preview-actions button { padding: 0 10px !important; white-space: nowrap; }

@@ -110,6 +110,17 @@ function sync() {
     document.documentElement.dataset.rxRoute = (route().replace(/^\//, '') || 'home');
     ensureTab();
     ensureHeaderPlans();
+    shortenPlanStats();
+  });
+}
+
+// Katalog plánů: v řádku stačí délka a počet tréninků, plný popis zůstane v nápovědě (title).
+function shortenPlanStats() {
+  document.querySelectorAll('.ogp-overlay .ogp-plan-stats:not([data-rx-short])').forEach((el) => {
+    const full = el.textContent.trim();
+    const parts = full.split(' · ');
+    el.dataset.rxShort = '1';
+    if (parts.length > 2) { el.title = full; el.textContent = parts.slice(0, 2).join(' · '); }
   });
 }
 

@@ -1,4 +1,4 @@
-# RepApex v3.2.1
+# RepApex v3.3.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,15 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.3.0 – přehlednější tréninkové plány
+
+- **Katalog plánů** (Plány → Katalog a import): nahoře hledání, pod ním rovnou seznam programů jako řádky
+  s fotkou. Klepnutí na řádek otevře plán, menu ⋯ zůstává. Vlastní plány, import a slovníček jsou až na konci.
+  Filtry podle zdroje, řazení, přepínač zobrazení a back-off lišta se v seznamu už neukazují.
+- **Detail plánu:** fotka s názvem, hlavní tlačítko „Přidat do mých plánů“, pak výběr týdne a tréninkové dny
+  s očíslovanými cviky. Styl, statistiky a kontrola pokrytí svalů jsou na konci. Back-off váha je drobná lišta dole.
+- **Náhled tréninku před spuštěním:** názvy cviků bez kapitálek, menší popisy, tlačítka Zahájit / Uložit vedle sebe.
 
 ## Verze 3.2.1 – všechny programy z Coach 1.4.89
 
