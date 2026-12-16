@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.4.0';
+const COACH_VERSION='3.5.0';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){
@@ -272,7 +272,19 @@ function syncTodayCard(home) {
     try {
       const picker = pickerModelNow();
       const rec = picker && picker.current && picker.current.recommendation;
-      if (rec) {
+      // RepApex 3.5: tréninkové dny plánu — mimo ně je den odpočinku.
+      const planDays = window.RepApexPlanDays;
+      const pdays = rec && planDays ? planDays.daysOf(S, picker.current.id) : null;
+      if (!planDays && (window.__rxPlanDaysTries = (window.__rxPlanDaysTries || 0) + 1) < 40) setTimeout(schedule, 300);
+      if (rec && pdays && !pdays.includes(planDays.isoWd(new Date()))) {
+        const nx = planDays.nextTrainingDate(S, new Date(), false);
+        model = {
+          kind: 'plan-rest', planId: picker.current.id, sessionId: rec.sessionId,
+          eyebrow: 'Co dnes?', title: 'Den odpočinku',
+          sub: 'Podle plánu dnes odpočíváš. Další trénink: ' + rec.title + (nx ? ' · ' + planDays.dayLabel(nx) : '') + '.',
+          meta: '', action: 'Vybrat sestavu ručně',
+        };
+      } else if (rec) {
         model = {
           kind: 'plan-next', planId: picker.current.id, sessionId: rec.sessionId,
           eyebrow: 'Co dnes?', title: 'Dnes: ' + rec.title,
@@ -295,6 +307,18 @@ function syncTodayCard(home) {
       try { scheduledByIso[isoDay(d)] = scheduledRoutineIds(S, isoDay(d)).length; } catch { scheduledByIso[isoDay(d)] = 0; }
     }
   }
+  // RepApex 3.5: tréninkové dny aktuálního plánu jako tečky (od dneška dál).
+  try {
+    const cpd = window.RepApexPlanDays?.currentPlanDays(S);
+    if (cpd) {
+      const base = new Date(todayIso + 'T12:00:00');
+      const monday = new Date(base); monday.setDate(base.getDate() - ((base.getDay() + 6) % 7));
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday); d.setDate(monday.getDate() + i);
+        if (isoDay(d) >= todayIso && cpd.days.includes(i + 1)) scheduledByIso[isoDay(d)] = Math.max(1, scheduledByIso[isoDay(d)] || 0);
+      }
+    }
+  } catch {}
   const week = weekStripModel(S, todayIso, scheduledByIso);
   const sig = [model.kind, model.routineId || '', model.planId || '', model.sessionId || '', model.title, model.sub, model.meta,
     week.days.map((d) => (d.done ? '1' : d.planned ? 'p' : '0')).join(''), todayIso].join('|');
@@ -390,6 +414,8 @@ function pickerModelNow(){
  }
  return model;
 }
+// RepApex 3.5: další trénink aktuálního plánu pro rekapitulaci po tréninku.
+window.RepApexToday={nextPlanSession(){try{const m=pickerModelNow();const r=m&&m.current&&m.current.recommendation;return r?{planId:m.current.id,planTitle:m.current.title,title:r.title,week:r.weekDisplay}:null;}catch{return null;}}};
 function unpinCurrentPlan(){
  const core=pickerCore();if(!core)return;
  try{store.getState().update(T=>core.clearPinnedPlan(T));store.getState().saveNow?.();}catch{}

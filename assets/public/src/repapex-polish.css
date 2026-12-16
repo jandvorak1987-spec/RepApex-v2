@@ -523,3 +523,24 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .ogp-overlay .ogp-preview-exercise .ogp-ex-instruction { font-size: var(--fs-footnote, 13px) !important; line-height: 1.45; color: var(--label-2) !important;
   margin: 8px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
 .ogp-overlay .ogp-preview-actions { grid-template-columns: 1fr 1fr; } .ogp-overlay .ogp-preview-actions button { padding: 0 10px !important; white-space: nowrap; }
+
+/* ===== RepApex 3.5 – tréninkové dny plánu, upozornění pauzy, připomínka ===== */
+.rx-plan-days{margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--surface-2,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
+.rx-pd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rx-pd-head strong{font-size:15px}
+.rx-pd-count{font-size:12px;color:var(--label-2,#9aa)}
+.rx-pd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rx-plan-days .rx-pd-days button.rx-pd-day{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:0;width:auto;margin:0;box-shadow:none;}
+.rx-plan-days .rx-pd-days button.rx-pd-day,.rx-pd-day{min-height:44px;border-radius:12px;border:1px solid var(--sep,rgba(255,255,255,.12));background:transparent;color:var(--label,#fff);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:0}
+.rx-plan-days .rx-pd-days button.rx-pd-day.is-on,.rx-pd-day.is-on{background:var(--acc,#c8f03c);border-color:var(--acc,#c8f03c);color:var(--on-acc,#111)}
+.rx-pd-day:focus-visible,.rx-pd-suggest:focus-visible,.rx-lock-btn:focus-visible{outline:2px solid var(--acc,#c8f03c);outline-offset:2px}
+.rx-pd-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
+.rx-plan-days button.rx-pd-suggest,.rx-pd-suggest{width:auto;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.15)));background:transparent;color:var(--acc-ink,var(--acc,#c8f03c));font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rx-lock-alert{margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--surface,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
+.rx-lock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rx-lock-head strong{font-size:15px}
+.rx-lock-badge{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--fill-3,rgba(255,255,255,.08));color:var(--label-2,#9aa)}
+.rx-lock-badge.is-on{background:var(--acc,#c8f03c);color:var(--on-acc,#111)}
+.rx-lock-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
+.rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--acc,#c8f03c);color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
+.rx-rem-note{margin:6px 16px 10px;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}

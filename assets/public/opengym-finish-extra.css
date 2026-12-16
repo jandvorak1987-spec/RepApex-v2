@@ -10,3 +10,17 @@
 .ogx-xp strong{font-size:var(--fs-large);color:var(--acc-ink)}
 .ogx-ai-review{display:block;width:100%;min-height:44px;margin:12px 0 4px;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc));background:var(--surface-2);border:1px solid var(--acc-line,var(--sep));border-radius:var(--r);padding:10px 13px;cursor:pointer}
 .ogx-ai-detail{margin:0 0 10px}
+
+/* RepApex 3.5 – rekapitulace po tréninku */
+.ogx-recap{margin:0 0 6px;padding-bottom:6px}
+.ogx-recap-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.ogx-recap-stat{background:var(--surface-2);border-radius:var(--r);padding:10px 10px 9px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ogx-recap-stat span{font-size:var(--fs-caption,12px);color:var(--label-2)}
+.ogx-recap-stat strong{font-size:var(--fs-body);font-variant-numeric:tabular-nums}
+.ogx-recap-stat small{font-size:11px;color:var(--label-2)}
+.ogx-recap-stat.is-up strong{color:var(--acc-ink,var(--acc))}
+.ogx-recap-label{margin:4px 0 6px!important;font-weight:600;color:var(--label-2)}
+.ogx-recap-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ogx-recap-chip{font-size:var(--fs-footnote);padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--sep)}
+.ogx-recap-next{margin-top:12px!important;padding:10px 12px;border-radius:var(--r);border:1px solid var(--acc-line,var(--sep));background:var(--surface-2)}
+.ogx-recap-next span{color:var(--label-2)}

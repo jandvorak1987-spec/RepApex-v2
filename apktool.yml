@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 36
 versionInfo:
-  versionCode: 94
-  versionName: 3.4.0
+  versionCode: 95
+  versionName: 3.5.0
 resourcesInfo:
   packageId: 127
   packageName: ch.duartesantos.opengym

@@ -1,4 +1,4 @@
-# RepApex v3.4.0
+# RepApex v3.5.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,13 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.5.0 – rekapitulace, tréninkové dny, připomínka a pauza (inspirace Iron Doctrine)
+
+- **Rekapitulace po tréninku:** objem, změna proti minulému stejnému tréninku, počet pracovních sérií, procvičené partie a „Příště: … · pátek 18. 12.“.
+- **Tréninkové dny plánu:** v detailu plánu výběr dnů Po–Ne (s návrhem podle počtu tréninků týdně). „Co dnes?“ mimo tyto dny ukáže den odpočinku s dalším tréninkem, týdenní pás má tečky na tréninkových dnech. Pořadí tréninků dál určuje plán.
+- **Připomínka jen v tréninkové dny:** zapnutá připomínka tréninkového dne nově funguje i pro plán z katalogu, jen ve zvolené dny a ne, když už je trénink uložený.
+- **Konec pauzy při zhasnutém displeji:** v Nastavení → Upozornění časovače je vidět, jestli nativní odpočet na zamčené obrazovce funguje, a tlačítko pro povolení oznámení.
 
 ## Verze 3.4.0 – klidnější kouč (pravidla ve stylu Spotteru)
 
