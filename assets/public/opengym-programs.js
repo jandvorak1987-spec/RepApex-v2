@@ -651,11 +651,15 @@ function upgradeProgramData(){
  const routineUpgrades=new Map();
  for(const r of S.routines||[]){if(!r?.pdf?.prescriptions)continue;const up=core.ensureHybridMeta(S,r);if(up)routineUpgrades.set(r.id,up);}
  const customUpgrades=new Map();
- for(const ex of S.customEx||[]){if(!ex?.pdfUnclassified)continue;const c=core.classifyExercise(ex.originalName||ex.n||'');if((c.bp&&c.bp!==ex.bp)||(c.tg&&c.tg!==ex.tg)||(c.eq&&c.eq!==ex.eq))customUpgrades.set(ex.id,c);}
+ for(const ex of S.customEx||[]){
+  // 3.12: i dřív zařazené cviky z plánů (pdfUnclassified=false) se opraví, když na ně platí
+  // jednoznačné pravidlo (např. extenze nad hlavou = triceps, ne ramena). Ruční cviky beze změny.
+  if(ex?.pdfUnclassified===false){const sc=core.strongMuscleCodes?.(ex.originalName||ex.n||'');if(sc&&(sc[0]!==ex.bp||sc[1]!==ex.tg))customUpgrades.set(ex.id,{bp:sc[0],tg:sc[1],eq:ex.eq});continue;}
+  if(!ex?.pdfUnclassified)continue;const c=core.classifyExercise(ex.originalName||ex.n||'');if((c.bp&&c.bp!==ex.bp)||(c.tg&&c.tg!==ex.tg)||(c.eq&&c.eq!==ex.eq))customUpgrades.set(ex.id,c);}
  if(!routineUpgrades.size&&!customUpgrades.size){refreshStaleRoutines();return;}
  store.getState().update(T=>{
   for(const [id,up] of routineUpgrades){const ix=(T.routines||[]).findIndex(r=>r.id===id);if(ix>=0)T.routines[ix]={...T.routines[ix],hybrid:up.hybrid,hybridExercise:up.hybridExercise,excludeFromProgression:false,pdf:{...T.routines[ix].pdf,nativeRoutineSignature:'off|false'}};}
-  for(const ex of T.customEx||[]){const c=customUpgrades.get(ex.id);if(!c)continue;if(c.bp)ex.bp=c.bp;if(c.tg)ex.tg=c.tg;if(c.eq)ex.eq=c.eq;ex.pdfUnclassified=!(c.bp&&c.tg&&c.eq);}
+  for(const ex of T.customEx||[]){const c=customUpgrades.get(ex.id);if(!c)continue;if(c.bp)ex.bp=c.bp;if(c.tg)ex.tg=c.tg;if(c.eq)ex.eq=c.eq;ex.pdfUnclassified=!(ex.bp&&ex.tg&&ex.eq);}
  });
  store.getState().saveNow?.();
  refreshStaleRoutines();

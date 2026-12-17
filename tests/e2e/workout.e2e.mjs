@@ -123,6 +123,27 @@ try {
     await page.getByText(/2 série/).first().waitFor();
   });
 
+  await step('regenerace: statistiky (Cviky → Svaly → Únava) ukazují totéž co kouč', async () => {
+    const rows = (root) => root.evaluate((r) => Object.fromEntries([...r.querySelectorAll('.rx-sil-row')]
+      .map((x) => [x.querySelector('.rx-sil-row-name')?.textContent.trim(), x.querySelector('.rx-sil-row-value')?.textContent.trim()])));
+    await page.evaluate(() => { location.hash = '#/stats?section=exercises'; });
+    const card = page.locator('#root .card.muscles-card');
+    await card.waitFor();
+    await card.locator('.seg-range button').nth(1).click();
+    await card.locator('.ox-native-figure.rx-sil--recovery, .ox-native-figure .rx-sil--recovery').first().waitFor();
+    await page.waitForTimeout(500);
+    const stats = await rows(card.locator('.ox-native-figure'));
+    await page.evaluate(() => window.OpenGymCoach.open());
+    await page.waitForFunction(() => [...document.querySelectorAll('.rx-sil--recovery')].some((f) => !f.closest('.muscles-card')));
+    const coach = await page.evaluate(() => { const f = [...document.querySelectorAll('.rx-sil--recovery')].filter((x) => !x.closest('.muscles-card')).at(-1);
+      return Object.fromEntries([...f.querySelectorAll('.rx-sil-row')].map((x) => [x.querySelector('.rx-sil-row-name')?.textContent.trim(), x.querySelector('.rx-sil-row-value')?.textContent.trim()])); });
+    await page.evaluate(() => window.OpenGymCoach.close());
+    assert.ok(Object.keys(stats).length >= 10, 'málo svalů ve statistikách: ' + JSON.stringify(stats));
+    assert.deepEqual(stats, coach);
+    assert.notEqual(stats['Zadní řetězec'], '—', 'rumunský mrtvý tah se má propsat do zadního řetězce');
+    assert.notEqual(stats['Zadní řetězec'], '100 %');
+  });
+
   assert.deepEqual(errors, [], 'chyby v konzoli');
   console.log('✔ bez chyb v konzoli');
 } catch (e) {

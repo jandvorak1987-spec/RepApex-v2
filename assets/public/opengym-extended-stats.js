@@ -85,9 +85,25 @@ const csDate=key=>{const d=new Date(key+'T12:00:00');
  return Number.isFinite(+d)?d.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'}):key;};
 /* Čistý model: state {mode,source,period,week,hard}, load = jemné
  * svaly bundlu (série už vydělené počtem týdnů jako v kartě). */
-export function nativeMusclesModel(state,load){
+/* Regenerace má jediný zdroj: kouč (repapex-coach-core recoveryByMuscle). Dřív tu „Únava“
+ * brala vlastní model bundlu, takže kouč a statistiky ukazovaly u stejného svalu jiné % (3.12.0).
+ * Skupina postavy -> skupina kouče; trapézy jsou u kouče součástí zad. */
+export const NATIVE_COACH_GROUP={pectorals:'chest',delts:'shoulders',biceps:'biceps',triceps:'triceps',
+ forearms:'forearms',abs:'abs',traps:'back',lats:'back',hamstrings:'posterior',quads:'thighs',calves:'calves'};
+export function nativeRecoveryEntries(groups){
+ const by=new Map((Array.isArray(groups)?groups:[]).map(g=>[g.groupId,g]));
+ return Object.keys(NATIVE_GROUP_KEYS).map(id=>{const g=by.get(NATIVE_COACH_GROUP[id]);const has=!!g?.lastLoadTs;
+  return {key:id,value:has?g.pct:null,
+   detail:has?(id==='traps'?'součást zad, ':'')+`regenerace ${g.pct} %`+(g.statusLabel?` · ${g.statusLabel.toLowerCase()}`:''):'bez záznamu zatížení'};});
+}
+export function nativeMusclesModel(state,load,coachRecovery){
  const st=state||{},values=load||{};
  const groupValue=(id,agg)=>agg(NATIVE_GROUP_KEYS[id].map(k=>Number(values[k])||0));
+ if(st.mode==='fatigue'&&Array.isArray(coachRecovery)){
+  return {silMode:'recovery',entries:nativeRecoveryEntries(coachRecovery),listHead:'Regenerace',valueSuffix:'',
+   ariaLabel:'Postava svalů podle regenerace. Červená znamená sval, který ještě regeneruje, přirozený tón připravený.',
+   note:'Stejná regenerace jako u kouče: malé svaly potřebují zhruba 48 h, velké 72 h, víc sérií dobu prodlouží. Přerušovaný obrys = bez záznamu zatížení. Trapézy patří k zádům.'};
+ }
  if(st.mode==='fatigue'){
   const entries=Object.keys(NATIVE_GROUP_KEYS).map(id=>{
    const fatigue=Math.min(1,Math.max(0,groupValue(id,xs=>Math.max(0,...xs))));
@@ -313,6 +329,19 @@ function syncNativeSelection(card,groupId){
  }
  target?.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
 }
+/* Regenerace kouče pro nativní kartu: null = načítá se, undefined = kouč není k dispozici (záložní model bundlu). */
+let nativeRec=null,nativeRecAt=0,nativeRecBusy=false,nativeRecSig='';
+function nativeCoachRecovery(){
+ if(!window.OpenGymCoach?.figureData)return undefined;
+ const S=store.getState().S,sig=(S.workouts||[]).length+'|'+(S.workouts||[]).at(-1)?.id;
+ const stale=!nativeRec||Date.now()-nativeRecAt>60000||sig!==nativeRecSig;
+ if(stale&&!nativeRecBusy){
+  nativeRecBusy=true;
+  Promise.resolve(window.OpenGymCoach.figureData()).then(d=>{nativeRec=d?.recovery||[];nativeRecAt=Date.now();nativeRecSig=sig;})
+   .catch(()=>{nativeRec=nativeRec||[];}).finally(()=>{nativeRecBusy=false;try{replaceNativeMusclesFigure();}catch{}});
+ }
+ return nativeRec;
+}
 function replaceNativeMusclesFigure(){
  const card=document.querySelector('#root .card.muscles-card');
  const silApi=window.RepApexBodySilhouette;
@@ -322,7 +351,9 @@ function replaceNativeMusclesFigure(){
  let model,state;
  try{
   state=nativeMusclesState(card);
-  model=nativeMusclesModel(state,nativeMusclesLoad(store.getState().S,state));
+  const coachRec=state.mode==='fatigue'?nativeCoachRecovery():undefined;
+  if(state.mode==='fatigue'&&coachRec===null)return; // data kouče se načítají, pak se překreslí
+  model=nativeMusclesModel(state,state.mode==='fatigue'&&coachRec?{}:nativeMusclesLoad(store.getState().S,state),coachRec||undefined);
  }catch{return;}
  const signature=JSON.stringify([state,model.entries.map(e=>[e.key,e.value])]);
  let wrap=card.querySelector(':scope .ox-native-figure');

@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 24
   targetSdkVersion: 36
 versionInfo:
-  versionCode: 111
-  versionName: 3.11.0
+  versionCode: 112
+  versionName: 3.12.0
 resourcesInfo:
   packageId: 127
   packageName: cz.repapex.v2

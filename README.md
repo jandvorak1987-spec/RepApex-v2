@@ -1,4 +1,4 @@
-# RepApex v3.11.0
+# RepApex v3.12.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,25 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.12.0 – jedna regenerace pro kouče i statistiky, správné svaly ve všech plánech
+
+- **Statistiky → Cviky → Svaly → Únava ukazují stejnou regeneraci jako kouč.** Dřív tahle karta
+  brala vlastní model únavy ze základu aplikace, takže u stejného svalu bylo jiné % (např. triceps
+  41 % u kouče, 93 % ve statistikách; trapézy podobně). Teď je jediný výpočet – kouč: malé svaly
+  ~48 h, velké ~72 h, víc sérií dobu prodlouží, nepřímá zátěž ubere nejvýš 30 bodů. Trapézy patří
+  k zádům (stejně u kouče i ve statistikách). Model základu zůstává jen jako záloha bez kouče.
+- **Cviky z plánů se propisují do správných svalů.** Audit všech 14 vestavěných plánů (647 různých
+  cviků) našel chyby v odhadu svalu z názvu:
+  - extenze tricepsu nad hlavou / s lanem se počítaly jako **ramena** (slovo „overhead“),
+  - předklonové upažování, předpažování s osou, abdukce kyčlí, Scottova lavice a české názvy
+    („Stahování horní kladky…“, „Tlaky s jednoručkami vsedě“, „Zadní delty na kladce“…) neměly
+    **žádný sval** – regenerace ani statistiky je nepočítaly,
+  - rozpažování v předklonu (zadní delty) jako hrudník, stahování úzkým úchopem jako triceps.
+  Jednoznačná pravidla teď mají přednost (i před chybným štítkem v plánu, např. „Biceps“ u extenzí
+  v Creeping Death). **Už uložené cviky z plánů se při spuštění opraví samy**, takže se přepočítá i historie.
+- Testy: pravidla svalů, výpočet kouče, kontrola, že každý cvik ve všech plánech má svalovou skupinu
+  (34 testů); průchod v prohlížeči nově porovnává regeneraci ve statistikách a u kouče (11 kroků).
 
 ## Verze 3.11.0 – průchod tréninkem v prohlížeči a opravy, které našel
 

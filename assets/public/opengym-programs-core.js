@@ -140,12 +140,27 @@ const MUSCLE_LABEL_TO_CODES={
  'predlokti':['upper arms','forearms'],'forearms':['upper arms','forearms'],
  'trapezy':['back','traps'],'traps':['back','traps'],
  'bricho':['waist','abs'],'abs':['waist','abs'],'nohy':['upper legs','quads'],'legs':['upper legs','quads']};
+// RepApex 3.12: jednoznačné vzory mají přednost před odhadem parseru i obecnými vzory níže.
+// Dřív „overhead/rope extensions“ padly na ramena (slovo overhead), předklonové upažování,
+// předpažování a české názvy neměly sval vůbec – kouč i statistiky je pak nepočítaly.
+const STRONG_MUSCLE_RULES=[
+ [/(overhead|nad hlav|rope|lanem|lying|bent over|seated|tricep|french|francouz|kladce|kladky|dumbb?ell).*(extensions?|extentions?|extenze)|extenze.*(nad hlav|kladc|lan|tricep)/,['upper arms','triceps'],/leg|nohou|back|hip|kycl|zad|predkop|wrist|zapest|neck|krk|toe|calf/],
+ [/stlacovani kladky|stahovani kladky (s lanem|pres telo)|pushdowns?|pressdowns?/,['upper arms','triceps']],
+ [/rear delt|zadni delt|zadni ramen|bent over.*(raises?|fly|flyes|flies)|reverse fly|predklon.*(upaz|rozpaz)/,['shoulders','delts']],
+ [/front.*raises?|predpaz/,['shoulders','delts']],
+ [/(close|medium|narrow|uzk|wide|siro).*(pulldowns?|pull downs?|stahovani)|stahovani horni kladky|lat pulldown/,['back','lats']],
+ [/abdukc|abduction|abductor|unozovan/,['upper legs','hamstrings']],
+ [/scott|preacher/,['upper arms','biceps']],
+ [/tlaky? s jednoruckami vsede|seated (dumbb?ell|db) (shoulder )?press/,['shoulders','delts']],
+];
+function strongMuscleCodes(name){const n=norm(name);for(const [re,codes,not] of STRONG_MUSCLE_RULES)if(re.test(n)&&!(not&&not.test(n)))return codes;return null;}
 function classifyExercise(name){
  const n=norm(name);
+ let codes=strongMuscleCodes(name);
  // Prefer the shared PDF parser inference when it is loaded.
  let label=null;
- try{label=globalThis.OpenGymPdfParser?.inferMuscle?.(name)||null;}catch{}
- let codes=label?MUSCLE_LABEL_TO_CODES[norm(label)]:null;
+ if(!codes){try{label=globalThis.OpenGymPdfParser?.inferMuscle?.(name)||null;}catch{}
+ codes=label?MUSCLE_LABEL_TO_CODES[norm(label)]:null;}
  if(!codes){
   // Balíček C: vzory pokrývají i anglické názvy vestavěných plánů
   // (množná čísla curls/rows, překlep calve, toe raises, chins, hypers,
@@ -1053,6 +1068,9 @@ function muscleLabelKey(raw){
  return null;
 }
 function muscleKeyOf(ex){
+ // 3.12: jednoznačný název (extenze nad hlavou, zadní delty…) přebije i chybný štítek z plánu
+ const strong=strongMuscleCodes(ex?.originalName||ex?.name||ex?.n||'');
+ if(strong&&MUSCLE_LABELS[strong[1]])return strong[1];
  const label=muscleLabelKey(ex?.muscleLabel||ex?.muscle);
  if(label&&!label.broad)return label.key;
  const tgNorm=norm(ex?.tg);
@@ -1220,5 +1238,5 @@ function planStats(p){
 }
 // RepApex 3: z progrese se vyřazují jen odlehčovací (deload) týdny plánu, ostatní týdny se počítají.
 function isDeloadWeek(label,notes){return /deload|regenera|odlehč/i.test(String(label||''))||/^\s*(?:řízený\s+)?(?:deload|regenera\S*\s+týden|odlehčovací)/i.test(String(notes||''));}
-return{isDeloadWeek,setDone,deepEqual,planIdForTitle,uniquePlanId,sanitizeImportedPlan,mergeEditedSet,mergeEditedExercise,isOpenTarget,validate,sessions,weekSessions,resolveSession,guideOnly,rotation,progress,installed,install,metadata,activeRun,newRun,selectRun,appearance,setAppearance,exactExercise,aliasKey,libraryById,matchStatus,applyLibraryAssignment,clearLibraryAssignment,libraryCandidates,applyExerciseAliases,collectExerciseAliases,stampNameMatches,configurationKey,prepare,applyPrepared,activeRows,convertAddedRpClusters,glossary,compactLine1,cardNote,lookupShortNote,exerciseOwnedNotes,checkedRows,backoffFactorOf,restPauseOf,clusterOf,dropsetOf,weightStepFor,roundWeight,numOrNull,classifyExercise,classifyInto,hybridMetaFor,ensureHybridMeta,rowsStamp,overlayRows,refreshRoutine,restSecForSet,prescriptionFullRest,swapMetaFor,swapNoteFor,swapTargetFor,detectSwaps,latestWorkSetsKg,lastWorkWeightKg,diffPlans,duplicatePlan,applyPlanEdit,restorePlanVersion,findReimportMatch,applyReimportOverwrite,pushPlanHistory,muscleKeyOf,planSourceOf,filterPlans,planStats,MUSCLE_LABELS,renameExerciseAssignment,debounce,catalogEntry,planWeekCount,planExerciseCount};
+return{isDeloadWeek,setDone,deepEqual,planIdForTitle,uniquePlanId,sanitizeImportedPlan,mergeEditedSet,mergeEditedExercise,isOpenTarget,validate,sessions,weekSessions,resolveSession,guideOnly,rotation,progress,installed,install,metadata,activeRun,newRun,selectRun,appearance,setAppearance,exactExercise,aliasKey,libraryById,matchStatus,applyLibraryAssignment,clearLibraryAssignment,libraryCandidates,applyExerciseAliases,collectExerciseAliases,stampNameMatches,configurationKey,prepare,applyPrepared,activeRows,convertAddedRpClusters,glossary,compactLine1,cardNote,lookupShortNote,exerciseOwnedNotes,checkedRows,backoffFactorOf,restPauseOf,clusterOf,dropsetOf,weightStepFor,roundWeight,numOrNull,classifyExercise,strongMuscleCodes,classifyInto,hybridMetaFor,ensureHybridMeta,rowsStamp,overlayRows,refreshRoutine,restSecForSet,prescriptionFullRest,swapMetaFor,swapNoteFor,swapTargetFor,detectSwaps,latestWorkSetsKg,lastWorkWeightKg,diffPlans,duplicatePlan,applyPlanEdit,restorePlanVersion,findReimportMatch,applyReimportOverwrite,pushPlanHistory,muscleKeyOf,planSourceOf,filterPlans,planStats,MUSCLE_LABELS,renameExerciseAssignment,debounce,catalogEntry,planWeekCount,planExerciseCount};
 });
