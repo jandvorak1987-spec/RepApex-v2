@@ -5,7 +5,7 @@
 //    (ta sekce ve Statistikách zůstává). Hub se zobrazí nad obsahem, ale pod lištou, takže působí
 //    jako běžná obrazovka: lišta zůstává vidět a jiná záložka ho zavře.
 // 2) „Plány“ už nejsou plovoucí bublina přes obsah, ale tlačítko v hlavičce Domů / Plán / Spustit.
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store, onDomChange } from './repapex-bridge.js';
 
 const hub = () => window.OpenGymTrainingHub;
 const route = () => (location.hash.replace(/^#!?/, '') || '/').split('?')[0];
@@ -128,7 +128,7 @@ function shortenPlanStats() {
   });
 }
 
-new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+onDomChange(sync);
 window.addEventListener('hashchange', () => { if (tabOpen) closeTrainings(); sync(); });
 window.addEventListener('resize', measureBar);
 store.subscribe(sync);

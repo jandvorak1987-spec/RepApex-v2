@@ -1,4 +1,4 @@
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {ensureTranslations,status as translationStatus,translateText} from './opengym-program-translations.js';
 const C=globalThis.OpenGymProgramsCore,S=()=>store.getState().S;
 // Každý z 13 vestavěných plánů má vlastní realistickou obálku (WebP 960x480,

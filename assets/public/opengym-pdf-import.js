@@ -1,4 +1,4 @@
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {a as readConfig, c as readKey} from './assets/coach-device-BfVz_SBL.js';
 import {r as libraryFn} from './assets/exercises-CVUJgN8u.js';
 

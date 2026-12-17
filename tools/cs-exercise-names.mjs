@@ -41,13 +41,28 @@ const G = {
     'power clean': 'silové přemístění', 'hang clean': 'přemístění ze visu', 'pallof press': 'pallof press', 'renegade row': 'renegade přítahy',
     'external rotation': 'vnější rotace', 'internal rotation': 'vnitřní rotace', 'sit up': 'sed-lehy', 'step up': 'výstupy', 'push up': 'kliky',
     'pull up': 'shyby', 'chin up': 'shyby podhmatem', 'side lateral raise': 'upažování', 'jump squat': 'dřep s výskokem', 'box squat': 'dřep na bednu',
-    'pin press': 'tlaky z rámu', 'carry': 'nošení', 'shoulder shrug': 'krčení ramen', 'seated row': 'přítahy vsedě', 'cable row': 'přítahy na kladce', 'chest fly': 'rozpažování', 'pull through': 'protažení', 'kneeling crunch': 'zkracovačky vkleče',
+    'pin press': 'tlaky z rámu', 'carry': 'nošení', 'shoulder shrug': 'krčení ramen', 'seated row': 'přítahy vsedě', 'cable row': 'přítahy na kladce', 'chest fly': 'rozpažování', 'pull through': 'protažení', 'kneeling crunch': 'zkracovačky vkleče', 'reverse crunch': 'obrácené zkracovačky', 'rear lateral raise': 'zadní upažování', 'side bend': 'úklony', 'hip extension': 'zanožování',
+    'knee raise': 'přitahování kolen', 'hanging knee raise': 'přitahování kolen ve visu', 'pressdown': 'tricepsové stahování', 'glute ham raise': 'glute ham raise',
+    'superman': 'superman', 'superman hold': 'superman výdrž', 'inverted row': 'přítahy ve visu', 'dead bug': 'dead bug', 'side plank': 'boční prkno',
+    'chest dip': 'kliky na bradlech', 'arm curl': 'bicepsový zdvih', 'lateral pulldown': 'stahování na široký sval', 'box jump': 'výskoky na bednu',
+    'donkey kick': 'oslí kopy', 'zottman curl': 'Zottmanův zdvih', 'curtsey lunge': 'křížový výpad', 'curtsy lunge': 'křížový výpad', 'frog pump': 'žabí most',
+    'jumping jack': 'jumping jacks', 'jumping jacks': 'jumping jacks', 'mountain climber': 'horolezec', 'burpee': 'angličák', 'hip raise': 'zvedání pánve',
+    'bench dip': 'kliky za tělem', 'full squat': 'hluboký dřep', 'jump lunge': 'výpady s výskokem', 'split jump': 'výpadové výskoky', 'pull-down': 'stahování',
+    'pallof hold': 'pallof výdrž', 'bicycle crunch': 'bicyklové zkracovačky', 'oblique crunch': 'šikmé zkracovačky', 'v-up': 'V-sed', 'v up': 'V-sed',
+    'wall sit': 'sed u zdi', 'hollow hold': 'hollow výdrž', 'bird dog': 'bird dog', 'cossack squat': 'kozácký dřep', 'sissy squat': 'sissy dřep',
+    'pistol squat': 'dřep na jedné noze', 'nordic curl': 'nordický zákopový zdvih', 'hip hinge': 'předklon v kyčlích', 'pike push-up': 'kliky v pike poloze',
+    'diamond push-up': 'diamantové kliky', 'decline push-up': 'kliky s nohama výš', 'incline push-up': 'kliky s rukama výš', 'seal row': 'přítahy vleže na lavici',
+    'pendlay row': 'pendlay přítahy', 'meadows row': 'meadows přítahy', 'y raise': 'Y upažování', 'w raise': 'W upažování', 'scaption': 'upažování v rovině lopatky',
+    'pullover hold': 'přetahování výdrž', 'fire hydrant': 'fire hydrant', 'clamshell': 'škeble', 'toe touch': 'dotyk špiček', 'toes to bar': 'nohy k hrazdě',
   },
   q: {
     'barbell': 's velkou činkou', 'olympic barbell': 's olympijskou osou', 'dumbbell': 's jednoručkami', 'cable': 'na kladce',
     'lever': 'na stroji', 'smith': 'v multipressu', 'smith machine': 'v multipressu', 'ez barbell': 's EZ činkou', 'ez bar': 's EZ činkou',
     'kettlebell': 's kettlebellem', 'trap bar': 's trap bar osou', 'sled': 'na stroji', 'band': 's gumou', 'weighted': 'se zátěží',
-    'machine': 'na stroji', 'stability ball': 'na gymballu', 'plate loaded': 'na stroji s kotouči', 'lever plate loaded': 'na stroji s kotouči', 'landmine': 's landmine', 'assisted': 's dopomocí',
+    'machine': 'na stroji', 'stability ball': 'na gymballu', 'plate loaded': 'na stroji s kotouči', 'lever plate loaded': 'na stroji s kotouči', 'landmine': 's landmine', 'assisted': 's dopomocí', 'bodyweight': 's vlastní vahou', 'bottle': 's lahví', 'bottle weighted': 's lahví', 'suspender': 'v závěsném systému', 'suspension': 'v závěsném systému',
+    'trx': 'v závěsném systému', 'ring': 'na kruzích', 'rings': 'na kruzích', 'banded': 's gumou', 'resistance band': 's gumou', 'with resistance band': 's gumou',
+    'on stability ball': 'na gymballu', 'exercise ball': 'na gymballu', 'on exercise ball': 'na gymballu', 'bosu ball': 'na bosu', 'on bosu ball': 'na bosu',
+    'sandbag': 's pytlem', 'plate': 's kotoučem', 'weight plate': 's kotoučem', 'medicine ball': 's medicinbalem', 'dumbbells': 's jednoručkami', 'cables': 'na kladkách',
   },
   p: {
     'incline bench': 'na šikmé lavici', 'decline bench': 'na negativní lavici', 'flat bench': 'na rovné lavici',
@@ -61,7 +76,11 @@ const G = {
     'wide': 'široce', 'narrow': 'úzce', 'twisting': 's rotací', 'sumo': 'sumo', 'front': 'vpředu', 'behind the neck': 'za hlavu', 'behind neck': 'za hlavu',
     'with rope': 's lanem', 'with rope attachment': 's lanem', 'with v bar': 's V-držadlem', 'with v-bar': 's V-držadlem', 'rope': 's lanem',
     'with bar': 's tyčí', 'reverse-grip': 'podhmatem', 'pronated': 'nadhmatem', 'pronated grip': 'nadhmatem', 'unilateral': 'jednostranně',
-    'two arm': 'obouruč', 'deficit': 'z vyvýšení', 'side': 'bokem', 'staggered stance': 'v nerovném postoji', 'wide stance': 'širokým postojem', 'close stance': 'úzkým postojem', 'with towel': 's ručníkem', 'with band': 's gumou', 'crossbody': 'přes tělo', 'cross body': 'přes tělo',
+    'two arm': 'obouruč', 'deficit': 'z vyvýšení', 'side': 'bokem', 'staggered stance': 'v nerovném postoji', 'wide stance': 'širokým postojem', 'close stance': 'úzkým postojem', 'with towel': 's ručníkem', 'with band': 's gumou', 'crossbody': 'přes tělo', 'cross body': 'přes tělo', 'floor': 'na zemi', 'on floor': 'na zemi', 'with twist': 's rotací', 'twist': 's rotací', 'elevated heel': 's podloženými patami', 'heel elevated': 's podloženými patami',
+    'horizontal': 'vodorovně', 'hammer grip': 'neutrálním úchopem', 'parallel grip': 'neutrálním úchopem', 'single-arm': 'jednoruč', 'one-arm': 'jednoruč', 'single-leg': 'jednonož',
+    'back pov': '(pohled zezadu)', 'side pov': '(pohled z boku)', 'front pov': '(pohled zepředu)', '45 degrees': 'pod úhlem 45°', '45 degree': 'pod úhlem 45°', '45°': 'pod úhlem 45°',
+    'feet elevated': 's nohama výš', 'with pause': 's pauzou', 'isometric': 'izometricky', 'explosive': 'výbušně', 'tempo': 'tempem', 'rear': 'zadní', 'lateral': 'bočně',
+    'reverse': 'obráceně', 'full': 'plný', 'plyo': 'plyometricky', 'plyometric': 'plyometricky', 'to bench': 'na lavici', 'on bench': 'na lavici', 'assisted motion': 's dopomocí',
   },
 };
 const phrases = Object.entries(G).flatMap(([role, d]) => Object.entries(d).map(([en, cs]) => ({ en: en.split(' '), cs, role })))
@@ -83,6 +102,7 @@ function translate(en) {
   if (out.m.length !== 1 || out.q.length > 1) return null;
   let q = out.q[0] || '';
   if (q === 's jednoručkami' && out.p.includes('jednoruč')) q = 's jednoručkou';
+  if (q === 'na kladce' && /kladk/.test(out.m[0])) q = ''; // „Křížení kladek“ už kladku říká
   return sentence([out.m[0], ...out.p, q].filter(Boolean).join(' '));
 }
 

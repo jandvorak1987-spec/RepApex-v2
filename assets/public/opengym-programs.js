@@ -1,5 +1,5 @@
 // PDF catalogue is additive; the original routines, scheduler and progression remain intact.
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {openCheck,pdfDays} from './opengym-plan-check.js';
 import {r as library} from './assets/exercises-CVUJgN8u.js';
 import {c as startRoutine} from './assets/sheets-DObTDx8L.js';

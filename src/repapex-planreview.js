@@ -6,7 +6,7 @@
  * se jen tehdy, když přibude/změní se trénink nebo se změní paměť hodnocení. Data hodnocení (check-iny,
  * historie změn) jsou v samostatném malém klíči localStorage, ne v hlavním stavu aplikace.
  */
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 import { r as exerciseLibrary, G as displayName } from '../assets/exercises-CVUJgN8u.js';
 
 const LS = 'repapex_review_v1';

@@ -6,7 +6,7 @@
  * Řádky seznamu patří Reactu – vkládáme jen vlastní nadpisy (.repapex-group-h) a při každé
  * změně je přepočítáme.
  */
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 
 const LETTER = /^(.+?)\s+([A-Z])(?:\b|$)/;
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

@@ -1,4 +1,4 @@
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store, onDomChange } from './repapex-bridge.js';
 import { t as ui } from '../assets/useUI-DzNhKiG-.js';
 
 /* RepApex 3.5.8 – vlastní dialogy místo systémových confirm()/prompt().
@@ -199,6 +199,4 @@ function addContinue() {
     sh.append(b);
   }
 }
-let frame = 0;
-new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; addContinue(); }); })
-  .observe(document.body, { childList: true, subtree: true });
+onDomChange(addContinue);

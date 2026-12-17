@@ -1,4 +1,4 @@
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {replaceExercise as replaceHybridExercise} from './hybrid-routines.js';
 import {r as library} from './assets/exercises-CVUJgN8u.js';
 const core = globalThis.OpenGymAlternativesCore;

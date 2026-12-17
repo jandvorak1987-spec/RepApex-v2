@@ -1,5 +1,5 @@
 // Additive controls. Native routes, workout views, cards and navigation remain untouched.
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {t as ui} from './assets/useUI-DzNhKiG-.js';
 import {_ as scheduledRoutineIds} from './assets/history-DWeH8PVt.js';
 import {c as startRoutine, Q as openWorkoutSheet} from './assets/sheets-DObTDx8L.js';
@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.9.0';
+const COACH_VERSION='3.10.0';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){

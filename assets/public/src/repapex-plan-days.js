@@ -1,4 +1,4 @@
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store, onDomChange } from './repapex-bridge.js';
 import { _ as scheduledRoutineIds } from '../assets/history-DWeH8PVt.js';
 
 /* RepApex 3.5 – tréninkové dny plánu (inspirace Iron Doctrine: „rozlož si tréninky do týdne").
@@ -303,7 +303,7 @@ function schedule() {
   if (frame) return;
   frame = requestAnimationFrame(() => { frame = 0; syncDetail(); try { syncSettings(false); } catch {} });
 }
-new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+onDomChange(schedule);
 let remTimer = 0;
 store.subscribe(() => { schedule(); clearTimeout(remTimer); remTimer = setTimeout(syncReminders, 1500); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { reminderSig = ''; syncReminders(); permState = null; document.getElementById('rx-lock-alert')?.removeAttribute('data-sig'); schedule(); } });

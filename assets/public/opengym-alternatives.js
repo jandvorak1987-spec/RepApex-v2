@@ -4,7 +4,7 @@
 // directly with the origin prescription - no bundle config sheet with
 // 3x10 / 90 s defaults. The config sheet is intercepted for bundle-list
 // picks as well; outside plan workouts the native flow stays untouched.
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {r as library,G as displayName} from './assets/exercises-CVUJgN8u.js';
 import {t as ui} from './assets/useUI-DzNhKiG-.js';
 const core=window.OpenGymAlternativesCore;

@@ -1,4 +1,4 @@
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {r as library,k as secondaryNames} from './assets/exercises-CVUJgN8u.js';
 /* Nativní karta Statistiky → Cviky → Svaly: hodnoty počítají stejné
  * funkce bundlu, jaké používá jeho vlastní karta (plánovaný objem,

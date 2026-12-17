@@ -1,4 +1,4 @@
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 import { r as library, G as displayName } from '../assets/exercises-CVUJgN8u.js';
 import { t as ui } from '../assets/useUI-DzNhKiG-.js';
 

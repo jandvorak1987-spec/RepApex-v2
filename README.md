@@ -1,4 +1,4 @@
-# RepApex v3.9.0
+# RepApex v3.10.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,19 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.10.0 – propojovací modul, české názvy 30 %, sjednocená velikost písmen
+
+- **Propojovací modul `src/repapex-bridge.js`.** Jediné místo, kde RepApex sahá na zkompilovaný základ
+  (úložiště `useStore-*.js`). Všech 21 doplňků ho importuje odtud, takže po aktualizaci základu se mění
+  jeden řádek. Při startu ověří tvar úložiště a při nesouladu varuje v konzoli.
+- **Jeden sdílený sledovač změn stránky** (`onDomChange`) místo vlastních v pěti modulech (záloha,
+  dialogy, navigace, dny plánu, rozcvička/drop sety); volání se slučují do jednoho snímku.
+- **České názvy cviků: 1 696 z 5 632 (30 %)**, dříve 1 153. Nové náčiní (vlastní váha, guma, kruhy,
+  závěsný systém, láhev, medicinbal), polohy (na zemi, s rotací, s podloženými patami, pod úhlem 45°)
+  a cviky (obrácené zkracovačky, úklony, superman, přítahy ve visu, boční prkno, křížový výpad…).
+- **Velké jen první písmeno** i v detailu tréninku v historii a v nadpisu cviku na obrazovce tréninku.
+- Nový test hlídá, že úložiště základu importuje jen propojovací modul (27 testů).
 
 ## Verze 3.9.0 – testy, menší APK a české názvy cviků
 

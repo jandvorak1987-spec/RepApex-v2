@@ -63,3 +63,15 @@ test('verze sedí na všech místech', () => {
   assert.match(read('assets/public/sw.js'), new RegExp('repapex-v' + v.replace(/\./g, '-')));
   assert.match(read('README.md'), new RegExp('^# RepApex v' + v.replace(/\./g, '\\.'), 'm'));
 });
+
+test('na úložiště základu sahá jen propojovací modul (repapex-bridge.js)', () => {
+  const own = [
+    ...fs.readdirSync(path.join(pub, 'src')).filter((f) => f.endsWith('.js')).map((f) => 'src/' + f),
+    ...fs.readdirSync(pub).filter((f) => /^opengym-.*\.js$/.test(f)),
+  ];
+  const direct = own.filter((f) => f !== 'src/repapex-bridge.js' && /useStore-[\w-]+\.js/.test(fs.readFileSync(path.join(pub, f), 'utf8')));
+  assert.deepEqual(direct, []);
+  const bridge = fs.readFileSync(path.join(pub, 'src/repapex-bridge.js'), 'utf8');
+  const target = bridge.match(/from '\.\.\/assets\/(useStore-[\w-]+\.js)'/)?.[1];
+  assert.ok(target && fs.existsSync(path.join(pub, 'assets', target)), 'propojovací modul míří na neexistující úložiště: ' + target);
+});

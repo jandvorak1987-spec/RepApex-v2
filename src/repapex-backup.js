@@ -1,4 +1,4 @@
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store, onDomChange } from './repapex-bridge.js';
 
 /* RepApex 3.6.0 – úplná záloha.
  *
@@ -123,9 +123,7 @@ function syncDataScreen() {
   n.textContent = txt;
   if (n.previousElementSibling !== h) h.after(n);
 }
-let fr = 0;
-new MutationObserver(() => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; syncDataScreen(); }); })
-  .observe(document.body, { childList: true, subtree: true });
+onDomChange(syncDataScreen);
 window.addEventListener('hashchange', syncDataScreen);
 
 window.RepApexBackup = { snapshot, pushToState };

@@ -5,7 +5,7 @@
 //    poškozených záznamů ze starších verzí (spolu s repapex-preboot.js).
 // Coach HUD (src/repapex-hud.js) zůstává beze změny; tento modul nemá vlastní HUD ani plovoucí tlačítka –
 // vstupy jsou v listu Plány (repapex-plans-hub.js).
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 import { r as exerciseLibrary, G as displayName } from '../assets/exercises-CVUJgN8u.js';
 import { c as startRoutine } from '../assets/sheets-DObTDx8L.js';
 import { generateSplit, SLOTS, MUSCLES } from './repapex-split-engine.js';
@@ -491,7 +491,7 @@ async function migrateMachinePhotos() {
   }
 }
 
-window.RepApex = { version: '3.9.0', repair: repairLegacyData, openSplitBuilder, generateSplit };
+window.RepApex = { version: '3.10.0', repair: repairLegacyData, openSplitBuilder, generateSplit };
 tryRepair();
 const unsub = store.subscribe((a) => { if (a.ready) { tryRepair(); if (repaired) unsub(); } });
 // Kontrola i po každé změně stavu: obnova zálohy může fotky do stavu vrátit.

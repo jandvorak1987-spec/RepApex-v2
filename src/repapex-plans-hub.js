@@ -9,7 +9,7 @@
  *   4. Přehled – kalendář a historie, kontrola týdenního plánu.
  * Staré vstupy zůstávají v DOM (jiné doplňky na ně spoléhají), jen jsou skryté (CSS).
  */
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 
 const ROUTES = new Set(['', '/', '/home', '/plan', '/workout', '/routines', '/stats', '/library', '/muscles']);
 let fab = null;

@@ -1,4 +1,4 @@
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store, onDomChange } from './repapex-bridge.js';
 import { num, isWarm, isWork, isBarbell, stepOf, rampWeights, dropKg, calibKgFrom, firstInt } from './repapex-ramp-core.js';
 
 /* RepApex 3.7.0 – rozcvička z pracovní váhy, kotouče u série, rekord hned u série.
@@ -289,7 +289,7 @@ function syncDropWeights() {
 
 let fr = 0;
 const schedule = () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; try { syncDropWeights(); } catch {} try { sync(); } catch {} }); };
-new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+onDomChange(schedule);
 store.subscribe(schedule);
 schedule();
 

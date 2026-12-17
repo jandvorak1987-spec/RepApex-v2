@@ -6,7 +6,7 @@
  * v malém samostatném klíči localStorage (repapex_nutrition_v1), ne v hlavním stavu aplikace.
  * Bez deníku jídla, bez databáze potravin a bez síťových volání – vše offline.
  */
-import { r as store } from '../assets/useStore-DndfNqgN.js';
+import { store } from './repapex-bridge.js';
 import { ACTIVITY, GOALS, targets, weightTrend, weeklyCheck, nativeRateGoal, splitByDay } from './repapex-nutrition-core.js';
 
 const LS = 'repapex_nutrition_v1';

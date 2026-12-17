@@ -2,7 +2,7 @@
 // techniques after import, with version history + undo. Saving bumps
 // plan.dataVersion so prepared routines and in-progress workouts refresh
 // through the existing core.refreshRoutine / overlayRows mechanism.
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {r as library} from './assets/exercises-CVUJgN8u.js';
 const core=globalThis.OpenGymProgramsCore;
 const state=()=>store.getState().S;

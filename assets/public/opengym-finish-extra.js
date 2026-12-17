@@ -1,5 +1,5 @@
 // Additive, read-only detail on the original saved-workout sheet. Native progression stays authoritative.
-import {r as store} from './assets/useStore-DndfNqgN.js';
+import {store} from './src/repapex-bridge.js';
 import {r as library,G as displayName} from './assets/exercises-CVUJgN8u.js';
 let savedId=null,before=null,frame=0;
 const el=(t,text,cls)=>{const n=document.createElement(t);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
