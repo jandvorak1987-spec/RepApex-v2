@@ -139,6 +139,16 @@ if (!/t=\[`cs`,`ar`,`bn`/.test(ex)) {
   if (ex === exSrc) throw new Error('Seznam jazyků s názvy cviků nenalezen v ' + exFile);
   fs.writeFileSync(path.join(dir, exFile), ex);
 }
+// (2a2) přeložené názvy bez vynuceného Každé Slovo Velkým: základ tuto výjimku dává jen jazykům
+// v seznamu de=[`de`] (němčina). Česká věta má velké jen první písmeno, které už je v souboru názvů.
+{
+  const cur = fs.readFileSync(path.join(dir, exFile), 'utf8');
+  if (!/de=\[`de`,`cs`\]/.test(cur)) {
+    const next = cur.replace(/de=\[`de`\]/, 'de=[`de`,`cs`]');
+    if (next === cur) throw new Error('Seznam jazyků bez capitalize (de=[`de`]) nenalezen v ' + exFile);
+    if (!dry) fs.writeFileSync(path.join(dir, exFile), next);
+  }
+}
 // (2b) mapa importů ../exercise-names/
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js'))) {
   const s = fs.readFileSync(path.join(dir, f), 'utf8');

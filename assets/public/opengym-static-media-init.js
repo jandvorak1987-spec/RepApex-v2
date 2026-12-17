@@ -21,5 +21,6 @@
     }
   }
   var d=localStorage.getItem('gym_default_lang');
-  if(d&&d!=='cs'&&d!=='en')localStorage.setItem('gym_default_lang','cs');
+  // RepApex nabízí jen češtinu a angličtinu; bez volby čeština (na anglickém telefonu angličtina)
+  if(d!=='cs'&&d!=='en')localStorage.setItem('gym_default_lang',/^en\b/i.test(navigator.language||'')?'en':'cs');
 }catch(e){}})();

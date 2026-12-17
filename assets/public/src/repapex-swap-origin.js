@@ -143,7 +143,7 @@ function labelFor(A, entry, rec) {
 }
 function renderCard() {
   const card = document.querySelector('.workout-swipe-card');
-  const nameEl = card?.querySelector(':scope > .exhd > .capitalize');
+  const nameEl = card?.querySelector(':scope > .exhd > .capitalize, :scope > .exhd > div:not(.row)'); // název (bez .capitalize, když je čeština v seznamu de)
   const old = document.querySelector('.rx-swap-origin-sub');
   const c = current();
   if (!c || !nameEl || !c.rec || !String(location.hash).includes('workout')) { old?.remove(); return; }

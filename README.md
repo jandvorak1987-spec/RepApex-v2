@@ -1,4 +1,4 @@
-# RepApex v3.10.0
+# RepApex v3.11.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,22 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.11.0 – průchod tréninkem v prohlížeči a opravy, které našel
+
+- **Automatický průchod celým tréninkem** (`tests/e2e/workout.e2e.mjs`, Playwright bez okna):
+  čistá instalace → volný trénink → najít cvik česky → vyměnit cvik (s „původně: …“) → zapsat dvě
+  série přes číselnou klávesnici → dokončit → souhrn → historie. Hlídá i chyby v konzoli.
+  Jednou `npm run e2e:install` (Playwright + Chromium bez okna, ~300 MB do node_modules), pak `npm run e2e`;
+  snímky každého kroku jsou v `tests/e2e/out/`.
+- **Čistá instalace je česky.** Základ při prvním spuštění zůstal anglicky i na českém telefonu; bez
+  zvoleného jazyka je teď čeština (na anglickém telefonu angličtina). Ruční volba má přednost.
+- **Názvy cviků bez Každého Slova Velkým všude.** Základ vynucoval velká písmena u přeložených názvů
+  kromě němčiny; čeština je teď ve stejné výjimce (`tools/cs-exercise-names.mjs` ji po aktualizaci
+  základu doplní znovu). Opravuje i souhrn („Nový rekord: …“) a nadpis menu cviku.
+- **Souhrn tréninku si neodporuje:** první záznam nového cviku se v rekapitulaci počítá jako rekord
+  („první záznam“), stejně jako v horní části souhrnu (dříve 1 nahoře, 0 dole).
+- Zobrazení původního cviku po výměně nezávisí na CSS třídě názvu.
 
 ## Verze 3.10.0 – propojovací modul, české názvy 30 %, sjednocená velikost písmen
 
