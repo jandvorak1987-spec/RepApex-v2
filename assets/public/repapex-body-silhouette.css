@@ -161,7 +161,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 0 4px;
-  font-size: 13px;
+  font-size: var(--rx-fs-small, 13px);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -190,7 +190,7 @@
   overflow-wrap: anywhere;
 }
 .rx-sil-row-detail {
-  font-size: 13px;
+  font-size: var(--rx-fs-small, 13px);
   color: var(--rx-sil-muted);
   overflow-wrap: anywhere;
 }
@@ -234,7 +234,7 @@
   width: 48px;
   height: 48px;
   display: block;
-  border-radius: 10px;
+  border-radius: var(--rx-r-sm, 10px);
   overflow: hidden;
   background: var(--rx-sil-bg);
   border: 1px solid var(--rx-sil-border);
@@ -272,12 +272,12 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: var(--rx-fs-small, 13px);
   color: var(--rx-sil-muted);
 }
 .rx-sil-legend-note {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--rx-fs-small, 13px);
   line-height: 1.5;
   color: var(--rx-sil-muted);
 }
@@ -297,7 +297,7 @@
   background: var(--rx-sil-row);
   color: var(--rx-sil-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--rx-fs-small, 13px);
   font-weight: 600;
   cursor: pointer;
 }
@@ -313,7 +313,7 @@
 
 /* Zvýrazněný řádek jinde v aplikaci (statistiky / regenerace). */
 .rx-sil-highlight {
-  outline: 2px solid var(--rx-sil-accent, #c6f135);
+  outline: 2px solid var(--rx-sil-accent, var(--rx-brand, #c6f135));
   outline-offset: 2px;
   border-radius: var(--rx-r-sm, 10px);
 }
@@ -326,7 +326,7 @@
   width: 104px;
   height: 184px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--rx-r-control, 12px);
   background: var(--rx-sil-bg);
 }
 .rx-sil-compact-figure .rx-sil-thumb--full {

@@ -97,6 +97,28 @@ function syncWorkout() {
   }
   const vol = document.querySelector('.wprog-row .wvol');
   if (vol && /^\d[\d\s,.]* kg$/.test(vol.textContent.trim())) vol.textContent = 'Objem ' + vol.textContent.trim();
+  labelSetRows();
+}
+
+/* 3.13.0 – pole série nemají popisek: čtečka slyšela jen „upravit text“ a 2× „Snížit / Zvýšit“.
+ * Doplníme „Váha v kg, série 2“, „Zvýšit opakování, rozcvička 1“ apod. */
+function labelSetRows() {
+  const unit = S()?.unit === 'lb' ? 'lb' : 'kg';
+  let warm = 0;
+  for (const row of document.querySelectorAll('.setrow')) {
+    const isWarm = row.classList.contains('rx-row-warmup');
+    const n = String(row.querySelector('.n')?.getAttribute('aria-label') || '').match(/\d+/)?.[0];
+    const who = isWarm ? 'rozcvička ' + (++warm) : n ? 'série ' + n : 'série';
+    for (const [cls, what, inc, dec] of [['w', 'Váha v ' + unit, 'Zvýšit váhu', 'Snížit váhu'], ['r', 'Opakování', 'Zvýšit opakování', 'Snížit opakování']]) {
+      const box = row.querySelector(':scope > .stp.' + cls);
+      if (!box) continue;
+      const set = (node, label) => { if (node && node.getAttribute('aria-label') !== label) node.setAttribute('aria-label', label); };
+      set(box.querySelector('input'), what + ', ' + who);
+      const btns = box.querySelectorAll(':scope > button');
+      set(btns[0], dec + ', ' + who);
+      set(btns[btns.length - 1], inc + ', ' + who);
+    }
+  }
 }
 
 /* ---------- Spustit: karta „Další v plánu“ (3.6.0) ---------- */

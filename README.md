@@ -1,4 +1,4 @@
-# RepApex v3.12.3
+# RepApex v3.13.0
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,15 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.13.0 – zapomenutý trénink, přístupnost a české texty
+
+- **Zapomenutý trénink:** když je rozdělaný trénink déle než 3 hodiny bez nové série, aplikace se zeptá, jestli ho uložit s koncem v čase poslední série. Do statistik času a kalorií se tak nezapíšou desítky hodin. „Pokračovat v tréninku“ dotaz odloží.
+- **Přístupnost:** pole váhy a opakování i tlačítka −/+ mají popisky pro čtečku obrazovky („Váha v kg, série 2“, „Zvýšit opakování, rozcvička 1“). Tlačítko „Smazat“ při potažení série má čitelnější kontrast.
+- **Obrazovka tréninku:** název dne se v hlavičce vejde na dva řádky místo useknutí, nástroje Stroj, Provedení, Foto a Kloub jsou i na úzkém telefonu v jedné řadě.
+- **České texty:** „Prsní svaly“ a názvy cviků v „Nový rekord:“ s velkým jen prvním písmenem, filtr období „Rok“ místo „1R“, přeložený cvik „Viking tlaky nad hlavu“.
+- **Jednotný vzhled:** barva značky, malé písmo a zaoblení rohů jsou napojené na společné proměnné (v režimu Posilovna se zvětší i drobné texty).
+- **Oprava:** service worker má zase název mezipaměti podle verze, takže se po aktualizaci nenačítají staré soubory.
 
 ## Verze 3.12.1 – svaly ověřené online u cviků z plánů
 

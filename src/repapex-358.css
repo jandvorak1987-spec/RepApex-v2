@@ -15,7 +15,7 @@
 .rx-dlg-btn:focus-visible { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: 2px; }
 .rx-dlg-btn:active { transform: scale(.98); }
 .rx-dlg-field { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; }
-.rx-dlg-field input { flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 20px; padding: 0 12px; }
+.rx-dlg-field input { flex: 1; min-height: 48px; border-radius: var(--rx-r-control, 12px); border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 20px; padding: 0 12px; }
 .rx-dlg-suffix { font-size: 17px; color: var(--label-2, rgba(255,255,255,.72)); }
 .rx-dlg-error { margin: 6px 0 0; font-size: 14px; color: #ff8a80; }
 .rx-dlg-continue { display: block; width: calc(100% - 32px); margin: 8px 16px 16px; min-height: 48px; border: 0; border-radius: 14px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font: inherit; font-size: 16px; font-weight: 700; }
@@ -51,9 +51,9 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 .rx-date-type { margin: 0 0 14px; }
 .rx-date-type label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .rx-date-type-row { display: flex; gap: 8px; }
-.rx-date-type-row input { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 16px; padding: 0 12px; }
-.rx-date-type-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--surface-2, #2c2c2e); color: inherit; font: inherit; font-size: 15px; font-weight: 600; }
-.rx-date-type-help { margin: 4px 0 0; font-size: 13px; color: var(--label-2, rgba(255,255,255,.7)); }
+.rx-date-type-row input { flex: 1; min-height: 44px; border-radius: var(--rx-r-control, 12px); border: 1px solid var(--separator, rgba(255,255,255,.18)); background: var(--bg, #000); color: inherit; font: inherit; font-size: 16px; padding: 0 12px; }
+.rx-date-type-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--rx-r-control, 12px); background: var(--surface-2, #2c2c2e); color: inherit; font: inherit; font-size: 15px; font-weight: 600; }
+.rx-date-type-help { margin: 4px 0 0; font-size: var(--rx-fs-small, 13px); color: var(--label-2, rgba(255,255,255,.7)); }
 .rx-date-type-error { margin: 4px 0 0; font-size: 14px; color: #ff8a80; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,14 +66,14 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 /* ---------- 3.5.9: Výživa – tréninkový a volný den ---------- */
 .nu-day-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 8px; }
 .nu-day { border-radius: 14px; padding: 10px 12px; background: rgba(255,255,255,.05); display: flex; flex-direction: column; gap: 2px; }
-.nu-day span { font-size: 13px; color: rgba(255,255,255,.72); }
+.nu-day span { font-size: var(--rx-fs-small, 13px); color: rgba(255,255,255,.72); }
 .nu-day b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.nu-day small { font-size: 13px; color: rgba(255,255,255,.72); }
+.nu-day small { font-size: var(--rx-fs-small, 13px); color: rgba(255,255,255,.72); }
 .nu-day.is-today { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: -2px; }
 
 /* ---------- 3.5.10: aktuální plán v katalogu ---------- */
 .ogp-plan-card.is-current { outline: 2px solid var(--rx-accent, var(--acc)); outline-offset: -2px; box-shadow: 0 0 0 4px rgba(200,255,60,.12), 0 0 24px rgba(200,255,60,.14); background: linear-gradient(180deg, rgba(200,255,60,.07), transparent 70%); }
-.rx-plan-current { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 4px 0 2px; padding: 3px 10px; border-radius: 999px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font-size: 13px; font-weight: 800; }
+.rx-plan-current { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 4px 0 2px; padding: 3px 10px; border-radius: 999px; background: var(--rx-accent, var(--acc)); color: var(--rx-accent-on, #111); font-size: var(--rx-fs-small, 13px); font-weight: 800; }
 .rx-plan-current::before { content: '▶'; font-size: 10px; }
 
 /* ---------- 3.6.0: obrazovka tréninku – série nahoře ----------
@@ -114,12 +114,12 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed > .rx-m-photo-head,
 :is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill {
   min-height: 38px !important; height: 38px; padding: 0 12px !important; display: inline-flex !important; align-items: center; gap: 4px;
-  font-size: 13px !important; font-weight: 500; white-space: nowrap; background: transparent !important; border: 0 !important;
+  font-size: var(--rx-fs-small, 13px) !important; font-weight: 500; white-space: nowrap; background: transparent !important; border: 0 !important;
   color: var(--text, #f2f2f2) !important; text-decoration: none !important; max-width: 220px; overflow: hidden;
 }
 :is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill { background: var(--surface-2, #232326) !important; border-radius: 999px; }
 :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-label { overflow: hidden; text-overflow: ellipsis; }
-:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-chip { background: transparent !important; padding: 0 !important; font-size: 13px !important; }
+:is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-chip { background: transparent !important; padding: 0 !important; font-size: var(--rx-fs-small, 13px) !important; }
 :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-arrow,
 :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed .rx-collapse-icon,
 :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed .rx-m-collapse-arrow { display: none !important; }
@@ -129,7 +129,7 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary::before { content: 'ℹ️'; }
 :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed .rx-m-photo-status { display: none; }
 :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed strong { font-size: 0; }
-:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed strong::before { content: '📷 Foto'; font-size: 13px; font-weight: 500; }
+:is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed strong::before { content: '📷 Foto'; font-size: var(--rx-fs-small, 13px); font-weight: 500; }
 :is(.workout-swipe-card, .ss-ex) > .repapex-pain { margin: 0 0 6px !important; }
 :is(.workout-swipe-card, .ss-ex) > .refline { margin-top: 2px; }
 
@@ -146,26 +146,26 @@ body:not(.rx-home-more) #oga-home-cards > [data-rx-more] { display: none !import
 body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
 
 /* 3.6.0: krátké názvy tréninků – program a týden jako malý nadpis nad názvem dne */
-.rx-tt-prog { font-size: 12px; line-height: 1.3; color: var(--lime, #c8ff3c); opacity: .85; letter-spacing: 0; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rx-tt-prog { font-size: 12px; line-height: 1.3; color: var(--lime, var(--rx-brand, #c6f135)); opacity: .85; letter-spacing: 0; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oga-today-card .rx-tt-prog { display: block; }
 
 /* 3.6.0: Spustit – karta „Další v plánu“ */
-.rx-next-plan { margin: 4px 0 18px; padding: 14px 16px 16px; border-radius: 18px; background: var(--surface-2, #1c1c1f); border: 2px solid var(--lime, #c8ff3c); }
-.rx-next-eyebrow { font-size: 12px; color: var(--lime, #c8ff3c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rx-next-plan { margin: 4px 0 18px; padding: 14px 16px 16px; border-radius: 18px; background: var(--surface-2, #1c1c1f); border: 2px solid var(--lime, var(--rx-brand, #c6f135)); }
+.rx-next-eyebrow { font-size: 12px; color: var(--lime, var(--rx-brand, #c6f135)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rx-next-title { font-size: 19px; font-weight: 600; line-height: 1.25; margin: 3px 0 4px; }
-.rx-next-meta { font-size: 13px; color: var(--text-2, #9a9aa0); margin-bottom: 12px; }
-.rx-next-go { width: 100%; min-height: 48px; border-radius: 999px !important; background: var(--lime, #c8ff3c) !important; color: #161a05 !important; font-weight: 700; border: 0 !important; }
+.rx-next-meta { font-size: var(--rx-fs-small, 13px); color: var(--text-2, #9a9aa0); margin-bottom: 12px; }
+.rx-next-go { width: 100%; min-height: 48px; border-radius: 999px !important; background: var(--lime, var(--rx-brand, #c6f135)) !important; color: #161a05 !important; font-weight: 700; border: 0 !important; }
 
 /* 3.6.0: co obsahuje záloha */
-.rx-backup-note { margin: 2px 4px 10px; font-size: 13px; line-height: 1.45; color: var(--text-2, #9a9aa0); }
+.rx-backup-note { margin: 2px 4px 10px; font-size: var(--rx-fs-small, 13px); line-height: 1.45; color: var(--text-2, #9a9aa0); }
 
 /* ---------- 3.7.0: rozcvička z pracovní váhy, kotouče, rekord u série ---------- */
 .rx-set-ctx .rx-ctx-ramp { flex-basis: 100%; display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--text-2, #9a9aa0); }
-.rx-set-ctx .rx-ctx-ramp.is-pr { color: var(--lime, #c8ff3c); font-weight: 600; }
+.rx-set-ctx .rx-ctx-ramp.is-pr { color: var(--lime, var(--rx-brand, #c6f135)); font-weight: 600; }
 .rx-pr-toast {
   position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 10050;
   transform: translate(-50%, -140%); transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s; opacity: 0;
-  max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: var(--lime, #c8ff3c); color: #161a05;
+  max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: var(--lime, var(--rx-brand, #c6f135)); color: #161a05;
   font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
 }
 .rx-pr-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
@@ -174,10 +174,27 @@ body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
 /* 3.8.0: kalibrace nového cviku */
 .rx-calib-hint { color: var(--accent, #c8f560); }
 .rx-calib-use { margin-left: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600; }
-.rx-set-ctx .rx-ctx-ramp.is-pr { font-size: 13px; }
+.rx-set-ctx .rx-ctx-ramp.is-pr { font-size: var(--rx-fs-small, 13px); }
 
 /* 3.9.0: názvy cviků jedním stylem – velké jen první písmeno (místo Každé Slovo Velkým) */
 .pcard-ex-n, .ins-row-n, .cmp-h, .focus-card-header h2, .oga-alt-choice strong,
 .rx-swap-origin-sub .rx-swap-origin-name, .rx-swap-origin-pick-text strong , .tt.capitalize, .exhd .capitalize, .sheet > h3.capitalize { text-transform: none !important; }
 .pcard-ex-n::first-letter, .ins-row-n::first-letter, .cmp-h::first-letter, .focus-card-header h2::first-letter,
 .oga-alt-choice strong::first-letter, .rx-swap-origin-name::first-letter, .rx-swap-origin-pick-text strong::first-letter , .tt.capitalize::first-letter, .exhd .capitalize::first-letter, .sheet > h3.capitalize::first-letter { text-transform: uppercase; }
+
+/* 3.13.0 – opravy z auditu přístupnosti a textů */
+/* „Smazat“ při potažení série: bílý text na světle červené měl kontrast 2,8:1 → tmavší červená (6,5:1) */
+.swpane.del > button { background: #b42318 !important; color: #fff !important; }
+/* Hlavička tréninku: název dne na dva řádky místo „Den 3 · Prsa, bic…“ */
+.whdr-mid .whdr-name { white-space: normal !important; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; text-overflow: clip; }
+/* Štítky svalů u cviku a název cviku v „Nový rekord:“ – velké jen první písmeno („Prsní svaly“, ne „Prsní Svaly“) */
+:is(.workout-swipe-card, .ss-ex) .tag, .small.accent.row .capitalize { text-transform: none !important; display: inline-block; }
+:is(.workout-swipe-card, .ss-ex) .tag::first-letter, .small.accent.row .capitalize::first-letter { text-transform: uppercase; }
+/* Pilulky nástrojů (Stroj, Provedení, Foto, Kloub) se na telefonu vejdou do jedné řady */
+@media (max-width: 420px) {
+  .workout-swipe-card, .ss-ex { column-gap: 5px !important; }
+  :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .is-collapsed:not(.rx-coach-block) > .rx-collapse-head,
+  :is(.workout-swipe-card, .ss-ex) > #repapex-inline-coach > .rx-guide.is-collapsed > summary,
+  :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed > .rx-m-photo-head,
+  :is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill { padding: 0 9px !important; gap: 3px; }
+}

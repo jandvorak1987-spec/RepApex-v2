@@ -1,6 +1,6 @@
 /* ==========================================================================
    Iron audit v2 (balicek A, v3.5.6) - posledni CSS v index.html.
-   Jedna limetkova #c6f135, pismo min. 13 px, dotykove plochy na
+   Jedna limetkova var(--rx-brand, #c6f135), pismo min. 13 px, dotykove plochy na
    treninkove obrazovce min. 48 px a +/- hit-area 56 px, kontrast
    sedych popisku min. 4,5:1. Jen prezentacni vrstva, zadna data.
    POZOR: v komentari nesmi byt sekvence hvezdicka-lomitko drive

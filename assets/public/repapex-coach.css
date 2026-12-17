@@ -137,7 +137,7 @@
 /* Balíček I: nástroje kouče, priority svalů, snapshoty */
 .rc-tools-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
 .rc-tools-row label{display:flex;flex-direction:column;gap:4px;color:var(--rx-muted,inherit)}
-.rc-tools-row input,.rc-priority-row select{min-height:44px;padding:10px 12px;border:1px solid var(--sep);border-radius:10px;background:var(--bg);color:var(--rx-text,inherit);font:inherit}
+.rc-tools-row input,.rc-priority-row select{min-height:44px;padding:10px 12px;border:1px solid var(--sep);border-radius:var(--rx-r-sm, 10px);background:var(--bg);color:var(--rx-text,inherit);font:inherit}
 .rc-tools-row button{min-height:44px}
 .rc-tools-row input:focus-visible,.rc-priority-row select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rc-priority-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0}

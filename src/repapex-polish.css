@@ -15,7 +15,7 @@
 #tabbar .rx-tab-trainings {
   color: var(--label-2); letter-spacing: .005em; transition: color var(--fast);
   flex-direction: column; flex: 1; align-items: center; gap: 3px; padding-top: 3px;
-  font-size: 13px; font-weight: 500; display: flex; background: none; border: 0; font-family: inherit;
+  font-size: var(--rx-fs-small, 13px); font-weight: 500; display: flex; background: none; border: 0; font-family: inherit;
 }
 #tabbar .rx-tab-trainings .icn { --icon-stroke: 1.65; color: var(--label); font-size: 25px; width: 1em; height: 1em;
   fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
@@ -49,7 +49,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) span { color: var
 
 /* Záložky v Tréninkách: pět stejně širokých, nic se neořízne */
 .th-overlay .th-tabs { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 3px;
-  margin: 0 16px 8px; border-radius: 10px; background: var(--surface); overflow: visible; }
+  margin: 0 16px 8px; border-radius: var(--rx-r-sm, 10px); background: var(--surface); overflow: visible; }
 .th-overlay .th-tab { min-width: 0; padding: 8px 2px !important; font-size: var(--fs-footnote) !important; font-weight: 600;
   border-radius: 8px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .th-overlay .th-tab[aria-selected="false"] { background: transparent !important; color: var(--label-2) !important; }
@@ -180,9 +180,9 @@ html[data-rx-route="home"] #root .narrow > .hdr h1 { text-transform: uppercase !
 .th-workout .th-set-summary b { font-weight: 600; color: var(--label); font-size: var(--fs-subhead); }
 .th-workout .th-set-summary span { color: var(--label-2); font-variant-numeric: tabular-nums; }
 .th-workout .rx-actions-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-.th-workout .rx-actions-row > button { margin: 0 !important; min-height: 38px; padding: 0 8px !important; border-radius: 10px !important;
+.th-workout .rx-actions-row > button { margin: 0 !important; min-height: 38px; padding: 0 8px !important; border-radius: var(--rx-r-sm, 10px) !important;
   background: var(--surface-2) !important; color: var(--label) !important; border: 0 !important; font-size: var(--fs-footnote) !important; font-weight: 600 !important; }
-.th-panel input[type="search"] { width: 100% !important; box-sizing: border-box; min-height: 40px; border-radius: 10px !important;
+.th-panel input[type="search"] { width: 100% !important; box-sizing: border-box; min-height: 40px; border-radius: var(--rx-r-sm, 10px) !important;
   background: var(--surface) !important; border: 0 !important; color: var(--label); padding: 0 12px !important; margin: 4px 0 12px; }
 body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) span { font-weight: 600 !important; }
 body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn,
@@ -338,7 +338,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .ogp-overlay .ogp-catalog-tools .ogp-result-count { display: none !important; }
 .ogp-overlay .ogp-catalog-tools .ogp-count-row:not(:has(.ogp-reset-filters:not([hidden]))) { display: none; }
 .ogp-overlay .ogp-catalog-tools .ogp-tools-label { display: block; font-size: 0; margin: 0; }
-.ogp-overlay .ogp-search-input { width: 100%; min-height: 44px; padding: 0 14px 0 40px !important; border-radius: 12px !important;
+.ogp-overlay .ogp-search-input { width: 100%; min-height: 44px; padding: 0 14px 0 40px !important; border-radius: var(--rx-r-control, 12px) !important;
   background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 14px center !important;
   border: 0 !important; color: var(--label) !important; font-size: var(--fs-body, 16px) !important; box-shadow: none !important; }
 .ogp-overlay .ogp-reset-filters { background: none !important; border: 0 !important; color: var(--acc) !important; padding: 6px 0 !important; font-weight: 600; }
@@ -358,7 +358,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .ogp-overlay .ogp-plan-card + .ogp-plan-card { border-top: var(--hair, .5px) solid var(--sep-op, rgba(84,84,88,.6)) !important; }
 .ogp-overlay .ogp-plan-card:active { background: var(--surface-2) !important; }
 .ogp-overlay .ogp-plan-card .ogp-cover-frame { grid-column: 1; grid-row: 1 / 3; width: 56px !important; height: 56px !important; aspect-ratio: 1;
-  margin: 0 !important; border-radius: 12px !important; overflow: hidden; background: var(--surface-2) !important; }
+  margin: 0 !important; border-radius: var(--rx-r-control, 12px) !important; overflow: hidden; background: var(--surface-2) !important; }
 .ogp-overlay .ogp-plan-card .ogp-cover { width: 100% !important; height: 100% !important; object-fit: cover; opacity: 1 !important; filter: none !important; }
 .ogp-overlay .ogp-plan-card .ogp-cover-frame::after { display: none !important; }
 .ogp-overlay .ogp-plan-card .ogp-cover-label, .ogp-overlay .ogp-plan-card .ogp-cover-title { display: none !important; }
@@ -392,7 +392,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .ogp-overlay .ogp-url-import h2 { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
   font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; margin: 0 0 4px !important; color: var(--label) !important; }
 .ogp-overlay .ogp-url-import > p { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important; margin: 0 0 10px !important; }
-.ogp-overlay .ogp-url-import input, .ogp-overlay .ogp-url-import textarea { border-radius: 10px !important; background: var(--surface-2) !important; border: 0 !important; color: var(--label) !important; }
+.ogp-overlay .ogp-url-import input, .ogp-overlay .ogp-url-import textarea { border-radius: var(--rx-r-sm, 10px) !important; background: var(--surface-2) !important; border: 0 !important; color: var(--label) !important; }
 .ogp-overlay .ogp-url-import .ogp-primary, .ogp-overlay .ogp-url-import button { border-radius: 999px !important; }
 .ogp-overlay .ogp-url-import summary { color: var(--label-2); font-size: var(--fs-footnote, 13px); padding: 8px 0; }
 .ogp-overlay .ogp-glossary { padding: 0 14px !important; background: var(--surface) !important; border: 0 !important; border-radius: var(--r-card, 16px) !important; box-shadow: none !important; }
@@ -474,7 +474,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
   padding: 8px 0 8px 30px !important; margin: 0 !important; border: 0 !important; background: none !important; }
 .ogp-overlay .ogp-session-exercises > li + li { border-top: var(--hair, .5px) solid var(--sep-op) !important; }
 .ogp-overlay .ogp-session-exercises > li::before { content: counter(rx-ex); position: absolute; left: 0; top: 9px; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--surface-2); color: var(--label-2); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  background: var(--surface-2); color: var(--label-2); font-size: var(--rx-fs-small, 13px); font-weight: 700; display: grid; place-items: center; }
 .ogp-overlay .ogp-session-ex-name { font-size: var(--fs-subhead, 15px) !important; font-weight: 600 !important; color: var(--label) !important; }
 .ogp-overlay .ogp-session-ex-name::first-letter { text-transform: uppercase; }
 .ogp-overlay .ogp-session-ex-scheme { font-size: var(--fs-caption, 12px) !important; color: var(--label-2) !important; line-height: 1.35; }
@@ -519,7 +519,7 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .ogp-overlay .ogp-preview-exercise > h2 { font-family: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
   font-size: var(--fs-headline, 17px) !important; font-weight: 700 !important; margin: 0 0 8px !important; color: var(--label) !important; }
 .ogp-overlay .ogp-preview-exercise .ogp-short-note { font-size: var(--fs-footnote, 13px) !important; color: var(--label-2) !important;
-  background: var(--surface-2) !important; border: 0 !important; border-radius: 10px !important; padding: 10px 12px !important; margin: 8px 0 0 !important; }
+  background: var(--surface-2) !important; border: 0 !important; border-radius: var(--rx-r-sm, 10px) !important; padding: 10px 12px !important; margin: 8px 0 0 !important; }
 .ogp-overlay .ogp-preview-exercise .ogp-ex-instruction { font-size: var(--fs-footnote, 13px) !important; line-height: 1.45; color: var(--label-2) !important;
   margin: 8px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
 .ogp-overlay .ogp-preview-actions { grid-template-columns: 1fr 1fr; } .ogp-overlay .ogp-preview-actions button { padding: 0 10px !important; white-space: nowrap; }
@@ -528,22 +528,22 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .rx-plan-days{margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--surface-2,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
 .rx-pd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .rx-pd-head strong{font-size:15px}
-.rx-pd-count{font-size:13px;color:var(--label-2,#9aa)}
+.rx-pd-count{font-size:var(--rx-fs-small, 13px);color:var(--label-2,#9aa)}
 .rx-pd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .rx-plan-days .rx-pd-days button.rx-pd-day{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:0;width:auto;margin:0;box-shadow:none;}
-.rx-plan-days .rx-pd-days button.rx-pd-day,.rx-pd-day{min-height:44px;border-radius:12px;border:1px solid var(--sep,rgba(255,255,255,.12));background:transparent;color:var(--label,#fff);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:0}
-.rx-plan-days .rx-pd-days button.rx-pd-day.is-on,.rx-pd-day.is-on{background:var(--acc,#c6f135);border-color:var(--acc,#c6f135);color:var(--on-acc,#111)}
-.rx-pd-day:focus-visible,.rx-pd-suggest:focus-visible,.rx-lock-btn:focus-visible{outline:2px solid var(--acc,#c6f135);outline-offset:2px}
-.rx-pd-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
-.rx-plan-days button.rx-pd-suggest,.rx-pd-suggest{width:auto;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.15)));background:transparent;color:var(--acc-ink,var(--acc,#c6f135));font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rx-plan-days .rx-pd-days button.rx-pd-day,.rx-pd-day{min-height:44px;border-radius:var(--rx-r-control, 12px);border:1px solid var(--sep,rgba(255,255,255,.12));background:transparent;color:var(--label,#fff);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:0}
+.rx-plan-days .rx-pd-days button.rx-pd-day.is-on,.rx-pd-day.is-on{background:var(--acc,var(--rx-brand, #c6f135));border-color:var(--acc,var(--rx-brand, #c6f135));color:var(--on-acc,#111)}
+.rx-pd-day:focus-visible,.rx-pd-suggest:focus-visible,.rx-lock-btn:focus-visible{outline:2px solid var(--acc,var(--rx-brand, #c6f135));outline-offset:2px}
+.rx-pd-note{margin:10px 0 0;font-size:var(--rx-fs-small, 13px);line-height:1.45;color:var(--label-2,#9aa)}
+.rx-plan-days button.rx-pd-suggest,.rx-pd-suggest{width:auto;margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.15)));background:transparent;color:var(--acc-ink,var(--acc,var(--rx-brand, #c6f135)));font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .rx-lock-alert{margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--surface,rgba(255,255,255,.04));border:1px solid var(--sep,rgba(255,255,255,.08));text-align:left}
 .rx-lock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rx-lock-head strong{font-size:15px}
-.rx-lock-badge{flex:none;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--fill-3,rgba(255,255,255,.08));color:var(--label-2,#9aa)}
-.rx-lock-badge.is-on{background:var(--acc,#c6f135);color:var(--on-acc,#111)}
-.rx-lock-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
-.rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--acc,#c6f135);color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
-.rx-rem-note{margin:6px 16px 10px;font-size:13px;line-height:1.45;color:var(--label-2,#9aa)}
+.rx-lock-badge{flex:none;font-size:var(--rx-fs-small, 13px);font-weight:600;padding:3px 10px;border-radius:999px;background:var(--fill-3,rgba(255,255,255,.08));color:var(--label-2,#9aa)}
+.rx-lock-badge.is-on{background:var(--acc,var(--rx-brand, #c6f135));color:var(--on-acc,#111)}
+.rx-lock-note{margin:8px 0 0;font-size:var(--rx-fs-small, 13px);line-height:1.45;color:var(--label-2,#9aa)}
+.rx-lock-btn{margin-top:12px;width:100%;min-height:44px;border-radius:var(--rx-r-control, 12px);border:0;background:var(--acc,var(--rx-brand, #c6f135));color:var(--on-acc,#111);font:inherit;font-weight:700;cursor:pointer}
+.rx-rem-note{margin:6px 16px 10px;font-size:var(--rx-fs-small, 13px);line-height:1.45;color:var(--label-2,#9aa)}
 
 /* ===== RepApex 3.5.2 – přehlednější a hustší řádky sérií =====
    - Rozcvička: oranžový podklad a proužek, „Z“ místo čísla, tlumené hodnoty a bez řádku
@@ -555,30 +555,30 @@ body.rx-trainings-tab #tabbar button.on:not(.rx-tab-trainings) .icn * { color: v
 .workout-swipe-card .swfront > .rx-set-ctx .rx-ctx-rir-label,.workout-swipe-card .swfront > .rx-set-ctx .rx-ctx-rir-static{min-height:28px !important;height:28px !important;line-height:26px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box}
 .workout-swipe-card .swfront > .setrow.rx-work-start{border-top:0 !important;margin-top:24px !important}
 /* rozcvička */
-.workout-swipe-card .swfront > .setrow.rx-row-warmup{background:color-mix(in srgb,#ff9f0a 10%,transparent) !important;box-shadow:inset 3px 0 0 #ff9f0a !important;border-radius:10px !important;margin-bottom:4px}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup{background:color-mix(in srgb,#ff9f0a 10%,transparent) !important;box-shadow:inset 3px 0 0 #ff9f0a !important;border-radius:var(--rx-r-sm, 10px) !important;margin-bottom:4px}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup .stp{background:transparent !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup .stp .num{color:var(--label-2,#a1a1aa) !important;font-weight:500 !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup > .n{font-size:0 !important;background:color-mix(in srgb,#ff9f0a 24%,transparent) !important;color:#ffb340 !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup > .n > *{display:none !important}
-.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n::after{content:"Z";font-size:13px;font-weight:800}
+.workout-swipe-card .swfront > .setrow.rx-row-warmup > .n::after{content:"Z";font-size:var(--rx-fs-small, 13px);font-weight:800}
 .workout-swipe-card .swfront > .rx-set-ctx.is-warmup{display:none !important}
 .workout-swipe-card .swfront > .setrow.rx-row-warmup.rx-row-done .stp .num{opacity:.7}
 /* štítky skupin */
 .workout-swipe-card .swfront > .setrow.rx-work-start::before,
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{
-  position:absolute;left:4px;top:-19px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+  position:absolute;left:4px;top:-19px;font-size:var(--rx-fs-small, 13px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
 .workout-swipe-card .swfront > .setrow.rx-work-start::before{content:"Pracovní série";color:var(--label-2,#a1a1aa)}
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup{margin-top:30px}
 .workout-swipe-card div:has(> .swrow > .swfront > .setrow.rx-row-warmup):not(div:has(> .swrow > .swfront > .setrow.rx-row-warmup) + div) > .swrow > .swfront > .setrow.rx-row-warmup::before{content:"Rozcvička";color:#ffb340}
 .workout-swipe-card .swrow:has(> .swfront > .setrow:is(.rx-work-start,.rx-row-warmup)){overflow:visible}
 
 /* ===== RepApex 3.5.4 – „(původně: …)“ pod názvem cviku a původní cvik ve výběru náhrady ===== */
-.rx-swap-origin-sub{display:block;margin-top:3px;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--label-2,#a1a1aa);text-transform:none}
+.rx-swap-origin-sub{display:block;margin-top:3px;font-size:var(--rx-fs-small, 13px);font-weight:400;letter-spacing:0;line-height:1.35;color:var(--label-2,#a1a1aa);text-transform:none}
 .rx-swap-origin-sub .rx-swap-origin-name{text-transform:capitalize}
-.rx-swap-origin-sub .rx-swap-origin-link{display:inline;padding:4px 0;margin:-4px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc,#c6f135));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.rx-swap-origin-pick{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.05));border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.16)))}
+.rx-swap-origin-sub .rx-swap-origin-link{display:inline;padding:4px 0;margin:-4px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--acc-ink,var(--acc,var(--rx-brand, #c6f135)));text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rx-swap-origin-pick{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:10px 10px 10px 14px;border-radius:var(--rx-r-control, 12px);background:var(--surface-2,rgba(255,255,255,.05));border:1px solid var(--acc-line,var(--sep,rgba(255,255,255,.16)))}
 .rx-swap-origin-pick-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.rx-swap-origin-pick-k{font-size:13px;color:var(--label-2,#a1a1aa)}
+.rx-swap-origin-pick-k{font-size:var(--rx-fs-small, 13px);color:var(--label-2,#a1a1aa)}
 .rx-swap-origin-pick-text strong{font-size:15px;font-weight:600;text-transform:capitalize;overflow-wrap:anywhere}
-.rx-swap-origin-pick-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--acc,#c6f135);color:var(--on-acc,#111);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.rx-swap-origin-link:focus-visible,.rx-swap-origin-pick-btn:focus-visible{outline:2px solid var(--acc,#c6f135);outline-offset:2px}
+.rx-swap-origin-pick-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--acc,var(--rx-brand, #c6f135));color:var(--on-acc,#111);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rx-swap-origin-link:focus-visible,.rx-swap-origin-pick-btn:focus-visible{outline:2px solid var(--acc,var(--rx-brand, #c6f135));outline-offset:2px}
