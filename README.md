@@ -1,4 +1,4 @@
-# RepApex v3.12.1
+# RepApex v3.12.3
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento

@@ -104,6 +104,14 @@
   "note": "1× zahř. + 8–12 + 8–12 · RIR 1–2 / 1–2 · pauza 150/120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2, konec před bederní hyperextenzí, neutrální pánev."
  },
  "pt40-w1-d2:5": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w1-d2|Hyperextenze 45° (vzpřimovače)": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w1-d2:6": {
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
@@ -111,7 +119,15 @@
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
- "pt40-w1-d2:6": {
+ "pt40-w1-d2:7": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w1-d2|Krčení ramen na stroji": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w1-d2:8": {
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, lokty u těla."
  },
@@ -119,7 +135,7 @@
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, lokty u těla."
  },
- "pt40-w1-d2:7": {
+ "pt40-w1-d2:9": {
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 · RIR 2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
@@ -127,7 +143,7 @@
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 · RIR 2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
- "pt40-w1-d2:8": {
+ "pt40-w1-d2:10": {
   "originalName": "Výpony ve stoje",
   "note": "1× zahř. + 8–14 + 8–14 + 8–14 · RIR 1 / 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\n2 s pauza dole v protažení, bez rest-pause."
  },
@@ -256,6 +272,14 @@
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
  "pt40-w1-d4:6": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w1-d4|Kelso shrug na stroji s oporou hrudníku": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w1-d4:7": {
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům."
  },
@@ -263,7 +287,7 @@
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům."
  },
- "pt40-w1-d4:7": {
+ "pt40-w1-d4:8": {
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
@@ -271,7 +295,7 @@
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
- "pt40-w1-d4:8": {
+ "pt40-w1-d4:9": {
   "originalName": "Upážení na kladce",
   "note": "1× zahř. + 14–20 · RIR 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nBoční delty, bez rest-pause (rest-pause už byl na zakopávání)."
  },
@@ -384,6 +408,14 @@
   "note": "1× zahř. + 8–12 + 8–12 · RIR 1–2 / 1–2 · pauza 150/120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2, konec před bederní hyperextenzí, neutrální pánev."
  },
  "pt40-w2-d2:5": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w2-d2|Hyperextenze 45° (vzpřimovače)": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w2-d2:6": {
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
@@ -391,7 +423,15 @@
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
- "pt40-w2-d2:6": {
+ "pt40-w2-d2:7": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w2-d2|Krčení ramen na stroji": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w2-d2:8": {
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, lokty u těla."
  },
@@ -399,7 +439,7 @@
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, lokty u těla."
  },
- "pt40-w2-d2:7": {
+ "pt40-w2-d2:9": {
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 · RIR 2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
@@ -407,7 +447,7 @@
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 · RIR 2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
- "pt40-w2-d2:8": {
+ "pt40-w2-d2:10": {
   "originalName": "Výpony ve stoje",
   "note": "1× zahř. + 8–14 + 8–14 + 8–14 · RIR 1 / 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\n2 s pauza dole v protažení, bez rest-pause."
  },
@@ -536,6 +576,14 @@
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nZadní delty, bez rest-pause."
  },
  "pt40-w2-d4:6": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w2-d4|Kelso shrug na stroji s oporou hrudníku": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w2-d4:7": {
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům."
  },
@@ -543,7 +591,7 @@
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům."
  },
- "pt40-w2-d4:7": {
+ "pt40-w2-d4:8": {
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
@@ -551,7 +599,7 @@
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 · RIR 1–2 · pauza 90 s\nNáběhový cyklus (cca 85 % objemu): jedna série hlavní partie/paží v tomto tréninku vynechaná, plný počet od cyklu 3.\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
- "pt40-w2-d4:8": {
+ "pt40-w2-d4:9": {
   "originalName": "Upážení na kladce",
   "note": "1× zahř. + 14–20 · RIR 1 · pauza 90 s\nNáběh: nový cvik 2–3 RIR, mimo rest-pause žádná série na 0 RIR.\nBoční delty, bez rest-pause (rest-pause už byl na zakopávání)."
  },
@@ -664,6 +712,14 @@
   "note": "1× zahř. + 8–12 + 8–12 · RIR 1–2 / 1–2 · pauza 150/120 s\nRIR 1–2, konec před bederní hyperextenzí, neutrální pánev."
  },
  "pt40-w3-d2:5": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w3-d2|Hyperextenze 45° (vzpřimovače)": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w3-d2:6": {
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
@@ -671,7 +727,15 @@
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
- "pt40-w3-d2:6": {
+ "pt40-w3-d2:7": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w3-d2|Krčení ramen na stroji": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w3-d2:8": {
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, lokty u těla."
  },
@@ -679,7 +743,7 @@
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, lokty u těla."
  },
- "pt40-w3-d2:7": {
+ "pt40-w3-d2:9": {
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 2 / 2 · pauza 90 s\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
@@ -687,7 +751,7 @@
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 2 / 2 · pauza 90 s\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
- "pt40-w3-d2:8": {
+ "pt40-w3-d2:10": {
   "originalName": "Výpony ve stoje",
   "note": "1× zahř. + 8–14 + 8–14 + 8–14 · RIR 1 / 1 / 0–1 · pauza 90 s\n2 s pauza dole v protažení, bez rest-pause."
  },
@@ -816,6 +880,14 @@
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
  "pt40-w3-d4:6": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w3-d4|Kelso shrug na stroji s oporou hrudníku": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w3-d4:7": {
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům."
  },
@@ -823,7 +895,7 @@
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům."
  },
- "pt40-w3-d4:7": {
+ "pt40-w3-d4:8": {
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
@@ -831,7 +903,7 @@
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
- "pt40-w3-d4:8": {
+ "pt40-w3-d4:9": {
   "originalName": "Upážení na kladce",
   "note": "1× zahř. + 14–20 · RIR 0–1 · pauza 90 s\nBoční delty, bez rest-pause (rest-pause už byl na zakopávání)."
  },
@@ -944,6 +1016,14 @@
   "note": "1× zahř. + 8–12 + 8–12 · RIR 1–2 / 1–2 · pauza 150/120 s\nRIR 1–2, konec před bederní hyperextenzí, neutrální pánev."
  },
  "pt40-w4-d2:5": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w4-d2|Hyperextenze 45° (vzpřimovače)": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 120 s\nDůraz na vzpřimovače, vždy RIR 1–2 a bez rest-pause; kontrolovaná excentrika 2–3 s, neutrální páteř, konec série před bolestí beder, bez přehýbání nahoře."
+ },
+ "pt40-w4-d2:6": {
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
@@ -951,7 +1031,15 @@
   "originalName": "Reverse pec deck",
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
- "pt40-w4-d2:6": {
+ "pt40-w4-d2:7": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w4-d2|Krčení ramen na stroji": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nHorní trapéz, přímá práce na zaostávající trapézy; RIR 1–2 a bez rest-pause, ramena táhni k uším bez kroužení, pauza nahoře, kontrolovaná excentrika, neutrální krk a bedra."
+ },
+ "pt40-w4-d2:8": {
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, lokty u těla."
  },
@@ -959,7 +1047,7 @@
   "originalName": "Stlačování kladky s lanem",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, lokty u těla."
  },
- "pt40-w4-d2:7": {
+ "pt40-w4-d2:9": {
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 2 / 2 · pauza 90 s\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
@@ -967,7 +1055,7 @@
   "originalName": "Extenze na kladce nad hlavou",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 2 / 2 · pauza 90 s\nJen při zcela klidných loktech, vždy RIR 2 a bez rest-pause (loket v protažení)."
  },
- "pt40-w4-d2:8": {
+ "pt40-w4-d2:10": {
   "originalName": "Výpony ve stoje",
   "note": "1× zahř. + 8–14 + 8–14 + 8–14 · RIR 1 / 1 / 0–1 · pauza 90 s\n2 s pauza dole v protažení, bez rest-pause."
  },
@@ -1096,6 +1184,14 @@
   "note": "1× zahř. + 12–18 + 12–18 · RIR 1 / 0–1 · pauza 90 s\nZadní delty, bez rest-pause."
  },
  "pt40-w4-d4:6": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w4-d4|Kelso shrug na stroji s oporou hrudníku": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nStřední trapéz a romboidy (mezilopatkové svaly), přímá práce; RIR 1–2 a bez rest-pause, paže skoro natažené, pohyb jen lopatkami k sobě a dolů, pauza ve stažení, opora hrudníku šetří bedra, lokty se neohýbají."
+ },
+ "pt40-w4-d4:7": {
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům."
  },
@@ -1103,7 +1199,7 @@
   "originalName": "Tricepsový stroj",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům."
  },
- "pt40-w4-d4:7": {
+ "pt40-w4-d4:8": {
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
@@ -1111,7 +1207,7 @@
   "originalName": "Stahování kladky přes tělo",
   "note": "1× zahř. + 10–15 + 10–15 · RIR 1–2 / 1–2 · pauza 90 s\nRIR 1–2 kvůli loktům, každá strana zvlášť podle nastavení kladky."
  },
- "pt40-w4-d4:8": {
+ "pt40-w4-d4:9": {
   "originalName": "Upážení na kladce",
   "note": "1× zahř. + 14–20 · RIR 0–1 · pauza 90 s\nBoční delty, bez rest-pause (rest-pause už byl na zakopávání)."
  },
@@ -1224,6 +1320,14 @@
   "note": "Deload: 1× 8–12 · RIR 3–4 · pauza 150 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
  "pt40-w5-d2:5": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 120 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d2|Hyperextenze 45° (vzpřimovače)": {
+  "originalName": "Hyperextenze 45° (vzpřimovače)",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 120 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d2:6": {
   "originalName": "Reverse pec deck",
   "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1231,7 +1335,15 @@
   "originalName": "Reverse pec deck",
   "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
- "pt40-w5-d2:6": {
+ "pt40-w5-d2:7": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d2|Krčení ramen na stroji": {
+  "originalName": "Krčení ramen na stroji",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d2:8": {
   "originalName": "Stlačování kladky s lanem",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1239,7 +1351,7 @@
   "originalName": "Stlačování kladky s lanem",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
- "pt40-w5-d2:7": {
+ "pt40-w5-d2:9": {
   "originalName": "Extenze na kladce nad hlavou",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1247,7 +1359,7 @@
   "originalName": "Extenze na kladce nad hlavou",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
- "pt40-w5-d2:8": {
+ "pt40-w5-d2:10": {
   "originalName": "Výpony ve stoje",
   "note": "Deload: 1× 8–14 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1376,6 +1488,14 @@
   "note": "Deload: 1× 12–18 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
  "pt40-w5-d4:6": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d4|Kelso shrug na stroji s oporou hrudníku": {
+  "originalName": "Kelso shrug na stroji s oporou hrudníku",
+  "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
+ },
+ "pt40-w5-d4:7": {
   "originalName": "Tricepsový stroj",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1383,7 +1503,7 @@
   "originalName": "Tricepsový stroj",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
- "pt40-w5-d4:7": {
+ "pt40-w5-d4:8": {
   "originalName": "Stahování kladky přes tělo",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
@@ -1391,7 +1511,7 @@
   "originalName": "Stahování kladky přes tělo",
   "note": "Deload: 1× 10–15 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
- "pt40-w5-d4:8": {
+ "pt40-w5-d4:9": {
   "originalName": "Upážení na kladce",
   "note": "Deload: 1× 14–20 · RIR 3–4 · pauza 90 s\nObjem −42 %, váhy 60–80 % top setů, žádné selhání ani rest-pause. Čistá technika a prokrvení."
  },
