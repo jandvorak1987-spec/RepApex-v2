@@ -91,3 +91,16 @@ test('každý cvik ve všech vestavěných plánech se propíše do svalové sku
   assert.ok(count > 1000, 'načteno cviků: ' + count);
   assert.deepEqual([...new Set(missing)], []);
 });
+
+test('cviky ověřené online a v plánech mají správný sval (3.12.1)', () => {
+  const cases = {
+    'Glute kickback': 'hamstrings', 'Leg Extension (Unilateral)': 'quads', 'SS2-B: Tricepsový stroj nad hlavou': 'triceps',
+    'Reverse pec deck': 'delts', 'Straight arm pushdowns': 'lats', 'Dumbell stiff legged deads': 'hamstrings',
+    'Chest pull': 'lats', 'Kliky na bradlech na stroji / tlak úzkým úchopem': 'triceps', '6 ways': 'delts',
+    'Dumbbell hang and swing': 'delts', 'Wide grip dips': 'pectorals', 'High incline Smith press': 'delts',
+    'Pec-dec flyes': 'pectorals', 'Rope pushdowns': 'triceps', 'Hurdle hops': undefined,
+  };
+  for (const [n, want] of Object.entries(cases)) {
+    if (want) assert.equal(tg(n), want, n); else assert.notEqual(tg(n), 'hamstrings', n);
+  }
+});

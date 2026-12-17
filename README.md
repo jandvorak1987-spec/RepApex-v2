@@ -1,4 +1,4 @@
-# RepApex v3.12.0
+# RepApex v3.12.1
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,16 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.12.1 – svaly ověřené online u cviků z plánů
+
+- Prošel jsem všech 552 názvů cviků z plánů, které nemají shodu v knihovně, a nejasné dohledal online
+  (elitefts, muscleandstrength). Opraveno: „Glute kickback“ (byl triceps → hýždě/zadní řetězec),
+  „Leg Extension (Unilateral)“ (ramena → stehna), „Tricepsový stroj nad hlavou“ (ramena → triceps),
+  „Reverse pec deck“ (hrudník → zadní delty), „Straight arm pushdowns“ (triceps → záda),
+  „Stiff legged deads“ (stehna → zadní řetězec), „Chest pull“ (hrudník → horní záda), „Kliky na bradlech
+  na stroji“ (hrudník → triceps), „6 ways“ a „hang and swing“ (ramena), „Wide grip dips“ (hrudník),
+  „High incline Smith press“ (ramena). Už uložené cviky se opraví samy při spuštění.
 
 ## Verze 3.12.0 – jedna regenerace pro kouče i statistiky, správné svaly ve všech plánech
 

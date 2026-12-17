@@ -144,6 +144,17 @@ const MUSCLE_LABEL_TO_CODES={
 // Dřív „overhead/rope extensions“ padly na ramena (slovo overhead), předklonové upažování,
 // předpažování a české názvy neměly sval vůbec – kouč i statistiky je pak nepočítaly.
 const STRONG_MUSCLE_RULES=[
+ /* 3.12.1: ověřeno v plánech + online (elitefts, muscleandstrength) */
+ [/straight[ -]arm (pushdowns?|pulldowns?|cable)|stahovani kladky s rovnymi pazemi/,['back','lats']],
+ [/wide grip dips?\b/,['chest','pectorals']],
+ [/high incline (smith )?press/,['shoulders','delts']],
+ [/chest pull/,['back','lats']],
+ [/reverse pec ?de(c|ck)|reverzni pec/,['shoulders','delts']],
+ [/glute (kick ?back|bridge)|hip thrust|zanozovani/,['upper legs','hamstrings']],
+ [/leg extensions?|predkopavani/,['upper legs','quads']],
+ [/stiff[ -]legg?(ed)? dead|\brdl\b|romanian dead|rumunsk/,['upper legs','hamstrings']],
+ [/tricepsovy stroj|triceps tlaky stroj|dip machine|kliky na bradlech na stroji/,['upper arms','triceps']],
+ [/\b6[ -]ways?\b|hang and swing|dumbb?ell (bent over )?swings?|over and back press/,['shoulders','delts']],
  [/(overhead|nad hlav|rope|lanem|lying|bent over|seated|tricep|french|francouz|kladce|kladky|dumbb?ell).*(extensions?|extentions?|extenze)|extenze.*(nad hlav|kladc|lan|tricep)/,['upper arms','triceps'],/leg|nohou|back|hip|kycl|zad|predkop|wrist|zapest|neck|krk|toe|calf/],
  [/stlacovani kladky|stahovani kladky (s lanem|pres telo)|pushdowns?|pressdowns?/,['upper arms','triceps']],
  [/rear delt|zadni delt|zadni ramen|bent over.*(raises?|fly|flyes|flies)|reverse fly|predklon.*(upaz|rozpaz)/,['shoulders','delts']],
