@@ -548,17 +548,31 @@ function ensurePainButton() {
   const key = activeKey(a);
   const logged = (mem.pain[entry.id] || []).find((p) => p.w === key);
   let el = card.querySelector(':scope > .repapex-pain');
-  const sig = `${entry.id}|${logged?.level || 0}`;
+  // Otevřená nabídka „Jak moc?“ je součástí podpisu, jinak by ji překreslení
+  // buď nechalo viset bez cesty zpět, nebo ji při každém schedule() zavřelo.
+  const open = !logged && el?.dataset.open === '1' && el?.dataset.for === entry.id;
+  const sig = `${entry.id}|${logged?.level || 0}|${open ? 'open' : 'closed'}`;
   if (el && el.dataset.sig === sig && el.previousElementSibling === anchor) return;
   if (!el) { el = document.createElement('div'); el.className = 'repapex-pain'; }
   if (el.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', el);
   el.dataset.sig = sig;
+  el.dataset.open = open ? '1' : '';
+  el.dataset.for = entry.id;
   el.innerHTML = logged
     ? `<span>Bolest kloubu zapsána (${logged.level === 3 ? 'silná' : 'mírná'}).</span><button type="button" class="rv-link" data-pain="0">Zrušit</button>`
-    : `<button type="button" class="rv-link rx-tool-pill" data-open="1" aria-label="Bolí kloub u tohohle cviku?">🦴 Kloub</button>`;
+    : open
+      ? `<button type="button" class="rv-link rx-tool-pill" data-close="1" aria-expanded="true" aria-label="Sbalit nabídku bolesti kloubu">🦴 Kloub ▴</button><span>Jak moc?</span><button type="button" class="rv-btn" data-pain="2">Mírně</button><button type="button" class="rv-btn" data-pain="3">Silně</button>`
+      : `<button type="button" class="rv-link rx-tool-pill" data-open="1" aria-expanded="false" aria-label="Bolí kloub u tohohle cviku?">🦴 Kloub</button>`;
   el.querySelector('[data-open]')?.addEventListener('click', () => {
-    el.innerHTML = `<span>Jak moc?</span><button type="button" class="rv-btn" data-pain="2">Mírně</button><button type="button" class="rv-btn" data-pain="3">Silně</button>`;
-    bindPain();
+    el.dataset.open = '1';
+    el.dataset.sig = '';
+    ensurePainButton();
+  });
+  // Opakované kliknutí nabídku jen sbalí zpátky, nic se nezapisuje.
+  el.querySelector('[data-close]')?.addEventListener('click', () => {
+    el.dataset.open = '';
+    el.dataset.sig = '';
+    ensurePainButton();
   });
   const bindPain = () => el.querySelectorAll('[data-pain]').forEach((b) => b.addEventListener('click', () => {
     const lv = Number(b.dataset.pain);
@@ -568,6 +582,7 @@ function ensurePainButton() {
     saveMem(m);
     vibrate(10);
     if (lv) toast(lv === 3 ? 'Zapsáno. Silná bolest = cvik dnes vynech nebo uber váhu.' : 'Zapsáno. Když se to zopakuje, navrhnu náhradu.');
+    el.dataset.open = '';
     el.dataset.sig = '';
     ensurePainButton();
   }));
