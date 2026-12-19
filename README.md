@@ -1,4 +1,4 @@
-# RepApex v3.13.2
+# RepApex v3.13.3
 
 Opravená a vylepšená verze aplikace **RepApex** (rozbalené Android APK postavené na open-source
 aplikaci openGym, licence AGPL-3.0). Původní repozitář `RepApex` zůstává beze změny; tento
@@ -61,6 +61,10 @@ repozitář na něj navazuje celou historií (včetně 1.4.45 a 1.4.48) a přid�
 
 Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač podle nastavení
 „Pauza“), souhrnný pruh tréninku a nefunkční čipy výměny stroje.
+
+## Verze 3.13.3 – plán HELMS 40+ v katalogu
+
+- Nový vestavěný plán **HELMS 40+** v katalogu hned za PROTITAHem: 5 týdnů (RIR vlna 3→2→2→1 + deload), 4 dny Přední A / Zadní A / Přední B / Zadní B, 74 pracovních sérií týdně, zahřívací pyramida u prvního cviku na sval, náhrady cviků. Nic jiného se nemění.
 
 ## Verze 3.13.2 – zapomenutý trénink, přístupnost a české texty
 
