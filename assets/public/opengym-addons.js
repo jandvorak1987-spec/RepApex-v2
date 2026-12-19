@@ -97,7 +97,7 @@ function hideNativeAiCoach(){
 // míří na cizí GitHub (DuarteSantos8/openGym, v1.4.4) a mohl by navést na
 // instalaci cizího buildu přes vlastní data - řádek se skrývá a patička
 // verze se přepisuje na verzi klonu. Aktualizace jen ručně z ověřeného zdroje.
-const COACH_VERSION='3.13.3';
+const COACH_VERSION='3.13.4';
 window.RepApexCoachVersion=COACH_VERSION;
 const UPDATE_TITLES=['Zkontrolovat aktualizace','Check for updates','Aktualizovat na RepAPEX','Update to RepAPEX'];
 function hideNativeUpdate(){
@@ -424,7 +424,7 @@ function syncTodayCard(home) {
 // Čistá logika je v repapex-plan-picker-core.js; start jde stejnou
 // cestou jako dosud (připravená sestava, jinak prepareSession, pak
 // startRoutine).
-const PICKER_BUILTIN_PLANS=[['blood-and-guts-4w','Blood and Guts · Natural 40+'],['doggcrapp-dc-8w','Doggcrapp (DC Training) · Natural 40+'],['torso-appendage-arms-4w','Torso / Appendage / Arms · Natural 40+'],['heavy-duty-natural-40-6w','Heavy Duty · Natural 40+'],['protitah-40-5w','PROTITAH 40+'],['helms-40-5w','HELMS 40+'],['upper-lower-density-8w','Upper / Lower · Density 40+'],['fe-upper-lower','FE Upper/Lower · Acclimation'],['creeping-death','Creeping Death II'],['baby-groot','Baby Groot'],['intermediate-warlock','Intermediate Warlock'],['gamma-bomb','The Gamma Bomb'],['fst7-4w','FST-7 · 5denní split'],['nubret-4w','Nubret · Vysokoobjemový split'],['korte-3x3-8w','Korte 3×3 · Silový blok']]; // držet v souladu se sources v opengym-programs.js
+const PICKER_BUILTIN_PLANS=[['blood-and-guts-4w','Blood and Guts · Natural 40+'],['doggcrapp-dc-8w','Doggcrapp (DC Training) · Natural 40+'],['torso-appendage-arms-4w','Torso / Appendage / Arms · Natural 40+'],['heavy-duty-natural-40-6w','Heavy Duty · Natural 40+'],['protitah-40-5w','PROTITAH 40+'],['helms-40-12w','HELMS 40+'],['upper-lower-density-8w','Upper / Lower · Density 40+'],['fe-upper-lower','FE Upper/Lower · Acclimation'],['creeping-death','Creeping Death II'],['baby-groot','Baby Groot'],['intermediate-warlock','Intermediate Warlock'],['gamma-bomb','The Gamma Bomb'],['fst7-4w','FST-7 · 5denní split'],['nubret-4w','Nubret · Vysokoobjemový split'],['korte-3x3-8w','Korte 3×3 · Silový blok']]; // držet v souladu se sources v opengym-programs.js
 const pickerPlanCache=new Map();
 let pickerOverlay=null,pickerBody=null,pickerNotice=null,pickerPrevious=null,pickerOldOverflow='',pickerCoreTries=0;
 function pickerCore(){return window.RepApexPlanPickerCore||null;}
