@@ -64,7 +64,13 @@ Odstraněno: per-karta časovač pauzy (aplikace má vlastní nativní časovač
 
 ## Verze 3.13.5 – méně zátěže, fotky strojů v záloze a opravy HELMS
 
-- 
+- **Méně zátěže při tréninku:** obrazovka tréninku se už v klidu zbytečně nepřekresluje (dřív asi 30× za sekundu).
+- **Zapomenutý trénink:** když po „Uložit s koncem…“ zvolíš „Pokračovat v tréninku“ a zapíšeš další sérii, starý konec už neplatí.
+- **Záloha:** obsahuje i fotky nastavení strojů (ruční JSON a ZIP i automatická) a po obnově se vrátí. Starší zálohy fotky nemají, udělej si po aktualizaci novou.
+- **HELMS 40+:** deload má opravdu o třetinu méně sérií (56 místo 82).
+- **Tréninkové dny:** nabídka se řídí dny uvedenými v plánu (HELMS: Po, Út, Čt, Pá, So). Už nastavené dny se nemění.
+- **Záložka Plán:** ukazuje tréninkové dny plánu místo „Den odpočinku“.
+- **Kouč:** srozumitelnější text, když jsi posledních 7 dní netrénoval.
 
 ## Verze 3.13.4 – plán HELMS 40+ přestavěný podle Helmse, 12 týdnů
 
