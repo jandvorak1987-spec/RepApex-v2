@@ -44,6 +44,7 @@
       for (const v of cache.values()) { count += 1; chars += v.photo.length; }
       return { count, chars };
     },
+    entries() { return [...cache.entries()].map(([id, v]) => ({ id, photo: v.photo, at: v.at })); },
     /* Paměť se mění hned (UI fotku ukáže okamžitě), slib se splní po zápisu na disk. */
     put(id, photo, at) {
       const key = String(id), val = { photo, at: Number.isFinite(at) ? at : Date.now() };

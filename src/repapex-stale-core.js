@@ -50,6 +50,12 @@ export function fixedEnd(active, lastAt) {
   return Math.max(start + 60e3, lastAt + TAIL_MS);
 }
 
+/* Uživatel zvolil „Uložit s koncem…“, ale dokončení zrušil a zapsal další sérii → starý konec už neplatí. */
+export function pendingObsolete(pending, active, log) {
+  return !!pending && !!active?.id && active.start === pending.start
+    && !!log && log.id === active.id && log.at > pending.created;
+}
+
 /* „3 h 20 min“, „45 min“, „2 dny“ */
 export function span(ms) {
   const min = Math.max(0, Math.round(ms / 60e3));

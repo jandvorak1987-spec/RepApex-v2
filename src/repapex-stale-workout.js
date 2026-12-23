@@ -1,5 +1,5 @@
 import { store } from './repapex-bridge.js';
-import { nextLog, lastActivity, isStale, fixedEnd, span } from './repapex-stale-core.js';
+import { nextLog, lastActivity, isStale, fixedEnd, pendingObsolete, span } from './repapex-stale-core.js';
 
 /* RepApex 3.13.0 – zapomenutý trénink.
  * Hlídá čas poslední zapsané série. Když je rozdělaný trénink déle než 3 h bez nové série,
@@ -28,7 +28,10 @@ function applyPending() {
   const p = readJson(PENDING_KEY);
   if (!p) return;
   const st = S();
-  if (st.active?.start === p.start) return; /* ještě nedokončeno */
+  if (st.active?.start === p.start) { /* ještě nedokončeno */
+    if (pendingObsolete(p, st.active, readJson(LOG_KEY))) writeJson(PENDING_KEY, null);
+    return;
+  }
   const w = (st.workouts || []).find((x) => x && x.start === p.start);
   if (!w) { if (Date.now() - p.created > 10 * 60e3) writeJson(PENDING_KEY, null); return; }
   writeJson(PENDING_KEY, null);

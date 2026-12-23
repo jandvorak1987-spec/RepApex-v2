@@ -2155,8 +2155,9 @@
     const reasons = {
       incomplete: 'nedokončené série ' + Math.round((incompleteRatio || 0) * 100) + ' % za 14 dní',
       volume: volumeChangePct !== null && volumeChangePct > 30
-        ? 'objem +' + fmtCs(volumeChangePct) + ' % oproti předchozímu týdnu'
-        : 'objem ' + fmtCs(volumeChangePct || 0) + ' % oproti předchozímu týdnu',
+        ? 'objem za posledních 7 dní +' + fmtCs(volumeChangePct) + ' % proti předchozím 7 dnům'
+        : volW2 === 0 ? 'posledních 7 dní bez zapsaného tréninku'
+          : 'objem za posledních 7 dní −' + fmtCs(Math.abs(volumeChangePct || 0)) + ' % proti předchozím 7 dnům',
       performance: 'výkon klesá (e1RM ' + fmtCs(performanceDeltaPct || 0) + ' % za 14 dní)',
       recency: daysSinceLast <= 1
         ? 'poslední trénink ' + (daysSinceLast === 0 ? 'dnes' : 'včera') + ' — krátká regenerace'

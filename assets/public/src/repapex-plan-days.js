@@ -1,5 +1,6 @@
 import { store, onDomChange } from './repapex-bridge.js';
 import { _ as scheduledRoutineIds } from '../assets/history-DWeH8PVt.js';
+import { daysFromTitles } from './repapex-plan-days-core.js';
 
 /* RepApex 3.5 – tréninkové dny plánu (inspirace Iron Doctrine: „rozlož si tréninky do týdne").
  *
@@ -11,6 +12,7 @@ import { _ as scheduledRoutineIds } from '../assets/history-DWeH8PVt.js';
  * Používají to:
  *  - opengym-addons.js: „Co dnes?" ve dnech mimo plán ukáže den odpočinku, týdenní pás tečky,
  *  - opengym-finish-extra.js: rekapitulace „Příště",
+ *  - tady: záložka Plán ukáže tréninkové dny plánu místo „Den odpočinku“,
  *  - tady: připomínka tréninkového dne (jen v nativní aplikaci, jen když je zapnutá
  *    Nastavení → Připomenutí → Připomínka tréninkového dne a oznámení jsou povolená).
  */
@@ -71,6 +73,7 @@ window.RepApexPlanDays = { daysOf, currentPlanDays, nextTrainingDate, dayLabel, 
 
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
 const perWeekCache = new Map();
+const titleDaysCache = new Map(); // dny, které plán uvádí přímo v názvech tréninků
 
 function detailPlanId(card) {
   const src = card.querySelector('.ogp-cover-frame--detail img')?.getAttribute('src') || '';
@@ -84,7 +87,9 @@ function sessionsPerWeek(planId) {
   if (perWeekCache.has(planId)) return perWeekCache.get(planId);
   perWeekCache.set(planId, null);
   Promise.resolve(window.OpenGymPrograms?.load?.(planId)).then((plan) => {
-    const n = plan?.weeks?.[0]?.sessions?.length || null;
+    const sessions = plan?.weeks?.[0]?.sessions || [];
+    const n = sessions.length || null;
+    titleDaysCache.set(planId, daysFromTitles(sessions.map((x) => x?.title)));
     perWeekCache.set(planId, n && n <= 7 ? n : null);
     syncDetail();
   }).catch(() => {});
@@ -122,7 +127,7 @@ function renderDays(box, planId, title) {
   });
   box.append(head, row);
   if (!saved.length) {
-    const sugg = perWeek && DEFAULT_DAYS[perWeek];
+    const sugg = titleDaysCache.get(planId) || (perWeek && DEFAULT_DAYS[perWeek]);
     const note = el('p', 'Vyber dny, kdy budeš trénovat. V ostatní dny ti „Co dnes?" ukáže odpočinek a připomínka nepřijde.', 'rx-pd-note');
     box.append(note);
     if (sugg) {
@@ -151,6 +156,47 @@ function syncDetail() {
   }
   const title = document.querySelector('.ogp-overlay .ogp-panel > header h1')?.textContent.trim() || '';
   renderDays(box, planId, title);
+}
+
+/* ---------- Záložka Plán: tréninkové dny plánu z katalogu ----------
+ * Rozvrh základní aplikace o dnech plánu neví a psal „Den odpočinku“ i tam, kde Domov ukazoval trénink.
+ * Texty vykreslené Reactem jen schováme (CSS třídou řádku) a vedle přidáme vlastní; den s ručně
+ * naplánovanou sestavou necháváme beze změny. */
+function syncPlanTab() {
+  const rows = document.querySelectorAll('#root .plan-week .plan-day[data-day]');
+  if (!rows.length) return;
+  const S = state();
+  const c = currentPlanDays(S);
+  const now = new Date();
+  const doneToday = (S?.workouts || []).some((w) => w && w.d === isoDay(now));
+  const next = c && nextTrainingDate(S, now, !doneToday);
+  let session = null;
+  try { session = next ? window.RepApexToday?.nextPlanSession?.() : null; } catch {}
+  const planName = String(c?.title || '').split('·')[0].trim();
+  for (const row of rows) {
+    const wd = Number(row.dataset.day) || 7; // neděle může být 0 i 7
+    const on = !!c && c.days.includes(wd) && !!row.querySelector('.lrow-i.rest');
+    let box = row.querySelector('.rx-plan-day-text');
+    if (row.classList.contains('rx-plan-on') !== on) row.classList.toggle('rx-plan-on', on);
+    const name = DAY_NAMES[wd - 1].charAt(0).toUpperCase() + DAY_NAMES[wd - 1].slice(1);
+    if (!on) {
+      if (box) { box.remove(); row.setAttribute('aria-label', name); }
+      continue;
+    }
+    const isNext = !!next && !!session && session.planId === c.planId && isoWd(next) === wd;
+    const short = isNext ? (window.RepApexShortName?.((session.planTitle || '') + ' · ' + session.title)?.title || session.title) : '';
+    const title = isNext ? short : 'Trénink podle plánu';
+    const sub = [planName, isNext ? dayLabel(next, now) : ''].filter(Boolean).join(' · ');
+    if (!box) {
+      box = el('div', undefined, 'rx-plan-day-text');
+      box.append(el('div', '', 'rx-plan-day-t'), el('div', '', 'rx-plan-day-s'));
+      row.querySelector('.grow')?.append(box);
+    }
+    if (box.firstChild.textContent !== title) box.firstChild.textContent = title;
+    if (box.lastChild.textContent !== sub) box.lastChild.textContent = sub;
+    const label = name + ', ' + title + (sub ? ', ' + sub : '');
+    if (row.getAttribute('aria-label') !== label) row.setAttribute('aria-label', label);
+  }
 }
 
 /* ---------- Připomínka tréninkového dne pro plán z katalogu ---------- */
@@ -301,7 +347,7 @@ function syncSettings(force) {
 let frame = 0;
 function schedule() {
   if (frame) return;
-  frame = requestAnimationFrame(() => { frame = 0; syncDetail(); try { syncSettings(false); } catch {} });
+  frame = requestAnimationFrame(() => { frame = 0; syncDetail(); try { syncPlanTab(); } catch (e) { console.error('[RepApex] záložka Plán', e); } try { syncSettings(false); } catch {} });
 }
 onDomChange(schedule);
 let remTimer = 0;

@@ -44,6 +44,12 @@
     if (!t || t.nodeType !== 1 || typeof t.closest !== 'function') return false;
     try { return !!t.closest(OWN_SELECTOR); } catch (e) { return false; }
   }
+  /* classList.add() třídy, která už tam je, vyvolá mutaci, i když se nic nezměnilo.
+   * HUD tak při každém překreslení budil sám sebe (~30× za sekundu i v klidu). */
+  function isNoopAttribute(m) {
+    return !!m && m.type === 'attributes' && !!m.target && typeof m.target.getAttribute === 'function'
+      && m.oldValue === m.target.getAttribute(m.attributeName);
+  }
   var subscribers = new Set();
   var queued = [];
   var frameQueued = false;
@@ -68,7 +74,7 @@
   var observer = new MutationObserver(function (mutations) {
     var relevant = false;
     for (var i = 0; i < mutations.length; i++) {
-      if (!isOwnMutation(mutations[i])) { queued.push(mutations[i]); relevant = true; }
+      if (!isNoopAttribute(mutations[i]) && !isOwnMutation(mutations[i])) { queued.push(mutations[i]); relevant = true; }
     }
     // Strop fronty: doručení běží přes rAF, který se na skryté/zamčené
     // obrazovce pozastaví, zatímco časovače dál mutují DOM. Bez stropu
@@ -95,7 +101,7 @@
     try {
       observer.observe(document.documentElement, {
         childList: true, subtree: true,
-        attributes: true, attributeFilter: ['aria-checked', 'class'],
+        attributes: true, attributeOldValue: true, attributeFilter: ['aria-checked', 'class'],
       });
     } catch (e) { /* observer nesmí zablokovat start aplikace */ }
   }
@@ -109,6 +115,6 @@
   window.RepApexDomObserver = {
     subscribe: subscribe,
     subscriberCount: function () { return subscribers.size; },
-    _internals: { isOwnMutation: isOwnMutation, OWN_SELECTOR: OWN_SELECTOR },
+    _internals: { isOwnMutation: isOwnMutation, isNoopAttribute: isNoopAttribute, OWN_SELECTOR: OWN_SELECTOR },
   };
 })();

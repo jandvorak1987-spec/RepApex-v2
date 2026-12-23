@@ -8,12 +8,17 @@ import { store, onDomChange } from './repapex-bridge.js';
  * v ní dřív nebylo. Teď se zrcadlí do S.repapexLocal:
  *  - změna v localStorage → zápis do S (jednou za chvíli, jen když se liší),
  *  - po obnově zálohy / přeinstalaci → hodnoty z S se vrátí do localStorage.
+ * Fotky nastavení strojů jsou v IndexedDB (repapex-photo-store.js); do souboru zálohy je přidá
+ * withPhotos(). Volají ho tři místa základu: export JSON a ZIP (assets/Settings-*.js) a automatická
+ * záloha (assets/useStore-*.js). Po obnově je src/repapex-v2.js přesune zpátky do IndexedDB.
  * Velké a technické klíče (záloha preboot, stav aplikace) se nezrcadlí.
  */
 
 const OWN = /^(repapex_|rx_|og_)/;
 const STAMP = 'repapex_backup_at'; // kdy jsme naposledy zapsali repapexLocal (jen v tomto zařízení)
 const SKIP = new Set(['repapex_preboot_backup_v1', 'repapex_preboot_fixed', STAMP]);
+/* Dočasné záznamy o právě rozdělaném tréninku patří jen do tohoto zařízení. */
+const LOCAL_ONLY = /^rx_stale_/;
 const MAX_LEN = 200000;
 
 const S = () => store.getState().S;
@@ -22,7 +27,7 @@ function snapshot() {
   const out = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (!k || !OWN.test(k) || SKIP.has(k)) continue;
+    if (!k || !OWN.test(k) || SKIP.has(k) || LOCAL_ONLY.test(k)) continue;
     const v = localStorage.getItem(k);
     if (v != null && v.length <= MAX_LEN) out[k] = v;
   }
@@ -40,7 +45,7 @@ let lastWritten = null; // JSON naposledy zapsané mapy (náš vlastní zápis)
 function restoreFromState(map, { overwrite }) {
   let n = 0;
   for (const [k, v] of Object.entries(map || {})) {
-    if (k === '__at' || !OWN.test(k) || SKIP.has(k) || typeof v !== 'string') continue;
+    if (k === '__at' || !OWN.test(k) || SKIP.has(k) || LOCAL_ONLY.test(k) || typeof v !== 'string') continue;
     const cur = localStorage.getItem(k);
     if (cur === v || (cur != null && !overwrite)) continue;
     try { localStorage.setItem(k, v); n++; } catch {}
@@ -57,6 +62,18 @@ function pushToState() {
   try { localStorage.setItem(STAMP, String(snap.__at)); } catch {}
   lastWritten = JSON.stringify(snap);
   try { store.getState().update((d) => { d.repapexLocal = snap; }); } catch {}
+}
+
+/* Kopie stavu pro soubor zálohy i s fotkami strojů. Živý stav se nemění. */
+function withPhotos(state) {
+  try {
+    const list = globalThis.RepApexPhotoStore?.entries?.() || [];
+    if (!state || !list.length) return state;
+    const coach = state.repapexCoach || {};
+    const machinePhoto = { ...(coach.machinePhoto || {}) };
+    for (const { id, photo, at } of list) machinePhoto[id] = { photo, photoUpdatedAt: at };
+    return { ...state, repapexCoach: { ...coach, machinePhoto } };
+  } catch (e) { console.warn('[RepApex] fotky strojů v záloze', e); return state; }
 }
 
 function boot() {
@@ -115,6 +132,7 @@ function syncDataScreen() {
   const parts = ['tréninky', 'sestavy', 'plány'];
   if (st.repapexPlanDays) parts.push('dny plánu');
   if (st.repapexCoach) parts.push('kouč');
+  if (globalThis.RepApexPhotoStore?.totals?.().count) parts.push('fotky strojů');
   for (const k of keys) if (LABELS[k] && !parts.includes(LABELS[k])) parts.push(LABELS[k]);
   const txt = 'Záloha obsahuje: ' + parts.join(', ') + ' a nastavení RepApexu.';
   if (old && old.textContent === txt && old.previousElementSibling === h) return;
@@ -126,5 +144,5 @@ function syncDataScreen() {
 onDomChange(syncDataScreen);
 window.addEventListener('hashchange', syncDataScreen);
 
-window.RepApexBackup = { snapshot, pushToState };
+window.RepApexBackup = { snapshot, pushToState, withPhotos };
 boot();

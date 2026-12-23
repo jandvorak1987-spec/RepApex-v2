@@ -491,15 +491,18 @@ async function migrateMachinePhotos() {
   }
 }
 
-window.RepApex = { version: '3.13.4', repair: repairLegacyData, openSplitBuilder, generateSplit };
+window.RepApex = { version: '3.13.5', repair: repairLegacyData, openSplitBuilder, generateSplit };
 tryRepair();
 const unsub = store.subscribe((a) => { if (a.ready) { tryRepair(); if (repaired) unsub(); } });
 // Kontrola i po každé změně stavu: obnova zálohy může fotky do stavu vrátit.
-let photoCheckAt = 0;
+// Nejvýš jednou za 2 s; kontroluje se vždy poslední stav, aby se obnova nepřehlédla.
+let photoCheckTimer = 0;
 store.subscribe((a) => {
-  if (!a.ready || photosMoving || Date.now() - photoCheckAt < 2000) return;
-  photoCheckAt = Date.now();
-  const c = a.S?.repapexCoach;
-  if (c && (Object.keys(c.machinePhoto || {}).length || Object.values(c.machineSetup || {}).some((v) => v && v.photo))) migrateMachinePhotos();
+  if (!a.ready || photoCheckTimer) return;
+  photoCheckTimer = setTimeout(() => { photoCheckTimer = 0; checkPhotosInState(); }, 2000);
 });
+function checkPhotosInState() {
+  const c = store.getState().S?.repapexCoach;
+  if (c && (Object.keys(c.machinePhoto || {}).length || Object.values(c.machineSetup || {}).some((v) => v && v.photo))) migrateMachinePhotos();
+}
 if (store.getState().ready) migrateMachinePhotos();

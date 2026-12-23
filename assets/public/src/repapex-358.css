@@ -198,3 +198,11 @@ body:has(#repapex-checkin) #rx-thumbbar { visibility: hidden; }
   :is(.workout-swipe-card, .ss-ex) > #rx-m-photo.is-collapsed > .rx-m-photo-head,
   :is(.workout-swipe-card, .ss-ex) > .repapex-pain .rx-tool-pill { padding: 0 9px !important; gap: 3px; }
 }
+
+/* Záložka Plán: tréninkové dny plánu z katalogu (repapex-plan-days.js) */
+.plan-day.rx-plan-on .grow > .tt,
+.plan-day.rx-plan-on .grow > .ss,
+.plan-day.rx-plan-on .lrow-i.rest > svg { display: none; }
+.plan-day.rx-plan-on .lrow-i.rest::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--rx-brand, #c6f135); }
+.rx-plan-day-t { font-size: var(--fs-subhead); line-height: 1.25; }
+.rx-plan-day-s { color: var(--label-2); font-size: var(--fs-footnote); line-height: 1.3; margin-top: 2px; }
