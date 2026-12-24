@@ -508,6 +508,27 @@ function executionGuideFrom(api, args) {
   return null;
 }
 
+// Krátká poznámka konkrétního cviku pro Provedení. Složený popis
+// plánu/session/týdne (legacyNote z uložených sestav: název plánu +
+// týden + session + poznámky týdne a tréninku, oddělené prázdným
+// řádkem) do karty cviku nepatří (Honza 19. a 24. 12. 2026) —
+// zahodí se celý, i když už je uložený v telefonu. Krátká poznámka
+// cviku zůstává, jen se ořízne na pár vět a zahodí se první řádek
+// s předpisem sérií (ten je nahoře v kartě).
+function cleanGuideNote(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return '';
+  const blocks = raw.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  if ((blocks.length >= 3 && raw.length > 300) || (blocks.length >= 4 && raw.length > 120)) return '';
+  let lines = raw.split('\n').map((s) => s.trim()).filter(Boolean);
+  if (lines.length > 1 && /(RIR|RPE|pauza|×)/.test(lines[0])) lines = lines.slice(1);
+  let t = lines.join(' ').replace(/\s+/g, ' ').trim();
+  if (t.length <= 320) return t;
+  const cut = t.slice(0, 320);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > 120 ? cut.slice(0, end + 1) : cut.trimEnd() + '…';
+}
+
 // Normalizace průvodce na řádky {label, text} pro rozbalitelné Provedení.
 function guideRows(guide, fallbackNote) {
   const rows = [];
@@ -522,13 +543,13 @@ function guideRows(guide, fallbackNote) {
     push('Tempo', guide.tempo);
     push('Kam cílit', guide.target || guide.focus || guide.cil || guide.cue);
     push('Častá chyba', guide.mistake || guide.commonMistake || guide.chyba);
-    push('Poznámka ze zdroje', guide.sourceNote || guide.note || guide.poznamka);
+    push('Poznámka ze zdroje', cleanGuideNote(guide.sourceNote || guide.note || guide.poznamka));
     if (!rows.length && guide.text) push('Provedení', guide.text);
     if (!rows.length && Array.isArray(guide.steps)) guide.steps.forEach((s) => push('Krok', s));
   } else if (typeof guide === 'string') {
     push('Provedení', guide);
   }
-  if (!rows.length) push('Poznámka ze zdroje', fallbackNote);
+  if (!rows.length) push('Poznámka ze zdroje', cleanGuideNote(fallbackNote));
   return rows;
 }
 
@@ -2138,8 +2159,13 @@ function setStripHtml(row, open) {
 function nativeDescTexts(items) {
   const out = [];
   for (const item of items || []) {
-    const text = String(item?.text || '').replace(/\s+/g, ' ').trim();
-    if (!text) continue;
+    const raw = String(item?.text || '');
+    // Složený popis plánu/session (legacyNote) ani jiný dlouhý text
+    // se do Provedení nikdy nedostane, ani z uložených dat.
+    const nb = raw.split(/\n\s*\n/).filter((s) => s.trim()).length;
+    if ((nb >= 3 && raw.length > 300) || (nb >= 4 && raw.length > 120)) continue;
+    const text = raw.replace(/\s+/g, ' ').trim();
+    if (!text || text.length > 400) continue;
     if (/^(Warm-up|Zahřátí|Zahřívací série)$/i.test(text)) continue;
     if (!out.includes(text)) out.push(text);
   }
@@ -3232,7 +3258,7 @@ function guideHtml(rec, ctx, collapsed) {
   else if (set?.cluster || set?.intensifier?.type === 'cluster') type = 'cluster';
   else if (set?.fst || set?.intensifier?.type === 'fst') type = 'fst';
   else if (parseNum(set?.pct1rm) || parseNum(set?.percent1rm)) type = 'pct';
-  const fallbackNote = ctx.prescription?.shortNote || ctx.entry.note || ctx.config?.note || '';
+  const fallbackNote = cleanGuideNote(ctx.prescription?.shortNote || ctx.entry.note || ctx.config?.note || '');
   const exercise = {
     name: ctx.entry.target?.name || ctx.hybridMeta?.name || ctx.config?.name || ctx.prescription?.name || '',
     shortNote: fallbackNote,
@@ -3300,9 +3326,11 @@ function guideHtml(rec, ctx, collapsed) {
       + nativeDescList.map((t) => `<p class="rx-guide-note">${escHtml(t)}</p>`).join('')
       + '</div>'
     : '';
-  const body = descHtml + (figure || '') + (rows.length
+  // Dlouhý popis plánu se v kartě cviku nezobrazuje (Honza 19. 12. 2026):
+  // zůstává jen řádek série a řádky provedení (postoj, dráha, tempo…).
+  const body = (figure || '') + (rows.length
     ? `<dl class="rx-guide-body">${rows.map((r) => `<div><dt>${escHtml(r.label)}</dt><dd>${escHtml(r.text)}</dd></div>`).join('')}</dl>`
-    : descHtml ? '' : '<div class="rx-guide-body"><p class="rx-guide-note">Pro tento cvik zatím není uložená instrukce.</p></div>');
+    : '<div class="rx-guide-body"><p class="rx-guide-note">Pro tento cvik zatím není uložená instrukce.</p></div>');
   // Provedení: stejné chování i šipka jako ostatní bloky (details +
   // summary, stav z S.repapexCoach.collapsed.guide, výchozí sbaleno).
   const isCollapsed = collapsed !== false;
@@ -3840,5 +3868,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { entryKeyOf, setKeyOf, selectCardPartition, shouldHideFab, parseNum, weightStepFor, roundToStep, calcE1RM, backoffFromData, backoffFactorFromData, targetRepsOf, isSetDone, restKindForSet, fmtClock, epleyE1rm, rpParentIndex, groupComplete, groupE1rmKg, bestHistoricalE1rm, isPrForSet, ringFraction, ringDashoffset, ringPhase, setRepsOf, repsRangeOf, workoutAtStart, escHtml, rirButtonOn, RX_RIR_VALUES, chosenRirOf, rirTargetOf, rirTargetText, rirValueText, rirLabelText, rirHintText, nextRirValue, rirPickerHtml, techniqueGlyph, nextUndoneSetIndex, thumbBarModel, shouldWakeLock, NEXT_ACTION_STEPS, nextActionTotalMs, rpSequenceModel, setTypeGuide, executionGuideFrom, guideRows, fmtCsNum, setRowState, setRowClasses, setTableRows, timerDockModel, keypadModel, keypadApply, coachWhyLine, lastWarmupRpValues, RX_COLLAPSE_KEYS, isBlockCollapsed, collapsedStateOf, toggleCollapsedBlock, collapseArrow, collapseHeaderHtml, collapsibleBlockHtml, coachPanelHtml, panelStaticSig, setStripHtml, nativeDescTexts, assignCardEntries, isBurstSubrowLabel };
+  module.exports = { entryKeyOf, setKeyOf, selectCardPartition, shouldHideFab, parseNum, weightStepFor, roundToStep, calcE1RM, backoffFromData, backoffFactorFromData, targetRepsOf, isSetDone, restKindForSet, fmtClock, epleyE1rm, rpParentIndex, groupComplete, groupE1rmKg, bestHistoricalE1rm, isPrForSet, ringFraction, ringDashoffset, ringPhase, setRepsOf, repsRangeOf, workoutAtStart, escHtml, rirButtonOn, RX_RIR_VALUES, chosenRirOf, rirTargetOf, rirTargetText, rirValueText, rirLabelText, rirHintText, nextRirValue, rirPickerHtml, techniqueGlyph, nextUndoneSetIndex, thumbBarModel, shouldWakeLock, NEXT_ACTION_STEPS, nextActionTotalMs, rpSequenceModel, setTypeGuide, executionGuideFrom, guideRows, cleanGuideNote, fmtCsNum, setRowState, setRowClasses, setTableRows, timerDockModel, keypadModel, keypadApply, coachWhyLine, lastWarmupRpValues, RX_COLLAPSE_KEYS, isBlockCollapsed, collapsedStateOf, toggleCollapsedBlock, collapseArrow, collapseHeaderHtml, collapsibleBlockHtml, coachPanelHtml, panelStaticSig, setStripHtml, nativeDescTexts, assignCardEntries, isBurstSubrowLabel };
 }

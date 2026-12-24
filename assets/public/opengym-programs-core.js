@@ -427,13 +427,13 @@ const existingCustom=(S.customEx||[]).find(x=>x.id===id);
 if(seen>1){id=baseId+'-i'+seen;if(!custom.some(x=>x.id===id)&&!(S.customEx||[]).some(x=>x.id===id))custom.push(classifyInto({id,n:e.name,originalName:e.originalName||e.name,bp:match?.bp||'unknown',tg:match?.tg||'unknown',eq:match?.eq||'unknown',custom:true,pdfInstanceOf:baseId},e.originalName||e.name));}
 else if(!match&&!custom.some(x=>x.id===id)&&!existingCustom)custom.push(classifyInto({id,n:e.name,originalName:e.originalName||e.name,bp:'unknown',tg:'unknown',eq:'unknown',custom:true},e.originalName||e.name));
 else if(existingCustom&&existingCustom.pdfUnclassified&&!custom.some(x=>x.id===id)){const up=classifyInto(copy(existingCustom),existingCustom.originalName||existingCustom.n||e.name);if(!up.pdfUnclassified||up.bp!=='unknown'||up.eq!=='unknown')custom.push({...up,pdfUpgraded:true});}
-const pages=(e.sourcePages||s.sourcePages||[]).join(', '),legacyNote=[...new Set([p.title,s.weekLabel,s.title,pages?'Strana '+pages:'',s.weekNotes,s.notes,e.notes,...e.sets.map(x=>x.notes)].filter(Boolean))].join('\n\n'),short=cardNote(p,s,i,e,rows),ownNotes=exerciseOwnedNotes(e,s);const work=rows.filter(x=>x.kind==='working');if(!work.length)throw Error(e.name+': je potřeba alespoň jedna pracovní série.');
+const pages=(e.sourcePages||s.sourcePages||[]).join(', '),short=cardNote(p,s,i,e,rows),ownNotes=exerciseOwnedNotes(e,s);const work=rows.filter(x=>x.kind==='working');if(!work.length)throw Error(e.name+': je potřeba alespoň jedna pracovní série.');
 const topRow=work.find(r=>r.role==='top')||work[0];
 const backoffRows=work.filter(r=>r.role==='backoff');
 const backoffFactor=backoffRows.map(r=>r.weightFromTopSetFactor).find(f=>f!=null)??backoffFactorOf(topRow,e);
 const rp=restPauseOf(e,rows),cluster=rp?null:clusterOf(e,rows),drop=dropsetOf(e,rows);
 const restSec=work.find(r=>r.restSeconds)?.restSeconds??rows.find(r=>r.restSeconds)?.restSeconds;
-const config={id,sets:work.length,reps:topRow.repsMax??topRow.repsMin??0,repsMin:topRow.repsMin,...restSec?{restSec}:{},prog:'off',inc:0,warmup:'none',...d.fromSource?(short?{note:short}:{}):{note:legacyNote},...(topRow.weight??work.find(r=>r.weight!=null)?.weight)==null?{}:{weight:topRow.weight??work.find(r=>r.weight!=null).weight}};
+const config={id,sets:work.length,reps:topRow.repsMax??topRow.repsMin??0,repsMin:topRow.repsMin,...restSec?{restSec}:{},prog:'off',inc:0,warmup:'none',...(short?{note:short}:{}),...(topRow.weight??work.find(r=>r.weight!=null)?.weight)==null?{}:{weight:topRow.weight??work.find(r=>r.weight!=null).weight}};
 // Native per-set prescription: pyramid (reps per set) + parallel rest/weight arrays.
 const differs=work.length>1&&(new Set(work.map(r=>r.repsMax??r.repsMin)).size>1||new Set(work.map(r=>r.weight??null)).size>1||new Set(work.map(r=>r.restSeconds??null)).size>1);
 if(differs&&!rp){config.pyramid=work.map(r=>r.openEnded?'max':(r.repsMax??r.repsMin??0));if(work.every(r=>r.restSeconds))config.pyramidRest=work.map(r=>r.restSeconds);if(work.every(r=>r.weight!=null))config.pyramidWeight=work.map(r=>r.weight);}
