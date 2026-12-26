@@ -34,15 +34,49 @@ function equipmentOf(st, id) {
 }
 
 /* ---------- pracovní váha ---------- */
-function historyOf(st, id, activeId) {
+/* Historie napříč týdny/běhy/opětovným importem: párování podle id
+ * i normalizovaného názvu cviku (aliasy, originalName). */
+const normName = (v) => String(v ?? '').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function nameKeysOf(st, id, extra) {
+  const keys = new Set();
+  const add = (v) => { const n = normName(v); if (n) keys.add(n); };
+  (extra || []).forEach(add);
+  add(st?.exAliases?.[id]);
+  for (const c of st?.customEx || []) {
+    if (c && c.id === id) { add(c.n); add(c.name); add(c.originalName); (c.aliases || []).forEach(add); }
+  }
+  for (const r of st?.routines || []) {
+    const p = r?.pdf?.prescriptions?.[id];
+    if (p) add(p.name);
+  }
+  for (const [name, aid] of Object.entries(st?.pdfPrograms?.exerciseAliases || {})) {
+    if (aid === id) add(name);
+  }
+  const cat = globalThis.OpenGymCatalog;
+  const ce = cat && (cat[id] || Object.values(cat).find((x) => x && x.id === id));
+  if (ce) { add(ce.n); add(ce.name); (ce.aliases || []).forEach(add); }
+  return keys;
+}
+function historyOf(st, entry, activeId) {
+  const id = typeof entry === 'string' ? entry : entry?.id;
+  const keys = nameKeysOf(st, id, typeof entry === 'object' && entry
+    ? [entry.name, entry.originalName] : []);
   return (st?.workouts || []).filter((w) => w && w.id !== activeId)
     .slice().sort((a, b) => String(b.d || '').localeCompare(String(a.d || '')) || (b.start || 0) - (a.start || 0))
-    .map((w) => (w.entries || []).find((e) => e && e.id === id)).filter(Boolean);
+    .map((w) => (w.entries || []).find((e) => e && e.id === id)
+      || (w.entries || []).find((e) => {
+        if (!e || !keys.size) return false;
+        for (const k of nameKeysOf(st, e.id, [e.name, e.originalName, e.n])) {
+          if (keys.has(k)) return true;
+        }
+        return false;
+      })).filter(Boolean);
 }
 function workingKg(st, entry) {
   const cur = Math.max(0, ...(entry.sets || []).filter(isWork).map((s) => num(s.w)));
   if (cur > 0) return cur;
-  for (const e of historyOf(st, entry.id, st?.active?.id)) {
+  for (const e of historyOf(st, entry, st?.active?.id)) {
     const top = Math.max(0, ...(e.sets || []).filter((s) => isWork(s) && s.done !== false).map((s) => num(s.w)));
     if (top > 0) return top;
   }
@@ -68,7 +102,7 @@ function warmupKg(st, entry, idx) {
  * Po první hotové pracovní sérii se z ní spočítá odhad 1RM (Epley) a pro další
  * prázdnou sérii váha na cílová opakování s rezervou RIR (výchozí 1). */
 function hasHistory(st, entry) {
-  return historyOf(st, entry.id, st?.active?.id).some((e) => (e.sets || []).some((s) => isWork(s) && s.done !== false && num(s.w) > 0 && num(s.r) > 0));
+  return historyOf(st, entry, st?.active?.id).some((e) => (e.sets || []).some((s) => isWork(s) && s.done !== false && num(s.w) > 0 && num(s.r) > 0));
 }
 function calibPlan(st, entry, idx) {
   const sets = entry?.sets || [];
@@ -130,7 +164,7 @@ function platesText(kg) {
 /* ---------- rekordy ---------- */
 function historyBest(st, entry) {
   let top = 0, e1 = 0, seen = false;
-  for (const e of historyOf(st, entry.id, st?.active?.id)) {
+  for (const e of historyOf(st, entry, st?.active?.id)) {
     for (const s of e.sets || []) {
       if (!isWork(s) || s.done === false) continue;
       const W = num(s.w), R = num(s.r);

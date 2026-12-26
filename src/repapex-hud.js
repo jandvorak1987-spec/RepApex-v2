@@ -37,7 +37,7 @@ function roundToStep(value, unit, topW) {
 // Epley with reps capped at 20; bodyweight sets score by reps.
 function calcE1RM(w, r) {
   if (!Number.isFinite(r) || r <= 0) return 0;
-  if (!Number.isFinite(w) || w <= 0) return r;
+  if (!Number.isFinite(w) || w <= 0) return 0; // bez váhy žádný e1RM (ne opakování)
   return Math.round(w * (1 + Math.min(r, 20) / 30) * 10) / 10;
 }
 
@@ -680,15 +680,45 @@ const RX_TYPE_SHORT_K = { top: 'TOP', backoff: 'BACK-OFF', 'rest-pause': 'RP', w
 // Minule pro zahřívací a RP mini-řádky (kontext kouče pokrývá jen
 // pracovní rodiče): poslední trénink téhož cviku, párování podle
 // pořadí zahřívací série / RP indexu u stejného pořadí rodiče.
-function lastWarmupRpValues(workouts, entryId, sets, activeId) {
+const normHistName = (v) => String(v ?? '').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function histNameKeys(S, id, extra) {
+  const keys = new Set();
+  const add = (v) => { const n = normHistName(v); if (n) keys.add(n); };
+  (extra || []).forEach(add);
+  add(S?.exAliases?.[id]);
+  for (const c of S?.customEx || []) {
+    if (c && c.id === id) { add(c.n); add(c.name); add(c.originalName); (c.aliases || []).forEach(add); }
+  }
+  for (const r of S?.routines || []) {
+    const p = r?.pdf?.prescriptions?.[id];
+    if (p) add(p.name);
+  }
+  for (const [name, aid] of Object.entries(S?.pdfPrograms?.exerciseAliases || {})) {
+    if (aid === id) add(name);
+  }
+  const cat = globalThis.OpenGymCatalog;
+  const ce = cat && (cat[id] || Object.values(cat).find((x) => x && x.id === id));
+  if (ce) { add(ce.n); add(ce.name); (ce.aliases || []).forEach(add); }
+  return keys;
+}
+function lastWarmupRpValues(workouts, entryId, sets, activeId, opts) {
   const out = {};
   const sorted = (workouts || [])
     .filter((w) => w && Array.isArray(w.entries) && w.id !== activeId)
     .map((w) => ({ w, ts: Date.parse(w.d || w.date || '') || 0 }))
     .sort((a, b) => b.ts - a.ts);
+  const keys = histNameKeys(opts?.S, entryId, opts?.names);
   let lastEntry = null;
   for (const { w } of sorted) {
-    const e = w.entries.find((x) => x && x.id === entryId && Array.isArray(x.sets));
+    const e = w.entries.find((x) => x && x.id === entryId && Array.isArray(x.sets))
+      || w.entries.find((x) => {
+        if (!x || !Array.isArray(x.sets) || !keys.size) return false;
+        for (const k of histNameKeys(opts?.S, x.id, [x.name, x.originalName, x.n])) {
+          if (keys.has(k)) return true;
+        }
+        return false;
+      });
     if (e) { lastEntry = e; break; }
   }
   if (!lastEntry) return out;
@@ -2406,12 +2436,37 @@ function lastWarmupRpCached(entryCtx) {
     + '|' + (entryCtx.S.workouts || []).length;
   if (lastWarmupCache.has(sig)) return lastWarmupCache.get(sig);
   const values = lastWarmupRpValues(entryCtx.S.workouts, entry.id,
-    entry.sets || [], entryCtx.S.active?.id);
+    entry.sets || [], entryCtx.S.active?.id,
+    { S: entryCtx.S, names: [entry.name, entry.originalName, entryCtx.prescription?.name] });
   if (lastWarmupCache.size > 40) lastWarmupCache.clear();
   lastWarmupCache.set(sig, values);
   return values;
 }
 
+
+// Změněný cvik: pod názvem v závorce původní cvik z plánu.
+function renderOriginNote(card, entryCtx) {
+  const host = card?.card;
+  if (!host) return;
+  const entry = entryCtx?.entry;
+  const originName = entry?.pdfOriginId && entry.pdfOriginId !== entry.id
+    ? entryCtx.prescription?.name : null;
+  let note = host.querySelector(':scope .rx-origin-note');
+  if (!originName) { if (note) note.remove(); return; }
+  if (!note) {
+    note = document.createElement('div');
+    note.className = 'rx-origin-note';
+    const title = host.querySelector('h1, h2, h3');
+    if (title && title.parentElement) title.after(note);
+    else {
+      const firstRow = host.querySelector('.setrow, .setrow-side');
+      if (firstRow && firstRow.parentElement) firstRow.before(note);
+      else host.prepend(note);
+    }
+  }
+  const txt = '(původně: ' + originName + ')';
+  if (note.textContent !== txt) note.textContent = txt;
+}
 function renderSetContext(rec, ctx, ctxRows, serviced) {
   const existing = Array.from(document.querySelectorAll('.rx-set-ctx[data-rx-ctx-for]'));
   if (!ctx) {
@@ -2423,6 +2478,7 @@ function renderSetContext(rec, ctx, ctxRows, serviced) {
   const keep = new Set();
   for (const card of cards) {
     const entryCtx = card.ctx;
+    renderOriginNote(card, entryCtx);
     const rows = card.isActive && ctxRows ? ctxRows : ctxRowsFor(entryCtx);
     // Balíček K: tabulka pro všechny řádky — pracovní z kontextu kouče,
     // zahřívací a RP mini-řádky doplní setTableRows z předpisu.

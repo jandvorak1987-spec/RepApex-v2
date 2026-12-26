@@ -140,7 +140,7 @@
       const ts = workoutTs(w);
       if (ts === null) continue;
       for (const e of w.entries) {
-        if (!e || e.id !== exerciseId) continue;
+        if (!entryMatchesExercise(S, e, exerciseId, nameKeys)) continue;
         const top = topSetOfEntry(e, unit);
         if (!top) continue;
         const planned = (e.sets || []).filter((x) => x && !isWarmup(x) && !x.rpMini);
@@ -2435,16 +2435,52 @@
 
   /* Poslední výkon stejného typu série (a stejného pořadí mezi
    * sériemi téhož typu), aktivní trénink se nepočítá. */
-  function lastPerformanceOfType(S, exerciseId, type, ordinal) {
+
+  /* Historie napříč týdny/běhy/opětovným importem: cvik může mít jiné id,
+   * páruje se i podle normalizovaného názvu, aliasů a originalName. */
+  const normName = (v) => String(v ?? '').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function exerciseNameKeys(S, id, extra) {
+    const keys = new Set();
+    const add = (v) => { const n = normName(v); if (n) keys.add(n); };
+    (extra || []).forEach(add);
+    add(S && S.exAliases && S.exAliases[id]);
+    for (const c of (S && S.customEx) || []) {
+      if (c && c.id === id) { add(c.n); add(c.name); add(c.originalName); (c.aliases || []).forEach(add); }
+    }
+    for (const r of (S && S.routines) || []) {
+      const p = r && r.pdf && r.pdf.prescriptions && r.pdf.prescriptions[id];
+      if (p) add(p.name);
+    }
+    const aliases = (S && S.pdfPrograms && S.pdfPrograms.exerciseAliases) || {};
+    for (const [name, aid] of Object.entries(aliases)) if (aid === id) add(name);
+    const cat = globalThis.OpenGymCatalog;
+    const ce = cat && (cat[id] || Object.values(cat).find((x) => x && x.id === id));
+    if (ce) { add(ce.n); add(ce.name); (ce.aliases || []).forEach(add); }
+    return keys;
+  }
+  function entryMatchesExercise(S, e, id, keys) {
+    if (!e) return false;
+    if (e.id === id) return true;
+    if (!keys || !keys.size) return false;
+    for (const k of exerciseNameKeys(S, e.id, [e.name, e.originalName, e.n])) {
+      if (keys.has(k)) return true;
+    }
+    return false;
+  }
+  function lastPerformanceOfType(S, exerciseId, type, ordinal, opts) {
     const unit = S && S.unit;
     const ord = Number.isInteger(ordinal) && ordinal >= 0 ? ordinal : 0;
     const workouts = ((S && S.workouts) || [])
       .map((w) => ({ w, ts: workoutTs(w) }))
       .filter((x) => x.ts !== null && !(S.active && x.w.id === S.active.id))
       .sort((a, b) => b.ts - a.ts);
+    const nameKeys = exerciseNameKeys(S, exerciseId, opts && opts.names);
     for (const { w, ts } of workouts) {
-      for (const e of w.entries || []) {
-        if (!e || e.id !== exerciseId) continue;
+      const entries = (w.entries || []).slice().sort((a, b) =>
+        (b && b.id === exerciseId ? 1 : 0) - (a && a.id === exerciseId ? 1 : 0));
+      for (const e of entries) {
+        if (!entryMatchesExercise(S, e, exerciseId, nameKeys)) continue;
         const groups = typedGroups(e, unit, routineContextOf(S, e));
         const match = type === 'top'
           ? (groups.find((g) => g.type === 'top' && g.ordinal === ord)
@@ -2475,8 +2511,9 @@
     });
     return { top: mk('top'), backoff: mk('backoff'), 'rest-pause': mk('rest-pause'), working: mk('working') };
   }
-  function typeHistoryAll(S) {
+  function typeHistoryAll(S, targetId) {
     const unit = S && S.unit;
+    const targetKeys = targetId ? exerciseNameKeys(S, targetId) : null;
     const all = {};
     const workouts = ((S && S.workouts) || [])
       .map((w) => ({ w, ts: workoutTs(w) }))
@@ -2486,9 +2523,11 @@
       const date = w.d || new Date(ts).toISOString().slice(0, 10);
       for (const e of w.entries || []) {
         if (!e || !e.id) continue;
+        if (targetId && !entryMatchesExercise(S, e, targetId, targetKeys)) continue;
         const groups = typedGroups(e, unit, routineContextOf(S, e));
         if (!groups.length) continue;
-        const byType = all[e.id] || (all[e.id] = emptyTypeHistory());
+        const keyId = targetId || e.id;
+        const byType = all[keyId] || (all[keyId] = emptyTypeHistory());
         const bestOf = {};
         for (const g of groups) {
           if (byType[g.type]) byType[g.type].groups++;
@@ -2516,7 +2555,7 @@
     return all;
   }
   function typeHistory(S, exerciseId) {
-    return typeHistoryAll(S)[exerciseId] || emptyTypeHistory();
+    return typeHistoryAll(S, exerciseId)[exerciseId] || emptyTypeHistory();
   }
 
   /* PR podle typu série: základ je nejlepší historická skupina
@@ -2526,6 +2565,7 @@
   function bestHistoricalByType(S, exerciseId, type) {
     const unit = S && S.unit;
     let bestType = 0, bestOverall = 0;
+    const nameKeys = exerciseNameKeys(S, exerciseId);
     for (const w of (S && S.workouts) || []) {
       if (!w || !Array.isArray(w.entries)) continue;
       if (S.active && w.id === S.active.id) continue;
@@ -2651,7 +2691,7 @@
       const repsTxt = range.min === null ? '—'
         : range.min === range.max ? String(range.min) : range.min + '–' + range.max;
       const last = entry && entry.id
-        ? lastPerformanceOfType(S, entry.id, t.type, t.ordinal) : null;
+        ? lastPerformanceOfType(S, entry.id, t.type, t.ordinal, { names: [entry.name, entry.originalName] }) : null;
       const lastWeight = last
         ? round1(unit === 'lb' ? last.weightKg / LB : last.weightKg) : null;
       /* Zvolené RIR je skalár v set.rir; cíl z předpisu je set.pdfRir,

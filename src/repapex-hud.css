@@ -3059,3 +3059,5 @@ body button.oga-week-day:focus-visible { outline: 2px solid var(--rx-accent); ou
 body .oga-week-hint { margin: 10px 2px 0; font-size: var(--rx-fs-small, 13px); color: var(--rx-text); }
 body .oga-week-hint[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { body button.oga-week-day:active { transform: none; } }
+
+.rx-origin-note { font-size: 13px; opacity: .72; margin: 2px 0 8px; }
